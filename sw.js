@@ -1,5 +1,5 @@
-/* ディスプレイ半導体 問題集 — Service Worker (オフライン対応) */
-const CACHE = "dq-cache-v80";
+/* Knowlet — Service Worker (オフライン対応) */
+const CACHE = "dq-cache-v81"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,9 @@ const ASSETS = [
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -31,11 +33,22 @@ self.addEventListener("fetch", (e) => {
   // クラウド同期(GitHub API / Gist raw)はキャッシュせず常にネットワークへ
   if (url.hostname === "api.github.com" || url.hostname === "gist.githubusercontent.com") return;
 
-  // HTMLドキュメントはネットワーク優先（オンライン時は常に最新を取得、オフライン時のみキャッシュ）
+  // sw.js 自体（版数チェックに使う）はキャッシュしない
+  if (url.origin === location.origin && url.pathname.endsWith("/sw.js")) return;
+
+  // HTMLドキュメントはネットワーク優先。GitHub Pages の約10分のキャッシュを使わず毎回最新を確認する。
+  // 正常なページだけ保存し、404/500 などのときは保存済みの版を表示する（更新作業中の一瞬のエラー対策）
   if (req.mode === "navigate" || req.destination === "document") {
     e.respondWith(
-      fetch(req).then((resp) => { const copy = resp.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return resp; })
-        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+      fetch(req, { cache: "no-cache" }).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+          return resp;
+        }
+        if (resp && resp.type === "opaqueredirect") return resp;
+        return caches.match(req).then((r) => r || caches.match("./index.html")).then((r) => r || resp);
+      }).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
     );
     return;
   }

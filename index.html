@@ -152,6 +152,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
+const APP_VERSION=81; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -814,11 +815,13 @@ async function gistFetch(method,path,body){
 async function cloudPush(){
   if(!settings.sync||!settings.sync.token)throw new Error("トークン未設定");
   if(settings.sync.gistId){
-    try{
-      const g0=await gistFetch("GET","/gists/"+settings.sync.gistId);
-      const f0=g0.files&&g0.files[GIST_FILE];
-      if(f0){var c0=f0.content;if(f0.truncated&&f0.raw_url){c0=await(await fetch(f0.raw_url)).text();}try{mergeCloud(JSON.parse(c0));}catch(e){}}
-    }catch(e){}
+    /* 先にクラウドの最新を取り込む。読めなかった場合は他端末の変更を消さないよう保存を中止する */
+    const g0=await gistFetch("GET","/gists/"+settings.sync.gistId);
+    const f0=g0.files&&g0.files[GIST_FILE];
+    if(f0){var c0=f0.content;
+      if(f0.truncated&&f0.raw_url){var r0=await fetch(f0.raw_url,{cache:"no-store"});if(!r0.ok)throw new Error("クラウドデータの取得に失敗 ("+r0.status+")");c0=await r0.text();}
+      var cl0;try{cl0=JSON.parse(c0);}catch(e){throw new Error("クラウドデータを読めないため保存を中止しました");}
+      mergeCloud(cl0);}
   }
   const content=JSON.stringify(syncPayload());
   if(!settings.sync.gistId){
@@ -839,7 +842,7 @@ async function cloudPull(){
   const g=await gistFetch("GET","/gists/"+settings.sync.gistId);
   const f=g.files&&g.files[GIST_FILE];if(!f)return false;
   let content=f.content;
-  if(f.truncated&&f.raw_url){content=await(await fetch(f.raw_url)).text();}
+  if(f.truncated&&f.raw_url){const rr=await fetch(f.raw_url,{cache:"no-store"});if(!rr.ok)throw new Error("クラウドデータの取得に失敗 ("+rr.status+")");content=await rr.text();}
   let cloud;try{cloud=JSON.parse(content);}catch(e){throw new Error("クラウドデータの解析に失敗");}
   mergeCloud(cloud);return true;
 }
@@ -2767,17 +2770,30 @@ async function publishSnapshot(){
   var payload=JSON.stringify({_v:1,t:Date.now(),questions:clean,genres:gs});
   settings.snap=settings.snap||{};
   try{
-    if(settings.snap.gistId){await gistFetch("PATCH","/gists/"+settings.snap.gistId,{files:{"knowlet-public.json":{content:payload}}});}
-    else{var g=await gistFetch("POST","/gists",{description:"Knowlet 公開問題スナップショット",public:true,files:{"knowlet-public.json":{content:payload}}});settings.snap.gistId=g.id;}
+    var g;
+    if(settings.snap.gistId){g=await gistFetch("PATCH","/gists/"+settings.snap.gistId,{files:{"knowlet-public.json":{content:payload}}});}
+    else{g=await gistFetch("POST","/gists",{description:"Knowlet 公開問題スナップショット",public:true,files:{"knowlet-public.json":{content:payload}}});settings.snap.gistId=g.id;}
+    if(g&&g.owner&&g.owner.login)settings.snap.owner=g.owner.login;
     settings.snap.t=Date.now();settings.snap.count=clean.length;store.set(LS_SET,settings);
     toast(clean.length+"問を公開しました");renderSettings();
   }catch(e){alert("公開に失敗: "+e.message);}
 }
-async function loadGuestSnapshot(snapId){
+/* ゲスト用スナップショットの取得。所有者が分かれば回数制限のない raw URL から読み、
+   分からない・失敗した場合だけ GitHub API（ログインなしは同一回線で1時間60回まで）を使う */
+async function fetchSnapContent(snapId,owner){
+  if(owner){
+    try{var r=await fetch("https://gist.githubusercontent.com/"+encodeURIComponent(owner)+"/"+snapId+"/raw/knowlet-public.json?t="+Date.now(),{cache:"no-store"});
+      if(r.ok)return await r.text();}catch(e){}
+  }
+  var r2=await fetch("https://api.github.com/gists/"+snapId);if(!r2.ok)return null;
+  var g=await r2.json();
+  var f=g.files&&g.files["knowlet-public.json"];if(!f)return null;
+  var content=f.content;if(f.truncated&&f.raw_url){content=await fetch(f.raw_url).then(function(r){return r.text();});}
+  return content;
+}
+async function loadGuestSnapshot(snapId,owner){
   try{
-    var g=await fetch("https://api.github.com/gists/"+snapId).then(function(r){return r.json();});
-    var f=g.files&&g.files["knowlet-public.json"];if(!f)return false;
-    var content=f.content;if(f.truncated&&f.raw_url){content=await fetch(f.raw_url).then(function(r){return r.text();});}
+    var content=await fetchSnapContent(snapId,owner);if(!content)return false;
     var data=JSON.parse(content);
     guestQ=(data.questions||[]).map(sanitizeQ).filter(Boolean);
     if(data.genres&&data.genres.length){genres=data.genres.slice();if(genres.indexOf(currentGenre)<0)currentGenre=genres[0];}
@@ -3152,9 +3168,23 @@ function appendBoardApprovals(m){
   bp.answers.forEach(function(x){makeItem(x,"answer");});
   m.appendChild(card);
 }
+/* ====================== アプリの版・更新 ====================== */
+function latestVersion(){return fetch("sw.js",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){var mm=/dq-cache-v(\d+)/.exec(t);return mm?Number(mm[1]):null;});}
+function forceUpdate(){toast("最新版を取得しています…");
+  var p=("serviceWorker" in navigator)?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).catch(function(){}):Promise.resolve();
+  p.then(function(){setTimeout(function(){location.reload();},400);});}
+function showUpdateBanner(v){if(document.getElementById("updBanner"))return;var hd=document.querySelector("header > div");if(!hd)return;
+  var b=el("div","sub","🔄 新しい版 v"+v+" があります（タップで更新）");b.id="updBanner";b.style.cssText="color:var(--warn);cursor:pointer;font-weight:600";b.onclick=forceUpdate;hd.appendChild(b);}
+function checkUpdate(){if(navigator.onLine===false)return;latestVersion().then(function(v){if(v&&v>APP_VERSION)showUpdateBanner(v);}).catch(function(){});}
 function renderSettings(){
   const m=$("#main");m.innerHTML="";
-  (function(){var gc=el("div","card");gc.appendChild(el("h2",null,"🔗 ゲスト用URL"));gc.appendChild(el("p","small muted","このURLを送った相手は「クイズのみ挑戦可・他タブは閲覧のみ・設定は非表示」のゲストとして利用できます。"));var url=location.href.split(/[?#]/)[0]+"?guest=1"+(settings.snap&&settings.snap.gistId?("&snap="+settings.snap.gistId):"");var inp=el("input");inp.type="text";inp.value=url;inp.readOnly=true;inp.onclick=function(){inp.select();};gc.appendChild(inp);var row=el("div","row");row.style.marginTop="8px";var cp=el("button","btn","📋 URLをコピー");cp.onclick=function(){inp.select();var done=function(){toast("ゲスト用URLをコピーしました");};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){try{document.execCommand("copy");done();}catch(e){toast("コピー不可。URLを選択してコピーしてください");}});}else{try{document.execCommand("copy");done();}catch(e){toast("コピーできませんでした");}}};row.appendChild(cp);gc.appendChild(row);m.appendChild(gc);})();(function(){if(!isAdmin())return;var pc=el("div","card");pc.appendChild(el("h2",null,"🌐 ゲスト公開（スナップショット）"));pc.appendChild(el("p","small muted","ジャンルごとに公開方法を選び、下の「更新」を押すと承認済み問題がゲストに公開されます（承認待ち・差し戻しは公開されません）。"));visibleGenres().forEach(function(gn){var rw=el("div","row");rw.style.cssText="align-items:center;gap:8px;margin:3px 0";var lb=el("div");lb.style.flex="1";lb.textContent="📂 "+gn;var sel=el("select");[["off","非公開"],["all","承認済みを全部公開"],["selected","選んだ問題だけ公開"]].forEach(function(o){var op=el("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});sel.value=(settings.genrePub&&settings.genrePub[gn])||"off";sel.onchange=(function(g,s){return function(){settings.genrePub=settings.genrePub||{};settings.genrePub[g]=s.value;store.set(LS_SET,settings);toast("公開設定を保存しました");};})(gn,sel);rw.appendChild(lb);rw.appendChild(sel);pc.appendChild(rw);});var st=el("p","small muted");if(settings.snap&&settings.snap.gistId){st.textContent="公開中: "+(settings.snap.count||0)+"問 ｜ 最終更新 "+(settings.snap.t?new Date(settings.snap.t).toLocaleString():"-");}else{st.textContent="まだ公開していません。";}pc.appendChild(st);var br=el("div","row");br.style.marginTop="8px";var ub=el("button","btn","🌐 公開スナップショットを更新");ub.onclick=function(){publishSnapshot();};br.appendChild(ub);pc.appendChild(br);pc.appendChild(el("p","small muted","※「選んだ問題だけ」は管理タブで各問題の「🌐公開する」で対象指定（内蔵問題は個別選択不可・全部公開のみ対象）。"));m.appendChild(pc);})();
+  (function(){var vc=el("div","card");vc.appendChild(el("h2",null,"ℹ️ アプリの版"));
+    var st=el("p","small",'この端末で動いている版: <b>v'+APP_VERSION+'</b>　/　公開中の最新版: <span class="latestV">確認中…</span>');vc.appendChild(st);
+    var b=el("button","btn sec","🔄 最新版に更新");b.onclick=forceUpdate;vc.appendChild(b);m.appendChild(vc);
+    var setL=function(t){var e=st.querySelector(".latestV");if(e)e.textContent=t;};
+    latestVersion().then(function(v){setL(v?("v"+v+(v>APP_VERSION?"（更新があります）":"（最新です）")):"不明");}).catch(function(){setL("確認できません（オフライン？）");});})();
+  (function(){var gc=el("div","card");gc.appendChild(el("h2",null,"🔗 ゲスト用URL"));gc.appendChild(el("p","small muted","このURLを送った相手は「クイズのみ挑戦可・他タブは閲覧のみ・設定は非表示」のゲストとして利用できます。"));var guestUrl=function(){return location.href.split(/[?#]/)[0]+"?guest=1"+(settings.snap&&settings.snap.gistId?("&snap="+settings.snap.gistId+(settings.snap.owner?("&o="+encodeURIComponent(settings.snap.owner)):"")):"");};var url=guestUrl();
+if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&settings.sync.token){gistFetch("GET","/gists/"+settings.snap.gistId).then(function(g){if(g&&g.owner&&g.owner.login){settings.snap.owner=g.owner.login;store.set(LS_SET,settings);url=guestUrl();if(inp)inp.value=url;}}).catch(function(){});}var inp=el("input");inp.type="text";inp.value=url;inp.readOnly=true;inp.onclick=function(){inp.select();};gc.appendChild(inp);var row=el("div","row");row.style.marginTop="8px";var cp=el("button","btn","📋 URLをコピー");cp.onclick=function(){inp.select();var done=function(){toast("ゲスト用URLをコピーしました");};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){try{document.execCommand("copy");done();}catch(e){toast("コピー不可。URLを選択してコピーしてください");}});}else{try{document.execCommand("copy");done();}catch(e){toast("コピーできませんでした");}}};row.appendChild(cp);gc.appendChild(row);m.appendChild(gc);})();(function(){if(!isAdmin())return;var pc=el("div","card");pc.appendChild(el("h2",null,"🌐 ゲスト公開（スナップショット）"));pc.appendChild(el("p","small muted","ジャンルごとに公開方法を選び、下の「更新」を押すと承認済み問題がゲストに公開されます（承認待ち・差し戻しは公開されません）。"));visibleGenres().forEach(function(gn){var rw=el("div","row");rw.style.cssText="align-items:center;gap:8px;margin:3px 0";var lb=el("div");lb.style.flex="1";lb.textContent="📂 "+gn;var sel=el("select");[["off","非公開"],["all","承認済みを全部公開"],["selected","選んだ問題だけ公開"]].forEach(function(o){var op=el("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});sel.value=(settings.genrePub&&settings.genrePub[gn])||"off";sel.onchange=(function(g,s){return function(){settings.genrePub=settings.genrePub||{};settings.genrePub[g]=s.value;store.set(LS_SET,settings);toast("公開設定を保存しました");};})(gn,sel);rw.appendChild(lb);rw.appendChild(sel);pc.appendChild(rw);});var st=el("p","small muted");if(settings.snap&&settings.snap.gistId){st.textContent="公開中: "+(settings.snap.count||0)+"問 ｜ 最終更新 "+(settings.snap.t?new Date(settings.snap.t).toLocaleString():"-");}else{st.textContent="まだ公開していません。";}pc.appendChild(st);var br=el("div","row");br.style.marginTop="8px";var ub=el("button","btn","🌐 公開スナップショットを更新");ub.onclick=function(){publishSnapshot();};br.appendChild(ub);pc.appendChild(br);pc.appendChild(el("p","small muted","※「選んだ問題だけ」は管理タブで各問題の「🌐公開する」で対象指定（内蔵問題は個別選択不可・全部公開のみ対象）。"));m.appendChild(pc);})();
   (function(){var bc=el("div","card");bc.appendChild(el("h2",null,"💾 バックアップ / 復元（成績・履歴・コレクション・問題ぜんぶ）"));bc.appendChild(el("p","small muted","この端末の全データ（成績・履歴・コレクション/お気に入り・メモ・問題・ユーザー・いいね等）をファイルに保存／復元します。APIキー・同期トークンは安全のため含まれません（復元後に再入力してください）。"));var er=el("div","row");er.style.flexWrap="wrap";var eb=el("button","btn","⬇ バックアップを保存");eb.onclick=function(){exportBackup();};er.appendChild(eb);var il=el("label","btn sec","⬆ 復元（統合）");il.style.cssText="margin:0;cursor:pointer";var iin=el("input");iin.type="file";iin.accept=".json";iin.style.display="none";iin.onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var bk;try{bk=JSON.parse(fr.result);}catch(err){toast("ファイルの形式が不正です");return;}if(!confirm("バックアップを現在のデータに統合して復元します。よろしいですか？"))return;importBackup(bk,false);};fr.readAsText(f);iin.value="";};il.appendChild(iin);er.appendChild(il);var rl=el("label","btn sec","⚠ 置き換えて復元（現在を全消去）");rl.style.cssText="margin:0;cursor:pointer";var rin=el("input");rin.type="file";rin.accept=".json";rin.style.display="none";rin.onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var bk;try{bk=JSON.parse(fr.result);}catch(err){toast("ファイルの形式が不正です");return;}if(!confirm("現在の全データを消去し、バックアップの内容で置き換えます。取り消せません。よろしいですか？"))return;importBackup(bk,true);};fr.readAsText(f);rin.value="";};rl.appendChild(rin);er.appendChild(rl);bc.appendChild(er);m.appendChild(bc);})();
   const card=el("div","card");
   card.appendChild(el("h2",null,"設定 — Claude 解説・生成連携"));
@@ -3292,13 +3322,15 @@ function renderSettings(){
 
 userQ=sanitizeQuestions(userQ);store.set(LS_USERQ,userQ);
 (function(){var m=/[?&#]guest=([01])/i.exec(location.href);if(m){if(m[1]==="1")localStorage.setItem("dq_guest","1");else localStorage.removeItem("dq_guest");}})();
-(function(){var s=/[?&#]snap=([0-9a-fA-F]+)/.exec(location.href);if(isGuest()&&s){loadGuestSnapshot(s[1]).then(function(){setGenreBadge();applyNavPerms();renderHome();});}})();
+(function(){var s=/[?&#]snap=([0-9a-fA-F]+)/.exec(location.href);var o=/[?&#]o=([A-Za-z0-9-]+)/.exec(location.href);if(isGuest()&&s){loadGuestSnapshot(s[1],o?o[1]:null).then(function(){setGenreBadge();applyNavPerms();renderHome();});}})();
 renderHome();
 setUserBadge();
 setGenreBadge();
 applyNavPerms();
 updateBoardBadge();
 initSync();
+checkUpdate();
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkUpdate();});
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
