@@ -152,7 +152,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=81; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=82; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -1058,7 +1058,7 @@ function reconcileAutoUser(){var cu=currentUserObj();if(cu&&cu.auto&&users.lengt
 function initSync(){
   if(settings.sync&&settings.sync.token&&settings.sync.gistId&&settings.sync.auto){
     setSyncStatus("⟳ 同期中…");
-    cloudPull().then(()=>{reconcileAutoUser();return cloudPush();}).then(()=>{setSyncStatus("☁ 同期済み "+new Date().toLocaleTimeString());render(_view);setUserBadge();})
+    cloudPull().then(()=>{reconcileAutoUser();return cloudPush();}).then(()=>{setSyncStatus("☁ 同期済み "+new Date().toLocaleTimeString());if(!quizActive)render(_view);setUserBadge();})
       .catch(()=>setSyncStatus("⚠ 同期失敗"));
   }
 }
@@ -1237,10 +1237,12 @@ function escapeHtml(s){return (s==null?"":String(s)).replace(/[&<>"']/g,c=>({"&"
 const nav=$("#nav");
 nav.addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;
   if(genRunning && b.dataset.view!==_view){if(!confirm("AI生成を実行中です。中断して移動しますか？（生成済みの問題は保持されます）"))return; genCancel=true;}
+  if(quizActive){if(!confirm("クイズの途中です。中断して移動しますか？\n（ここまでに答えた問題の成績は記録されています）"))return; quizActive=false;}
   [...nav.children].forEach(x=>x.classList.toggle("active",x===b));render(b.dataset.view);});
 function setNav(v){[...nav.children].forEach(x=>x.classList.toggle("active",x.dataset.view===v));}
-let _view="home"; let genRunning=false, genCancel=false;
+let _view="home"; let genRunning=false, genCancel=false; let quizActive=false;
 function render(view){
+  quizActive=false;
   var __g=isGuest();
   if(__g&&view==="settings")view="home";
   if(!__g&&(view==="gen"||view==="manage"||view==="settings")&&!hasPerm(view))view="home";
@@ -1277,6 +1279,8 @@ function renderHome(){
     gi.onchange=function(){settings.dailyGoal=Math.max(1,parseInt(gi.value)||10);store.set(LS_SET,settings);renderHome();};
     gr.appendChild(gi);dc.appendChild(gr);m.appendChild(dc);
   })();
+  /* すぐ始めるボタン（中身は下で開始ボタンを作った後に入れる） */
+  var quickCard=el("div","card");m.appendChild(quickCard);
   const cats=catsForGenre();
   const card=el("div","card");
   card.appendChild(el("h2",null,"出題設定"));
@@ -1351,6 +1355,14 @@ function renderHome(){
   sbtn.disabled=!due.length;
   sbtn.onclick=()=>startQuiz(due.slice(0,filter.count));
   srs.appendChild(sbtn);
+  (function(){
+    var r=el("div","row");r.style.gap="10px";
+    var qb=el("button","btn","▶ クイズを始める");qb.style.cssText="font-size:16px;padding:14px 22px;flex:1 1 auto";qb.disabled=start.disabled;qb.onclick=function(){start.onclick();};r.appendChild(qb);
+    if(due.length){var rb=el("button","btn sec","🔁 復習 "+Math.min(due.length,filter.count)+"問");rb.style.cssText="font-size:16px;padding:14px 18px;border-color:var(--accent)";rb.onclick=function(){sbtn.onclick();};r.appendChild(rb);}
+    quickCard.appendChild(r);
+    quickCard.appendChild(el("p","small muted",(due.length?"復習期限が来た問題が "+due.length+" 問あります。":"")+"条件は下の「出題設定」で変えられます。"));
+    quickCard.lastChild.style.margin="8px 0 0";
+  })();
   srs.appendChild(el("p","small muted",`正解で次回出題が先送り（${settings.srs.step1}→${settings.srs.step2}→…日, 易しさ係数で間隔拡大）、不正解で約${settings.srs.lapseMin}分後に再出題。間隔は「設定」で変更できます。`));
   m.appendChild(srs);
   var collsHere=collectionsInGenre();
@@ -1471,7 +1483,7 @@ let session=null;
 function startQuiz(pool,keepOrder){
   const qs=(keepOrder?pool.slice():shuffle(pool)).slice(0,filter.count);
   session={qs,idx:0,correct:0,results:[],exam:filter.examMode};
-  setNav("");showQuestion();
+  quizActive=true;setNav("");showQuestion();
 }
 function authorMetaHtml(q){
   var s="";
@@ -1536,7 +1548,10 @@ function showQuestion(){
   const card=el("div","card");
   const pb=el("div","progressbar");pb.appendChild(el("div"));
   pb.firstChild.style.width=(session.idx/session.qs.length*100)+"%";
-  card.appendChild(el("div","small muted",`第 ${session.idx+1} / ${session.qs.length} 問`));
+  var hrow=el("div","row");hrow.style.cssText="justify-content:space-between;align-items:center";
+  hrow.appendChild(el("div","small muted",`第 ${session.idx+1} / ${session.qs.length} 問`));
+  var abortB=el("button","btn ghost","⏹ 中断");abortB.style.cssText="padding:5px 12px;font-size:12px";abortB.onclick=abortQuiz;hrow.appendChild(abortB);
+  card.appendChild(hrow);
   card.appendChild(pb);
   card.appendChild(el("div","qmeta",
     diffPill(q.difficulty)+` <span class="pill">${TYPE[q.type]}</span> `+
@@ -1549,10 +1564,10 @@ function showQuestion(){
   var qfbBtn=el("button","btn sec","💬 疑問・指摘"+(qfbN0?(" ("+qfbN0+")"):""));
   tools.appendChild(favBtn);tools.appendChild(memoBtn);tools.appendChild(qfbBtn);
   if(isLeader()){var selBtn=el("button","btn sec",selection.indexOf(q.id)>=0?"★ セレクション解除":"☆ セレクション登録");selBtn.onclick=(function(qq,btn){return function(){var i=selection.indexOf(qq.id);if(i>=0)selection.splice(i,1);else selection.push(qq.id);saveSelection();btn.textContent=selection.indexOf(qq.id)>=0?"★ セレクション解除":"☆ セレクション登録";toast("セレクションを更新しました");};})(q,selBtn);tools.appendChild(selBtn);}
-  if(!isGuest())card.appendChild(tools);
-  var favBox=el("div");card.appendChild(favBox);
-  var memoBox=el("div");card.appendChild(memoBox);
-  var qfbBox=el("div");card.appendChild(qfbBox);
+  /* コレクション等のボタンは問題の下にまとめる（下で追加） */
+  var favBox=el("div");
+  var memoBox=el("div");
+  var qfbBox=el("div");
   favBtn.onclick=function(){if(favBox.innerHTML){favBox.innerHTML="";return;}memoBox.innerHTML="";qfbBox.innerHTML="";renderFavPanel(q,favBox,favBtn);};
   memoBtn.onclick=function(){if(memoBox.innerHTML){memoBox.innerHTML="";return;}favBox.innerHTML="";qfbBox.innerHTML="";renderMemoPanel(q,memoBox,memoBtn);};
   qfbBtn.onclick=function(){if(qfbBox.innerHTML){qfbBox.innerHTML="";return;}favBox.innerHTML="";memoBox.innerHTML="";renderQfbPanel(q,qfbBox,qfbBtn);};
@@ -1562,12 +1577,21 @@ function showQuestion(){
   card.appendChild(el("div",null,`<div style="font-size:15px;margin-bottom:10px">${qtext}</div>`));
   const area=el("div");card.appendChild(area);
   session.__answered=false;
-  var qrow=el("div","row");qrow.style.margin="10px 0 2px";
+  var qrow=el("div","row");qrow.style.cssText="margin:22px 0 2px;justify-content:space-between;gap:10px";
   var dunnoB=el("button","btn sec","❓ わからない（不正解）");
-  var skipB=el("button","btn sec","⏭ わかるのでスキップ（正解）");
+  var skipB=el("button","btn ghost","⏭ わかるのでスキップ");
+  skipB.style.cssText="border-style:dashed;color:var(--muted)";
   dunnoB.onclick=function(){quickAnswer(q,false,area,[dunnoB,skipB]);};
-  skipB.onclick=function(){quickAnswer(q,true,area,[dunnoB,skipB]);};
+  /* 誤タップ防止：スキップ(正解扱い)は2回押しで確定 */
+  var skipArm=null;
+  skipB.onclick=function(){
+    if(!skipArm){skipB.textContent="もう一度押すと「正解」として記録";skipB.style.color="var(--warn)";skipB.style.borderColor="var(--warn)";
+      skipArm=setTimeout(function(){skipArm=null;skipB.textContent="⏭ わかるのでスキップ";skipB.style.color="var(--muted)";skipB.style.borderColor="";},3000);return;}
+    clearTimeout(skipArm);skipArm=null;quickAnswer(q,true,area,[dunnoB,skipB]);};
   qrow.appendChild(dunnoB);qrow.appendChild(skipB);card.appendChild(qrow);
+  session.__qrow=qrow;
+  if(!isGuest()){var tl=el("div","small muted","この問題について");tl.style.cssText="margin-top:18px;border-top:1px solid var(--line);padding-top:10px";card.appendChild(tl);tools.style.margin="6px 0 4px";card.appendChild(tools);}
+  card.appendChild(favBox);card.appendChild(memoBox);card.appendChild(qfbBox);
   m.appendChild(card);
   if(q.type==="mc")renderMC(q,area);
   else if(q.type==="fill")renderFill(q,area);
@@ -1579,7 +1603,9 @@ function recordResult(q,correct){
   session.results.push({q,correct});if(correct)session.correct++;
 }
 function advanceQuiz(){session.idx++;session.idx<session.qs.length?showQuestion():showResult();}
+function hideQuickRow(){if(session&&session.__qrow)session.__qrow.style.display="none";}
 function afterAnswer(q,correct,area){
+  hideQuickRow();
   recordResult(q,correct);
   const fb=el("div","feedback "+(correct?"ok":"ng"));
   fb.innerHTML=`<b>${correct?"⭕ 正解":"❌ 不正解"}</b>`;area.appendChild(fb);
@@ -1689,7 +1715,7 @@ function renderReason(q,area){
   const row=el("div","row");row.style.marginTop="10px";
   const reveal=el("button","btn","模範解答を表示");row.appendChild(reveal);area.appendChild(row);
   reveal.onclick=()=>{
-    reveal.disabled=true;ta.disabled=true;
+    reveal.disabled=true;ta.disabled=true;hideQuickRow();
     const ma=el("div","card");ma.style.marginTop="12px";
     ma.appendChild(el("h3",null,"模範解答"));
     ma.appendChild(el("div","explain",escapeHtml(q.modelAnswer||"")));
@@ -1709,7 +1735,15 @@ function renderReason(q,area){
   };
   ta.focus();
 }
+/* クイズの中断：1問以上答えていれば、そこまでの結果を表示。0問なら出題画面へ戻る */
+function abortQuiz(){
+  var n=session&&session.results?session.results.length:0;
+  if(!confirm(n?("クイズを中断して、ここまでの "+n+" 問の結果を表示しますか？"):"クイズを中断して出題画面に戻りますか？"))return;
+  if(!n){quizActive=false;render("home");return;}
+  session.qs=session.qs.slice(0,n);showResult();
+}
 function showResult(){
+  quizActive=false;
   history.push({t:Date.now(),total:session.qs.length,correct:session.correct});
   if(history.length>300)history=history.slice(-300);
   saveHistory();
@@ -2804,7 +2838,7 @@ function isGuest(){return localStorage.getItem("dq_guest")==="1";}
 function applyGuestLock(view){if(!isGuest()||view==="home"||view==="board"||view==="")return;var m=$("#main");if(!m)return;var bn=el("div","card");bn.style.cssText="border:1px solid var(--accent)";bn.innerHTML="👀 <b>ゲストモード</b>：このタブは閲覧のみです。クイズは「出題」タブから挑戦できます。";m.insertBefore(bn,m.firstChild);[].forEach.call(m.querySelectorAll("button,input,select,textarea,label.btn,a.btn"),function(x){x.disabled=true;x.style.pointerEvents="none";x.style.opacity="0.55";});}
 function applyNavPerms(){var g=isGuest();[].forEach.call(nav.children,function(b){var v=b.dataset.view;if(g){b.style.display=(v==="settings")?"none":"";return;}if(v==="gen"||v==="manage"||v==="settings")b.style.display=hasPerm(v)?"":"none";else if(v==="approve")b.style.display=iAmReviewer()?"":"none";});}
 var _rankN=10;
-function startRankQuiz(qs){if(!qs||!qs.length)return;session={qs:qs.slice(),idx:0,correct:0,results:[],exam:false};setNav("");showQuestion();}
+function startRankQuiz(qs){if(!qs||!qs.length)return;session={qs:qs.slice(),idx:0,correct:0,results:[],exam:false};quizActive=true;setNav("");showQuestion();}
 function renderRanking(){
   var m=$("#main");m.innerHTML="";appendSyncBar(m);
   var base=dedupeForServe(questionsActive().filter(isApprovedQ));
@@ -3322,7 +3356,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
 
 userQ=sanitizeQuestions(userQ);store.set(LS_USERQ,userQ);
 (function(){var m=/[?&#]guest=([01])/i.exec(location.href);if(m){if(m[1]==="1")localStorage.setItem("dq_guest","1");else localStorage.removeItem("dq_guest");}})();
-(function(){var s=/[?&#]snap=([0-9a-fA-F]+)/.exec(location.href);var o=/[?&#]o=([A-Za-z0-9-]+)/.exec(location.href);if(isGuest()&&s){loadGuestSnapshot(s[1],o?o[1]:null).then(function(){setGenreBadge();applyNavPerms();renderHome();});}})();
+(function(){var s=/[?&#]snap=([0-9a-fA-F]+)/.exec(location.href);var o=/[?&#]o=([A-Za-z0-9-]+)/.exec(location.href);if(isGuest()&&s){loadGuestSnapshot(s[1],o?o[1]:null).then(function(){setGenreBadge();applyNavPerms();if(!quizActive)renderHome();});}})();
 renderHome();
 setUserBadge();
 setGenreBadge();
