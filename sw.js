@@ -1,5 +1,5 @@
 /* Knowlet — Service Worker (オフライン対応) */
-const CACHE = "dq-cache-v82"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
+const CACHE = "dq-cache-v83"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
 const ASSETS = [
   "./",
   "./index.html",
