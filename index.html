@@ -145,6 +145,9 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   .card.collapsed > .colh{margin-bottom:0}
   .segbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
   .segbar .chip{font-size:13px;padding:7px 14px}
+  @media(max-width:640px){.segbar{flex-wrap:nowrap;gap:4px}.segbar .chip{flex:1 1 auto;min-width:0;padding:8px 4px;font-size:12px;text-align:center;white-space:nowrap}}
+  .kbdhint{font-size:11px;color:var(--muted);margin:6px 0 0}
+  @media(max-width:640px),(pointer:coarse){.kbdhint{display:none}}
   .cell-unseen{background:#2a323d !important;color:var(--muted)}
   /* 解答後の「次の問題」バー：常に画面下に表示（スマホはタブバーの上） */
   .nextbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(15,20,25,.96);border-top:1px solid var(--line);
@@ -192,7 +195,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=84; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=85; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -215,7 +218,8 @@ const LS_BOARD="dq_board_v1", LS_BANS="dq_bans_v1", LS_BLIKES="dq_blikes_v1", LS
 const LS_FIGSBYU="dq_figsbyu_v1";
 const LS_GENRECFG="dq_genrecfg_v1";
 const SYNC_KEYS=new Set([LS_USERQ,LS_HIDDEN,LS_SET,LS_USAGE,LS_FEEDBACK,LS_USERS,LS_SELECTION,LS_QFB,LS_AIEXP,LS_PROGBYU,LS_HISTBYU,LS_COLLBYU,LS_NOTESBYU,LS_ISSUEOK,LS_FBDONE,LS_HIDLOG,LS_DELQ,LS_LIKES,LS_GENRES,LS_CATORDER,LS_BOARD,LS_BANS,LS_BLIKES,LS_BFAV,LS_BDEL,LS_FIGSBYU,LS_GENRECFG]);
-const PRICING={"claude-haiku-4-5-20251001":[1.00,5.00],"claude-haiku-4-5":[1.00,5.00],"claude-sonnet-4-6":[3.00,15.00],"claude-opus-4-8":[5.00,25.00]};
+const PRICING={"claude-haiku-5-5":[0.10,0.50],"claude-sonnet-5-5":[2.00,10.00],"claude-opus-5-5":[4.00,20.00],
+  "claude-haiku-4-5-20251001":[1.00,5.00],"claude-haiku-4-5":[1.00,5.00],"claude-sonnet-4-6":[3.00,15.00],"claude-opus-4-8":[5.00,25.00]};
 function priceFor(model){return PRICING[model]||PRICING["claude-haiku-4-5-20251001"];}
 function costUSD(model,inTok,outTok){var p=priceFor(model);return (inTok||0)/1e6*p[0]+(outTok||0)/1e6*p[1];}
 function logUsage(model,inTok,outTok,purpose){var c=costUSD(model,inTok,outTok);usage.push({t:Date.now(),model:model,inTok:inTok,outTok:outTok,cost:c,purpose:purpose});if(usage.length>5000)usage=usage.slice(-5000);store.set(LS_USAGE,usage);return c;}
@@ -625,10 +629,27 @@ const SEED=[
 /* ====================== ストレージ ====================== */
 const store={
   get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}},
-  set(k,v){localStorage.setItem(k,JSON.stringify(v)); if(SYNC_KEYS.has(k))scheduleSync();}
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){storageFull(e);return false;} if(SYNC_KEYS.has(k))scheduleSync();storageCheckSoon();return true;}
 };
+/* ---- 端末の保存容量の見張り ----
+   ブラウザの保存領域(localStorage)は端末・ブラウザごとにおよそ5MBまで。使用量が多くなったら一度だけ注意を出し、
+   保存できなかった時は必ず知らせる（黙って成績が消えないように） */
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){storageFull(e);return false;}}
+const STORAGE_LIMIT_MB=5,STORAGE_WARN_RATIO=0.8;
+function storageUsedBytes(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);n+=(k.length+(localStorage.getItem(k)||"").length)*2;}}catch(e){}return n;}
+function storageInfo(){var used=storageUsedBytes(),lim=STORAGE_LIMIT_MB*1024*1024;return {used:used,limit:lim,ratio:used/lim,usedMB:(used/1048576).toFixed(1)};}
+var _stWarned=false,_stTimer=null,_stFullShown=0;
+function storageCheckSoon(){if(_stWarned||_stTimer)return;_stTimer=setTimeout(function(){_stTimer=null;storageCheck();},3000);}
+function storageCheck(){var si=storageInfo();if(si.ratio>=STORAGE_WARN_RATIO&&!_stWarned){_stWarned=true;
+  showStorageBanner("⚠ この端末の保存容量が残りわずかです（約"+si.usedMB+"MB / "+STORAGE_LIMIT_MB+"MB）。設定 →「同期・バックアップ」でバックアップを取り、料金ログのリセットや使わない問題の削除で空きを作ってください。");}}
+function storageFull(e){console.warn("storage full",e);if(Date.now()-_stFullShown<20000)return;_stFullShown=Date.now();
+  showStorageBanner("❌ 保存容量がいっぱいで、最新のデータを保存できませんでした。設定 →「同期・バックアップ」でバックアップを取り、料金ログのリセットや使わない問題の削除で空きを作ってください。",true);}
+function showStorageBanner(msg,err){var old=document.getElementById("storageBanner");if(old)old.remove();
+  var b=document.createElement("div");b.id="storageBanner";b.style.cssText="position:fixed;left:12px;right:12px;top:12px;z-index:200;background:"+(err?"#5b1d26":"#4a3a0c")+";color:#fff;border:1px solid "+(err?"var(--ng)":"var(--warn)")+";border-radius:10px;padding:12px 40px 12px 14px;font-size:13px;line-height:1.6;box-shadow:0 6px 20px rgba(0,0,0,.4)";
+  b.textContent=msg;var x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","閉じる");x.style.cssText="position:absolute;right:8px;top:6px;background:none;border:none;color:#fff;font-size:16px;cursor:pointer";x.onclick=function(){b.remove();};b.appendChild(x);
+  (document.body||document.documentElement).appendChild(b);}
 let userQ=store.get(LS_USERQ,[]);
-let settings=Object.assign({apiKey:"",model:"claude-haiku-4-5-20251001"},store.get(LS_SET,{}));
+let settings=Object.assign({apiKey:"",model:"claude-haiku-5-5"},store.get(LS_SET,{}));
 if(!settings.srs||typeof settings.srs!=="object")settings.srs={step1:1,step2:3,lapseMin:10,ease:2.5};
 if(!settings.sync||typeof settings.sync!=="object")settings.sync={token:"",gistId:"",auto:true};
 if(typeof settings.jpyRate!=="number")settings.jpyRate=155;
@@ -675,7 +696,7 @@ let notesByU=store.get(LS_NOTESBYU,{});
     store.set(LS_USERS,users);
     var oP=store.get(LS_PROG,null),oH=store.get(LS_HIST,null),oC=store.get(LS_COLL,null),oN=store.get(LS_NOTES,null);
     if(oP)progByU[uid0]=oP; if(oH)histByU[uid0]=oH; if(oC)collByU[uid0]=oC; if(oN)notesByU[uid0]=oN;
-    currentUser=uid0;localStorage.setItem(LS_CURUSER,uid0);
+    currentUser=uid0;lsSet(LS_CURUSER,uid0);
   }
   if(!currentUser||!users.some(function(u){return u.id===currentUser;}))currentUser=users[0].id;
 })();
@@ -777,7 +798,28 @@ function sanitizeQuestions(list){var out=[];(list||[]).forEach(function(q){var s
 function allQuestions(){if(isGuest()&&guestQ)return guestQ;var uids=new Set();userQ.forEach(function(q){uids.add(q.id);});return SEED.filter(function(s){return !uids.has(s.id);}).concat(userQ);}
 function saveProgress(){progByU[currentUser]=progress;store.set(LS_PROGBYU,progByU);}
 function saveHistory(){histByU[currentUser]=history;store.set(LS_HISTBYU,histByU);}
-function saveUsers(){store.set(LS_USERS,users);}
+/* ---- PIN はそのままの文字で保存せず、SHA-256 で変換した値（"h1:"付き）で保存する ---- */
+function sha256Hex(str){
+  var b=unescape(encodeURIComponent(str)),i,j,K=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+  var isP=function(n){for(var f=2;f*f<=n;f++)if(n%f===0)return false;return true;};
+  for(var c=2,k=0;k<64;c++)if(isP(c))K[k++]=(Math.pow(c,1/3)%1)*4294967296|0;
+  var w=[],l=b.length*8;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i)%4)*8;
+  w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+  var r=function(x,n){return (x>>>n)|(x<<(32-n));};
+  for(j=0;j<w.length;j+=16){var a=H.slice(0),W=[];
+    for(i=0;i<64;i++){
+      if(i<16)W[i]=w[j+i]|0;else{var s0=r(W[i-15],7)^r(W[i-15],18)^(W[i-15]>>>3),s1=r(W[i-2],17)^r(W[i-2],19)^(W[i-2]>>>10);W[i]=(W[i-16]+s0+W[i-7]+s1)|0;}
+      var t1=(a[7]+(r(a[4],6)^r(a[4],11)^r(a[4],25))+((a[4]&a[5])^(~a[4]&a[6]))+K[i]+W[i])|0;
+      var t2=((r(a[0],2)^r(a[0],13)^r(a[0],22))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2])))|0;
+      a=[(t1+t2)|0].concat(a.slice(0,7));a[4]=(a[4]+t1)|0;}
+    for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0;}
+  return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");
+}
+function pinHash(u,pin){return "h1:"+sha256Hex("knowlet-pin:"+u.id+":"+pin);}
+function checkPin(u,pin){if(!u.pin)return true;if(pin==null)return false;pin=String(pin).trim();return String(u.pin).indexOf("h1:")===0?pinHash(u,pin)===u.pin:pin===u.pin;}
+function setPin(u,pin){pin=String(pin||"").trim();u.pin=pin?pinHash(u,pin):"";}
+function migratePins(){var ch=false;users.forEach(function(u){if(u.pin&&String(u.pin).indexOf("h1:")!==0){setPin(u,u.pin);ch=true;}});return ch;}
+function saveUsers(){migratePins();store.set(LS_USERS,users);}
 function saveSelection(){store.set(LS_SELECTION,selection);}
 function saveQFB(){store.set(LS_QFB,qfeedback);}
 function saveAiExp(){store.set(LS_AIEXP,aiExp);}
@@ -792,7 +834,7 @@ function solveCount(qid){var n=0;Object.keys(progByU).forEach(function(uid){var 
 function collectionCount(qid){var n=0;Object.keys(collByU).forEach(function(uid){var cs=collByU[uid]||[];if(cs.some(function(c){return (c.qids||[]).indexOf(qid)>=0;}))n++;});return n;}
 function currentUserObj(){return users.filter(function(u){return u.id===currentUser;})[0]||{name:"?",leader:false};}
 function isLeader(){return !!currentUserObj().leader;}
-function switchUser(uid){saveProgress();saveHistory();saveCollections();saveNotes();currentUser=uid;localStorage.setItem(LS_CURUSER,uid);progress=progByU[uid]||(progByU[uid]={});history=histByU[uid]||(histByU[uid]=[]);collections=collByU[uid]||(collByU[uid]=[]);notes=notesByU[uid]||(notesByU[uid]={});render(_view||"home");}
+function switchUser(uid){saveProgress();saveHistory();saveCollections();saveNotes();currentUser=uid;lsSet(LS_CURUSER,uid);progress=progByU[uid]||(progByU[uid]={});history=histByU[uid]||(histByU[uid]=[]);collections=collByU[uid]||(collByU[uid]=[]);notes=notesByU[uid]||(notesByU[uid]={});render(_view||"home");}
 function getProg(id){return progress[id]||(progress[id]={wrong:0,correct:0,seen:0,lastResult:null});}
 function questionsActive(){return allQuestions().filter(q=>!hidden.has(q.id)&&inGenre(q));}
 function saveHidden(){store.set(LS_HIDDEN,[...hidden]);store.set(LS_HIDLOG,hiddenLog);}
@@ -840,13 +882,15 @@ function importBackup(bk,replace){
   var data=bk.data?bk.data:bk;
   if(replace){userQ=[];hidden=new Set();hiddenLog={};usage=[];feedback=[];users=[];selection=[];qfeedback=[];aiExp={};progByU={};histByU={};collByU={};notesByU={};issueOK=new Set();fbDone=new Set();delQ=new Set();likes={};boardPosts=[];boardAns=[];bLikes={};bFav={};bDel=new Set();figsByU={};genres=["ディスプレイ関連"];genreCfg={seedGenre:"ディスプレイ関連",seedT:0,hidden:{}};}
   mergeCloud(data);
-  if(bk.currentGenre&&genres.indexOf(bk.currentGenre)>=0){currentGenre=bk.currentGenre;localStorage.setItem(LS_CURGENRE,currentGenre);}
-  if(bk.currentUser&&users.some(function(u){return u.id===bk.currentUser;})){currentUser=bk.currentUser;localStorage.setItem(LS_CURUSER,currentUser);}
+  if(bk.currentGenre&&genres.indexOf(bk.currentGenre)>=0){currentGenre=bk.currentGenre;lsSet(LS_CURGENRE,currentGenre);}
+  if(bk.currentUser&&users.some(function(u){return u.id===bk.currentUser;})){currentUser=bk.currentUser;lsSet(LS_CURUSER,currentUser);}
   toast("復元しました。再読み込みします…");setTimeout(function(){location.reload();},600);
 }
 function syncPayload(){progByU[currentUser]=progress;histByU[currentUser]=history;collByU[currentUser]=collections;notesByU[currentUser]=notes;return {_v:2,_ts:Date.now(),userQ:userQ,hidden:[...hidden],hiddenLog:hiddenLog,usage:usage,feedback:feedback,srs:settings.srs,users:users,selection:selection,qfeedback:qfeedback,aiExp:aiExp,progByU:progByU,histByU:histByU,collByU:collByU,notesByU:notesByU,issueOK:[...issueOK],fbDone:[...fbDone],delQ:[...delQ],likes:likes,genres:genres,genrePub:(settings.genrePub||{}),snap:(settings.snap||null),catOrder:catOrder,board:boardPosts,bans:boardAns,bLikes:bLikes,bFav:bFav,bDel:[...bDel],figsByU:figsByU,genreCfg:genreCfg};}
+/* 電波が弱いときに待たされ続けないよう、一定時間で打ち切る fetch */
+function fetchT(ms,url,opts){opts=Object.assign({},opts||{});if(typeof AbortController==="undefined")return fetch(url,opts);var ac=new AbortController();opts.signal=ac.signal;setTimeout(function(){ac.abort();},ms);return fetch(url,opts);}
 async function gistFetch(method,path,body){
-  const res=await fetch("https://api.github.com"+path,{method:method,
+  const res=await fetchT(30000,"https://api.github.com"+path,{method:method,
     headers:{"Authorization":"Bearer "+settings.sync.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},
     body:body?JSON.stringify(body):undefined});
   if(!res.ok)throw new Error("GitHub "+res.status+" "+(await res.text()).slice(0,140));
@@ -859,14 +903,14 @@ async function cloudPush(){
     const g0=await gistFetch("GET","/gists/"+settings.sync.gistId);
     const f0=g0.files&&g0.files[GIST_FILE];
     if(f0){var c0=f0.content;
-      if(f0.truncated&&f0.raw_url){var r0=await fetch(f0.raw_url,{cache:"no-store"});if(!r0.ok)throw new Error("クラウドデータの取得に失敗 ("+r0.status+")");c0=await r0.text();}
+      if(f0.truncated&&f0.raw_url){var r0=await fetchT(30000,f0.raw_url,{cache:"no-store"});if(!r0.ok)throw new Error("クラウドデータの取得に失敗 ("+r0.status+")");c0=await r0.text();}
       var cl0;try{cl0=JSON.parse(c0);}catch(e){throw new Error("クラウドデータを読めないため保存を中止しました");}
       mergeCloud(cl0);}
   }
   const content=JSON.stringify(syncPayload());
   if(!settings.sync.gistId){
     const g=await gistFetch("POST","/gists",{description:"Knowlet データ",public:false,files:{[GIST_FILE]:{content:content}}});
-    settings.sync.gistId=g.id;localStorage.setItem(LS_SET,JSON.stringify(settings));
+    settings.sync.gistId=g.id;lsSet(LS_SET,JSON.stringify(settings));
   }else{
     await gistFetch("PATCH","/gists/"+settings.sync.gistId,{files:{[GIST_FILE]:{content:content}}});
   }
@@ -882,7 +926,7 @@ async function cloudPull(){
   const g=await gistFetch("GET","/gists/"+settings.sync.gistId);
   const f=g.files&&g.files[GIST_FILE];if(!f)return false;
   let content=f.content;
-  if(f.truncated&&f.raw_url){const rr=await fetch(f.raw_url,{cache:"no-store"});if(!rr.ok)throw new Error("クラウドデータの取得に失敗 ("+rr.status+")");content=await rr.text();}
+  if(f.truncated&&f.raw_url){const rr=await fetchT(30000,f.raw_url,{cache:"no-store"});if(!rr.ok)throw new Error("クラウドデータの取得に失敗 ("+rr.status+")");content=await rr.text();}
   let cloud;try{cloud=JSON.parse(content);}catch(e){throw new Error("クラウドデータの解析に失敗");}
   mergeCloud(cloud);return true;
 }
@@ -923,7 +967,12 @@ function mergeCloud(cloud){
   (cloud.issueOK||[]).forEach(function(id){issueOK.add(id);});
   (cloud.fbDone||[]).forEach(function(id){fbDone.add(id);});
   function mProg(lp,cpp){lp=lp||{};Object.keys(cpp||{}).forEach(function(id){var a=lp[id],b=cpp[id];if(!a||(((b&&b.seen)||0)>((a&&a.seen)||0)))lp[id]=b;});return lp;}
-  function mHist(lh,ch){lh=lh||[];var s=new Set(lh.map(function(h){return h.t;}));(ch||[]).forEach(function(h){if(h&&!s.has(h.t)){lh.push(h);s.add(h.t);}});lh.sort(function(a,b){return a.t-b.t;});if(lh.length>300)lh=lh.slice(-300);return lh;}
+  function mHist(lh,ch){
+    /* 同じ時刻の記録は1件に。日ごとにまとめた記録(day)がある日は、それに含まれる元の記録を除いて二重に数えない */
+    var byT={};(lh||[]).concat(ch||[]).forEach(function(h){if(!h)return;var e=byT[h.t];if(!e||((h.last||0)>(e.last||0)))byT[h.t]=h;});
+    var arr=Object.keys(byT).map(function(k){return byT[k];});var merged=arr.filter(function(h){return h.day;});
+    arr=arr.filter(function(h){return h.day||!merged.some(function(m){return ymd(m.t)===ymd(h.t)&&h.t<=(m.last||m.t);});});
+    arr.sort(function(a,b){return a.t-b.t;});return compactList(arr);}
   function mColl(lc,cc){lc=lc||[];var m={};lc.forEach(function(c){m[c.id]=c;});(cc||[]).forEach(function(c){if(!c||!c.id)return;if(!m[c.id]){lc.push(c);m[c.id]=c;}else{var ex=m[c.id];var cs=new Set(ex.qids);(c.qids||[]).forEach(function(x){if(!cs.has(x)){ex.qids.push(x);cs.add(x);}});}});return lc;}
   function mNotes(ln,cn){ln=ln||{};Object.keys(cn||{}).forEach(function(k){if(!ln[k])ln[k]=cn[k];});return ln;}
   var cProg=cloud.progByU||{},cHist=cloud.histByU||{},cColl=cloud.collByU||{},cNotes=cloud.notesByU||{};
@@ -939,38 +988,38 @@ function mergeCloud(cloud){
   history=histByU[currentUser]||(histByU[currentUser]=[]);
   collections=collByU[currentUser]||(collByU[currentUser]=[]);
   notes=notesByU[currentUser]||(notesByU[currentUser]={});
-  localStorage.setItem(LS_USERQ,JSON.stringify(userQ));
-  localStorage.setItem(LS_HIDDEN,JSON.stringify([...hidden]));
-  localStorage.setItem(LS_HIDLOG,JSON.stringify(hiddenLog));
-  localStorage.setItem(LS_USAGE,JSON.stringify(usage));
-  localStorage.setItem(LS_FEEDBACK,JSON.stringify(feedback));
-  localStorage.setItem(LS_QFB,JSON.stringify(qfeedback));
-  localStorage.setItem(LS_USERS,JSON.stringify(users));
-  localStorage.setItem(LS_SELECTION,JSON.stringify(selection));
-  localStorage.setItem(LS_SET,JSON.stringify(settings));
-  localStorage.setItem(LS_PROGBYU,JSON.stringify(progByU));
-  localStorage.setItem(LS_HISTBYU,JSON.stringify(histByU));
-  localStorage.setItem(LS_COLLBYU,JSON.stringify(collByU));
-  localStorage.setItem(LS_NOTESBYU,JSON.stringify(notesByU));
-  localStorage.setItem(LS_AIEXP,JSON.stringify(aiExp));
-  localStorage.setItem(LS_ISSUEOK,JSON.stringify([...issueOK]));
-  localStorage.setItem(LS_FBDONE,JSON.stringify([...fbDone]));
-  localStorage.setItem(LS_DELQ,JSON.stringify([...delQ]));
-  localStorage.setItem(LS_LIKES,JSON.stringify(likes));
-  localStorage.setItem(LS_GENRES,JSON.stringify(genres));
-  localStorage.setItem(LS_CATORDER,JSON.stringify(catOrder));
-  localStorage.setItem(LS_BOARD,JSON.stringify(boardPosts));
-  localStorage.setItem(LS_BANS,JSON.stringify(boardAns));
-  localStorage.setItem(LS_BLIKES,JSON.stringify(bLikes));
-  localStorage.setItem(LS_BFAV,JSON.stringify(bFav));
-  localStorage.setItem(LS_BDEL,JSON.stringify([...bDel]));
-  localStorage.setItem(LS_FIGSBYU,JSON.stringify(figsByU));
-  localStorage.setItem(LS_GENRECFG,JSON.stringify(genreCfg));
+  lsSet(LS_USERQ,JSON.stringify(userQ));
+  lsSet(LS_HIDDEN,JSON.stringify([...hidden]));
+  lsSet(LS_HIDLOG,JSON.stringify(hiddenLog));
+  lsSet(LS_USAGE,JSON.stringify(usage));
+  lsSet(LS_FEEDBACK,JSON.stringify(feedback));
+  lsSet(LS_QFB,JSON.stringify(qfeedback));
+  migratePins();lsSet(LS_USERS,JSON.stringify(users));
+  lsSet(LS_SELECTION,JSON.stringify(selection));
+  lsSet(LS_SET,JSON.stringify(settings));
+  lsSet(LS_PROGBYU,JSON.stringify(progByU));
+  lsSet(LS_HISTBYU,JSON.stringify(histByU));
+  lsSet(LS_COLLBYU,JSON.stringify(collByU));
+  lsSet(LS_NOTESBYU,JSON.stringify(notesByU));
+  lsSet(LS_AIEXP,JSON.stringify(aiExp));
+  lsSet(LS_ISSUEOK,JSON.stringify([...issueOK]));
+  lsSet(LS_FBDONE,JSON.stringify([...fbDone]));
+  lsSet(LS_DELQ,JSON.stringify([...delQ]));
+  lsSet(LS_LIKES,JSON.stringify(likes));
+  lsSet(LS_GENRES,JSON.stringify(genres));
+  lsSet(LS_CATORDER,JSON.stringify(catOrder));
+  lsSet(LS_BOARD,JSON.stringify(boardPosts));
+  lsSet(LS_BANS,JSON.stringify(boardAns));
+  lsSet(LS_BLIKES,JSON.stringify(bLikes));
+  lsSet(LS_BFAV,JSON.stringify(bFav));
+  lsSet(LS_BDEL,JSON.stringify([...bDel]));
+  lsSet(LS_FIGSBYU,JSON.stringify(figsByU));
+  lsSet(LS_GENRECFG,JSON.stringify(genreCfg));
 }
 function showModal(node){var ov=el("div","modal");var box=el("div","modal-box");box.appendChild(node);var cr=el("div","row");cr.style.cssText="margin-top:12px;justify-content:flex-end";var cb=el("button","btn sec","閉じる");cb.onclick=function(){ov.remove();};cr.appendChild(cb);box.appendChild(cr);ov.appendChild(box);document.body.appendChild(ov);return ov;}
 function inGenre(q){return (q.genre||seedGenreName())===currentGenre;}
 function saveGenres(){store.set(LS_GENRES,genres);}
-function setGenre(g){currentGenre=g;localStorage.setItem(LS_CURGENRE,g);setGenreBadge();render(_view||"home");}
+function setGenre(g){currentGenre=g;lsSet(LS_CURGENRE,g);setGenreBadge();render(_view||"home");}
 function setGenreBadge(){var e=$("#genreBadge");if(e){e.textContent="📂 "+currentGenre+" ▼";e.onclick=openGenreSwitcher;}}
 function renameGenre(old,nu){
   nu=(nu||"").trim();
@@ -991,7 +1040,7 @@ function renameGenre(old,nu){
   var cchg=false;
   Object.keys(collByU).forEach(function(uid){(collByU[uid]||[]).forEach(function(c2){if(c2.genre===old){c2.genre=nu;cchg=true;}});});
   if(cchg)store.set(LS_COLLBYU,collByU);
-  if(currentGenre===old){currentGenre=nu;localStorage.setItem(LS_CURGENRE,nu);}
+  if(currentGenre===old){currentGenre=nu;lsSet(LS_CURGENRE,nu);}
   return true;
 }
 function openGenreSwitcher(){
@@ -1017,7 +1066,7 @@ function openGenreSwitcher(){
           var ok=await confirmYesNo("ジャンルの削除","「"+g+"」を一覧から削除しますか？（問題は消えません。後から復元できます）");
           if(!ok){draw();return;}
           genreCfg.hidden[g]={h:1,t:Date.now()};saveGenreCfg();
-          if(currentGenre===g){currentGenre=visibleGenres()[0];localStorage.setItem(LS_CURGENRE,currentGenre);setGenreBadge();render(_view||"home");}
+          if(currentGenre===g){currentGenre=visibleGenres()[0];lsSet(LS_CURGENRE,currentGenre);setGenreBadge();render(_view||"home");}
           toast("削除しました（復元できます）");draw();
         },600);});
       b.addEventListener("pointermove",function(ev){if(lp&&(Math.abs(ev.clientX-sx)>8||Math.abs(ev.clientY-sy)>8)){clearTimeout(lp);lp=null;}});
@@ -1066,12 +1115,13 @@ function openGenreSwitcher(){
   ov=showModal(c);
 }
 function setUserBadge(){var e=$("#userBadge");if(e){if(isGuest()){e.textContent="👤 ゲスト（閲覧のみ）";e.onclick=null;}else{e.textContent="👤 "+currentUserObj().name+" ▼";e.onclick=openUserSwitcher;}}}
-function openUserSwitcher(){var c=el("div");c.appendChild(el("h2",null,"ユーザー切替"));var ov;users.forEach(function(u){var b=el("button","btn sec",(u.id===currentUser?"● ":"")+u.name+(u.leader?"（リーダー）":"")+(u.pin?" 🔒":""));b.style.cssText="display:block;width:100%;text-align:left;margin:4px 0";b.onclick=function(){if(u.id===currentUser){ov.remove();return;}if(u.pin){var p=prompt(u.name+" のPINを入力");if(p!==u.pin){toast("PINが違います");return;}}ov.remove();switchUser(u.id);setUserBadge();};c.appendChild(b);});ov=showModal(c);}
+function openUserSwitcher(){var c=el("div");c.appendChild(el("h2",null,"ユーザー切替"));var ov;users.forEach(function(u){var b=el("button","btn sec",(u.id===currentUser?"● ":"")+u.name+(u.leader?"（リーダー）":"")+(u.pin?" 🔒":""));b.style.cssText="display:block;width:100%;text-align:left;margin:4px 0";b.onclick=function(){if(u.id===currentUser){ov.remove();return;}if(u.pin){var p=prompt(u.name+" のPINを入力");if(!checkPin(u,p)){toast("PINが違います");return;}}ov.remove();switchUser(u.id);setUserBadge();};c.appendChild(b);});ov=showModal(c);}
 function editUser(u,cb){
   var c=el("div");c.appendChild(el("h2",null,"ユーザー編集"));
   c.appendChild(el("label",null,"名前"));var ni=el("input");ni.type="text";ni.value=u.name;c.appendChild(ni);
   c.appendChild(el("label",null,"個人ID（最大10桁の数字・任意）"));var ei=el("input");ei.type="text";ei.value=u.empId||"";ei.placeholder="例: 1000000123";c.appendChild(ei);
-  c.appendChild(el("label",null,"PIN（任意・空で無し）"));var pi=el("input");pi.type="text";pi.value=u.pin||"";c.appendChild(pi);
+  c.appendChild(el("label",null,u.pin?"PIN（設定済み 🔒・変えるときだけ入力）":"PIN（任意・空で無し）"));var pi=el("input");pi.type="password";pi.autocomplete="new-password";pi.value="";pi.placeholder=u.pin?"空欄のまま＝今のPINのまま":"PINを決める場合は入力";c.appendChild(pi);
+  var pinOff=null;if(u.pin){var pol=el("label","row");pol.style.cssText="align-items:center;gap:6px;margin-top:4px";pinOff=el("input");pinOff.type="checkbox";pinOff.style.width="auto";pol.appendChild(pinOff);pol.appendChild(document.createTextNode("PINを外す"));c.appendChild(pol);}
   c.appendChild(el("label",null,"上長（ユーザー名 または 個人IDで検索）"));
   var supId=u.supervisor||"";var supNow=el("div","small muted");function updSup(){var s=userById(supId);supNow.textContent="現在の上長: "+(s?userDisplay(s):"未設定");}updSup();c.appendChild(supNow);
   var si=el("input");si.type="text";si.placeholder="名前 or 個人IDで検索";c.appendChild(si);var sres=el("div");c.appendChild(sres);
@@ -1082,7 +1132,7 @@ function editUser(u,cb){
   var perms=u.perms||{};var pdefs=[["gen","AI生成タブ"],["manage","管理タブ"],["settings","設定タブ"],["admin","管理者（個人ID/上長/権限の管理）"]];var pboxes={};
   pdefs.forEach(function(pd){var pl=el("label","row");pl.style.cssText="align-items:center;gap:8px;color:var(--txt)";var cb=el("input");cb.type="checkbox";cb.style.width="auto";cb.checked=(pd[0]==="admin")?!!perms.admin:(perms[pd[0]]!==false);pl.appendChild(cb);pl.appendChild(document.createTextNode(pd[1]));c.appendChild(pl);pboxes[pd[0]]=cb;});
   var rr=el("div","row");rr.style.marginTop="10px";var sv=el("button","btn","保存");var ov;
-  sv.onclick=function(){var nm=ni.value.trim();if(!nm){toast("名前は必須です");return;}var eid=ei.value.trim();if(eid&&!/^[0-9]{1,10}$/.test(eid)){toast("個人IDは最大10桁の数字で入力してください");return;}if(eid&&users.some(function(x){return x.id!==u.id&&String(x.empId||"")===eid;})){toast("その個人IDは既に使われています");return;}u.name=nm;u.empId=eid;u.pin=pi.value.trim();u.leader=lc.checked;u.supervisor=supId;u.perms={gen:pboxes.gen.checked,manage:pboxes.manage.checked,settings:pboxes.settings.checked,admin:pboxes.admin.checked};u.updatedAt=Date.now();saveUsers();if(ov)ov.remove();setUserBadge();applyNavPerms();if(cb)cb();};
+  sv.onclick=function(){var nm=ni.value.trim();if(!nm){toast("名前は必須です");return;}var eid=ei.value.trim();if(eid&&!/^[0-9]{1,10}$/.test(eid)){toast("個人IDは最大10桁の数字で入力してください");return;}if(eid&&users.some(function(x){return x.id!==u.id&&String(x.empId||"")===eid;})){toast("その個人IDは既に使われています");return;}u.name=nm;u.empId=eid;if(pinOff&&pinOff.checked)u.pin="";else if(pi.value.trim())setPin(u,pi.value);u.leader=lc.checked;u.supervisor=supId;u.perms={gen:pboxes.gen.checked,manage:pboxes.manage.checked,settings:pboxes.settings.checked,admin:pboxes.admin.checked};u.updatedAt=Date.now();saveUsers();if(ov)ov.remove();setUserBadge();applyNavPerms();if(cb)cb();};
   rr.appendChild(sv);c.appendChild(rr);ov=showModal(c);
 }
 function appendSyncBar(host){
@@ -1094,7 +1144,7 @@ function appendSyncBar(host){
   bar.appendChild(b);bar.appendChild(st);host.appendChild(bar);
 }
 function userHasData(uid){var p=progByU[uid]||{};for(var k in p){if(p[k]&&p[k].seen>0)return true;}if((histByU[uid]||[]).length)return true;if((collByU[uid]||[]).length)return true;if(Object.keys(notesByU[uid]||{}).length)return true;return false;}
-function reconcileAutoUser(){var cu=currentUserObj();if(cu&&cu.auto&&users.length>1&&!userHasData(currentUser)){var rid=currentUser;users=users.filter(function(u){return u.id!==rid;});delete progByU[rid];delete histByU[rid];delete collByU[rid];delete notesByU[rid];saveUsers();store.set(LS_PROGBYU,progByU);store.set(LS_HISTBYU,histByU);store.set(LS_COLLBYU,collByU);store.set(LS_NOTESBYU,notesByU);currentUser=users[0].id;localStorage.setItem(LS_CURUSER,currentUser);progress=progByU[currentUser]||(progByU[currentUser]={});history=histByU[currentUser]||(histByU[currentUser]=[]);collections=collByU[currentUser]||(collByU[currentUser]=[]);notes=notesByU[currentUser]||(notesByU[currentUser]={});setTimeout(function(){toast("チームのユーザー一覧を取得しました。ヘッダーの👤からあなたを選択してください");if(typeof openUserSwitcher==="function")openUserSwitcher();},400);}}
+function reconcileAutoUser(){var cu=currentUserObj();if(cu&&cu.auto&&users.length>1&&!userHasData(currentUser)){var rid=currentUser;users=users.filter(function(u){return u.id!==rid;});delete progByU[rid];delete histByU[rid];delete collByU[rid];delete notesByU[rid];saveUsers();store.set(LS_PROGBYU,progByU);store.set(LS_HISTBYU,histByU);store.set(LS_COLLBYU,collByU);store.set(LS_NOTESBYU,notesByU);currentUser=users[0].id;lsSet(LS_CURUSER,currentUser);progress=progByU[currentUser]||(progByU[currentUser]={});history=histByU[currentUser]||(histByU[currentUser]=[]);collections=collByU[currentUser]||(collByU[currentUser]=[]);notes=notesByU[currentUser]||(notesByU[currentUser]={});setTimeout(function(){toast("チームのユーザー一覧を取得しました。ヘッダーの👤からあなたを選択してください");if(typeof openUserSwitcher==="function")openUserSwitcher();},400);}}
 /* 起動時・アプリに戻った時・オンライン復帰時に自動で同期する。入力中の画面は描き直さない */
 let _syncing=false,_lastAutoSync=0;
 const SAFE_RERENDER=["home","stats","rank","board","approve","cost"];
@@ -1116,6 +1166,29 @@ function initSync(force){
 /* ====================== ユーティリティ ====================== */
 const $=s=>document.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+/* 図の欄に入れたHTML/SVGを安全にする：スクリプト・イベント属性・javascript: URL などを取り除く */
+const FIG_BAD_TAGS=/^(script|iframe|frame|frameset|object|embed|applet|link|meta|base|form|input|button|textarea|select|option|noscript|template|portal|audio|video|source|track|handler|set|animate|animatemotion|animatetransform)$/i;
+function safeUrl(v){v=String(v||"").replace(/[\u0000- ]/g,"").toLowerCase();if(!v||v[0]==="#"||v[0]==="/"||v[0]===".")return true;if(/^https?:/.test(v))return true;if(/^data:image\/(png|jpe?g|gif|webp|svg\+xml);/.test(v))return true;return !/^[a-z][a-z0-9+.-]*:/.test(v);}
+function sanitizeFigure(html){
+  var tpl=document.createElement("template");tpl.innerHTML=String(html||"");
+  (function walk(node){
+    Array.prototype.slice.call(node.children||[]).forEach(function(c){
+      var tag=(c.localName||c.nodeName||"").toLowerCase();
+      if(FIG_BAD_TAGS.test(tag)){c.remove();return;}
+      Array.prototype.slice.call(c.attributes).forEach(function(at){
+        var n=at.name.toLowerCase();
+        if(n.indexOf("on")===0||n==="srcdoc"||n==="formaction"||n==="action"){c.removeAttribute(at.name);return;}
+        if((n==="href"||n==="src"||n==="xlink:href"||n==="srcset"||n==="poster"||n==="background"||n==="data")&&!safeUrl(at.value)){c.removeAttribute(at.name);return;}
+        if(n==="style"&&/expression\s*\(|javascript:|@import|url\s*\(\s*['"]?\s*(?!data:image|https?:|#)/i.test(at.value))c.removeAttribute(at.name);
+      });
+      if(tag==="style"&&/@import|javascript:|expression\s*\(/i.test(c.textContent))c.textContent="";
+      if(tag==="a"){c.setAttribute("target","_blank");c.setAttribute("rel","noopener noreferrer");}
+      walk(c.content||c);
+    });
+  })(tpl.content);
+  return tpl.innerHTML;
+}
+function figEl(html){const e=document.createElement("div");e.className="figbox";e.innerHTML=sanitizeFigure(html);return e;}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 function norm(s){return (s||"").toString().trim().toLowerCase()
   .replace(/[　\s]+/g,"")
@@ -1371,7 +1444,7 @@ function renderHome(){
   if(_catDocClick){document.removeEventListener("click",_catDocClick);_catDocClick=null;}
   if(catEditMode&&!isGuest()){_catDocClick=function(ev){if(ev.target&&ev.target.closest&&(ev.target.closest(".xb")||ev.target.closest(".chip")||ev.target.closest(".modal")))return;if(_catDragged){_catDragged=false;return;}catEditMode=false;renderHome();};setTimeout(function(){document.addEventListener("click",_catDocClick);},0);}
   if(catEditMode){var edr=el("div","row");edr.style.marginTop="6px";var dn2=el("button","btn","✓ 完了");dn2.onclick=function(){catEditMode=false;renderHome();};var hint=el("span","small muted");hint.textContent="ドラッグで並べ替え／✕で削除／他をタップで終了";edr.appendChild(dn2);edr.appendChild(hint);card.appendChild(edr);}
-  else if(!isGuest()){card.appendChild(el("p","small muted","カテゴリを長押しすると並べ替え・削除ができます。"));}
+  else if(!isGuest()){card.appendChild(el("p","small muted","カテゴリを長押し（PCはマウスのボタンを押したまま）すると、並べ替え・削除ができます。"));}
   card.appendChild(el("h3",null,"難易度（未選択=すべて）"));
   const dWrap=el("div","row");
   [1,2,3].forEach(d=>{const chip=el("span","chip"+(filter.diffs.has(d)?" on":""),DIFF[d]);
@@ -1382,7 +1455,6 @@ function renderHome(){
   Object.keys(TYPE).forEach(t=>{const chip=el("span","chip"+(filter.types.has(t)?" on":""),TYPE[t]);
     chip.onclick=()=>{filter.types.has(t)?filter.types.delete(t):filter.types.add(t);renderHome();};tWrap.appendChild(chip);});
   card.appendChild(tWrap);
-  card.appendChild(el("h3",null,"オプション"));
   const opt=el("div","row");
   const weakChip=el("span","chip"+(filter.weakOnly?" on":""),"⚠ 苦手(間違えた)問題のみ");
   weakChip.onclick=()=>{filter.weakOnly=!filter.weakOnly;if(filter.weakOnly)filter.unseenOnly=false;renderHome();};
@@ -1403,11 +1475,14 @@ function renderHome(){
   card.appendChild(srcWrap);
   var authors=users.filter(function(u){return allQuestions().some(function(q){return q.author===u.id;});});
   if(authors.length){var asel=el("select");asel.innerHTML=`<option value="">（出題者で絞り込み: すべて）</option>`+authors.map(function(u){return `<option value="${u.id}">作成者: ${escapeHtml(u.name)}</option>`;}).join("");asel.value=filter.author||"";asel.onchange=function(){filter.author=asel.value;renderHome();};card.appendChild(asel);}
-  opt.appendChild(el("span","small muted","出題数"));
-  const cntInput=el("input");cntInput.type="number";cntInput.min=1;cntInput.value=filter.count;cntInput.style.width="80px";
-  cntInput.onchange=()=>{filter.count=Math.max(1,parseInt(cntInput.value)||10);};
-  opt.appendChild(cntInput);
+  card.appendChild(el("h3",null,"オプション"));
   card.appendChild(opt);
+  card.appendChild(el("h3",null,"出題数"));
+  const cntRow=el("div","row");cntRow.style.alignItems="center";
+  const cntInput=el("input");cntInput.type="number";cntInput.min=1;cntInput.value=filter.count;cntInput.style.width="90px";
+  cntInput.onchange=()=>{filter.count=Math.max(1,parseInt(cntInput.value)||10);};
+  cntRow.appendChild(cntInput);cntRow.appendChild(el("span","small muted","問"));
+  card.appendChild(cntRow);
   const pool=poolFromFilter();
   var poolP=el("p","small muted",`条件に合う問題: <b style="color:var(--txt)">${pool.length}</b> 問（うち出題 ${Math.min(filter.count,pool.length)} 問） ／ 全 ${questionsActive().length} 問`);poolP.id="home_poolcount";card.appendChild(poolP);
   const start=el("button","btn","▶ クイズ開始");
@@ -1568,8 +1643,8 @@ function resumeAll(){try{return JSON.parse(localStorage.getItem(LS_RESUME)||"{}"
 function saveResume(nextIdx){if(!session||!session.qs)return;var all=resumeAll();
   all[currentUser]={qids:session.qs.map(function(q){return q.id;}),idx:nextIdx==null?session.idx:nextIdx,correct:session.correct,
     results:session.results.map(function(r){return {id:r.q.id,c:r.correct?1:0};}),exam:!!session.exam,genre:currentGenre,t:Date.now()};
-  try{localStorage.setItem(LS_RESUME,JSON.stringify(all));}catch(e){}}
-function clearResume(){var all=resumeAll();if(all[currentUser]){delete all[currentUser];try{localStorage.setItem(LS_RESUME,JSON.stringify(all));}catch(e){}}}
+  try{lsSet(LS_RESUME,JSON.stringify(all));}catch(e){}}
+function clearResume(){var all=resumeAll();if(all[currentUser]){delete all[currentUser];try{lsSet(LS_RESUME,JSON.stringify(all));}catch(e){}}}
 function getResume(){var r=resumeAll()[currentUser];if(!r||!r.qids||!r.qids.length)return null;if(r.idx>=r.qids.length&&!(r.results||[]).length)return null;return r;}
 function resumeQuiz(){var r=getResume();if(!r)return;var byId={};allQuestions().forEach(function(q){byId[q.id]=q;});
   var res=(r.results||[]).filter(function(x){return byId[x.id];}).map(function(x){return {q:byId[x.id],correct:!!x.c};});
@@ -1672,7 +1747,7 @@ function showQuestion(){
   favBtn.onclick=function(){if(favBox.innerHTML){favBox.innerHTML="";return;}memoBox.innerHTML="";qfbBox.innerHTML="";renderFavPanel(q,favBox,favBtn);};
   memoBtn.onclick=function(){if(memoBox.innerHTML){memoBox.innerHTML="";return;}favBox.innerHTML="";qfbBox.innerHTML="";renderMemoPanel(q,memoBox,memoBtn);};
   qfbBtn.onclick=function(){if(qfbBox.innerHTML){qfbBox.innerHTML="";return;}favBox.innerHTML="";memoBox.innerHTML="";renderQfbPanel(q,qfbBox,qfbBtn);};
-  if(q.figure)card.appendChild(el("div","figbox",q.figure));
+  if(q.figure)card.appendChild(figEl(q.figure));
   if(q.links&&q.links.length){var lkd=el("div");lkd.style.margin="0 0 8px";lkd.innerHTML=resLinksHtml(q.links);card.appendChild(lkd);}
   const qtext=q.type==="fill"?escapeHtml(q.question).replace(/_{2,}/g,'<span class="blank">［　　］</span>'):escapeHtml(q.question);
   card.appendChild(el("div",null,`<div style="font-size:15px;margin-bottom:10px">${qtext}</div>`));
@@ -1704,6 +1779,16 @@ function recordResult(q,correct){
   session.results.push({q,correct});if(correct)session.correct++;
   saveResume(session.idx+1);
 }
+/* PCのキーボード操作：1〜4で選択肢を選ぶ／Enterで次の問題へ（文字入力中は邪魔しない） */
+document.addEventListener("keydown",function(e){
+  if(!quizActive||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  if(document.querySelector(".modal"))return;
+  var t=e.target,tag=(t&&t.tagName)||"",typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)&&!t.disabled&&!t.readOnly;
+  var nb=document.querySelector("#main .nextbar button");
+  if(e.key==="Enter"&&nb&&tag!=="TEXTAREA"&&!(typing&&tag==="INPUT"&&t.type==="text"&&!session.__answered)){e.preventDefault();nb.click();return;}
+  if(typing)return;
+  if(/^[1-9]$/.test(e.key)){var ch=document.querySelectorAll("#main .choice");var b=ch[parseInt(e.key,10)-1];if(b&&!b.disabled){e.preventDefault();b.click();}}
+});
 function advanceQuiz(){session.idx++;session.idx<session.qs.length?showQuestion():showResult();}
 function hideQuickRow(){if(session&&session.__qrow)session.__qrow.style.display="none";}
 function afterAnswer(q,correct,area){
@@ -1776,6 +1861,7 @@ function renderMC(q,area){
     };
     b.dataset.i=i;btns.push(b);area.appendChild(b);
   });
+  area.appendChild(el("div","kbdhint","⌨ キーボードでも答えられます：1〜"+order.length+"キーで選択、Enterキーで次の問題へ"));
   typeset(area);
 }
 function renderFill(q,area){
@@ -1788,7 +1874,7 @@ function renderFill(q,area){
   });
   const row=el("div","row");row.style.marginTop="10px";
   const sub=el("button","btn","解答する");row.appendChild(sub);area.appendChild(row);
-  inputs[inputs.length-1].addEventListener("keydown",function(e){if(e.key==="Enter")sub.click();});
+  inputs[inputs.length-1].addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.stopPropagation();sub.click();}});
   inputs[0].focus();
   sub.onclick=function(){
     if(session.__answered)return;
@@ -1870,7 +1956,7 @@ function answerDetailNode(q,full){
 function showResult(){
   quizActive=false;clearResume();
   history.push({t:Date.now(),total:session.qs.length,correct:session.correct});
-  if(history.length>300)history=history.slice(-300);
+  var histNote=compactHistory();
   saveHistory();
   const m=$("#main");m.innerHTML="";
   const card=el("div","card");
@@ -1898,7 +1984,9 @@ function showResult(){
     const rev=el("button","btn",`間違えた ${wrong.length} 問を復習`);
     rev.onclick=()=>startQuiz(wrong);row.appendChild(rev);
   }
-  card.appendChild(row);m.appendChild(card);typeset(card);
+  card.appendChild(row);
+  if(histNote){var hn=el("div","feedback");hn.style.cssText="border:1px solid var(--warn);color:var(--txt)";hn.innerHTML=histNote;card.appendChild(hn);}
+  m.appendChild(card);typeset(card);
   window.scrollTo(0,0);
   if(session.exam){
     var rev=el("div","card");rev.appendChild(el("h2",null,"📖 解説・見直し"));
@@ -1951,8 +2039,10 @@ function renderMemoPanel(q,host,btn){
   row.appendChild(sv);box.appendChild(row);host.appendChild(box);
 }
 function logFeedback(q,note){feedback.push({t:Date.now(),qid:q.id,question:q.question,type:q.type,note:note,status:"open"});if(feedback.length>2000)feedback=feedback.slice(-2000);store.set(LS_FEEDBACK,feedback);}
+/* AIへの指示文で使う「専門家」の言い方（ジャンルに合わせる） */
+function expertOf(genre){genre=String(genre||currentGenre||"").trim();return genre?("「"+genre+"」分野に詳しい専門家"):"この分野に詳しい専門家";}
 function buildFixPrompt(q,note){
-  var p="あなたはディスプレイ向け半導体の専門家かつ問題校正者です。次のクイズ問題に問題点があります。指摘を踏まえて修正し、JSON配列(要素1個)のみを出力してください(前後に説明文やコードフェンスを付けない)。\n";
+  var p="あなたは"+expertOf(q.genre)+"かつクイズ問題の校正者です。次のクイズ問題に問題点があります。指摘を踏まえて修正し、JSON配列(要素1個)のみを出力してください(前後に説明文やコードフェンスを付けない)。\n";
   p+="スキーマは元の問題と同じ。type/category/difficultyは妥当なら維持する。\n";
   p+="重要: 穴埋め(fill)は空欄 ___ に入る答え・その言い換え・推測できる語を問題文の他所(特に空欄直後の括弧)に書かない。空欄が複数なら answer を配列の配列にする。4択(mc)は choices を4個・0番目を正解にする。事実誤認や答えの矛盾があれば内容も正す。\n\n";
   p+="【現在の問題(JSON)】"+JSON.stringify(q)+"\n";
@@ -1974,24 +2064,32 @@ function applyFix(orig,fixed){
   store.set(LS_USERQ,userQ);
 }
 function buildPrompt(q){
-  let p=`あなたはディスプレイ向け半導体プロセス・回路設計の専門家です。以下の問題について、初学者にも分かるように背景の原理から丁寧に、かつ簡潔に解説してください。必要なら式や具体例も使ってください。\n\n`;
+  let p=`あなたは${expertOf(q.genre)}です。以下の問題について、初学者にも分かるように背景の原理から丁寧に、かつ簡潔に解説してください。必要なら式や具体例も使ってください。\n\n`;
   p+=`【カテゴリ】${q.category.join(", ")}\n【難易度】${DIFF[q.difficulty]}\n【形式】${TYPE[q.type]}\n【問題】${q.question}\n`;
   if(q.type==="mc")p+=`【選択肢】${q.choices.map((c,i)=>`(${i+1})${c}`).join(" ")}\n【正解】(${q.answer+1}) ${q.choices[q.answer]}\n`;
   if(q.type==="fill")p+=`【正解例】${q.answer.join(" / ")}\n`;
   if(q.type==="reason")p+=`【模範解答】${q.modelAnswer}\n`;
   if(q.explanation)p+=`【既存の解説】${q.explanation}\n`;
-  p+=`\n解説では「なぜそうなるのか」の物理的・回路的な理由を中心に、よくある誤解にも触れてください。`;
+  p+=`\n解説では「なぜそうなるのか」という理由・仕組みを中心に、よくある誤解にも触れてください。`;
   return p;
+}
+/* 5世代以降のモデルは考える処理(thinking)が自動で入るため、手間の度合い(effort)を指定し、出力枠に余裕を持たせる */
+function isNewGenModel(m){return /^claude-(haiku|sonnet|opus)-5/.test(m||"")||/^claude-fable/.test(m||"");}
+function claudeBody(prompt,maxTokens,purpose){
+  var b={model:settings.model,max_tokens:maxTokens||1024,messages:[{role:"user",content:prompt}]};
+  if(isNewGenModel(settings.model)){b.max_tokens=Math.min(64000,(maxTokens||1024)+4000);b.output_config={effort:purpose==="gen"?"medium":"low"};}
+  return b;
 }
 async function callClaude(prompt,maxTokens,purpose){
   const res=await fetch("https://api.anthropic.com/v1/messages",{
     method:"POST",
     headers:{"content-type":"application/json","x-api-key":settings.apiKey,
       "anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model:settings.model,max_tokens:maxTokens||1024,messages:[{role:"user",content:prompt}]})
+    body:JSON.stringify(claudeBody(prompt,maxTokens,purpose))
   });
   if(!res.ok){throw new Error(res.status+" "+(await res.text()).slice(0,200));}
   const data=await res.json();
+  if(data.stop_reason==="refusal")throw new Error("AIがこの依頼への回答を控えました。内容を変えるか、別のモデルで試してください。");
   if(data.usage){logUsage(settings.model,data.usage.input_tokens||0,data.usage.output_tokens||0,purpose||"other");}
   return (data.content||[]).map(c=>c.text||"").join("\n");
 }
@@ -2028,7 +2126,7 @@ function offerFree(prompt,container,note){
 function genPrompt(opts){
   const dl=opts.diff==="mix"?"易/標準/難をバランスよく混在（1=易,2=標準,3=難の整数で指定）":`難易度=${opts.diff}（${DIFF[opts.diff]}）。JSONのdifficultyは整数${opts.diff}`;
   const tl=opts.type==="mix"?"4択(mc)・穴埋め(fill)・記述(reason)をバランスよく混在":`形式は ${TYPE[opts.type]}（type="${opts.type}"）のみ`;
-  let p=`あなたはディスプレイ向け半導体（液晶ディスプレイ／IGZO等の酸化物半導体）のプロセスと回路設計に精通した専門家かつ作問者です。\n`;
+  let p=`あなたは${expertOf(currentGenre)}かつクイズの作問者です。ジャンルは「${currentGenre}」です。\n`;
   p+=`以下の条件でクイズ問題を ${opts.count} 問作成し、**JSON配列のみ**を出力してください（前後に説明文・コードフェンス・コメントを一切付けない）。\n\n`;
   p+=`【カテゴリ】${opts.cats}\n【難易度】${dl}\n【形式】${tl}\n`;
   if(opts.topic)p+=`【特に重視するトピック】${opts.topic}\n`;
@@ -2039,7 +2137,7 @@ function genPrompt(opts){
   p+=`type="reason" の場合: "modelAnswer"(模範解答), "keyPoints"(採点ポイントの文字列配列)\n`;
   p+=`\n要件: 日本語。技術的に正確であること。最新技術・課題・技術動向（高移動度酸化物, CAAC, DRAM/BEOL応用, ミニLED, 量子ドット, LTPO, microLED, フォルダブル, EUV/ALD等）も適宜含める。既出になりがちな内容の単純重複は避ける。出力はJSON配列のみ。\n`;
   if(opts.avoid&&opts.avoid.length){p+="\n【重複禁止】以下は既に存在する問題です。これらと論点・答え・趣旨が重複する問題（言い換えただけの類題を含む）は絶対に作らないでください。必ず別の観点・別の知識を問うこと:\n"+opts.avoid.map(function(a,i){return (i+1)+". "+String(a).slice(0,70);}).join("\n")+"\n";}
-  p+=`例: [{"type":"mc","difficulty":2,"category":["IGZO"],"question":"…?","choices":["正解","誤1","誤2","誤3"],"answer":0,"explanation":"…"}]`;
+  p+=`例: [{"type":"mc","difficulty":2,"category":["カテゴリ名"],"question":"…?","choices":["正解","誤1","誤2","誤3"],"answer":0,"explanation":"…"}]`;
   return p;
 }
 function salvageObjects(s){
@@ -2360,7 +2458,7 @@ function previewQuestionModal(obj,onConfirm){
   c.appendChild(el("h2",null,"👀 出題プレビュー"));
   c.appendChild(el("p","small muted","実際の出題画面とほぼ同じ表示です。内容に問題なければ「📤 この内容で承認を依頼する」を押してください。"));
   c.appendChild(el("div","qmeta",diffPill(obj.difficulty)+` <span class="pill">${TYPE[obj.type]}</span> `+(obj.category||[]).map(function(cc){return `<span class="tag">${escapeHtml(cc)}</span>`;}).join("")));
-  if(obj.figure)c.appendChild(el("div","figbox",obj.figure));
+  if(obj.figure)c.appendChild(figEl(obj.figure));
   var qtext=obj.type==="fill"?escapeHtml(obj.question).replace(/_{2,}/g,'<span class="blank">［　　］</span>'):escapeHtml(obj.question);
   c.appendChild(el("div",null,`<div style="font-size:15px;margin:8px 0">${qtext}</div>`));
   if(obj.type==="mc")c.appendChild(el("div",null,obj.choices.map(function(ch,i){return '<div class="choice" style="margin:4px 0">'+(i===obj.answer?"⭕ ":"− ")+escapeHtml(ch)+(i===obj.answer?'　<span class="small muted">（正解・出題時はシャッフルされます）</span>':"")+"</div>";}).join("")));
@@ -2419,7 +2517,7 @@ function questionFormCard(existing,onSave,saveLabel){
   q("#a_exp").value=e.explanation||"";
   if(q("#a_know"))q("#a_know").value=e.knowledgeType||"general";
   const figprev=q("#a_figprev");
-  function updFigPrev(){const v=q("#a_fig").value.trim();figprev.innerHTML=v?'<div class="figbox">'+v+'</div>':"";}
+  function updFigPrev(){const v=q("#a_fig").value.trim();figprev.innerHTML="";if(v)figprev.appendChild(figEl(v));}
   q("#a_fig").addEventListener("input",updFigPrev);updFigPrev();
   const tpl=q("#a_tpl");
   function drawMyFigs(){
@@ -2436,7 +2534,7 @@ function questionFormCard(existing,onSave,saveLabel){
     if(!list.length){toast("登録済みのテンプレはありません");return;}
     var c=el("div");c.appendChild(el("h2",null,"🗂 マイ図テンプレの整理"));
     var host=el("div");
-    function drawM(){host.innerHTML="";if(!list.length){host.appendChild(el("p","muted","テンプレはありません。"));return;}list.forEach(function(f,idx){var rw=el("div","row");rw.style.cssText="align-items:center;gap:8px;margin:3px 0";var nm=el("div");nm.style.flex="1";nm.textContent=f.name;var pv=el("button","btn sec","👀 表示");pv.type="button";pv.onclick=function(){var d=el("div");d.appendChild(el("h2",null,f.name));d.appendChild(el("div","figbox",f.fig));showModal(d);};var xb=el("button","btn sec","🗑 削除");xb.type="button";xb.onclick=function(){list.splice(idx,1);saveMyFigs(list);drawM();drawMyFigs();};rw.appendChild(nm);rw.appendChild(pv);rw.appendChild(xb);host.appendChild(rw);});}
+    function drawM(){host.innerHTML="";if(!list.length){host.appendChild(el("p","muted","テンプレはありません。"));return;}list.forEach(function(f,idx){var rw=el("div","row");rw.style.cssText="align-items:center;gap:8px;margin:3px 0";var nm=el("div");nm.style.flex="1";nm.textContent=f.name;var pv=el("button","btn sec","👀 表示");pv.type="button";pv.onclick=function(){var d=el("div");d.appendChild(el("h2",null,f.name));d.appendChild(figEl(f.fig));showModal(d);};var xb=el("button","btn sec","🗑 削除");xb.type="button";xb.onclick=function(){list.splice(idx,1);saveMyFigs(list);drawM();drawMyFigs();};rw.appendChild(nm);rw.appendChild(pv);rw.appendChild(xb);host.appendChild(rw);});}
     drawM();c.appendChild(host);showModal(c);
   };
   var qlinks=(e.links||[]).slice();
@@ -2541,7 +2639,7 @@ function makeCollapsible(card,key,defOpen){var st={};try{st=JSON.parse(localStor
   var open=(key in st)?!!st[key]:defOpen;var h=card.querySelector("h2");if(!h)return;
   var hd=el("div","colh");var car=el("span","car",open?"▼":"▶");h.parentNode.insertBefore(hd,h);h.style.margin="0";hd.appendChild(car);hd.appendChild(h);hd.style.marginBottom="10px";
   card.classList.toggle("collapsed",!open);
-  hd.onclick=function(){open=!open;card.classList.toggle("collapsed",!open);car.textContent=open?"▼":"▶";st[key]=open?1:0;try{localStorage.setItem("dq_collapse_v1",JSON.stringify(st));}catch(e){}};}
+  hd.onclick=function(){open=!open;card.classList.toggle("collapsed",!open);car.textContent=open?"▼":"▶";st[key]=open?1:0;try{lsSet("dq_collapse_v1",JSON.stringify(st));}catch(e){}};}
 function renderManage(){
   const m=$("#main");m.innerHTML="";
   var fbList=feedback.filter(function(fb){return !fbDone.has(fb.t);});
@@ -2690,6 +2788,28 @@ function editUserQuestion(id){
 }
 
 /* ====================== 成績＆グラフ ====================== */
+/* 解答の記録（1回のクイズ=1件）は最新300件をそのまま残し、それより古い分は「1日ごとに1件」にまとめる。
+   今日の問題数・連続学習日数は日ごとの合計で数えるので、まとめても変わらない。
+   まとめた後も1000件を超えたら最も古い日から消す。どちらも初めて起きた時に1回だけお知らせを返す。 */
+const HIST_KEEP=300,HIST_MAX=1000;
+function compactList(list){
+  if(list.length<=HIST_KEEP)return list;
+  var old=list.slice(0,list.length-HIST_KEEP),recent=list.slice(-HIST_KEEP),byDay={},order=[];
+  old.forEach(function(h){var k=ymd(h.t);if(!byDay[k]){byDay[k]={t:h.t,last:h.t,total:0,correct:0,day:1};order.push(k);}var d=byDay[k];d.total+=h.total||0;d.correct+=h.correct||0;d.last=Math.max(d.last,h.last||h.t);});
+  var all=order.map(function(k){return byDay[k];}).concat(recent);
+  return all.length>HIST_MAX?all.slice(-HIST_MAX):all;
+}
+function compactHistory(){
+  if(history.length<=HIST_KEEP)return "";
+  var before=history.length;
+  var all=compactList(history),note="";
+  if(!localStorage.getItem("dq_histcap_noticed")){lsSet("dq_histcap_noticed","1");
+    note="📦 解答の記録が"+HIST_KEEP+"回分を超えたので、古い分は<b>1日ごとにまとめて</b>保存しました。今日の学習数・連続学習日数・問題ごとの成績はそのままです。";}
+  if(all.length>=HIST_MAX&&before>HIST_MAX){
+    if(!localStorage.getItem("dq_histmax_noticed")){lsSet("dq_histmax_noticed","1");
+      note="📦 解答の記録がとても多くなったため、いちばん古い日の記録から順に消しています（問題ごとの成績・苦手・SRSは消えません）。";}}
+  history=all;return note;
+}
 function computeStreak(){
   var s=0;var d=new Date();
   function dcnt(dd){return history.filter(function(h){return ymd(h.t)===ymd(dd);}).reduce(function(a,h){return a+h.total;},0);}
@@ -2958,13 +3078,13 @@ async function publishSnapshot(){
    分からない・失敗した場合だけ GitHub API（ログインなしは同一回線で1時間60回まで）を使う */
 async function fetchSnapContent(snapId,owner){
   if(owner){
-    try{var r=await fetch("https://gist.githubusercontent.com/"+encodeURIComponent(owner)+"/"+snapId+"/raw/knowlet-public.json?t="+Date.now(),{cache:"no-store"});
+    try{var r=await fetchT(30000,"https://gist.githubusercontent.com/"+encodeURIComponent(owner)+"/"+snapId+"/raw/knowlet-public.json?t="+Date.now(),{cache:"no-store"});
       if(r.ok)return await r.text();}catch(e){}
   }
-  var r2=await fetch("https://api.github.com/gists/"+snapId);if(!r2.ok)return null;
+  var r2=await fetchT(30000,"https://api.github.com/gists/"+snapId);if(!r2.ok)return null;
   var g=await r2.json();
   var f=g.files&&g.files["knowlet-public.json"];if(!f)return null;
-  var content=f.content;if(f.truncated&&f.raw_url){content=await fetch(f.raw_url).then(function(r){return r.text();});}
+  var content=f.content;if(f.truncated&&f.raw_url){content=await fetchT(30000,f.raw_url).then(function(r){return r.text();});}
   return content;
 }
 async function loadGuestSnapshot(snapId,owner){
@@ -3026,7 +3146,7 @@ function saveBLikes(){store.set(LS_BLIKES,bLikes);}
 function saveBFav(){store.set(LS_BFAV,bFav);}
 function saveBDel(){store.set(LS_BDEL,[...bDel]);}
 function bSeenGet(){var mp={};try{mp=JSON.parse(localStorage.getItem(LS_BSEEN)||"{}");}catch(e){}return mp[currentUser]||{};}
-function bSeenMark(pid){var mp={};try{mp=JSON.parse(localStorage.getItem(LS_BSEEN)||"{}");}catch(e){}(mp[currentUser]=mp[currentUser]||{})[pid]=Date.now();localStorage.setItem(LS_BSEEN,JSON.stringify(mp));}
+function bSeenMark(pid){var mp={};try{mp=JSON.parse(localStorage.getItem(LS_BSEEN)||"{}");}catch(e){}(mp[currentUser]=mp[currentUser]||{})[pid]=Date.now();lsSet(LS_BSEEN,JSON.stringify(mp));}
 function bAnsLikeCount(aid){var o=bLikes[aid];if(!o)return 0;var n=0;Object.keys(o).forEach(function(u){if(o[u]&&o[u].v)n++;});return n;}
 function bUserLikedAns(aid){return !!(bLikes[aid]&&bLikes[aid][currentUser]&&bLikes[aid][currentUser].v);}
 function bToggleAnsLike(aid){var c=bUserLikedAns(aid);bLikes[aid]=bLikes[aid]||{};bLikes[aid][currentUser]={v:c?0:1,t:Date.now()};saveBLikes();}
@@ -3216,7 +3336,7 @@ function openBoardPost(pid){
     else qc.appendChild(el("div","small muted","🔗 関連問題（削除済み）"));
     card.appendChild(qc);}
   card.appendChild(el("div",null,'<div style="margin:10px 0">'+bRichBody(p.body)+"</div>"));
-  if(p.figure)card.appendChild(el("div","figbox",p.figure));
+  if(p.figure)card.appendChild(figEl(p.figure));
   if(p.links&&p.links.length){var lk=el("div","small muted");lk.innerHTML=bLinksHtml(p.links);card.appendChild(lk);}
   var tr=el("div","row");tr.style.marginTop="10px";
   if(!isGuest()){
@@ -3242,7 +3362,7 @@ function openBoardPost(pid){
     var ast=a.approval==="pending"?' <span class="pill" style="color:var(--warn);border-color:var(--warn)">⏳承認待ち</span>':(a.approval==="rejected"?' <span class="pill" style="color:var(--ng);border-color:var(--ng)">↩差し戻し'+(a.rejectReason?(": "+escapeHtml(a.rejectReason)):"")+'</span>':"");
     it.appendChild(el("div","small muted",(isReply?"↩ ":"")+boardName(a.uid,a.anon)+" ｜ "+new Date(a.t||0).toLocaleString()+ast));
     it.appendChild(el("div",null,'<div style="margin:6px 0">'+bRichBody(a.body)+"</div>"));
-    if(a.figure)it.appendChild(el("div","figbox",a.figure));
+    if(a.figure)it.appendChild(figEl(a.figure));
     if(a.links&&a.links.length){var lk2=el("div","small muted");lk2.innerHTML=bLinksHtml(a.links);it.appendChild(lk2);}
     var ar=el("div","row");ar.style.marginTop="6px";
     if(a.approval==="approved"&&!isGuest()){
@@ -3330,7 +3450,7 @@ function appendBoardApprovals(m){
     else{var pp=boardPosts.filter(function(y){return y.id===x.postId;})[0];it.appendChild(el("div","small muted","対象投稿: "+escapeHtml(pp?(pp.title||"（無題）"):"（不明）")));
       if(x.parentId){var pa=boardAns.filter(function(y){return y.id===x.parentId;})[0];it.appendChild(el("div","small muted","↩ 返信先の回答: "+escapeHtml(pa?String(pa.body||"").slice(0,60):"（不明）")));}}
     it.appendChild(el("div",null,'<div style="margin:6px 0">'+bRichBody(x.body)+"</div>"));
-    if(x.figure)it.appendChild(el("div","figbox",x.figure));
+    if(x.figure)it.appendChild(figEl(x.figure));
     if(x.links&&x.links.length){var lk=el("div","small muted");lk.innerHTML=bLinksHtml(x.links);it.appendChild(lk);}
     var cm=el("textarea");cm.placeholder="コメント（任意）／差し戻しの場合は理由を記載";cm.style.marginTop="6px";it.appendChild(cm);
     var rr=el("div","row");rr.style.marginTop="6px";
@@ -3346,7 +3466,7 @@ function appendBoardApprovals(m){
   m.appendChild(card);
 }
 /* ====================== アプリの版・更新 ====================== */
-function latestVersion(){return fetch("sw.js",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){var mm=/dq-cache-v(\d+)/.exec(t);return mm?Number(mm[1]):null;});}
+function latestVersion(){return fetchT(10000,"sw.js",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){var mm=/dq-cache-v(\d+)/.exec(t);return mm?Number(mm[1]):null;});}
 function forceUpdate(){toast("最新版を取得しています…");
   var p=("serviceWorker" in navigator)?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).catch(function(){}):Promise.resolve();
   p.then(function(){setTimeout(function(){location.reload();},400);});}
@@ -3380,9 +3500,12 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
     <input id="s_key" type="password" placeholder="sk-ant-...">
     <label>モデル</label>
     <select id="s_model">
-      <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5（安価・高速）</option>
-      <option value="claude-sonnet-4-6">Claude Sonnet 4.6（バランス・問題生成に推奨）</option>
-      <option value="claude-opus-4-8">Claude Opus 4.8（最高品質）</option>
+      <option value="claude-haiku-5-5">Claude Haiku 5.5（いちばん安い・高速）</option>
+      <option value="claude-sonnet-5-5">Claude Sonnet 5.5（バランス・問題生成に推奨）</option>
+      <option value="claude-opus-5-5">Claude Opus 5.5（最高品質）</option>
+      <option value="claude-haiku-4-5-20251001">（旧）Claude Haiku 4.5</option>
+      <option value="claude-sonnet-4-6">（旧）Claude Sonnet 4.6</option>
+      <option value="claude-opus-4-8">（旧）Claude Opus 4.8</option>
     </select>
     <div class="row" style="margin-top:14px">
       <button class="btn" id="s_save">保存</button>
@@ -3448,14 +3571,14 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
   function fillSync(){yq("#sy_gid").value=settings.sync.gistId||"";
     yq("#sy_note").textContent=settings.sync.token?(settings.sync.gistId?("接続済み。Gist ID: "+settings.sync.gistId+"  ← 全端末でこのIDが一致している必要があります"):"トークン設定済み・Gist未作成"):"未接続。";}
   fillSync();
-  function readSyncFields(){settings.sync.token=yq("#sy_tok").value.trim();settings.sync.gistId=yq("#sy_gid").value.trim();settings.sync.auto=yq("#sy_auto").checked;localStorage.setItem(LS_SET,JSON.stringify(settings));}
+  function readSyncFields(){settings.sync.token=yq("#sy_tok").value.trim();settings.sync.gistId=yq("#sy_gid").value.trim();settings.sync.auto=yq("#sy_auto").checked;lsSet(LS_SET,JSON.stringify(settings));}
   yq("#sy_conn").onclick=async()=>{readSyncFields();if(!settings.sync.token){toast("トークンを入力してください");return;}
     const b=yq("#sy_conn");b.disabled=true;b.textContent="接続中…";
-    try{if(!settings.sync.gistId){var fg=await findGist();if(fg){settings.sync.gistId=fg;localStorage.setItem(LS_SET,JSON.stringify(settings));}}await cloudPull();reconcileAutoUser();await cloudPush();toast("同期しました");setSyncStatus("☁ 同期済み "+new Date().toLocaleTimeString());render("settings");}
+    try{if(!settings.sync.gistId){var fg=await findGist();if(fg){settings.sync.gistId=fg;lsSet(LS_SET,JSON.stringify(settings));}}await cloudPull();reconcileAutoUser();await cloudPush();toast("同期しました");setSyncStatus("☁ 同期済み "+new Date().toLocaleTimeString());render("settings");}
     catch(e){alert("同期失敗: "+e.message);b.disabled=false;b.textContent="接続して同期";}};
   yq("#sy_now").onclick=async()=>{readSyncFields();if(!settings.sync.token){toast("先にトークンを設定してください");return;}
     try{await cloudPull();reconcileAutoUser();await cloudPush();toast("同期しました");setSyncStatus("☁ 同期済み "+new Date().toLocaleTimeString());render("settings");}catch(e){alert("同期失敗: "+e.message);}};
-  yq("#sy_off").onclick=()=>{settings.sync={token:"",gistId:settings.sync.gistId,auto:false};localStorage.setItem(LS_SET,JSON.stringify(settings));setSyncStatus("");render("settings");toast("接続解除しました（Gist IDは保持）");};
+  yq("#sy_off").onclick=()=>{settings.sync={token:"",gistId:settings.sync.gistId,auto:false};lsSet(LS_SET,JSON.stringify(settings));setSyncStatus("");render("settings");toast("接続解除しました（Gist IDは保持）");};
 
   var uc=el("div","card");
   uc.appendChild(el("h2",null,"👥 ユーザー管理（最大10人）"));
@@ -3471,7 +3594,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
       if(u.pin)head.appendChild(document.createTextNode(" 🔒"));
       it.appendChild(head);var sinfo=el("div","small muted");sinfo.textContent="個人ID: "+(u.empId||"-")+" ｜ 上長: "+(u.supervisor&&userById(u.supervisor)?userDisplay(userById(u.supervisor)):"未設定");it.appendChild(sinfo);
       var r=el("div","row");r.style.marginTop="6px";
-      var swb=el("button","btn sec","切替");swb.onclick=(function(uu){return function(){if(uu.id===currentUser)return;if(uu.pin){var p=prompt(uu.name+" のPIN");if(p!==uu.pin){toast("PINが違います");return;}}switchUser(uu.id);setUserBadge();renderSettings();};})(u);
+      var swb=el("button","btn sec","切替");swb.onclick=(function(uu){return function(){if(uu.id===currentUser)return;if(uu.pin){var p=prompt(uu.name+" のPIN");if(!checkPin(uu,p)){toast("PINが違います");return;}}switchUser(uu.id);setUserBadge();renderSettings();};})(u);
       var edb=el("button","btn sec","編集");edb.onclick=(function(uu){return function(){editUser(uu,drawUsers);};})(u);
       var xb=el("button","btn sec","削除");xb.onclick=(function(uu){return function(){if(users.length<=1){toast("最低1人は必要です");return;}if(uu.id===currentUser){toast("使用中のユーザーは削除不可。先に切替えてください");return;}if(confirm(uu.name+" を削除しますか？（このユーザーの学習ログも消えます）")){users=users.filter(function(x){return x.id!==uu.id;});delete progByU[uu.id];delete histByU[uu.id];delete collByU[uu.id];delete notesByU[uu.id];saveUsers();store.set(LS_PROGBYU,progByU);store.set(LS_HISTBYU,histByU);store.set(LS_COLLBYU,collByU);store.set(LS_NOTESBYU,notesByU);drawUsers();}};})(u);
       r.appendChild(swb);if(isAdmin()){r.appendChild(edb);r.appendChild(xb);}it.appendChild(r);ulist.appendChild(it);
@@ -3502,8 +3625,9 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
 }
 
 userQ=sanitizeQuestions(userQ);store.set(LS_USERQ,userQ);
-(function(){var m=/[?&#]guest=([01])/i.exec(location.href);if(m){if(m[1]==="1")localStorage.setItem("dq_guest","1");else localStorage.removeItem("dq_guest");}})();
+(function(){var m=/[?&#]guest=([01])/i.exec(location.href);if(m){if(m[1]==="1")lsSet("dq_guest","1");else localStorage.removeItem("dq_guest");}})();
 (function(){var s=/[?&#]snap=([0-9a-fA-F]+)/.exec(location.href);var o=/[?&#]o=([A-Za-z0-9-]+)/.exec(location.href);if(isGuest()&&s){loadGuestSnapshot(s[1],o?o[1]:null).then(function(){setGenreBadge();applyNavPerms();if(!quizActive)renderHome();});}})();
+if(migratePins())saveUsers(); /* 旧版で保存された平文PINを変換 */
 renderHome();
 setUserBadge();
 setGenreBadge();
