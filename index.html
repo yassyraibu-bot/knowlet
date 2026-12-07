@@ -146,6 +146,16 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   .segbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
   .segbar .chip{font-size:13px;padding:7px 14px}
   .cell-unseen{background:#2a323d !important;color:var(--muted)}
+  /* 解答後の「次の問題」バー：常に画面下に表示（スマホはタブバーの上） */
+  .nextbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(15,20,25,.96);border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+  .nextbar .btn{width:100%;max-width:560px;font-size:16px;padding:13px 16px}
+  .nextbar-sp{height:84px}
+  .feedback{scroll-margin-top:110px;scroll-margin-bottom:170px}
+  @media(max-width:640px){.nextbar{bottom:calc(57px + env(safe-area-inset-bottom));padding-bottom:10px}}
+  tr.rrow{cursor:pointer} tr.rrow:hover td{background:var(--panel2)}
+  tr.rrow td.qcell:after{content:" ▸";color:var(--muted)} tr.rrow.open td.qcell:after{content:" ▾"}
+  .rdetail td{background:#141b24;border-top:none}
 </style>
 </head>
 <body>
@@ -182,7 +192,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=83; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=84; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -1067,7 +1077,7 @@ function editUser(u,cb){
   var si=el("input");si.type="text";si.placeholder="名前 or 個人IDで検索";c.appendChild(si);var sres=el("div");c.appendChild(sres);
   si.addEventListener("input",function(){sres.innerHTML="";findUsersByQuery(si.value).filter(function(x){return x.id!==u.id;}).slice(0,6).forEach(function(x){var b=el("button","btn sec",userDisplay(x));b.type="button";b.style.cssText="display:block;width:100%;text-align:left;margin:2px 0";b.onclick=function(){supId=x.id;updSup();si.value="";sres.innerHTML="";};sres.appendChild(b);});});
   var clrS=el("button","btn sec","上長をクリア");clrS.type="button";clrS.style.marginTop="4px";clrS.onclick=function(){supId="";updSup();};c.appendChild(clrS);
-  var ll=el("label","row");ll.style.cssText="align-items:center;gap:8px;color:var(--txt);margin-top:10px";var lc=el("input");lc.type="checkbox";lc.style.width="auto";lc.checked=!!u.leader;ll.appendChild(lc);ll.appendChild(document.createTextNode("リーダー（全権限・セレクション編集）"));c.appendChild(ll);
+  var ll=el("label","row");ll.style.cssText="align-items:center;gap:8px;color:var(--txt);margin-top:10px";var lc=el("input");lc.type="checkbox";lc.style.width="auto";lc.checked=!!u.leader;ll.appendChild(lc);ll.appendChild(document.createTextNode("リーダー（全権限・おすすめ問題の編集）"));c.appendChild(ll);
   c.appendChild(el("label",null,"権限（チェックで許可）"));
   var perms=u.perms||{};var pdefs=[["gen","AI生成タブ"],["manage","管理タブ"],["settings","設定タブ"],["admin","管理者（個人ID/上長/権限の管理）"]];var pboxes={};
   pdefs.forEach(function(pd){var pl=el("label","row");pl.style.cssText="align-items:center;gap:8px;color:var(--txt)";var cb=el("input");cb.type="checkbox";cb.style.width="auto";cb.checked=(pd[0]==="admin")?!!perms.admin:(perms[pd[0]]!==false);pl.appendChild(cb);pl.appendChild(document.createTextNode(pd[1]));c.appendChild(pl);pboxes[pd[0]]=cb;});
@@ -1386,7 +1396,7 @@ function renderHome(){
   const examChip=el("span","chip"+(filter.examMode?" on":""),"📝 試験モード（採点・解説は最後）");
   examChip.onclick=()=>{filter.examMode=!filter.examMode;renderHome();};
   opt.appendChild(examChip);
-  if(selection.length){const selChip=el("span","chip"+(filter.selectionOnly?" on":""),"★ セレクションのみ");selChip.onclick=()=>{filter.selectionOnly=!filter.selectionOnly;renderHome();};opt.appendChild(selChip);}
+  if(selection.length){const selChip=el("span","chip"+(filter.selectionOnly?" on":""),"👍 おすすめ問題のみ");selChip.onclick=()=>{filter.selectionOnly=!filter.selectionOnly;renderHome();};opt.appendChild(selChip);}
   card.appendChild(el("h3",null,"出題元・出題者（未選択=すべて）"));
   var srcWrap=el("div","row");
   [["ai","AI生成"],["individual","個人作成"],["builtin","内蔵"]].forEach(function(pr){var c=el("span","chip"+(filter.sources.has(pr[0])?" on":""),pr[1]);c.onclick=function(){if(filter.sources.has(pr[0]))filter.sources.delete(pr[0]);else filter.sources.add(pr[0]);renderHome();};srcWrap.appendChild(c);});
@@ -1435,7 +1445,7 @@ function renderHome(){
   var collsHere=collectionsInGenre();
   if(collsHere.length){
     var cc=el("div","card");
-    cc.appendChild(el("h2",null,"⭐ コレクション（お気に入り）"));
+    cc.appendChild(el("h2",null,"📁 コレクション（自分用の問題リスト）"));
     collsHere.forEach(function(c){
       var act=questionsActive().filter(function(qq){return c.qids.indexOf(qq.id)>=0;});
       var rowx=el("div","genitem");
@@ -1470,8 +1480,8 @@ function renderHome(){
     wc.appendChild(el("h2",null,"⚠ 苦手な問題 トップ"));
     const tb=el("table");tb.innerHTML="<tr><th>問題</th><th>形式</th><th>誤答</th></tr>";
     weak.slice(0,5).forEach(q=>{const p=getProg(q.id);
-      tb.appendChild(el("tr",null,`<td>${escapeHtml(q.question.slice(0,46))}…</td><td>${TYPE[q.type]}</td><td style="color:var(--ng)">${p.wrong}回</td>`));});
-    wc.appendChild(tb);m.appendChild(wc);
+      tb.appendChild(el("tr",null,`<td>${escapeHtml(shortQ(q.question,46))}</td><td>${TYPE[q.type]}</td><td style="color:var(--ng)">${p.wrong}回</td>`));});
+    wc.appendChild(tb);m.appendChild(wc);typeset(wc);
   }
 }
 function dedupeForServe(list){
@@ -1581,7 +1591,7 @@ function authorMetaHtml(q){
   else if(q.author==="ai")s+=` <span class="pill" style="color:#a78bfa;border-color:#a78bfa">AI生成</span>`;
   else {var u=users.filter(function(x){return x.id===q.author;})[0];s+=` <span class="pill" style="color:var(--accent);border-color:var(--accent)">作成: ${escapeHtml(u?u.name:"不明")}</span>`;}
   if(q.author&&q.author!=="ai"&&q.knowledgeType){var kl={general:"一般知識",knowhow:"ノウハウ",both:"一般知識・ノウハウ"}[q.knowledgeType]||q.knowledgeType;s+=` <span class="tag">${escapeHtml(kl)}</span>`;}
-  if(selection.indexOf(q.id)>=0)s+=` <span class="pill" style="color:var(--warn);border-color:var(--warn)">★セレクション</span>`;
+  if(selection.indexOf(q.id)>=0)s+=` <span class="pill" style="color:var(--warn);border-color:var(--warn)">👍おすすめ</span>`;
   return s;
 }
 function renderQfbPanel(q,host,btn){
@@ -1649,12 +1659,12 @@ function showQuestion(){
     q.category.map(c=>`<span class="tag">${escapeHtml(c)}</span>`).join("")+
     (p.wrong>0?` <span class="pill" style="color:var(--ng);border-color:var(--ng)">過去${p.wrong}回ミス</span>`:"")+authorMetaHtml(q)));
   var tools=el("div","row");tools.style.margin="2px 0 8px";
-  var favBtn=el("button","btn sec",collectionsHaving(q.id).length?"⭐ コレクション登録済み":"☆ コレクション");
+  var favBtn=el("button","btn sec",collectionsHaving(q.id).length?"📁 コレクション登録済み":"📁 コレクションに追加");
   var memoBtn=el("button","btn sec",(notes[q.id]&&notes[q.id].trim())?"📝 メモ●":"📝 メモ");
   var qfbN0=qfeedback.filter(function(x){return x.qid===q.id;}).length;
   var qfbBtn=el("button","btn sec","💬 疑問・指摘"+(qfbN0?(" ("+qfbN0+")"):""));
   tools.appendChild(favBtn);tools.appendChild(memoBtn);tools.appendChild(qfbBtn);
-  if(isLeader()){var selBtn=el("button","btn sec",selection.indexOf(q.id)>=0?"★ セレクション解除":"☆ セレクション登録");selBtn.onclick=(function(qq,btn){return function(){var i=selection.indexOf(qq.id);if(i>=0)selection.splice(i,1);else selection.push(qq.id);saveSelection();btn.textContent=selection.indexOf(qq.id)>=0?"★ セレクション解除":"☆ セレクション登録";toast("セレクションを更新しました");};})(q,selBtn);tools.appendChild(selBtn);}
+  if(isLeader()){var selBtn=el("button","btn sec",selection.indexOf(q.id)>=0?"👍 おすすめから外す":"👍 おすすめに追加");selBtn.onclick=(function(qq,btn){return function(){var i=selection.indexOf(qq.id);if(i>=0)selection.splice(i,1);else selection.push(qq.id);saveSelection();btn.textContent=selection.indexOf(qq.id)>=0?"👍 おすすめから外す":"👍 おすすめに追加";toast("おすすめ問題を更新しました（全員に表示）");};})(q,selBtn);tools.appendChild(selBtn);}
   /* コレクション等のボタンは問題の下にまとめる（下で追加） */
   var favBox=el("div");
   var memoBox=el("div");
@@ -1744,12 +1754,12 @@ function afterAnswer(q,correct,area){
     repBox.appendChild(r2);
   };
   area.appendChild(exp);
-  const nav2=el("div","row");nav2.style.marginTop="14px";
+  const nav2=el("div","nextbar");
   const next=el("button","btn",session.idx+1<session.qs.length?"次の問題 ▶":"結果を見る ✓");
   next.onclick=()=>advanceQuiz();
-  nav2.appendChild(next);area.appendChild(nav2);
+  nav2.appendChild(next);area.appendChild(nav2);area.appendChild(el("div","nextbar-sp"));
   typeset(exp);
-  next.scrollIntoView({behavior:"smooth",block:"nearest"});
+  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function renderMC(q,area){
   const order=shuffle(q.choices.map((c,i)=>({c,i})));
@@ -1834,6 +1844,29 @@ function abortQuiz(){
   if(!n){quizActive=false;clearResume();render("home");return;}
   session.qs=session.qs.slice(0,n);showResult();
 }
+/* 一覧表示用に問題文を短くする。数式 $...$ の途中で切らない */
+function shortQ(text,n){
+  text=String(text||"");if(text.length<=n)return text;
+  var cut=text.slice(0,n);
+  var dl=(cut.replace(/\\\$/g,"").match(/\$/g)||[]).length;
+  if(dl%2===1){var close=text.indexOf("$",n);
+    if(close>=0&&close<n+120){cut=text.slice(0,close+1);if(text[close+1]==="$")cut=text.slice(0,close+2);}
+    else cut=cut.slice(0,cut.lastIndexOf("$"));}
+  var po=(cut.match(/\\\(/g)||[]).length,pc=(cut.match(/\\\)/g)||[]).length;
+  if(po>pc){var c2=text.indexOf("\\)",n);if(c2>=0&&c2<n+120)cut=text.slice(0,c2+2);else cut=cut.slice(0,cut.lastIndexOf("\\("));}
+  return cut+"…";
+}
+/* 正解・解説の表示ブロック（結果画面・試験モードの見直しで共通） */
+function answerDetailNode(q,full){
+  var it=el("div");
+  if(full)it.appendChild(el("div",null,escapeHtml(q.question)));
+  if(q.type==="mc")it.appendChild(el("div",null,"<b style='color:var(--ok)'>正解:</b> "+escapeHtml(q.choices[q.answer])));
+  if(q.type==="fill")it.appendChild(el("div",null,"<b style='color:var(--ok)'>解答:</b> "+((Array.isArray(q.answer[0])?q.answer.map(function(a){return "["+a.join("/")+"]";}):q.answer).map(escapeHtml).join(" , "))));
+  if(q.type==="reason")it.appendChild(el("div",null,"<b style='color:var(--ok)'>模範解答:</b> "+escapeHtml(q.modelAnswer||"")));
+  if(q.explanation){var ex=el("div","explain",escapeHtml(q.explanation));ex.style.marginTop="6px";it.appendChild(ex);}
+  if(q.links&&q.links.length){var lk=el("div");lk.style.marginTop="6px";lk.innerHTML=resLinksHtml(q.links);it.appendChild(lk);}
+  return it;
+}
 function showResult(){
   quizActive=false;clearResume();
   history.push({t:Date.now(),total:session.qs.length,correct:session.correct});
@@ -1846,30 +1879,33 @@ function showResult(){
   card.appendChild(el("div","stat",
     `<div class="box"><div class="n">${session.correct}/${session.qs.length}</div><div class="l">正答数</div></div>`+
     `<div class="box"><div class="n">${pct}%</div><div class="l">正答率</div></div>`));
+  if(!session.exam)card.appendChild(el("p","small muted","問題をタップすると、全文・正解・解説を見られます。"));
   const tb=el("table");tb.innerHTML="<tr><th>判定</th><th>問題</th><th>形式</th></tr>";
-  session.results.forEach(r=>{tb.appendChild(el("tr",null,
+  session.results.forEach(r=>{var tr=el("tr","rrow",
     `<td>${r.correct?'<span style="color:var(--ok)">⭕</span>':'<span style="color:var(--ng)">❌</span>'}</td>`+
-    `<td>${escapeHtml(r.q.question.slice(0,48))}…</td><td>${TYPE[r.q.type]}</td>`));});
+    `<td class="qcell">${escapeHtml(shortQ(r.q.question,48))}</td><td>${TYPE[r.q.type]}</td>`);
+    var dt=null;
+    tr.onclick=function(){if(dt){dt.remove();dt=null;tr.classList.remove("open");return;}
+      dt=el("tr","rdetail");var td=el("td");td.colSpan=3;td.appendChild(answerDetailNode(r.q,true));dt.appendChild(td);
+      tr.parentNode.insertBefore(dt,tr.nextSibling);tr.classList.add("open");typeset(td);};
+    tb.appendChild(tr);});
   card.appendChild(tb);
   const row=el("div","row");row.style.marginTop="14px";
-  const again=el("button","btn","出題設定に戻る");
+  const again=el("button","btn"+(session.results.some(r=>!r.correct)?" sec":""),"出題設定に戻る");
   again.onclick=()=>{setNav("home");renderHome();};row.appendChild(again);
   const wrong=session.results.filter(r=>!r.correct).map(r=>r.q);
   if(wrong.length){
-    const rev=el("button","btn sec",`間違えた ${wrong.length} 問を復習`);
+    const rev=el("button","btn",`間違えた ${wrong.length} 問を復習`);
     rev.onclick=()=>startQuiz(wrong);row.appendChild(rev);
   }
-  card.appendChild(row);m.appendChild(card);
+  card.appendChild(row);m.appendChild(card);typeset(card);
+  window.scrollTo(0,0);
   if(session.exam){
     var rev=el("div","card");rev.appendChild(el("h2",null,"📖 解説・見直し"));
     session.results.forEach(function(r){
       var it=el("div","genitem");
       it.appendChild(el("div","small muted",(r.correct?"⭕":"❌")+" "+TYPE[r.q.type]+" ｜ "+r.q.category.join(",")));
-      it.appendChild(el("div",null,escapeHtml(r.q.question)));
-      if(r.q.type==="mc")it.appendChild(el("div","small muted","正解: "+escapeHtml(r.q.choices[r.q.answer])));
-      if(r.q.type==="fill")it.appendChild(el("div","small muted","解答: "+((Array.isArray(r.q.answer[0])?r.q.answer.map(function(a){return "["+a.join("/")+"]";}):r.q.answer).map(escapeHtml).join(" , "))));
-      if(r.q.type==="reason")it.appendChild(el("div","small muted","模範解答: "+escapeHtml((r.q.modelAnswer||"").slice(0,200))));
-      if(r.q.explanation)it.appendChild(el("div","explain",escapeHtml(r.q.explanation)));
+      it.appendChild(answerDetailNode(r.q,true));
       rev.appendChild(it);
     });
     m.appendChild(rev);typeset(rev);
@@ -1894,14 +1930,14 @@ function renderFavPanel(q,host,btn){
   collectionsInGenre().forEach(function(c){
     var lab=el("label","row");lab.style.cssText="align-items:center;gap:8px;color:var(--txt)";
     var cb=el("input");cb.type="checkbox";cb.style.width="auto";cb.checked=c.qids.indexOf(q.id)>=0;
-    cb.onchange=function(){if(cb.checked){if(c.qids.indexOf(q.id)<0)c.qids.push(q.id);}else{c.qids=c.qids.filter(function(x){return x!==q.id;});}saveCollections();btn.textContent=collectionsHaving(q.id).length?"⭐ コレクション登録済み":"☆ コレクション";};
+    cb.onchange=function(){if(cb.checked){if(c.qids.indexOf(q.id)<0)c.qids.push(q.id);}else{c.qids=c.qids.filter(function(x){return x!==q.id;});}saveCollections();btn.textContent=collectionsHaving(q.id).length?"📁 コレクション登録済み":"📁 コレクションに追加";};
     lab.appendChild(cb);lab.appendChild(document.createTextNode(c.name+" ("+c.qids.length+"問)"));
     box.appendChild(lab);
   });
   var nrow=el("div","row");nrow.style.marginTop="8px";
   var ni=el("input");ni.type="text";ni.placeholder="新しいコレクション名";ni.style.flex="1";
   var nb=el("button","btn","＋作成して追加");
-  nb.onclick=function(){var nm=ni.value.trim();if(!nm){toast("名前を入力してください");return;}collections.push({id:"c"+Date.now(),name:nm,qids:[q.id],genre:currentGenre});saveCollections();renderFavPanel(q,host,btn);btn.textContent="⭐ コレクション登録済み";toast("作成しました");};
+  nb.onclick=function(){var nm=ni.value.trim();if(!nm){toast("名前を入力してください");return;}collections.push({id:"c"+Date.now(),name:nm,qids:[q.id],genre:currentGenre});saveCollections();renderFavPanel(q,host,btn);btn.textContent="📁 コレクション登録済み";toast("作成しました");};
   nrow.appendChild(ni);nrow.appendChild(nb);box.appendChild(nrow);
   host.appendChild(box);
 }
@@ -2675,24 +2711,30 @@ function catCoverage(){
 }
 function lineChartSVG(data){
   if(!data.length)return '<p class="muted">まだ履歴がありません。クイズを解くと正答率の推移が表示されます。</p>';
-  const W=700,H=210,pad=36;
-  const innerW=W-pad*1.4-pad, innerH=H-pad-24;
+  data=data.slice(-30);
+  /* スマホでは横幅を狭くして文字・点を大きく見せる */
+  const small=window.innerWidth<640;
+  const W=small?360:700,H=small?230:220,padL=46,padR=14,padT=14,padB=30;
+  const innerW=W-padL-padR, innerH=H-padT-padB;
   const n=data.length;
   const pts=data.map((d,i)=>{
-    const x=pad+(n===1?innerW/2:i*innerW/(n-1));
+    const x=padL+(n===1?innerW/2:i*innerW/(n-1));
     const acc=Math.round(d.correct/d.total*100);
-    const y=(pad-6)+(100-acc)/100*innerH;
+    const y=padT+(100-acc)/100*innerH;
     return {x,y,acc};
   });
   let g="";
-  [0,25,50,75,100].forEach(v=>{const y=(pad-6)+(100-v)/100*innerH;
-    g+=`<line x1="${pad}" y1="${y}" x2="${pad+innerW}" y2="${y}" stroke="#2e3a48" stroke-width="1"/>`;
-    g+=`<text x="${pad-6}" y="${y+4}" fill="#94a3b8" font-size="10" text-anchor="end">${v}</text>`;});
+  [0,50,100].concat(small?[]:[25,75]).forEach(v=>{const y=padT+(100-v)/100*innerH;
+    g+=`<line x1="${padL}" y1="${y}" x2="${padL+innerW}" y2="${y}" stroke="#2e3a48" stroke-width="1"/>`;
+    g+=`<text x="${padL-6}" y="${y+4}" fill="#94a3b8" font-size="12" text-anchor="end">${v}%</text>`;});
   const poly=pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-  let circ=pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#38bdf8"/>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%">
-    ${g}<polyline points="${poly}" fill="none" stroke="#38bdf8" stroke-width="2"/>${circ}
-    <text x="${pad}" y="${H-6}" fill="#94a3b8" font-size="10">古い ← セッション順 → 新しい（直近${n}回・縦軸=正答率%）</text></svg>`;
+  let circ=pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#38bdf8"/>`).join("");
+  const last=pts[pts.length-1];
+  const lbl=`<text x="${Math.min(last.x,W-padR-4)}" y="${Math.max(last.y-10,padT+10)}" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="${n===1?"middle":"end"}">前回 ${last.acc}%</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px">
+    ${g}<polyline points="${poly}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>${circ}${lbl}
+    <text x="${padL}" y="${H-8}" fill="#94a3b8" font-size="12">← 古い</text><text x="${padL+innerW}" y="${H-8}" fill="#94a3b8" font-size="12" text-anchor="end">新しい →</text></svg>
+    <p class="small muted" style="margin:4px 0 0">1回のクイズごとの正答率です（直近${n}回）。</p>`;
 }
 function barChartSVG(data){
   if(!data.length)return '<p class="muted">まだデータがありません。</p>';
@@ -2719,11 +2761,12 @@ function renderStats(){
   const card=el("div","card");
   card.appendChild(el("h2",null,"成績サマリー"));
   card.appendChild(el("div","stat",
-    `<div class="box"><div class="n">${qs.length}</div><div class="l">総問題数</div></div>`+
-    `<div class="box"><div class="n">${seen}</div><div class="l">延べ回答</div></div>`+
-    `<div class="box"><div class="n" style="color:var(--ok)">${correct}</div><div class="l">正答</div></div>`+
-    `<div class="box"><div class="n" style="color:var(--ng)">${wrong}</div><div class="l">誤答</div></div>`+
-    `<div class="box"><div class="n">${overall}%</div><div class="l">通算正答率</div></div>`));
+    `<div class="box"><div class="n">${qs.length}</div><div class="l">問題数</div></div>`+
+    `<div class="box"><div class="n">${seen}</div><div class="l">答えた回数</div></div>`+
+    `<div class="box"><div class="n" style="color:var(--ok)">${correct}</div><div class="l">正解</div></div>`+
+    `<div class="box"><div class="n" style="color:var(--ng)">${wrong}</div><div class="l">間違い</div></div>`+
+    `<div class="box"><div class="n">${overall}%</div><div class="l">正答率</div></div>`));
+  card.appendChild(el("p","small muted","問題数は今のジャンルの問題の数です。答えた回数・正解・間違いは、同じ問題を何度解いてもその都度数えます。"));
   m.appendChild(card);
 
   const lc=el("div","card");
@@ -2732,29 +2775,29 @@ function renderStats(){
   m.appendChild(lc);
 
   const bc=el("div","card");
-  bc.appendChild(el("h2",null,"🗺 カテゴリ別 正答率ヒートマップ（タップで該当カテゴリを出題）"));
+  bc.appendChild(el("h2",null,"🗺 カテゴリ別 正答率（タップでそのカテゴリを出題）"));
   var cs2=catStats();
   var triedC=new Set(cs2.map(function(d){return d.cat;}));
   catCoverage().forEach(function(d){if(!triedC.has(d.cat))cs2.push({cat:d.cat,correct:0,wrong:0,total:0,pct:null});});
   if(!cs2.length)bc.appendChild(el("p","muted","まだデータがありません。問題を解くと表示されます。"));
-  else{bc.appendChild(el("p","small muted","緑=70%以上・黄=40〜69%・赤=40%未満・グレー=未挑戦"));var grid=el("div");grid.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+  else{bc.appendChild(el("p","small muted","答えた回数のうち正解した割合です。「正解 3 / 回答 5回」＝5回答えて3回正解。色：緑=70%以上・黄=40〜69%・赤=40%未満・グレー=未挑戦"));var grid=el("div");grid.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
     cs2.forEach(function(d){
       var col=d.pct==null?"":d.pct>=70?"#16623f":d.pct>=40?"#7a5a12":"#7a2230";
       var cell=el("div",d.pct==null?"cell-unseen":null);cell.style.cssText="flex:1 1 120px;min-width:108px;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;"+(col?"background:"+col:"");
-      cell.innerHTML=d.pct==null?`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">—</div><div class="small">未挑戦</div>`:`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">${d.pct}%</div><div class="small">${d.correct}/${d.total}問</div>`;
+      cell.innerHTML=d.pct==null?`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">—</div><div class="small">未挑戦</div>`:`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">${d.pct}%</div><div class="small">正解 ${d.correct} / 回答 ${d.total}回</div>`;
       cell.onclick=(function(cat){return function(){resetFilter();filter.cats=new Set([cat]);var pl=poolFromFilter();if(pl.length){startQuiz(pl);}else{setNav("home");renderHome();}};})(d.cat);
       grid.appendChild(cell);});
     bc.appendChild(grid);}
   m.appendChild(bc);
   const cvc=el("div","card");
-  cvc.appendChild(el("h2",null,"📊 カテゴリ別 学習カバー率（解いた問題の割合・タップで未挑戦を出題）"));
+  cvc.appendChild(el("h2",null,"📊 カテゴリ別 学習カバー率（タップでまだ解いていない問題を出題）"));
   var cov=catCoverage();
   if(!cov.length)cvc.appendChild(el("p","muted","まだ問題がありません。"));
-  else{cvc.appendChild(el("p","small muted","グレー=まだ1問も解いていないカテゴリ"));var cgrid=el("div");cgrid.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+  else{cvc.appendChild(el("p","small muted","そのカテゴリの全問題のうち、1回以上解いた問題の割合です（正解・不正解は問いません）。「解いた 3 / 全20問」＝20問中3問に挑戦済み。グレー=まだ1問も解いていないカテゴリ"));var cgrid=el("div");cgrid.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
     cov.forEach(function(d){
       var un=d.seen===0;var col=un?"":d.pct>=70?"#16623f":d.pct>=40?"#7a5a12":"#7a2230";
       var cell=el("div",un?"cell-unseen":null);cell.style.cssText="flex:1 1 120px;min-width:108px;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;"+(col?"background:"+col:"");
-      cell.innerHTML=un?`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">未挑戦</div><div class="small">0/${d.total}問</div>`:`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">${d.pct}%</div><div class="small">${d.seen}/${d.total}問 解答済</div>`;
+      cell.innerHTML=un?`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">未挑戦</div><div class="small">解いた 0 / 全${d.total}問</div>`:`<div style="font-weight:700">${escapeHtml(d.cat)}</div><div style="font-size:20px">${d.pct}%</div><div class="small">解いた ${d.seen} / 全${d.total}問</div>`;
       cell.onclick=(function(cat){return function(){resetFilter();filter.cats=new Set([cat]);filter.unseenOnly=true;var pl=poolFromFilter();if(pl.length){startQuiz(pl);}else{filter.unseenOnly=false;var pl2=poolFromFilter();if(pl2.length)startQuiz(pl2);else{setNav("home");renderHome();}}};})(d.cat);
       cgrid.appendChild(cell);});
     cvc.appendChild(cgrid);}
@@ -2762,16 +2805,16 @@ function renderStats(){
 
   const wl=weakList();
   const wc=el("div","card");
-  wc.appendChild(el("h2",null,"問題別 成績（誤答が多い順）"));
+  wc.appendChild(el("h2",null,"問題別 成績（間違いが多い順）"));
   if(!wl.length)wc.appendChild(el("p","muted","まだ間違えた問題はありません。"));
   else{
-    const tb=el("table");tb.innerHTML="<tr><th>問題</th><th>形式</th><th>難</th><th>誤</th><th>正</th></tr>";
+    wc.appendChild(el("p","small muted","誤＝間違えた回数、正＝正解した回数です。"));const tb=el("table");tb.innerHTML="<tr><th>問題</th><th>形式</th><th>難</th><th>誤</th><th>正</th></tr>";
     wl.forEach(q=>{const p=getProg(q.id);tb.appendChild(el("tr",null,
-      `<td>${escapeHtml(q.question.slice(0,44))}…</td><td>${TYPE[q.type]}</td><td>${DIFF[q.difficulty]}</td>`+
+      `<td>${escapeHtml(shortQ(q.question,44))}</td><td>${TYPE[q.type]}</td><td>${DIFF[q.difficulty]}</td>`+
       `<td style="color:var(--ng)">${p.wrong}</td><td style="color:var(--ok)">${p.correct}</td>`));});
     wc.appendChild(tb);
   }
-  m.appendChild(wc);
+  m.appendChild(wc);typeset(wc);
 
   const reset=el("button","btn sec","成績・履歴をリセット");
   reset.onclick=()=>{if(confirm("成績記録と履歴グラフをすべて消去しますか？（問題は消えません）")){
@@ -3445,19 +3488,15 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
   const info=el("div","card");
   info.innerHTML=`<h2>使い方メモ</h2>
    <ul class="small muted" style="padding-left:18px">
-     <li>このファイルはダブルクリックで起動。データ（成績・追加問題・キー）はこのブラウザに保存されます。</li>
-     <li><b>1000問に増やすには</b>：「AI生成」でカテゴリ・トピックを変えながら生成→追加を繰り返してください。バックアップは「問題追加」のエクスポートから。</li>
-     <li>数式は問題文・解説に <code>$...$</code>（LaTeX）で書けます（MathJax内蔵でオフライン表示可）。</li>
-     <li>クラウド同期（設定タブ）を使うとPC↔スマホで成績・問題が自動同期します。別端末では同じトークンと同じGist IDを設定してください。</li>
-     <li>苦手復習：出題画面で「⚠ 苦手問題のみ」をONにすると、過去に間違えた問題だけ出題します。</li>
-     <li>配布時の注意：APIキーを入れたままファイルを他人に渡さないでください（無料コピー方式なら安全）。</li>
-   </ul>
-   <h2 style="margin-top:18px">📱 スマホで解くには</h2>
-   <ul class="small muted" style="padding-left:18px">
-     <li><b>同じWi-Fi内のPCから配信</b>：PCのこのフォルダで <code>python -m http.server 8731</code> を実行し、スマホのブラウザで <code>http://（PCのIPアドレス）:8731/display-quiz.html</code> を開く（IPは <code>ipconfig</code> で確認）。</li>
-     <li><b>ファイルを転送</b>：display-quiz.html をスマホに送り、ブラウザで開く（最も手軽。データは端末ごとに保存）。</li>
-     <li><b>無料ホスティング</b>：GitHub Pages / Netlify 等に置けばURLでどこからでも利用可。</li>
-     <li>スマホの成績は端末ごとに保存されます。PCと同期したい場合は「問題追加」のエクスポート/インポートでデータを移してください。</li>
+     <li><b>開き方</b>：スマホ・PCともブラウザでこのアプリのURLを開きます。スマホは「ホーム画面に追加」すると、アプリのようにすぐ起動できます。</li>
+     <li><b>PCとスマホで同じデータを使う</b>：設定の「同期・バックアップ」でクラウド同期を設定すると、成績・問題が自動で同期されます（アプリを開いた時・戻った時に自動）。別の端末でも同じトークンと Gist ID を設定してください。</li>
+     <li><b>バックアップ</b>：設定の「同期・バックアップ」から、全データをファイルに保存・復元できます。</li>
+     <li><b>途中でやめても大丈夫</b>：クイズを途中で閉じても、次に開いた時に続きから再開できます。</li>
+     <li><b>苦手の復習</b>：出題設定で「⚠ 苦手(間違えた)問題のみ」を選ぶか、結果画面の「間違えた問題を復習」を押します。「🔁 SRS 復習」は、忘れかけた頃に自動で出題します。</li>
+     <li><b>問題を増やす</b>：「その他」→「AI生成」でまとめて作るか、「問題追加」で1問ずつ作れます。ファイルからの取り込みも「問題追加」の下にあります。</li>
+     <li><b>数式</b>：問題文・解説に <code>$...$</code>（LaTeX）で書くと、きれいな数式で表示されます。</li>
+     <li><b>アプリの更新</b>：新しい版が出ると画面上にお知らせが出ます。上の「最新版に更新」でも更新できます。</li>
+     <li><b>注意</b>：APIキーやトークンは他の人に教えないでください。</li>
    </ul>`;
   m.appendChild(info);
 }
