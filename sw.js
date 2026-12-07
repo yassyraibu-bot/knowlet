@@ -1,5 +1,5 @@
 /* Knowlet — Service Worker (オフライン対応) */
-const CACHE = "dq-cache-v84"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
+const CACHE = "dq-cache-v85"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
 const ASSETS = [
   "./",
   "./index.html",
@@ -37,19 +37,29 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === location.origin && url.pathname.endsWith("/sw.js")) return;
 
   // HTMLドキュメントはネットワーク優先。GitHub Pages の約10分のキャッシュを使わず毎回最新を確認する。
-  // 正常なページだけ保存し、404/500 などのときは保存済みの版を表示する（更新作業中の一瞬のエラー対策）
+  // ただし電波が弱く 3.5 秒たっても届かないときは、保存済みの版をすぐ表示する（最新版は裏で取得して次回に反映）。
+  // 404/500 などのときも保存済みの版を表示する（更新作業中の一瞬のエラー対策）
   if (req.mode === "navigate" || req.destination === "document") {
-    e.respondWith(
-      fetch(req, { cache: "no-cache" }).then((resp) => {
-        if (resp && resp.ok) {
-          const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-          return resp;
-        }
-        if (resp && resp.type === "opaqueredirect") return resp;
-        return caches.match(req).then((r) => r || caches.match("./index.html")).then((r) => r || resp);
-      }).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
-    );
+    const fromCache = () => caches.match(req).then((r) => r || caches.match("./index.html"));
+    const net = fetch(req, { cache: "no-cache" }).then((resp) => {
+      if (resp && resp.ok) {
+        const copy = resp.clone();
+        return caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}).then(() => resp);
+      }
+      return resp;
+    });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(new Promise((resolve) => {
+      let done = false;
+      const finish = (r) => { if (!done && r) { done = true; resolve(r); } };
+      const timer = setTimeout(() => { fromCache().then(finish); }, 3500);
+      net.then((resp) => {
+        if (resp && (resp.ok || resp.type === "opaqueredirect")) { clearTimeout(timer); finish(resp); return; }
+        fromCache().then((r) => { clearTimeout(timer); finish(r || resp); });
+      }).catch(() => {
+        fromCache().then((r) => { clearTimeout(timer); finish(r || Response.error()); });
+      });
+    }));
     return;
   }
 
