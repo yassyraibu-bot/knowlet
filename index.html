@@ -3388,7 +3388,7 @@ function renderBoard(){
     var nts=boardMyNotices();
     if(nts.length){var nc=el("div","card");nc.style.border="1px solid var(--accent)";
       nc.appendChild(el("h2",null,"📣 あなたが作った問題に質問が届いています"));
-      nts.forEach(function(p){var b=el("button","btn sec","💬 "+(p.title||"（無題）").slice(0,50));b.style.cssText="display:block;width:100%;text-align:left;margin:3px 0";b.onclick=function(){openBoardPost(p.id);};nc.appendChild(b);});
+      nts.forEach(function(p){var b=el("button","btn sec","💬 "+escapeHtml(String(p.title||"（無題）").slice(0,50)));b.style.cssText="display:block;width:100%;text-align:left;margin:3px 0";b.onclick=function(){openBoardPost(p.id);};nc.appendChild(b);});
       m.appendChild(nc);}
   }
   var ctrl=el("div","card");
