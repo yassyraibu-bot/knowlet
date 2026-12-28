@@ -1179,7 +1179,7 @@ function openGenreSwitcher(){
   ov=showModal(c);
 }
 function setUserBadge(){var e=$("#userBadge");if(e){if(isGuest()){e.textContent="👤 ゲスト（閲覧のみ）";e.onclick=null;}else{e.textContent="👤 "+currentUserObj().name+" ▼";e.onclick=openUserSwitcher;}}}
-function openUserSwitcher(){var c=el("div");c.appendChild(el("h2",null,"ユーザー切替"));var ov;users.forEach(function(u){var b=el("button","btn sec",(u.id===currentUser?"● ":"")+u.name+(u.leader?"（リーダー）":"")+(u.pin?" 🔒":""));b.style.cssText="display:block;width:100%;text-align:left;margin:4px 0";b.onclick=function(){if(u.id===currentUser){ov.remove();return;}if(u.pin){var p=prompt(u.name+" のPINを入力");if(!checkPin(u,p)){toast("PINが違います");return;}}ov.remove();switchUser(u.id);setUserBadge();};c.appendChild(b);});ov=showModal(c);}
+function openUserSwitcher(){var c=el("div");c.appendChild(el("h2",null,"ユーザー切替"));var ov;users.forEach(function(u){var b=el("button","btn sec",(u.id===currentUser?"● ":"")+escapeHtml(u.name)+(u.leader?"（リーダー）":"")+(u.pin?" 🔒":""));b.style.cssText="display:block;width:100%;text-align:left;margin:4px 0";b.onclick=function(){if(u.id===currentUser){ov.remove();return;}if(u.pin){var p=prompt(u.name+" のPINを入力");if(!checkPin(u,p)){toast("PINが違います");return;}}ov.remove();switchUser(u.id);setUserBadge();};c.appendChild(b);});ov=showModal(c);}
 function editUser(u,cb){
   var c=el("div");c.appendChild(el("h2",null,"ユーザー編集"));
   c.appendChild(el("label",null,"名前"));var ni=el("input");ni.type="text";ni.value=u.name;c.appendChild(ni);
@@ -1189,7 +1189,7 @@ function editUser(u,cb){
   c.appendChild(el("label",null,"上長（ユーザー名 または 個人IDで検索）"));
   var supId=u.supervisor||"";var supNow=el("div","small muted");function updSup(){var s=userById(supId);supNow.textContent="現在の上長: "+(s?userDisplay(s):"未設定");}updSup();c.appendChild(supNow);
   var si=el("input");si.type="text";si.placeholder="名前 or 個人IDで検索";c.appendChild(si);var sres=el("div");c.appendChild(sres);
-  si.addEventListener("input",function(){sres.innerHTML="";findUsersByQuery(si.value).filter(function(x){return x.id!==u.id;}).slice(0,6).forEach(function(x){var b=el("button","btn sec",userDisplay(x));b.type="button";b.style.cssText="display:block;width:100%;text-align:left;margin:2px 0";b.onclick=function(){supId=x.id;updSup();si.value="";sres.innerHTML="";};sres.appendChild(b);});});
+  si.addEventListener("input",function(){sres.innerHTML="";findUsersByQuery(si.value).filter(function(x){return x.id!==u.id;}).slice(0,6).forEach(function(x){var b=el("button","btn sec",escapeHtml(userDisplay(x)));b.type="button";b.style.cssText="display:block;width:100%;text-align:left;margin:2px 0";b.onclick=function(){supId=x.id;updSup();si.value="";sres.innerHTML="";};sres.appendChild(b);});});
   var clrS=el("button","btn sec","上長をクリア");clrS.type="button";clrS.style.marginTop="4px";clrS.onclick=function(){supId="";updSup();};c.appendChild(clrS);
   var ll=el("label","row");ll.style.cssText="align-items:center;gap:8px;color:var(--txt);margin-top:10px";var lc=el("input");lc.type="checkbox";lc.style.width="auto";lc.checked=!!u.leader;ll.appendChild(lc);ll.appendChild(document.createTextNode("リーダー（全権限・おすすめ問題の編集）"));c.appendChild(ll);
   c.appendChild(el("label",null,"権限（チェックで許可）"));
@@ -1740,7 +1740,7 @@ function renderQfbPanel(q,host,btn){
   host.innerHTML="";
   var box=el("div","card");box.style.marginTop="8px";
   box.appendChild(el("div","small muted","この問題への疑問点・指摘（チームで共有。校正用の報告とは別です）"));
-  qfeedback.filter(function(x){return x.qid===q.id;}).slice().reverse().forEach(function(x){var u=users.filter(function(y){return y.id===x.uid;})[0];box.appendChild(el("div","small muted","・"+escapeHtml(x.note)+" （"+(u?u.name:"?")+" / "+new Date(x.t).toLocaleDateString()+"）"));});
+  qfeedback.filter(function(x){return x.qid===q.id;}).slice().reverse().forEach(function(x){var u=users.filter(function(y){return y.id===x.uid;})[0];box.appendChild(el("div","small muted","・"+escapeHtml(x.note)+" （"+escapeHtml(u?u.name:"?")+" / "+new Date(x.t).toLocaleDateString()+"）"));});
   var ta=el("textarea");ta.placeholder="疑問点・指摘を入力";box.appendChild(ta);
   var r=el("div","row");r.style.marginTop="8px";var sv=el("button","btn","送信");
   sv.onclick=function(){var n=ta.value.trim();if(!n){toast("内容を入力してください");return;}qfeedback.push({t:Date.now(),qid:q.id,uid:currentUser,note:n});saveQFB();btn.textContent="💬 疑問・指摘 ("+qfeedback.filter(function(x){return x.qid===q.id;}).length+")";renderQfbPanel(q,host,btn);toast("送信しました");};
@@ -2804,7 +2804,7 @@ function renderManage(){
       it.appendChild(el("div",null,`<b>${rw.items.length}件</b> ｜ ${escapeHtml(q?q.question.slice(0,60):"(削除済み "+rw.qid+")")}`));
       var box=el("div");
       var tg=el("button","btn sec","内容を見る");
-      tg.onclick=(function(items,host){return function(){if(host.innerHTML){host.innerHTML="";return;}items.slice().reverse().forEach(function(x){var u=users.filter(function(y){return y.id===x.uid;})[0];host.appendChild(el("div","small muted","・"+escapeHtml(x.note)+" （"+(u?u.name:"?")+" / "+new Date(x.t).toLocaleDateString()+"）"));});};})(rw.items,box);
+      tg.onclick=(function(items,host){return function(){if(host.innerHTML){host.innerHTML="";return;}items.slice().reverse().forEach(function(x){var u=users.filter(function(y){return y.id===x.uid;})[0];host.appendChild(el("div","small muted","・"+escapeHtml(x.note)+" （"+escapeHtml(u?u.name:"?")+" / "+new Date(x.t).toLocaleDateString()+"）"));});};})(rw.items,box);
       var r=el("div","row");r.style.marginTop="6px";r.appendChild(tg);it.appendChild(r);it.appendChild(box);qc.appendChild(it);
     });
     m.appendChild(qc);makeCollapsible(qc,"qfb",false);
@@ -3237,7 +3237,7 @@ function renderApprovals(){
   if(!list.length){card.appendChild(el("p","muted","承認待ちの問題はありません。"));}
   list.forEach(function(q){
     var it=el("div","genitem");var au=userById(q.author);
-    it.appendChild(el("div","small muted","作成者: "+userDisplay(au)+" ｜ "+TYPE[q.type]+" ｜ "+(q.category||[]).join(", ")));
+    it.appendChild(el("div","small muted","作成者: "+escapeHtml(userDisplay(au))+" ｜ "+TYPE[q.type]+" ｜ "+(q.category||[]).join(", ")));
     it.appendChild(el("div",null,fmtQ(q)));
     var cm=el("textarea");cm.placeholder="採点コメント（任意）／差し戻しの場合は理由を記載";cm.style.marginTop="6px";it.appendChild(cm);
     var rr=el("div","row");rr.style.marginTop="6px";
@@ -3423,7 +3423,7 @@ function renderBoard(){
     var st=p.approval==="pending"?' <span class="pill" style="color:var(--warn);border-color:var(--warn)">⏳承認待ち</span>':(p.approval==="rejected"?' <span class="pill" style="color:var(--ng);border-color:var(--ng)">↩差し戻し</span>':"");
     var head=(ranked?('<span style="font-weight:700;color:var(--accent)">#'+(i+1)+"</span> "):"")+"<b>"+escapeHtml(p.title||"（無題）")+"</b>"+st+(p.qid?' <span class="pill">🔗問題</span>':"");
     it.appendChild(el("div",null,head));
-    it.appendChild(el("div","small muted",boardName(p.uid,p.anon)+" ｜ "+new Date(p.t||0).toLocaleDateString()+" ｜ 💬"+bTopAnswers(p.id).length+" ｜ ❤"+bPostLikeTotal(p.id)+" ｜ ⭐"+bFavCount(p.id)));
+    it.appendChild(el("div","small muted",escapeHtml(boardName(p.uid,p.anon))+" ｜ "+new Date(p.t||0).toLocaleDateString()+" ｜ 💬"+bTopAnswers(p.id).length+" ｜ ❤"+bPostLikeTotal(p.id)+" ｜ ⭐"+bFavCount(p.id)));
     it.onclick=function(){openBoardPost(p.id);};
     lc.appendChild(it);
   });
@@ -3440,7 +3440,7 @@ function openBoardPost(pid){
   card.appendChild(el("h2",null,"💬 "+escapeHtml(p.title||"（無題）")));
   if(p.approval==="pending")card.appendChild(el("p","small",'<span class="pill" style="color:var(--warn);border-color:var(--warn)">⏳承認待ち</span> 上長の承認後に全員へ公開されます。'));
   if(p.approval==="rejected"){card.appendChild(el("p","small",'<span class="pill" style="color:var(--ng);border-color:var(--ng)">↩差し戻し</span> 理由: '+escapeHtml(p.rejectReason||"")));}
-  card.appendChild(el("div","small muted","投稿: "+boardName(p.uid,p.anon)+" ｜ "+new Date(p.t||0).toLocaleString()));
+  card.appendChild(el("div","small muted","投稿: "+escapeHtml(boardName(p.uid,p.anon))+" ｜ "+new Date(p.t||0).toLocaleString()));
   if(p.qid){var q=findQById(p.qid);var qc=el("div","genitem");
     if(q){qc.appendChild(el("div","small muted","🔗 関連する問題"+authorMetaHtml(q)));qc.appendChild(el("div",null,fmtQ(q)));
       var sv=el("button","btn sec","▶ この問題を解く");sv.style.marginTop="6px";sv.onclick=function(){startRankQuiz([q]);};qc.appendChild(sv);}
@@ -3471,7 +3471,7 @@ function openBoardPost(pid){
     var it=el("div","genitem");
     if(isReply)it.style.cssText="margin-left:22px;border-left:3px solid var(--accent);padding-left:10px";
     var ast=a.approval==="pending"?' <span class="pill" style="color:var(--warn);border-color:var(--warn)">⏳承認待ち</span>':(a.approval==="rejected"?' <span class="pill" style="color:var(--ng);border-color:var(--ng)">↩差し戻し'+(a.rejectReason?(": "+escapeHtml(a.rejectReason)):"")+'</span>':"");
-    it.appendChild(el("div","small muted",(isReply?"↩ ":"")+boardName(a.uid,a.anon)+" ｜ "+new Date(a.t||0).toLocaleString()+ast));
+    it.appendChild(el("div","small muted",(isReply?"↩ ":"")+escapeHtml(boardName(a.uid,a.anon))+" ｜ "+new Date(a.t||0).toLocaleString()+ast));
     it.appendChild(el("div",null,'<div style="margin:6px 0">'+bRichBody(a.body)+"</div>"));
     if(a.figure)it.appendChild(figEl(a.figure));
     if(a.links&&a.links.length){var lk2=el("div","small muted");lk2.innerHTML=bLinksHtml(a.links);it.appendChild(lk2);}
@@ -3555,7 +3555,7 @@ function appendBoardApprovals(m){
   function makeItem(x,kind){
     var it=el("div","genitem");
     var au=userById(x.uid);
-    it.appendChild(el("div","small muted",(kind==="post"?"📝 投稿":"🗨 回答")+" ｜ 申請者: "+userDisplay(au)+(x.anon?"（匿名希望）":"")+" ｜ "+new Date(x.t||0).toLocaleString()));
+    it.appendChild(el("div","small muted",(kind==="post"?"📝 投稿":"🗨 回答")+" ｜ 申請者: "+escapeHtml(userDisplay(au))+(x.anon?"（匿名希望）":"")+" ｜ "+new Date(x.t||0).toLocaleString()));
     if(kind==="post"){it.appendChild(el("div",null,"<b>"+escapeHtml(x.title||"（無題）")+"</b>"));
       if(x.qid){var q=findQById(x.qid);it.appendChild(el("div","small muted","🔗 関連問題: "+escapeHtml(q?q.question.slice(0,60):"（削除済み）")));}}
     else{var pp=boardPosts.filter(function(y){return y.id===x.postId;})[0];it.appendChild(el("div","small muted","対象投稿: "+escapeHtml(pp?(pp.title||"（無題）"):"（不明）")));
@@ -3693,7 +3693,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
 
   var uc=el("div","card");
   uc.appendChild(el("h2",null,"👥 ユーザー管理（最大10人）"));
-  uc.appendChild(el("p","small muted","現在: "+currentUserObj().name+(isLeader()?"（リーダー）":"")));
+  uc.appendChild(el("p","small muted","現在: "+escapeHtml(currentUserObj().name)+(isLeader()?"（リーダー）":"")));
   var ulist=el("div");uc.appendChild(ulist);
   function drawUsers(){
     ulist.innerHTML="";
@@ -3712,7 +3712,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
     });
   }
   drawUsers();
-  (function(){var sc=el("div","card");sc.appendChild(el("h2",null,"🧭 自分の上長を設定"));var me=currentUserObj();sc.appendChild(el("p","small muted","あなたが作成した問題は、ここで設定した上長の承認待ちに入ります。上長はユーザー名か個人IDで検索できます。"));var now=el("div","small muted");function upd(){var s=me.supervisor?userById(me.supervisor):null;now.textContent="現在の上長: "+(s?userDisplay(s):"未設定");}upd();sc.appendChild(now);var si=el("input");si.type="text";si.placeholder="上長の名前 または 個人IDで検索";sc.appendChild(si);var res=el("div");sc.appendChild(res);si.addEventListener("input",function(){res.innerHTML="";findUsersByQuery(si.value).filter(function(x){return x.id!==me.id;}).slice(0,6).forEach(function(x){var b=el("button","btn sec",userDisplay(x));b.type="button";b.style.cssText="display:block;width:100%;text-align:left;margin:2px 0";b.onclick=function(){me.supervisor=x.id;me.updatedAt=Date.now();saveUsers();upd();si.value="";res.innerHTML="";toast("上長を設定しました");};res.appendChild(b);});});var clr=el("button","btn sec","上長をクリア");clr.type="button";clr.style.marginTop="6px";clr.onclick=function(){me.supervisor="";me.updatedAt=Date.now();saveUsers();upd();toast("上長を解除しました");};sc.appendChild(clr);uc.appendChild(sc);})();
+  (function(){var sc=el("div","card");sc.appendChild(el("h2",null,"🧭 自分の上長を設定"));var me=currentUserObj();sc.appendChild(el("p","small muted","あなたが作成した問題は、ここで設定した上長の承認待ちに入ります。上長はユーザー名か個人IDで検索できます。"));var now=el("div","small muted");function upd(){var s=me.supervisor?userById(me.supervisor):null;now.textContent="現在の上長: "+(s?userDisplay(s):"未設定");}upd();sc.appendChild(now);var si=el("input");si.type="text";si.placeholder="上長の名前 または 個人IDで検索";sc.appendChild(si);var res=el("div");sc.appendChild(res);si.addEventListener("input",function(){res.innerHTML="";findUsersByQuery(si.value).filter(function(x){return x.id!==me.id;}).slice(0,6).forEach(function(x){var b=el("button","btn sec",escapeHtml(userDisplay(x)));b.type="button";b.style.cssText="display:block;width:100%;text-align:left;margin:2px 0";b.onclick=function(){me.supervisor=x.id;me.updatedAt=Date.now();saveUsers();upd();si.value="";res.innerHTML="";toast("上長を設定しました");};res.appendChild(b);});});var clr=el("button","btn sec","上長をクリア");clr.type="button";clr.style.marginTop="6px";clr.onclick=function(){me.supervisor="";me.updatedAt=Date.now();saveUsers();upd();toast("上長を解除しました");};sc.appendChild(clr);uc.appendChild(sc);})();
   var addr=el("div","row");addr.style.marginTop="10px";
   var nui=el("input");nui.type="text";nui.placeholder="新しいユーザー名";nui.style.flex="1";
   var aub=el("button","btn","＋ ユーザー追加");
