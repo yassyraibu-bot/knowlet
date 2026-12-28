@@ -714,6 +714,16 @@ let notesByU=store.get(LS_NOTESBYU,{});
   }
   if(!currentUser||!users.some(function(u){return u.id===currentUser;}))currentUser=users[0].id;
 })();
+/* 回数・時刻・トークン数など数字のはずの欄を数字にそろえる（画面にそのまま出すため、文字が入っているとHTMLとして動いてしまう） */
+function cleanNums(d){
+  function fix(o,keys){if(o&&typeof o==="object")keys.forEach(function(k){if(o[k]!=null&&typeof o[k]!=="number")o[k]=Number(o[k])||0;});}
+  function prog(p){Object.keys(p||{}).forEach(function(id){fix(p[id],["seen","wrong","correct","ease","reps","interval","lapses","due"]);});}
+  function hist(h){(Array.isArray(h)?h:[]).forEach(function(x){fix(x,["t","last","total","correct"]);});}
+  Object.keys(d.progByU||{}).forEach(function(u){prog(d.progByU[u]);});prog(d.progress);
+  Object.keys(d.histByU||{}).forEach(function(u){hist(d.histByU[u]);});hist(d.history);
+  (Array.isArray(d.usage)?d.usage:[]).forEach(function(x){fix(x,["t","inTok","outTok","cost"]);});
+}
+cleanNums({progByU:progByU,histByU:histByU,usage:usage});
 let progress=progByU[currentUser]||(progByU[currentUser]={});
 let history=histByU[currentUser]||(histByU[currentUser]=[]);
 let collections=collByU[currentUser]||(collByU[currentUser]=[]);
@@ -761,10 +771,10 @@ function renderBatchResults(host,results){
   var boxes=[];
   results.forEach(function(rz){
     var it=el("div","genitem");
-    if(rz.err){it.appendChild(el("div","small muted","ID:"+rz.orig.id+" — 校正失敗: "+escapeHtml(rz.err)));wrap.appendChild(it);return;}
+    if(rz.err){it.appendChild(el("div","small muted","ID:"+escapeHtml(rz.orig.id)+" — 校正失敗: "+escapeHtml(rz.err)));wrap.appendChild(it);return;}
     var lab=el("label","row");lab.style.alignItems="center";lab.style.cursor="pointer";
     var cb=el("input");cb.type="checkbox";cb.checked=true;cb.style.marginRight="6px";
-    lab.appendChild(cb);lab.appendChild(el("span","small muted","ID:"+rz.orig.id+" を反映"));it.appendChild(lab);
+    lab.appendChild(cb);lab.appendChild(el("span","small muted","ID:"+escapeHtml(rz.orig.id)+" を反映"));it.appendChild(lab);
     it.appendChild(el("div","small muted","【校正前】"));it.appendChild(el("div",null,fmtQ(rz.orig)));
     it.appendChild(el("div","small muted","【校正後】"));it.appendChild(el("div",null,fmtQ(rz.fixed)));
     boxes.push({cb:cb,orig:rz.orig,fixed:rz.fixed});wrap.appendChild(it);
@@ -996,6 +1006,7 @@ async function cloudPull(){
 }
 function mergeCloud(cloud){
   if(!cloud||typeof cloud!=="object")return;
+  cleanNums(cloud);
   (cloud.delQ||[]).forEach(function(id){delQ.add(id);});
   (cloud.bDel||[]).forEach(function(id){bDel.add(id);});
   function mLikeMap(loc,cl){cl=cl||{};Object.keys(cl).forEach(function(k){loc[k]=loc[k]||{};Object.keys(cl[k]).forEach(function(uid){var c=cl[k][uid],l=loc[k][uid];if(!l||((c&&c.t)||0)>((l&&l.t)||0))loc[k][uid]=c;});});}
@@ -1366,7 +1377,7 @@ function wireCatChip(chip,cat,wrap){
 }
 function openCatManager(){
   var ov;var c=el("div");c.appendChild(el("h2",null,"カテゴリの管理"));
-  c.appendChild(el("p","small muted","出題設定に表示するカテゴリと並び順を管理します（ジャンル: "+currentGenre+"）。"));
+  c.appendChild(el("p","small muted","出題設定に表示するカテゴリと並び順を管理します（ジャンル: "+escapeHtml(currentGenre)+"）。"));
   var list=catsForGenre();var host=el("div");
   function draw(){
     host.innerHTML="";
@@ -1541,7 +1552,7 @@ function renderHome(){
   [["ai","AI生成"],["individual","個人作成"],["builtin","内蔵"]].forEach(function(pr){var c=el("span","chip"+(filter.sources.has(pr[0])?" on":""),pr[1]);c.onclick=function(){if(filter.sources.has(pr[0]))filter.sources.delete(pr[0]);else filter.sources.add(pr[0]);renderHome();};srcWrap.appendChild(c);});
   card.appendChild(srcWrap);
   var authors=users.filter(function(u){return allQuestions().some(function(q){return q.author===u.id;});});
-  if(authors.length){var asel=el("select");asel.innerHTML=`<option value="">（出題者で絞り込み: すべて）</option>`+authors.map(function(u){return `<option value="${u.id}">作成者: ${escapeHtml(u.name)}</option>`;}).join("");asel.value=filter.author||"";asel.onchange=function(){filter.author=asel.value;renderHome();};card.appendChild(asel);}
+  if(authors.length){var asel=el("select");asel.innerHTML=`<option value="">（出題者で絞り込み: すべて）</option>`+authors.map(function(u){return `<option value="${escapeHtml(u.id)}">作成者: ${escapeHtml(u.name)}</option>`;}).join("");asel.value=filter.author||"";asel.onchange=function(){filter.author=asel.value;renderHome();};card.appendChild(asel);}
   card.appendChild(el("h3",null,"オプション"));
   card.appendChild(opt);
   card.appendChild(el("h3",null,"出題数"));
@@ -1582,7 +1593,7 @@ function renderHome(){
     quickCard.appendChild(el("p","small muted",(due.length?"復習期限が来た問題が "+due.length+" 問あります。":"")+"条件は下の「出題設定」で変えられます。"));
     quickCard.lastChild.style.margin="8px 0 0";
   })();
-  srs.appendChild(el("p","small muted",`正解で次回出題が先送り（${settings.srs.step1}→${settings.srs.step2}→…日, 易しさ係数で間隔拡大）、不正解で約${settings.srs.lapseMin}分後に再出題。間隔は「設定」で変更できます。`));
+  srs.appendChild(el("p","small muted",`正解で次回出題が先送り（${escapeHtml(settings.srs.step1)}→${escapeHtml(settings.srs.step2)}→…日, 易しさ係数で間隔拡大）、不正解で約${escapeHtml(settings.srs.lapseMin)}分後に再出題。間隔は「設定」で変更できます。`));
   m.appendChild(srs);
   var collsHere=collectionsInGenre();
   if(collsHere.length){
@@ -1656,7 +1667,7 @@ function findSimilarUI(){
     g.forEach(function(qq){
       var isU=userQ.some(function(u){return u.id===qq.id;});
       var row=el("div","row");row.style.cssText="align-items:center;gap:8px;margin:3px 0";
-      var t=el("div");t.style.flex="1";t.appendChild(el("div","small muted","ID:"+qq.id+(hidden.has(qq.id)?" ｜出題除外中":"")));t.appendChild(el("div",null,escapeHtml(qq.question.slice(0,70))));row.appendChild(t);
+      var t=el("div");t.style.flex="1";t.appendChild(el("div","small muted","ID:"+escapeHtml(qq.id)+(hidden.has(qq.id)?" ｜出題除外中":"")));t.appendChild(el("div",null,escapeHtml(qq.question.slice(0,70))));row.appendChild(t);
       if(isU){var eb=el("button","btn sec","✏ 編集");eb.onclick=(function(id){return function(){if(ov)ov.remove();editUserQuestion(id);};})(qq.id);row.appendChild(eb);}
       var hb=el("button","btn sec",hidden.has(qq.id)?"👁 出題に戻す":"🚫 出題除外");hb.onclick=(function(id,btn){return function(){var nh=!hidden.has(id);setHidden(id,nh);btn.textContent=nh?"👁 出題に戻す":"🚫 出題除外";toast(nh?"出題除外しました":"出題に戻しました");};})(qq.id,hb);row.appendChild(hb);
       box.appendChild(row);});
@@ -1899,7 +1910,7 @@ function afterAnswer(q,correct,area){
           pv.appendChild(el("div",null,"<b>AIによる修正案</b>"));
           pv.appendChild(el("div",null,escapeHtml(fixed.question)));
           if(fixed.type==="mc"&&fixed.choices)pv.appendChild(el("div","small muted","選択肢: "+fixed.choices.map(function(c,j){return (j===fixed.answer?"✅":"")+escapeHtml(c);}).join(" / ")));
-          if(fixed.type==="fill"&&fixed.answer)pv.appendChild(el("div","small muted","解答: "+(Array.isArray(fixed.answer[0])?fixed.answer.map(function(a){return "["+a.join("/")+"]";}):fixed.answer).join(" , ")));
+          if(fixed.type==="fill"&&fixed.answer)pv.appendChild(el("div","small muted","解答: "+escapeHtml((Array.isArray(fixed.answer[0])?fixed.answer.map(function(a){return "["+a.join("/")+"]";}):fixed.answer).join(" , "))));
           if(fixed.explanation)pv.appendChild(el("div","small muted","解説: "+escapeHtml(String(fixed.explanation).slice(0,120))));
           var ab=el("button","btn","✅ この修正で置き換える");
           ab.onclick=function(){applyFix(q,fixed);toast("修正を反映しました（次回出題から有効）");ab.disabled=true;ab.textContent="反映済み";};
@@ -2063,7 +2074,7 @@ function showResult(){
     var rev=el("div","card");rev.appendChild(el("h2",null,"📖 解説・見直し"));
     session.results.forEach(function(r){
       var it=el("div","genitem");
-      it.appendChild(el("div","small muted",(r.correct?"⭕":"❌")+" "+TYPE[r.q.type]+" ｜ "+r.q.category.join(",")));
+      it.appendChild(el("div","small muted",(r.correct?"⭕":"❌")+" "+TYPE[r.q.type]+" ｜ "+escapeHtml(r.q.category.join(","))));
       it.appendChild(answerDetailNode(r.q,true));
       rev.appendChild(it);
     });
@@ -2085,7 +2096,7 @@ function collectionsHaving(id){return collectionsInGenre().filter(function(c){re
 function renderFavPanel(q,host,btn){
   host.innerHTML="";
   var box=el("div","card");box.style.marginTop="8px";
-  box.appendChild(el("div","small muted","この問題を登録するコレクションを選択（複数可・ジャンル「"+currentGenre+"」のコレクション）"));
+  box.appendChild(el("div","small muted","この問題を登録するコレクションを選択（複数可・ジャンル「"+escapeHtml(currentGenre)+"」のコレクション）"));
   collectionsInGenre().forEach(function(c){
     var lab=el("label","row");lab.style.cssText="align-items:center;gap:8px;color:var(--txt)";
     var cb=el("input");cb.type="checkbox";cb.style.width="auto";cb.checked=c.qids.indexOf(q.id)>=0;
@@ -2564,7 +2575,7 @@ function previewQuestionModal(obj,onConfirm){
   var qtext=obj.type==="fill"?escapeHtml(obj.question).replace(/_{2,}/g,'<span class="blank">［　　］</span>'):escapeHtml(obj.question);
   c.appendChild(el("div",null,`<div style="font-size:15px;margin:8px 0">${qtext}</div>`));
   if(obj.type==="mc")c.appendChild(el("div",null,obj.choices.map(function(ch,i){return '<div class="choice" style="margin:4px 0">'+(i===obj.answer?"⭕ ":"− ")+escapeHtml(ch)+(i===obj.answer?'　<span class="small muted">（正解・出題時はシャッフルされます）</span>':"")+"</div>";}).join("")));
-  if(obj.type==="fill")c.appendChild(el("div","small muted","正解: "+(Array.isArray(obj.answer[0])?obj.answer.map(function(a){return "["+a.join(" / ")+"]";}).join(" , "):obj.answer.join(" / "))));
+  if(obj.type==="fill")c.appendChild(el("div","small muted","正解: "+escapeHtml(Array.isArray(obj.answer[0])?obj.answer.map(function(a){return "["+a.join(" / ")+"]";}).join(" , "):obj.answer.join(" / "))));
   if(obj.type==="reason"){c.appendChild(el("div","small muted","模範解答: "+escapeHtml(obj.modelAnswer||"")));if(obj.keyPoints&&obj.keyPoints.length)c.appendChild(el("div","small muted","採点ポイント: "+obj.keyPoints.map(escapeHtml).join(" / ")));}
   if(obj.links&&obj.links.length){var pl=el("div");pl.innerHTML=resLinksHtml(obj.links);c.appendChild(pl);}
   c.appendChild(el("h3",null,"解説"));
@@ -2636,7 +2647,7 @@ function questionFormCard(existing,onSave,saveLabel){
     if(!list.length){toast("登録済みのテンプレはありません");return;}
     var c=el("div");c.appendChild(el("h2",null,"🗂 マイ図テンプレの整理"));
     var host=el("div");
-    function drawM(){host.innerHTML="";if(!list.length){host.appendChild(el("p","muted","テンプレはありません。"));return;}list.forEach(function(f,idx){var rw=el("div","row");rw.style.cssText="align-items:center;gap:8px;margin:3px 0";var nm=el("div");nm.style.flex="1";nm.textContent=f.name;var pv=el("button","btn sec","👀 表示");pv.type="button";pv.onclick=function(){var d=el("div");d.appendChild(el("h2",null,f.name));d.appendChild(figEl(f.fig));showModal(d);};var xb=el("button","btn sec","🗑 削除");xb.type="button";xb.onclick=function(){list.splice(idx,1);saveMyFigs(list);drawM();drawMyFigs();};rw.appendChild(nm);rw.appendChild(pv);rw.appendChild(xb);host.appendChild(rw);});}
+    function drawM(){host.innerHTML="";if(!list.length){host.appendChild(el("p","muted","テンプレはありません。"));return;}list.forEach(function(f,idx){var rw=el("div","row");rw.style.cssText="align-items:center;gap:8px;margin:3px 0";var nm=el("div");nm.style.flex="1";nm.textContent=f.name;var pv=el("button","btn sec","👀 表示");pv.type="button";pv.onclick=function(){var d=el("div");d.appendChild(el("h2",null,escapeHtml(f.name)));d.appendChild(figEl(f.fig));showModal(d);};var xb=el("button","btn sec","🗑 削除");xb.type="button";xb.onclick=function(){list.splice(idx,1);saveMyFigs(list);drawM();drawMyFigs();};rw.appendChild(nm);rw.appendChild(pv);rw.appendChild(xb);host.appendChild(rw);});}
     drawM();c.appendChild(host);showModal(c);
   };
   var qlinks=(e.links||[]).slice();
@@ -2656,7 +2667,7 @@ function questionFormCard(existing,onSave,saveLabel){
     var hits=questionsActive().filter(function(qq){return e.id?qq.id!==e.id:true;}).map(function(qq){var s=Math.max(overlapCoef(ts,triSet(qq.question)),jacc(ts,triSet(qq.question)));return {q:qq,sim:s};}).filter(function(x){return x.sim>=(settings.simThreshold||0.45);}).sort(function(a,b){return b.sim-a.sim;}).slice(0,8);
     if(!hits.length){host.appendChild(el("div","small muted","✅ 似た問題は見つかりませんでした。このまま作成して問題ありません。"));return;}
     host.appendChild(el("div","small muted","⚠ 似た問題が "+hits.length+" 件あります（重複作成にご注意ください）："));
-    hits.forEach(function(x){var wrap=el("div");wrap.style.cssText="margin:2px 0;padding:4px 0;border-top:1px solid var(--line)";var head=el("div","small");head.style.cursor="pointer";head.innerHTML="<b>"+Math.round(x.sim*100)+"% 類似</b> ｜ "+escapeHtml(x.q.question.slice(0,80))+" ▼詳細を見る";var det=el("div");det.style.cssText="display:none;margin-top:4px;padding:6px;background:var(--bg);border-radius:6px";head.onclick=function(){if(det.style.display==="none"){if(!det.innerHTML){det.appendChild(el("div","small muted","ID:"+x.q.id+" ｜ "+TYPE[x.q.type]+" ｜ "+(x.q.category||[]).join(", ")+(x.q.approval&&x.q.approval!=="approved"?(" ｜ "+(x.q.approval==="pending"?"承認待ち":"差し戻し")):"")));det.appendChild(el("div",null,fmtQ(x.q)));if(x.q.explanation)det.appendChild(el("div","small muted","解説: "+escapeHtml(String(x.q.explanation).slice(0,200))));typeset(det);}det.style.display="";head.innerHTML="<b>"+Math.round(x.sim*100)+"% 類似</b> ｜ "+escapeHtml(x.q.question.slice(0,80))+" ▲閉じる";}else{det.style.display="none";head.innerHTML="<b>"+Math.round(x.sim*100)+"% 類似</b> ｜ "+escapeHtml(x.q.question.slice(0,80))+" ▼詳細を見る";}};wrap.appendChild(head);wrap.appendChild(det);host.appendChild(wrap);});
+    hits.forEach(function(x){var wrap=el("div");wrap.style.cssText="margin:2px 0;padding:4px 0;border-top:1px solid var(--line)";var head=el("div","small");head.style.cursor="pointer";head.innerHTML="<b>"+Math.round(x.sim*100)+"% 類似</b> ｜ "+escapeHtml(x.q.question.slice(0,80))+" ▼詳細を見る";var det=el("div");det.style.cssText="display:none;margin-top:4px;padding:6px;background:var(--bg);border-radius:6px";head.onclick=function(){if(det.style.display==="none"){if(!det.innerHTML){det.appendChild(el("div","small muted","ID:"+escapeHtml(x.q.id)+" ｜ "+TYPE[x.q.type]+" ｜ "+escapeHtml((x.q.category||[]).join(", "))+(x.q.approval&&x.q.approval!=="approved"?(" ｜ "+(x.q.approval==="pending"?"承認待ち":"差し戻し")):"")));det.appendChild(el("div",null,fmtQ(x.q)));if(x.q.explanation)det.appendChild(el("div","small muted","解説: "+escapeHtml(String(x.q.explanation).slice(0,200))));typeset(det);}det.style.display="";head.innerHTML="<b>"+Math.round(x.sim*100)+"% 類似</b> ｜ "+escapeHtml(x.q.question.slice(0,80))+" ▲閉じる";}else{det.style.display="none";head.innerHTML="<b>"+Math.round(x.sim*100)+"% 類似</b> ｜ "+escapeHtml(x.q.question.slice(0,80))+" ▼詳細を見る";}};wrap.appendChild(head);wrap.appendChild(det);host.appendChild(wrap);});
   };
   const dyn=q("#a_dyn");
   function dynFields(){
@@ -2750,7 +2761,7 @@ function renderManage(){
     fbc.appendChild(el("h2",null,"⚠ 報告された問題（"+fbList.length+"件）"));
     fbList.slice().reverse().slice(0,50).forEach(function(fb){
       var it=el("div","genitem");
-      it.appendChild(el("div","small muted",new Date(fb.t).toLocaleString()+" ｜ ID: "+(fb.qid||"-")+(fb.status==="fixed"?" ｜ ✓校正済":"")));
+      it.appendChild(el("div","small muted",new Date(fb.t).toLocaleString()+" ｜ ID: "+escapeHtml(fb.qid||"-")+(fb.status==="fixed"?" ｜ ✓校正済":"")));
       it.appendChild(el("div",null,escapeHtml((fb.question||"").slice(0,80))));
       it.appendChild(el("div","small muted","指摘: "+escapeHtml(fb.note||"(なし)")));
       var br=el("div","row");br.style.marginTop="6px";
@@ -2776,7 +2787,7 @@ function renderManage(){
             pv.appendChild(el("div","small muted","【AI校正後】"));
             pv.appendChild(el("div",null,escapeHtml(fixed.question)));
             if(fixed.type==="mc"&&fixed.choices)pv.appendChild(el("div","small muted","選択肢: "+fixed.choices.map(function(c,j){return (j===fixed.answer?"✅":"")+escapeHtml(c);}).join(" / ")));
-            if(fixed.type==="fill"&&fixed.answer)pv.appendChild(el("div","small muted","解答: "+(Array.isArray(fixed.answer[0])?fixed.answer.map(function(a){return "["+a.join("/")+"]";}):fixed.answer).join(" , ")));
+            if(fixed.type==="fill"&&fixed.answer)pv.appendChild(el("div","small muted","解答: "+escapeHtml((Array.isArray(fixed.answer[0])?fixed.answer.map(function(a){return "["+a.join("/")+"]";}):fixed.answer).join(" , "))));
             if(fixed.explanation)pv.appendChild(el("div","small muted","解説: "+escapeHtml(String(fixed.explanation).slice(0,160))));
             var prow=el("div","row");prow.style.marginTop="8px";
             var ap=el("button","btn","✅ 反映して解決");ap.onclick=function(){applyFix(qq,fixed);fbk.status="fixed";fbDone.add(fbk.t);saveFbDone();store.set(LS_FEEDBACK,feedback);toast("反映して解決しました");renderManage();};
@@ -2833,7 +2844,7 @@ function renderManage(){
       var it=el("div","genitem");
       var top=el("div","row");top.style.alignItems="center";
       if(settings.apiKey){var cb=el("input");cb.type="checkbox";cb.style.marginRight="6px";cb.onchange=function(){if(cb.checked)selIds.add(q.id);else{selIds.delete(q.id);if(selAllCb)selAllCb.checked=false;}updCnt();};itemCbs.push({id:q.id,cb:cb});top.appendChild(cb);}
-      top.appendChild(el("div","small muted","ID:"+q.id+" ｜ "+TYPE[q.type]+" ｜ "+(!q.author?"内蔵":(q.author==="ai"?"AI生成":"個人作成"))));
+      top.appendChild(el("div","small muted","ID:"+escapeHtml(q.id)+" ｜ "+TYPE[q.type]+" ｜ "+(!q.author?"内蔵":(q.author==="ai"?"AI生成":"個人作成"))));
       it.appendChild(top);
       it.appendChild(el("div",null,escapeHtml(q.question.slice(0,80))));
       var iss=el("div","small muted","⚠ "+qIssues(q).join(" / "));iss.style.color="var(--warn)";it.appendChild(iss);
@@ -2860,7 +2871,7 @@ function renderManage(){
       const isUser=userQ.some(u=>u.id===qq.id);
       const isHidden=hidden.has(qq.id);
       const it=el("div","genitem");it.style.opacity=isHidden?"0.55":"1";
-      it.appendChild(el("div",null,`<div class="small muted">ID:${qq.id} ｜ ${diffPill(qq.difficulty)} <span class="pill">${TYPE[qq.type]}</span> ${qq.category.map(c=>`<span class="tag">${escapeHtml(c)}</span>`).join("")} ${isUser?'<span class="pill" style="color:var(--accent);border-color:var(--accent)">追加</span>':'<span class="pill">内蔵</span>'}${isHidden?' <span class="pill" style="color:var(--ng);border-color:var(--ng)">出題除外中</span>':''}</div>
+      it.appendChild(el("div",null,`<div class="small muted">ID:${escapeHtml(qq.id)} ｜ ${diffPill(qq.difficulty)} <span class="pill">${TYPE[qq.type]}</span> ${qq.category.map(c=>`<span class="tag">${escapeHtml(c)}</span>`).join("")} ${isUser?'<span class="pill" style="color:var(--accent);border-color:var(--accent)">追加</span>':'<span class="pill">内蔵</span>'}${isHidden?' <span class="pill" style="color:var(--ng);border-color:var(--ng)">出題除外中</span>':''}</div>
         <div style="margin:4px 0">${escapeHtml(qq.question.slice(0,100))}${qq.question.length>100?"…":""}</div>`));
       if(qq.approval==="pending")it.appendChild(el("div","small muted","⏳ 承認待ち（承認されるまで出題されません）"));
       else if(qq.approval==="rejected")it.appendChild(el("div","small muted","↩ 差し戻し: "+escapeHtml(qq.rejectReason||"")));
@@ -3129,7 +3140,7 @@ function renderCost(){
   if(!usage.length)rc.appendChild(el("p","muted","まだAPI呼び出しはありません。AI生成や解説を使うと記録されます。"));
   else{var rt=el("table");rt.innerHTML="<tr><th>日時</th><th>用途</th><th>モデル</th><th>入力</th><th>出力</th><th>コスト</th></tr>";
     usage.slice(-30).reverse().forEach(function(u){var dt=new Date(u.t);var ds=(dt.getMonth()+1)+"/"+dt.getDate()+" "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0");
-      rt.appendChild(el("tr",null,"<td>"+ds+"</td><td>"+(PL[u.purpose]||u.purpose)+"</td><td class='small'>"+escapeHtml((u.model||"").replace("claude-",""))+"</td><td>"+u.inTok+"</td><td>"+u.outTok+"</td><td>$"+u.cost.toFixed(4)+" / ¥"+(u.cost*jpy).toFixed(1)+"</td>"));});
+      rt.appendChild(el("tr",null,"<td>"+ds+"</td><td>"+escapeHtml(PL[u.purpose]||u.purpose)+"</td><td class='small'>"+escapeHtml((u.model||"").replace("claude-",""))+"</td><td>"+escapeHtml(u.inTok)+"</td><td>"+escapeHtml(u.outTok)+"</td><td>$"+u.cost.toFixed(4)+" / ¥"+(u.cost*jpy).toFixed(1)+"</td>"));});
     rc.appendChild(rt);}
   m.appendChild(rc);
   var sc=el("div","card");sc.appendChild(el("h2",null,"設定"));
@@ -3237,7 +3248,7 @@ function renderApprovals(){
   if(!list.length){card.appendChild(el("p","muted","承認待ちの問題はありません。"));}
   list.forEach(function(q){
     var it=el("div","genitem");var au=userById(q.author);
-    it.appendChild(el("div","small muted","作成者: "+escapeHtml(userDisplay(au))+" ｜ "+TYPE[q.type]+" ｜ "+(q.category||[]).join(", ")));
+    it.appendChild(el("div","small muted","作成者: "+escapeHtml(userDisplay(au))+" ｜ "+TYPE[q.type]+" ｜ "+escapeHtml((q.category||[]).join(", "))));
     it.appendChild(el("div",null,fmtQ(q)));
     var cm=el("textarea");cm.placeholder="採点コメント（任意）／差し戻しの場合は理由を記載";cm.style.marginTop="6px";it.appendChild(cm);
     var rr=el("div","row");rr.style.marginTop="6px";
@@ -3324,7 +3335,7 @@ function openBoardPostForm(qid,editPost){
     if(q){
       var box=el("div");box.style.cssText="border:1px solid var(--accent);border-radius:10px;padding:10px;margin:4px 0;background:var(--panel2)";
       box.appendChild(el("div",null,'<b style="color:var(--accent)">✅ この問題について質問します（選択中）</b>'));
-      box.appendChild(el("div","small muted",TYPE[q.type]+" ｜ "+DIFF[q.difficulty]+" ｜ "+(q.category||[]).join(", ")));
+      box.appendChild(el("div","small muted",TYPE[q.type]+" ｜ "+DIFF[q.difficulty]+" ｜ "+escapeHtml((q.category||[]).join(", "))));
       var head=el("div",null,escapeHtml(q.question.slice(0,80))+(q.question.length>80?"…":""));head.style.margin="4px 0";box.appendChild(head);
       var det=el("div");det.style.display="none";det.appendChild(el("div",null,fmtQ(q)));box.appendChild(det);
       var rw=el("div","row");rw.style.marginTop="6px";
@@ -3334,7 +3345,7 @@ function openBoardPostForm(qid,editPost){
       rw.appendChild(tg);rw.appendChild(cb);box.appendChild(rw);
       qNow.appendChild(box);
     }
-    else if(selQid){qNow.appendChild(el("div","small muted","🔗 （削除済みの問題: "+selQid+"）"));}
+    else if(selQid){qNow.appendChild(el("div","small muted","🔗 （削除済みの問題: "+escapeHtml(selQid)+"）"));}
     else qNow.appendChild(el("div","small muted","未選択（自由投稿になります）。問題について聞きたい場合は下の検索から選択してください。"));}
   updQ();
   var qs=el("input");qs.type="text";qs.placeholder="問題文のキーワードで検索して選択";card.appendChild(qs);
@@ -3350,7 +3361,7 @@ function openBoardPostForm(qid,editPost){
       tg.onclick=function(){
         if(det.style.display==="none"){
           if(!det.innerHTML){
-            det.appendChild(el("div","small muted",TYPE[q.type]+" ｜ "+DIFF[q.difficulty]+" ｜ "+(q.category||[]).join(", ")));
+            det.appendChild(el("div","small muted",TYPE[q.type]+" ｜ "+DIFF[q.difficulty]+" ｜ "+escapeHtml((q.category||[]).join(", "))));
             det.appendChild(el("div",null,fmtQ(q)));
             var sel2=el("button","btn","✅ この問題を選択");sel2.type="button";sel2.style.marginTop="6px";
             sel2.onclick=function(){selQid=q.id;qs.value="";qres.innerHTML="";updQ();toast("問題を選択しました");};
