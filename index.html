@@ -227,6 +227,11 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
     nav{gap:2px} nav button{background:none;border:0;border-radius:9px;color:#fff;padding:7px 11px}
     nav button:hover{background:rgba(255,255,255,.16)} nav button.active{background:#fff;color:var(--accent);font-weight:700}
   }
+  /* 中くらいの幅では、メニューの「設定」だけが次の行に落ちないよう、題名の下に1行で並べる */
+  @media(min-width:641px) and (max-width:1100px){
+    header{flex-wrap:wrap;gap:8px} header .brand{max-width:none;flex:1 0 100%} header .brand .tagline{flex:0 1 auto} header #userBadge{margin-left:auto}
+    nav{width:100%;margin:0;flex-wrap:nowrap} nav button{flex:1 1 auto;padding:7px 4px;white-space:nowrap;font-size:13px}
+  }
   @media(max-width:640px){
     header .brand{max-width:none;width:100%;gap:2px 16px} header .brand .tagline{display:none}
     header .brand h1{margin-right:auto;font-size:19px} #userBadge,#genreBadge{padding:6px 0;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
