@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-UFwTQHVG0M6p+CpqEo6c+fn+UmId4Tm2/duMTO6Xfm0=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-90i1W/Mv0i1f9Ck/c4HbpQ3x7Exw1inJk+dv9CpHkFY=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -291,10 +291,10 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   /* 青い帯と、今日の建物 */
   .sky{background:var(--fill);color:#fff;margin:0 calc(50% - 50vw);padding:0 18px} .sky:first-child{margin-top:-22px}
   .skyin{max-width:720px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center;padding:10px 0 32px}
-  .tower{display:block;width:100%;height:auto} .hold{position:relative} .towerbox.scene{position:relative;overflow:hidden;border-radius:18px}
-  .scene.d{background:radial-gradient(120% 26% at 50% 104%,#bfe3a8 98%,transparent 100%),radial-gradient(circle at 87% 11%,#fff7d1 var(--sun,13px),transparent calc(var(--sun,13px) + 1px)),linear-gradient(#a9d2ff,#eaf5ff)}
-  .scene.e{background:radial-gradient(120% 26% at 50% 104%,#d9b27e 98%,transparent 100%),radial-gradient(circle at 87% 11%,#ffe9b8 var(--sun,13px),transparent calc(var(--sun,13px) + 1px)),linear-gradient(#f58f6c,#ffdba6)}
-  .scene.n{background:radial-gradient(120% 26% at 50% 104%,#1c2f57 98%,transparent 100%),radial-gradient(circle at 87% 11%,#fff3c9 calc(var(--sun,13px)*.77),transparent calc(var(--sun,13px)*.77 + 1px)),radial-gradient(circle at 12% 12%,#fff 1px,transparent 1.6px),radial-gradient(circle at 26% 30%,#dfe8ff 1px,transparent 1.6px),radial-gradient(circle at 9% 47%,#fff 1px,transparent 1.6px),radial-gradient(circle at 72% 7%,#dfe8ff 1px,transparent 1.6px),radial-gradient(circle at 91% 35%,#fff 1px,transparent 1.6px),radial-gradient(circle at 78% 52%,#dfe8ff 1px,transparent 1.6px),linear-gradient(#0c1536,#26397a)}
+  .tower{display:block;width:100%;height:auto} .hold{position:relative} .towerbox:not(.scene) .tower{border-radius:10px} .towerbox.scene{position:relative;overflow:hidden;border-radius:18px}
+  .scene.d{background:linear-gradient(#7fa6d6,#cfdce6)}
+  .scene.e{background:linear-gradient(#8a7ba8,#f6b483)}
+  .scene.n{background:linear-gradient(#0a1230,#2a3b78)}
   .fixb{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;border-radius:8px;cursor:pointer} .fixb:focus-visible{outline:3px solid #ffcf33}
   .sky h2{margin:0 0 2px} .sky .note{margin:8px 0 0;max-width:30em} .sky .muted{color:#fff}
   .today{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;font-variant-numeric:tabular-nums} .today .n{font-size:44px;line-height:1.2} .today .n small{font-size:18px} .today .msg{font-size:14px}
@@ -303,7 +303,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   .resume{background:#fff;color:var(--txt);border-radius:14px;padding:12px 14px;margin-bottom:12px} .resume .muted{color:var(--muted)}
   .acts{margin-top:16px} .acts .btn{padding:13px 18px;font-size:15px}
   .cityview{position:relative;max-width:560px;margin:10px auto 0;border-radius:18px;overflow:hidden;cursor:pointer} .cityview canvas{display:block;width:100%;height:auto} .cityview .fire{position:absolute;inset:0;height:100%;pointer-events:none} .cityview:focus-visible{outline:3px solid var(--accent)}
-  .city .headrow{align-items:center} .city .headrow h2{margin:0} .dayp{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center;max-width:560px;margin:14px auto 0} .dayp .scene{--sun:7px} .dayp h3{margin:0 0 6px} .dayp p{margin:0 0 10px} .city>.txtbtn{display:block;margin:10px auto 0}
+  .city .headrow{align-items:center} .city .headrow h2{margin:0} .dayp{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center;max-width:560px;margin:14px auto 0} .dayp h3{margin:0 0 6px} .dayp p{margin:0 0 10px} .city>.txtbtn{display:block;margin:10px auto 0}
   /* 問題 */
   .headbar{margin-bottom:4px} .qh{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;align-items:center;margin-bottom:18px}
   .qtags{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:8px} .qtags .miss{color:var(--ng)}
@@ -368,7 +368,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   /* 建物の育ち方 */
   .plancap{display:flex;align-items:center;gap:10px;margin:8px auto 0;min-height:44px;font-size:13px;line-height:1.55} .plancap p{margin:0;flex:1 1 0;min-width:0} .plancap b{font-size:15px;font-variant-numeric:tabular-nums} .plancap button{flex:0 0 auto;font:inherit;font-size:12px;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;padding:5px 10px;cursor:pointer} .plancap button:focus-visible{outline-color:#ffcf33}
 
-  .nextup{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center;margin-top:14px} .nextup .scene{--sun:8px} .nextup h3{margin:0 0 6px} .nextup .planout{grid-column:1/-1;margin:0;min-height:0} .dayp .planout{grid-column:1/-1;margin:0}
+  .nextup{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center;margin-top:14px} .nextup h3{margin:0 0 6px} .nextup .planout{grid-column:1/-1;margin:0;min-height:0} .dayp .planout{grid-column:1/-1;margin:0}
   @media(max-width:640px){.sky .planwrap{max-width:320px;margin:0 auto;width:100%}.dayp,.nextup{grid-template-columns:minmax(0,170px) minmax(0,1fr)}}
   /* 出題画面のいちばん上。今月の街と、クイズを始めるボタンを並べる */
   .skyin.top{max-width:1040px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;padding:0 0 28px;align-items:start}
@@ -1995,9 +1995,9 @@ function todayTown(hide){var r=todayRec(),a=r&&r.b?dayBlocks(r,markMap()):[];
 const PART={d:["#fff",.3],e:["#ffc9a0",.75],n:["#6575bb",1],x:["#9684b0",0],y:["#9684b0",1]}; /* x と y は鍵を渡す場面の、明かりがつく前と後 */
 const _art={},_artP={},_spr=new Map();
 function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
-function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0;i.onload=function(){_art[k]=i;ok(true);};
+function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0,ver=TOWN_VER+(k==="m7"?"b":"");/* m7 は灯台の絵だけを一度差し替えた印 */i.onload=function(){_art[k]=i;ok(true);};
   /* 読めなかったら1回だけやり直す。それでも読めないとき（圏外など）は、次に使うときにもう一度読む */
-  i.onerror=function(){if(n++){delete _artP[k];return ok(false);}setTimeout(function(){i.src="town/"+k+".webp?v="+TOWN_VER;},700);};i.src="town/"+k+".webp?v="+TOWN_VER;}));}
+  i.onerror=function(){if(n++){delete _artP[k];return ok(false);}setTimeout(function(){i.src="town/"+k+".webp?v="+ver;},700);};i.src="town/"+k+".webp?v="+ver;}));}
 /* 使う絵を読む。1枚は昼の絵と明かりだけの絵(末尾L)の組。読めないときは、同じ建物で読み込み済みの色を代わりに使う */
 function loadTown(names,t,storm){var a=[];new Set(names).forEach(function(n){a.push(n,n+"L");if(n==="m8"&&t!=="d")a.push("m8M");});if(storm)a.push("cloud");return Promise.all(a.map(getArt));}
 function artFor(n){if(_art[n])return n;var k=n.split("_")[0];return [1,2,3,4,5].map(function(l){return k+"_"+l;}).filter(function(m){return _art[m];})[0]||"";}
@@ -2043,9 +2043,10 @@ function townBox(st,o){
   /* 姿1つぶんの絵。高い建物も雨雲も枠に収まる大きさで描く */
   const shots=new Map();
   function shot(s){const id=townArt(s)+s.bad;if(shots.has(id))return shots.get(id);const n=townArt(s),m=TOWN_META[n],c=mkCanvas(cv.width,cv.height),x=c.getContext("2d"),low=m[0]*(1-m[1]),up=topOf(n)+(s.bad?.2:.02),w=Math.min(W*.97,(H-(o.small?2:14))/(low+up)),Y=Math.min(H-(o.small?1:8)-low*w,H*.5+(up-low)*w/2+(o.small?H*.12:H*.06));
-    x.setTransform(K,0,0,K,0,0);putTown(x,n,cx,Y,w,t,K,s.bad);if(s.bad)drawStorm(x,n,cx,Y,w,s.bad,true);const r={c:c,Y:Y,top:Y-topOf(n)*w,w:w};shots.set(id,r);return r;}
+    x.setTransform(K,0,0,K,0,0);putTown(x,n,cx,Y,w,t,K,s.bad);if(s.bad)drawStorm(x,n,cx,Y,w,s.bad,true);const r={c:c,Y:Y,top:Y-topOf(n)*w,w:w};{const G=o.small?K:1.5,k=H/330,hz=Math.max(36*k,Math.min(96*k,Y-w*.44));r.g=mkCanvas(W*G,H*G);const g=r.g.getContext("2d");g.setTransform(G,0,0,G,0,0);drawBack(g,W,H,t,G,"bg1",cx-1.1*w,Y-1.8*w*HV,2.2*w,hz,[hz-6*k,Math.min(hz+56*k,Y-w*.32)]);}shots.set(id,r);return r;}
   const clamp=function(v){return Math.max(0,Math.min(1,v));};
   function blend(a,b,p){const x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
+    if(b.g){x.drawImage((a||b).g,0,0,cv.width,cv.height);if(a){x.globalAlpha=clamp(p*1.4);x.drawImage(b.g,0,0,cv.width,cv.height);x.globalAlpha=1;}}
     if(a&&p<1){x.globalAlpha=1-clamp((p-.4)/.6);x.drawImage(a.c,0,0);}
     /* 新しい建物は、少し小さい所からふくらんで現れる */
     const e=1-Math.pow(1-p,3),z=a?.9+.1*e+.05*Math.sin(Math.PI*p):1;x.globalAlpha=a?clamp(p*2):1;const y=(b.Y+b.w*.3)*K;x.drawImage(b.c,cv.width/2*(1-z),y*(1-z),cv.width*z,cv.height*z);x.globalAlpha=1;x.setTransform(K,0,0,K,0,0);return x;}
@@ -2076,7 +2077,7 @@ function townBox(st,o){
       const io=new IntersectionObserver(function(es){if(!cv.isConnected){io.disconnect();return;}seen=es[es.length-1].isIntersecting;if(seen&&on&&!raf){last=0;raf=requestAnimationFrame(tick);}},{threshold:.6});on=true;hold.classList.add("preview");io.observe(cv);};
   }
   const all=[st].concat(from||[],plan?plan.map(function(p){return p.st;}):[]);
-  loadTown(all.map(townArt),t,all.some(function(s){return s.bad;})).then(function(){
+  Promise.all([loadBack("bg1",t),loadTown(all.map(townArt),t,all.some(function(s){return s.bad;}))]).then(function(){
     if(!end||calm()){frame(1e9);if(startPlan)startPlan();return;}
     /* 動きの途中で引っかからないよう、使う絵を先に作っておく */
     shot(st);if(from)shot(from);let t0=0;(function f(now){if(!now)return requestAnimationFrame(f);t0=t0||now;if(!cv.isConnected)return;frame(now-t0);if(now-t0<end)requestAnimationFrame(f);else if(startPlan)startPlan();})();
@@ -2167,11 +2168,20 @@ let cityWeek=false,cityDone=false; /* cityWeek=今週の街を出している */
 function dayBlocks(rec,by){return cityBlocks(rec).map(function(b){var q=by[b.k];return {id:q?q.id:null,l:b.l,c:b.c,bad:!!(q&&(progress[q.id]||{}).bad&&isApprovedQ(q))};});}
 function badOf(bs){return bs.filter(function(b){return b.bad;}).map(function(b){return findQById(b.id);}).filter(Boolean);}
 function markMap(){var m={};allQuestions().forEach(function(q){m[qMark(q.id)]=q;});return m;}
-const SKY_C={d:["#8fc1ee","#e3f1fb"],e:["#e98563","#ffdca8"],n:["#0a1230","#2a3b78"]};
-function drawSky(x,W,H,t){
+const SKY_C={d:["#7fa6d6","#cfdce6"],e:["#8a7ba8","#f6b483"],n:["#0a1230","#2a3b78"]};
+/* 背景。奥から順に、空と遠くの山(sky)、町のまわりの地面(bg)の2枚。地面は上の端を透かして、山につなぐ。
+   nm=地面の絵 l=絵の左端 y=絵の上端 w=絵の幅 s=空と山の境目の高さ f=地面が透けはじめる所と、透けおわる所 */
+function bgNames(nm,t){return ["sky"+t,nm].concat(t==="d"?[]:nm+"L");}
+function loadBack(nm,t){return Promise.all(bgNames(nm,t).map(getArt));}
+function drawBack(x,W,H,t,K,nm,l,y,w,s,f){
   var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,SKY_C[t][0]);g.addColorStop(1,SKY_C[t][1]);x.fillStyle=g;x.fillRect(0,0,W,H);
-  if(t==="n"){var a=9,q=function(){return (a=a*16807%2147483647)/2147483647;};for(var i=0;i<60;i++){x.fillStyle="rgba(255,255,255,"+(.3+.6*q())+")";x.beginPath();x.arc(q()*W,q()*H*.4,.5+q()*.7,0,7);x.fill();}}
-  x.fillStyle=t==="n"?"#fff3c9":t==="e"?"#ffe9b8":"#fff7d1";x.beginPath();x.arc(W*.93,24,t==="n"?9:12,0,7);x.fill();}
+  var a=_art["sky"+t],b=_art[nm],L=_art[nm+"L"],A=Math.max(W,s*1.9),B=A*.7;if(a){x.imageSmoothingQuality="high";x.drawImage(a,(W-A)*.75,s-B*.515,A,B);}if(!b)return;
+  var c=mkCanvas(W*K,Math.round(H*K)),q=c.getContext("2d"),h=w*b.height/b.width;q.setTransform(K,0,0,K,0,0);q.imageSmoothingQuality="high";q.drawImage(b,l,y,w,h);
+  /* 雪の飾りの間は、海と川を除いた地面も白くする */
+  if(_snow)try{var D=q.getImageData(0,0,c.width,c.height),p=D.data;for(var i=0;i<p.length;i+=4)if(p[i+2]<p[i+1]*1.06){var m=.3+.45*Math.min(1,(p[i]+p[i+1]+p[i+2])/380);p[i]+=(240-p[i])*m;p[i+1]+=(245-p[i+1])*m;p[i+2]+=(252-p[i+2])*m;}q.putImageData(D,0,0);}catch(e){}
+  if(t!=="d"){q.globalCompositeOperation="multiply";q.fillStyle=PART[t][0];q.fillRect(0,0,W,H);if(L){q.globalCompositeOperation="lighter";q.globalAlpha=PART[t][1];q.drawImage(L,l,y,w,h);q.globalAlpha=1;}}
+  g=q.createLinearGradient(0,f[0],0,f[1]);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.5,"rgba(0,0,0,.5)");g.addColorStop(1,"#000");q.globalCompositeOperation="destination-in";q.fillStyle=g;q.fillRect(0,0,W,H);
+  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);x.restore();}
 function drawNum(x,cx,y,n){x.fillStyle="#0f1b3d";x.font="700 12px -apple-system,'Segoe UI',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(n,cx,y+.5);}
 /* 立て札はどの時間帯でも白地に濃い字。まだ来ていない日は札だけ */
 function drawSign(x,cx,y,n,soft,rest){if(!soft){x.fillStyle="#8a6a4a";x.fillRect(cx-1.2,y-9,2.4,12);}var Y=y-(soft?8:23);x.fillStyle=rest?"#a9e4ff":"#fff";x.strokeStyle=soft?"#c3cee0":"#8a6a4a";x.lineWidth=1.2;x.beginPath();if(x.roundRect)x.roundRect(cx-11,Y,22,16,4);else x.rect(cx-11,Y,22,16);x.fill();x.stroke();drawNum(x,cx,Y+8,n);}
@@ -2249,11 +2259,11 @@ function cityCard(done){
   [el("h2",null,"街の成長"),notes,panel,coinBox()].concat(PLACES.map(placeBox),marksBox()).forEach(function(e){card.appendChild(e);});
   function recOf(k){return (cityByU[currentUser]||{})[k];}
   function lotFor(k,n){var r=recOf(k),v=null;if(r&&r.b&&(r.ok||k===today)){v=townState(dayBlocks(r,by),r.l);v.ok=!!r.ok;}return {k:k,n:n,z:1,v:v,art:v?townArt(v):"lot",future:k>today,today:k===today,sel:k===sel,flag:flags.has(k),rest:rests.has(k)};}
-  function show(H,t,label,fire){
+  function show(H,t,label,fire,bg){
     view.innerHTML="";var deco=decoList(),cv=mkCanvas(400*K,Math.round(H)*K),all=marks.concat(lots).sort(function(a,b){return a.cy-b.cy;}),has=function(n){return marks.filter(function(q){return q.mk===n;})[0];};cv.setAttribute("role","img");cv.setAttribute("aria-label",label);view.appendChild(cv);
-    loadTown(all.map(function(o){return o.art;}),t,lots.some(function(o){return o.v&&o.v.bad;})).then(function(){
+    Promise.all([loadBack(bg[0],t),loadTown(all.map(function(o){return o.art;}),t,lots.some(function(o){return o.v&&o.v.bad;}))]).then(function(){
       if(!cv.isConnected&&view.firstChild!==cv)return;
-      var paint=function(c,ph){var x=c.getContext("2d");x.setTransform(K,0,0,K,0,0);drawSky(x,400,H,t);_snow=deco.indexOf("snow")>=0;drawLots(x,all,hw,t,K,ph);_snow=false;return c;};paint(cv,0);if(deco.length)view.insertBefore(decoLayer(deco,t,H),cv.nextSibling);lure(all,H,t);
+      var paint=function(c,ph){var x=c.getContext("2d");x.setTransform(K,0,0,K,0,0);_snow=deco.indexOf("snow")>=0;drawBack.apply(null,[x,400,H,t,K].concat(bg));drawLots(x,all,hw,t,K,ph);_snow=false;return c;};paint(cv,0);if(deco.length)view.insertBefore(decoLayer(deco,t,H),cv.nextSibling);lure(all,H,t);
       /* 夕方と夜は、遊技場の電球が交互に光り、夜は灯台の光が回る */
       var arc=t!=="d"&&_art.m8M&&has(8),lh=t==="n"&&has(7);if(calm()||!arc&&!lh)return;
       var f0=mkCanvas(cv.width,cv.height),f1=arc?paint(mkCanvas(cv.width,cv.height),1):f0,x=cv.getContext("2d"),seen=typeof IntersectionObserver==="undefined",io=null,last=-1;f0.getContext("2d").drawImage(cv,0,0);
@@ -2283,8 +2293,8 @@ function cityCard(done){
     var got=0;lots=[];marks=[];hw=28;h2.textContent="今週の街";nav.style.display="none";
     for(var i=0;i<7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()+i),o=lotFor(dayNum(d),d.getDate());o.cx=4+hw*(1+2*i);o.cy=0;o.label=true;if(o.v&&o.v.ok)got++;lots.push(o);}
     msg.textContent=got?"今週は"+got+"棟が建ちました。建物は押せます。":"1日の目標を達成すると、ここに建物が残ります。";notes.hidden=true;
-    var top=Math.max(64,headroom(lots));lots.forEach(function(q){q.cy=top;});
-    show(top+hw*HV+22,dayPart(),"今週の街。"+got+"棟");if(fresh)growAll("今週の街");dayPanel(fresh);
+    var top=Math.max(92,headroom(lots));lots.forEach(function(q){q.cy=top;});
+    show(top+hw*HV+22,dayPart(),"今週の街。"+got+"棟",false,["bgw",0,top-7.5*hw*HV,400,40,[40,84]]);if(fresh)growAll("今週の街");dayPanel(fresh);
   }
   /* 名所の場所[列, 週, 何区画四方か]。奥と両わきの、建物を隠さない所に置く。wk=その月の週の数 */
   function spotOf(n,wk){return [null,[2,wk,2],[2,-2,2],[7,wk-2,2],[4,wk,2],[0,-2,2],[-2,1,2],[8,wk,2],[-3,-2,3],[6,wk,2]][n];}
@@ -2296,12 +2306,12 @@ function cityCard(done){
     marks=[];var end=+new Date(y,mo,1),add=function(n){var s=spotOf(n,wk);marks.push(put({mk:n,art:"m"+n,z:s[2],sel:msel===n},s[0],s[1]));};
     for(var n=1;n<MARKS.length;n++)if(mine.m[n]&&mine.m[n]<end)add(n);
     PLACES.forEach(function(P){if(monthGoals(base)<needOf(P))return;if(!marks.some(function(q){return q.mk===P.art;}))add(P.art);if(!off)marks.filter(function(q){return q.mk===P.art;})[0].tag=P.name;});
-    var whole=lots.concat(marks),top=headroom(whole),bot=Math.max.apply(null,whole.map(function(q){return q.end;}));whole.forEach(function(q){q.cy+=top;});
+    var whole=lots.concat(marks),top=Math.max(84,headroom(whole)),bot=Math.max.apply(null,whole.map(function(q){return q.end;}));whole.forEach(function(q){q.cy+=top;});
     var all=got===days;nav.style.display="";h2.textContent=(off?(y!==now.getFullYear()?y+"年":"")+mo+"月":"今月")+"の街";
     msg.textContent=all?mo+"月の街が完成しました。毎日達成のお祝いに、花火が上がります。":got?got+"棟が建ちました。建物や名所は押せます。":off?"この月に建った建物はありません。":"1日の目標を達成すると、ここに建物が残ります。";
     notes.textContent=(left?"雨雲の数字は、間違えたままの問題の数です。":"")+(lots.some(function(o){return o.rest;})?"水色の札は、お休み券を使った日です。":"");notes.hidden=!notes.textContent;
     nx.style.display=off<0?"":"none";pv.style.display=Object.keys(rec).some(function(k){return +k<base&&rec[k].ok;})?"":"none";
-    show(top+bot+10,all?"n":dayPart(),mo+"月の街。"+days+"日のうち"+got+"棟、名所"+marks.length+"つ",all&&fresh);
+    show(top+bot+10,all?"n":dayPart(),mo+"月の街。"+days+"日のうち"+got+"棟、名所"+marks.length+"つ",all&&fresh,["bg"+wk,0,top-12.5*hw*HV,400,Math.min(48,top*.42),[Math.min(56,top*.45),Math.min(124,top+4)]]);
     if(fresh)growAll(h2.textContent);dayPanel(fresh);
   }
   /* 表示中の建物をまとめた完成度 */
@@ -2608,7 +2618,7 @@ const SHOP_TOWN=[["m9",.5,3.5,2],["m4",3.5,.5,2],["6c_1",0,0],["4b_1",1,0],["5b_
 function shopTown(box,t,ids){
   var K=3,hw=400/10.2,top=hw*3.1,H=Math.round(top+10*hw*HV+hw*.4),cv=mkCanvas(400*K,H*K),a=SHOP_TOWN.map(function(o){var z=o[3]||1;return {n:o[0],w:2*hw*z,cx:200+(o[1]-o[2])*hw,cy:top+(o[1]+o[2]+1)*hw*HV};}).sort(function(p,q){return p.cy-q.cy;}),snow=ids.indexOf("snow")>=0;
   cv.setAttribute("role","img");cv.setAttribute("aria-label","見本の街");box.innerHTML="";box.appendChild(cv);
-  loadTown(a.map(function(o){return o.n;}),t).then(function(){if(cv.parentNode!==box)return;var x=cv.getContext("2d");x.setTransform(K,0,0,K,0,0);drawSky(x,400,H,t);_snow=snow;a.forEach(function(o){putTown(x,o.n,o.cx,o.cy,o.w,t,K,false);});_snow=false;if(ids.length)box.appendChild(decoLayer(ids,t,H));});}
+  Promise.all([loadBack("bg5",t),loadTown(a.map(function(o){return o.n;}),t)]).then(function(){if(cv.parentNode!==box)return;var x=cv.getContext("2d");x.setTransform(K,0,0,K,0,0);_snow=snow;drawBack(x,400,H,t,K,"bg5",200-6*hw,top-12.5*hw*HV,12*hw,60,[54,112]);a.forEach(function(o){putTown(x,o.n,o.cx,o.cy,o.w,t,K,false);});_snow=false;if(ids.length)box.appendChild(decoLayer(ids,t,H));});}
 function openShop(){
   if(quizActive||document.getElementById("shop"))return;
   var ui=placeShell("shop","お店",function(){ui.close(9);}),g=el("div","g"),pv=el("div","pv"),cv=el("div","cv"),ow=el("img","ow"),cap=el("span","cap"),side=el("div","sd"),tr=null;
