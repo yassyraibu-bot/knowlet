@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-90i1W/Mv0i1f9Ck/c4HbpQ3x7Exw1inJk+dv9CpHkFY=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-uLQQcIU+uPON9jhACV4IHiM+Mimw5Ta1rLKIvYHNMmE=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -72,6 +72,8 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
     --d1:#0c7a50; --d2:#8a5d00; --d3:#c23a17; --radius:14px;
   }
   *{box-sizing:border-box}
+  /* 指で広げる操作とダブルタップでは拡大しない（スクロールはできる）。大きな図は figEl の「図を大きくする」で見る */
+  html{touch-action:pan-x pan-y}
   body{margin:0;background:var(--bg);color:var(--txt);
     font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
   header{background:var(--bg);border-bottom:1px solid var(--line);
@@ -161,7 +163,8 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
     table{font-size:12px} th,td{padding:6px}
   }
   .figbox{overflow-x:auto;contain:paint;background:#0c1117;border:1px solid var(--line);border-radius:10px;padding:14px;margin:6px 0 12px;text-align:center}
-  .figbox svg{max-width:100%;height:auto}
+  .figbox svg{max-width:100%;height:auto} .figbox .figbig{position:sticky;left:0;display:block;margin:0 auto 6px;color:var(--txt)}
+  @media(max-width:640px){.pill,.tag,.stat .box .l{font-size:12px}}
   .genitem{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--panel2)}
   .genitem .gh{display:flex;gap:8px;align-items:flex-start}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
@@ -532,7 +535,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 #arc.blue:before,#arc.blue #stage canvas,#arc.blue #fx canvas{filter:hue-rotate(205deg) saturate(1.15) brightness(1.15)} #arc.blue #fx .t:not(.gd){text-shadow:0 0 4px #000,0 .03em .06em #000,0 0 .22em #0a6cff,0 0 .5em #0038b0;color:#e2f1ff}
   .choice.cutout{opacity:.4;text-decoration:line-through}
   .marks{max-width:560px;margin:22px auto 0;font-size:13px} .marks .gh{display:flex;justify-content:space-between;gap:12px;font-weight:700} .marks .gh span:last-child{font-weight:400}
-  .mkrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0} .mkrow button{font:inherit;font-size:11px;color:var(--muted);background:none;border:2px solid transparent;border-radius:10px;padding:2px 0 4px;cursor:pointer;min-width:0;white-space:nowrap} .mkrow button.has{color:var(--txt);font-weight:700} .mkrow button.on{border-color:var(--fill)}
+  .mkrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0} .mkrow button{font:inherit;font-size:12px;letter-spacing:-.03em;color:var(--muted);background:none;border:2px solid transparent;border-radius:10px;padding:2px 0 4px;cursor:pointer;min-width:0;white-space:nowrap} .mkrow button.has{color:var(--txt);font-weight:700} .mkrow button.on{border-color:var(--fill)}
   .mkimg{display:block;width:100%;height:auto} .mkinfo p{margin:0;line-height:1.6} .mkinfo .bar{height:10px;border-radius:5px;background:#e6ecf8;overflow:hidden;margin:6px 0} .mkinfo .bar i{display:block;height:100%;background:#ffcf33;border-radius:5px}
   .news{display:flex;align-items:center;gap:14px;background:#fff6d6;border-radius:14px;padding:10px 14px;margin:0 0 14px} .news .pics{display:flex;flex:0 1 auto;min-width:0} .news .pics canvas{width:92px;min-width:0;flex:0 1 92px;height:auto;object-fit:contain} .news p{margin:0;line-height:1.6} .news>div:last-of-type{flex:1 1 0;min-width:0}
   @media(max-width:640px){.news.many{flex-direction:column;align-items:flex-start;gap:6px}}
@@ -576,7 +579,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=104; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=105; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -1720,6 +1723,11 @@ function figEl(html){
     b.onclick=function(ev){ev.stopPropagation();store.set("dq_imghosts_v1",[...new Set(figImgHosts().concat(r.hosts))].slice(-50));if(figImgHosts().indexOf(r.hosts[0])<0){toast("この画面では外部の画像を表示できません");return;}draw();};
     e.appendChild(b);e.appendChild(el("div","small muted","表示すると、画像の提供元にこの端末のIPアドレスが伝わります。次回からは自動で表示します。"));
   })();
+  /* 画面の幅に合わせて縮んだ図は、元の大きさ以上に広げて、横に動かして見られるようにする */
+  requestAnimationFrame(function(){
+    var g=e.querySelector("svg,img"),b=g&&g.viewBox&&g.viewBox.baseVal,w=g?(b&&b.width)||g.naturalWidth||0:0,now=g?g.getBoundingClientRect().width:0;if(!now||w<now*1.15)return;
+    var t=el("button","txtbtn figbig","図を大きくする"),on=false;t.type="button";t.onclick=function(ev){ev.stopPropagation();on=!on;g.style.maxWidth=on?"none":"";g.style.width=on?Math.max(w,now*2)+"px":"";t.textContent=on?"図を元に戻す":"図を大きくする";};
+    e.insertBefore(t,e.firstChild);});
   return e;
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -1935,6 +1943,8 @@ function render(view){
 }
 
 /* ====================== 建物の塔 ====================== */
+/* iPhone の Safari は viewport の指定だけでは指での拡大を止めないので、ここでも止める */
+["gesturestart","gesturechange"].forEach(function(k){document.addEventListener(k,function(e){e.preventDefault();},{passive:false});});
 /* 画面の種類ごとの見た目（home / quiz / result は帯や2列の配置、それ以外は標準） */
 /* 文字入力の問題で、画面のキーボードが出ている間も問題文を見せる。
    キーボードの上に残った高さに「問題文＋入力欄」が収まるよう、問題文の高さを決めて位置を合わせる（長い問題文はその中でスクロール） */
