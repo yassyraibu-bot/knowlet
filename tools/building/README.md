@@ -1,22 +1,18 @@
-# 建物の塔と街の画像
+# 街の建物の画像
 
-`index.html` の `ARTS` に入っている画像の作り方です。形も照明もスクリプトで組み立てていて、外部の素材は使っていません。
+`town/` に入っている画像の作り方です。形と照明はスクリプトで組み立てています。表面の質感と空には Poly Haven の素材（CC0）を使っています。
 
-Python 3.13 と `pip install bpy pillow numpy`（bpy は Blender 本体、GPL-3.0）が必要です。
+Blender 5.2 と、Poly Haven の素材（1k の `diff`・`nor_gl`・`rough` の jpg と、空の `kloofendal_48d_partly_cloudy_puresky_2k.hdr`）を1つのフォルダに入れて使います。素材の名前は `city.py` にあります。看板の文字には Windows の游ゴシックを使います。
 
 ```
-python floors.py /tmp/d30 24 30 day      # 横から見た絵（塔）
-python floors.py /tmp/l30 32 30 light    # 同じ角度の、明かりだけの絵
-python floors.py /tmp/d50 24 50 day      # 見下ろした絵（街）
-python floors.py /tmp/l50 32 50 light
-python post.py                           # /tmp/{d,l}{30,50} を読み、out/*.webp を書き出す
+blender --background --factory-startup --python city.py -- 素材の場所 出力先 both 64 3b_1,3b_2,lot
+blender --background --factory-startup --python pack.py -- 出力先 ../../town 480 80 60
 ```
 
-最後に頭文字を足すと、その部品だけを描きます（例: `... 30 day R,B`）。
+- 名前は `大きさ(1〜6)` + `種類(a 住まい、b 街なか、c 名建築、大きさ1と2は 0)` + `_覚えた段階(1〜5)`。末尾に `L` が付くものは明かりだけの絵
+- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場の電球を交互に光らせる絵。条件は `index.html` の `MARKS` と `PLACES`
+- 幅は、建物が480、名所が640、遊技場が960
+- `lib.webp` は図書館の中の絵。`blender --background --factory-startup --python interior.py -- 素材の場所 出力先 day 110 x` で作り、1280×1100 に切り出す
+- `owl.webp` はお店で梟の着せ替えを試すときの絵（`arcade/` の梟と炎を重ねたもの）。`lib.woff2` は図書館の見出しの書体（Shippori Mincho B1、`arcade/OFL-ShipporiMinchoB1.txt`）で、本の題名、ジャンル、出典に出てくる文字だけを入れてある。本を足したら作り直す
 
-- `F段階むずかしさ` 1階分。段階は 1 骨組み、2 壁、3 明かり、4 花、5 金。むずかしさは階の高さ（1、1.35、1.7倍）
-- `R段階形` 屋根。形はジャンルごとで、1 寄棟、2 時計台、3 ドーム、4 とんがり
-- `M番号` 街の名所（見下ろした絵だけ、大きさは240）。1 噴水、2 時計塔、3 橋、4 図書館、5 観覧車、6 城、7 灯台。条件は `index.html` の `MARKS`
-- `B` 土台、`K` 工事中のクレーン
-
-できた WebP を base64 にして `ARTS` を差し替えたら、`node tools/csp.mjs` を実行します。階の高さや視点を変えたときは、`index.html` の `FL_H` と `drawBuilding` の数字も合わせます。
+絵を差し替えたら、`index.html` の `TOWN_VER` と `sw.js` の `TOWN` の番号を同じ数だけ上げます。形や高さを変えたときは、`TOWN_META`（高さ÷幅と、区画の中心の位置）も直します。終わったら `node tools/csp.mjs` を実行します。

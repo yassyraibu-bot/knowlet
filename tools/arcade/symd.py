@@ -1,4 +1,4 @@
-"""リールの図柄。すべて手づくり。python sym.py 出力先"""
+"""リールの図柄。すべて手づくり。python symd.py 出力先 [描く図柄の名前...]"""
 import bpy,sys,math,bmesh
 from mathutils import Vector as V
 OUT=sys.argv[1]; bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; r=sc.render; r.engine='CYCLES'; r.film_transparent=True; r.image_settings.color_mode='RGBA'; r.resolution_x=r.resolution_y=320; r.threads_mode='FIXED'; r.threads=2
@@ -27,6 +27,17 @@ def scale(p,k,cx=.06,cz=.05): return [(cx+(x-cx)*k,cz+(z-cz)*k) for x,z in p]
 def seven():
     poly(S7,.20,-.16,dgold,.05); inn=[(-.62,.74),(.65,.74),(.65,.50),(.01,-.82),(-.26,-.82),(.40,.50),(.40,.50),(-.52,.50),(-.52,.30),(-.62,.30)]
     poly([(-.63,.75),(.67,.75),(.67,.50),(.03,-.83),(-.25,-.83),(.40,.49),(-.51,.49),(-.51,.29),(-.63,.29)],-.14,-.30,crim,.04)
+def gold7():   # 梟ノ刻 極の間に揃う7。磨いた金に、赤い石
+    rich=M('ffa91c',.13,1); pale=M('ffc93f',.17,1); deep=M('6a0208',.3,.4); ruby=M('e0061c',.04,.1,.35,1)
+    poly(S7,.24,-.12,rich,.07); poly([(-.63,.75),(.67,.75),(.67,.50),(.03,-.83),(-.25,-.83),(.40,.49),(-.51,.49),(-.51,.29),(-.63,.29)],-.10,-.18,deep,.02)
+    poly([(-.59,.71),(.63,.71),(.63,.51),(.00,-.79),(-.18,-.79),(.45,.525),(-.55,.525),(-.55,.33),(-.59,.33)],-.15,-.34,pale,.05)
+    poly([(.50,.735),(.625,.61),(.50,.485),(.375,.61)],-.36,-.47,ruby,.035)
+    for i in range(2): x,z=.255-i*.215,-.02-i*.44; poly([(x,z+.085),(x+.085,z),(x,z-.085),(x-.085,z)],-.36,-.44,ruby,.025)
+    # 金に映る、明るい所と暗い所の帯
+    t=w.node_tree; g=t.nodes.new('ShaderNodeTexCoord'); v=t.nodes.new('ShaderNodeSeparateXYZ'); a=t.nodes.new('ShaderNodeMath'); a.operation='MULTIPLY_ADD'; a.inputs[1].default_value=.5; a.inputs[2].default_value=.5; q=t.nodes.new('ShaderNodeValToRGB')
+    e=q.color_ramp.elements; e[0].position=0; e[0].color=(.02,.01,.005,1); e[1].position=1; e[1].color=(1,.95,.85,1)
+    for p,k in((.30,.05),(.42,.9),(.50,1.3),(.56,.12),(.68,.35),(.80,1.5)): n=e.new(p); n.color=(k,k*.93,k*.8,1)
+    t.links.new(g.outputs['Generated'],v.inputs[0]); t.links.new(v.outputs[2],a.inputs[0]); t.links.new(a.outputs[0],q.inputs[0]); t.links.new(q.outputs[0],b.inputs[0]); b.inputs[1].default_value=1.1
 def eye():
     n=28; up=[(-.95+1.9*i/n,.62*math.sin(math.pi*i/n)**.8+.10*(1-abs(1-2*i/n))) for i in range(n+1)]; dn=[(.95-1.9*i/n,-.50*math.sin(math.pi*i/n)**.8) for i in range(1,n)]
     poly(up+dn,.16,-.14,dgold,.05); poly([(x*.84,z*.80+.01) for x,z in up+dn],-.10,-.18,blk,.02); ball((0,-.12,.04),.40,eyeg,(1,.35,1)); ball((0,-.24,.04),.17,blk,(.75,.25,1.25))
@@ -53,7 +64,8 @@ def light(loc,e,size,col):
 light((-2.5,-4,4.5),380,1.4,(1,.86,.68)); light((4,-2,.5),200,1.2,(1,.45,.25)); light((0,-3,-4),40,2,(1,.3,.1))
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; b=[n for n in w.node_tree.nodes if n.type=='BACKGROUND'][0]; b.inputs[0].default_value=(.8,.87,1,1); b.inputs[1].default_value=.28
 c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=2.15; o=bpy.data.objects.new('c',c); sc.collection.objects.link(o); sc.camera=o; o.location=(-1.2,-9,1.1); o.rotation_euler=o.location.to_track_quat('Z','Y').to_euler()
-for f in(seven,eye,bell,moon,feather,tome):
+for f in(seven,eye,bell,moon,feather,tome,gold7):   # gold7 は周りの光を変えるので最後
+    if len(sys.argv)>2 and f.__name__ not in sys.argv[2:]: continue
     f(); r.filepath=f'{OUT}/y{f.__name__}.png'; bpy.ops.render.render(write_still=True)
     for q in O: bpy.data.objects.remove(q)
     O.clear()
