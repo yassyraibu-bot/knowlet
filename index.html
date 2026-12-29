@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-fP7TRKHA86MLFg89RCGzCjGEu5/MUp940eRXKCdcymY=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-Ne9w7puTzHMnA5f2yfCiKEUdkJ+EFJhtKk+qoigNDec=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -497,6 +497,20 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 #shop .sd{padding:0 16px 48px} #shop h1{font-size:26px;line-height:1.3;padding-top:16px} #shop h2{font-size:17px;margin:26px 0 0} #shop .n{font-size:14.5px;color:#56627c}
 #shop .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid #dde4f0} #shop .it>*{grid-column:1} #shop .it h3{font-size:16px} #shop .it p{font-size:14.5px;color:#56627c} #shop .it .fx{color:#10203f;font-weight:700;font-size:15.5px} #shop .it .lk{color:#1f57e0} #shop .it .a{grid-row:1/6;grid-column:2;display:grid;justify-items:end;align-content:start;gap:2px} #shop .it .b{min-width:104px;padding:6px 12px} #shop .own{font-weight:700;color:#0b7a50;min-height:32px}
 @media(min-width:900px){#shop .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} #shop .pv{align-self:start} #lib .bks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px} #lib .hero h1{font-size:44px}}
+  /* 時計塔(#ck)。.pl9 の枠に、大時計と60秒の2択を出す。--u は時計の場面の高さ */
+#ck{--u:min(48dvh,104vw);background:#0d0907;color:#eadcc4;color-scheme:dark;line-height:1.6;display:flex;flex-direction:column;overflow-x:hidden;padding-top:env(safe-area-inset-top)} #ck>header{position:absolute;left:0;right:0;top:env(safe-area-inset-top);padding:0 14px;background:none} #ck>header button{font-size:14px;color:#e8d5b2;text-shadow:0 1px 4px #000,0 0 8px #000} #ck>div{flex:1;display:flex;flex-direction:column}
+#ck .sc{position:relative;height:var(--u);flex:none;overflow:hidden;user-select:none;-webkit-user-select:none} #ck .sc:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0d090799,transparent 22%,transparent 76%,#0d0907),radial-gradient(circle at 50% 50%,transparent 46%,#0d0907b0 100%)}
+#ck .rm{position:absolute;inset:0} #ck .rm>*{position:absolute;left:50%;top:50%} #ck .rm img{max-width:none} #ck .bg{height:var(--u);width:calc(var(--u)*2.6);margin:calc(var(--u)*-.5) 0 0 calc(var(--u)*-1.3);-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
+#ck .dl{width:calc(var(--u)*.578);height:calc(var(--u)*.578);margin:calc(var(--u)*-.289);border-radius:50%;overflow:hidden} #ck .el{mix-blend-mode:multiply} #ck .sh img{position:absolute;filter:brightness(0) blur(3px);opacity:.17} #ck .hot{background:radial-gradient(#ff2a0000 30%,#d21a00);mix-blend-mode:multiply;opacity:0} #ck .hd{overflow:visible;filter:drop-shadow(0 calc(var(--u)*.012) calc(var(--u)*.008) #0007)} #ck .g{will-change:transform;filter:drop-shadow(0 4px 6px #000a)}
+#ck .pop{font:calc(var(--u)*.13)/1 "Knowlet Clock",serif;white-space:nowrap;translate:-50% -50%;opacity:0;-webkit-text-stroke:calc(var(--u)*.022) #120a06;paint-order:stroke fill;z-index:2;color:#ffd37a} #ck .pop.r{color:#ff6a4d} #ck .pop.go{animation:ckp 1s cubic-bezier(.2,1.5,.4,1)} @keyframes ckp{0%{opacity:0;scale:1.9}18%{opacity:1;scale:1}72%{opacity:1}100%{opacity:0;scale:1}}
+#ck .k1{animation:ck1 .16s} #ck .k2{animation:ck2 .5s} @keyframes ck1{40%{transform:scale(1.012)}} @keyframes ck2{10%{transform:translate(-7px,3px)}30%{transform:translate(6px,-3px)}50%{transform:translate(-4px,2px)}70%{transform:translate(3px)}}
+#ck .bell{height:calc(var(--u)*.86);width:calc(var(--u)*.86);margin:calc(var(--u)*-.52) 0 0 calc(var(--u)*-.43);transform-origin:50% 9%;z-index:3;filter:drop-shadow(0 14px 18px #000c);animation:ckd .5s cubic-bezier(.3,1.3,.5,1),cks 1.9s .45s ease-in-out 3} @keyframes ckd{0%{translate:0 -110%}} @keyframes cks{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}} #ck .dk .bg{filter:brightness(.42)} #ck .dk .dl{filter:brightness(.5)}
+#ck main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column} #ck .hud{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #5b4327;padding-bottom:6px;font-size:13px;color:#b9a27e} #ck .hud b{font:27px/1.1 "Knowlet Clock",serif;color:#f7e4bd;margin:0 3px;font-variant-numeric:tabular-nums} #ck .hud .h b{color:#ff7a57}
+#ck .q{font-size:18px;line-height:1.6;font-weight:600;min-height:5.7em;display:flex;align-items:center;color:#fbf0da;word-break:auto-phrase;padding:6px 0} #ck .c2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ck .ch{position:relative;min-height:124px;padding:16px 12px;font-size:17px;line-height:1.45;font-weight:600;text-align:center;color:#f6e6c8;overflow-wrap:anywhere;word-break:auto-phrase;border-radius:4px;border:1px solid #8d6a38;background:linear-gradient(#3a2d22,#1f1712);box-shadow:inset 0 1px #a98246,inset 0 0 0 4px #17100c,inset 0 0 0 5px #5d4526,0 5px 0 #0a0604,0 8px 14px #000a;touch-action:manipulation} #ck .ch:active{transform:translateY(3px)} #ck .ch.y{background:linear-gradient(#e8b65a,#a86f1f);color:#201205;border-color:#ffe0a0} #ck .ch.n{background:linear-gradient(#571d15,#2c0f0b);color:#e7b3a6;border-color:#a14132} #ck .ch i{position:absolute;left:0;right:0;bottom:9px;font:normal 12px/1 "Knowlet Clock",serif}
+#ck .tt{text-align:center;margin:auto 0;padding:10px 0} #ck h1{font:44px/1.2 "Knowlet Clock",serif;color:#f9e3b4;letter-spacing:.12em;padding-left:.12em} #ck .s{color:#cbb48e;margin:6px 0 16px;word-break:auto-phrase;text-wrap:balance} #ck .b{display:block;width:100%;max-width:420px;margin:10px auto 0;min-height:54px;padding:10px 16px;border-radius:4px;font-weight:700;background:linear-gradient(#e2ae52,#a9701f);color:#211205;box-shadow:inset 0 1px #ffe7b3,0 4px 0 #4c300c} #ck .b.d{background:linear-gradient(#3a2d22,#1f1712);color:#f1dfbd;box-shadow:inset 0 0 0 1px #7d5e33,0 4px 0 #0a0604} #ck .b:disabled{background:#241b15;color:#9c8867;box-shadow:inset 0 0 0 1px #46351f} #ck .nt{font-size:14px;color:#b9a27e;margin-top:14px;word-break:auto-phrase}
+#ck .rl{display:grid;gap:7px;text-align:left;max-width:420px;margin:0 auto;padding-left:1.3em;font-size:15px;color:#dcc9a5;word-break:auto-phrase} #ck .big{font:78px/1 "Knowlet Clock",serif;color:#ffdc93} #ck .big small{font-size:26px;margin-left:6px} #ck .ln{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin:12px 0 4px;color:#cbb48e;font-size:15px} #ck .ln b{color:#fbe9c4;font-size:18px} #ck .ms{list-style:none;text-align:left} #ck h2{font:19px "Knowlet Clock",serif;color:#f4ddae;margin:20px 0 6px;padding:0;border:0;text-align:left} #ck .ms li{padding:12px 0;border-top:1px solid #4a3722;font-size:15px} #ck .ms b{display:block;color:#f4c871;margin-top:3px}
+@media(max-height:640px){#ck{--u:min(40dvh,104vw)} #ck .ch{min-height:104px;font-size:16px} #ck .q{font-size:16.5px} #ck h1{font-size:34px}} @media(min-width:760px){#ck .q{font-size:22px;min-height:4.4em;justify-content:center;text-align:center} #ck .ch{font-size:20px;min-height:116px} #ck .c2{gap:18px}} @media(prefers-reduced-motion:reduce){#ck .k1,#ck .k2,#ck .bell{animation:none} #ck .pop.go{animation:ckf 1s} @keyframes ckf{0%,80%{opacity:1}100%{opacity:0}}}
 #arc.blue:before,#arc.blue #stage canvas,#arc.blue #fx canvas{filter:hue-rotate(205deg) saturate(1.15) brightness(1.15)} #arc.blue #fx .t:not(.gd){text-shadow:0 0 4px #000,0 .03em .06em #000,0 0 .22em #0a6cff,0 0 .5em #0038b0;color:#e2f1ff}
   .choice.cutout{opacity:.4;text-decoration:line-through}
   .marks{max-width:560px;margin:22px auto 0;font-size:13px} .marks .gh{display:flex;justify-content:space-between;gap:12px;font-weight:700} .marks .gh span:last-child{font-weight:400}
@@ -541,7 +555,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=102; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=103; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -1024,7 +1038,7 @@ function syncCity(){
   var cut={};allQuestions().forEach(function(q){cut[q.id]=q.difficulty;});
   cityByU=cityByU&&typeof cityByU==="object"&&!Array.isArray(cityByU)?cityByU:{};
   Object.keys(progByU).forEach(function(uid){var gl=cityByU[uid]=cleanCity(cityByU[uid]),pr=progByU[uid]||{},days={};
-    Object.keys(pr).forEach(function(id){var p=fixGrade(pr[id]);if(!p||!p.g||!p.last)return;
+    Object.keys(pr).forEach(function(id){var p=fixGrade(pr[id]);if(!p||!p.g||!p.last||p.ck===p.last)return; /* ck は時計塔の答え。街には数えない */
       var day=dayNum(p.last),k=qMark(id);if(cityAdd(gl,day,k,p.g,Math.min(3,Math.max(1,cut[id]||2))))days[day]=1;});
     Object.keys(days).forEach(function(day){cityGoal(gl,day);});});
 }
@@ -2285,7 +2299,9 @@ function coinBox(){var b=el("div","coinbox");b.appendChild(el("p",null,"所持�
 const ARC_COST=100;
 /* 蒼炎の梟があると、1日の最初の1回が無料 */
 function arcFree(){return hasItem("owl")&&!playsToday("arcade");}
+const CK={sec:60,miss:5,back:3,run:5,pay:5,cap:80,min:20};
 const PLACES=[{art:9,name:"お店",need:1,go:openShop,how:"コインをためて、街の飾りや道具を買えます。買った品は、名所や勉強にずっと効きます。",price:function(){return "品は <b>"+coinN(1400)+"</b> から";}},
+  {art:2,name:"時計塔",need:3,go:openClock,how:"60秒で、左右の2択に何問正解できるかを競います。間違えると針が"+CK.miss+"秒進み、"+CK.run+"問続けて正解すると"+CK.back+"秒もどります。",price:function(){return "<b>無料</b>　1日1回の勝負で、1問正解につきコイン"+CK.pay+"枚（"+(playsToday("clock")?"今日は終わりました":"今日はまだです")+"）";}},
   {art:4,name:"図書館",need:9,go:openLibrary,how:"論文の実験の条件を読み、結果を予想します。いちばん難しい問題です。開いた本の問題は、ふだんの出題にも加わります。",price:function(){return "1冊 <b>"+coinN(bookCost())+"</b>（ずっと読めます）";}},
   {art:8,name:"遊技場",need:25,price:function(){return "1回 <b>"+(arcFree()?"無料</b>（今日の最初の1回）":coinN(ARC_COST)+"</b>")+"　1日"+arcDay()+"回まで（今日はあと"+arcLeft()+"回）";},go:openArcade,how:"8ゲームの勝負です。ときどき入るカットインで、右のリールから1問ずつ3択問題が出ます。3問とも正解すると7が1つ揃い、コインを"+ARC_PAY.n+"枚もらえます。金眼ノ試練を越えた「梟ノ刻 極」の間は、1つ"+ARC_PAY.g+"枚です。"}];
 function needOf(P){return P.art!==8&&hasItem("ball")?Math.max(1,P.need-3):P.need;}
@@ -2363,6 +2379,104 @@ function placeShell(id,name,onBack){
 /* 2回押すと買える。1回目で first を呼ぶ */
 function buyBtn(label,ask,first,buy){var b=el("button","b",label),tm=0;b.onclick=function(){if(tm){clearTimeout(tm);tm=0;return buy();}b.textContent=ask;tm=setTimeout(function(){tm=0;b.textContent=label;},4000);if(first)first();};return b;}
 
+/* ---- 時計塔 ----
+   大時計の針が1周する60秒で、左右の2択に何問正解できるかを競う。
+   1日1回の勝負だけコインが出る（coinPay の a は "clock"。1問ごとに書き足すので、途中でやめても正解した分は残る）。練習は何度でもできるが、コインは出ない。
+   2択は勘でも当たるので、正解しても覚えた度合い、街、復習の時期は変えない（recordLens と同じ扱い）。間違えた問題は復習に入る（recordClock）。
+   自己最高はこの端末に覚え（dq_clock_v1）、勝負の記録からも数える。絵と書体は town/ の ck*.webp、clock.woff2 */
+let _ckFont=null;
+function clockFont(){return _ckFont||(_ckFont=fetch("town/clock.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Clock",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_ckFont=null;}));}
+/* 60秒で読める短い問題だけを使う。今のジャンルで足りないときは、ほかのジャンルから足す */
+function clockQs(){
+  var vis=visibleGenres(),ok=function(q){if(q.type!=="mc"||!Array.isArray(q.choices)||q.choices.length<2||q.choices[q.answer]==null||q.figure||q.book||hidden.has(q.id)||!isApprovedQ(q)||q.question.length>52||/[$\\\n]/.test(q.question))return false;
+    return q.choices.every(function(c){c=String(c);return c.length<=24&&!/[$\\]|上記|以上の(すべて|いずれ)/.test(c);});},all=dedupeForServe(allQuestions().filter(ok)),mine=all.filter(inGenre);
+  return mine.length>=CK.min?mine:mine.concat(shuffle(all.filter(function(q){return !inGenre(q)&&vis.indexOf(q.genre||seedGenreName())>=0;})).slice(0,CK.min*2-mine.length));}
+/* 時計塔で答えた記録。ck は、街に数えない答えの目印（syncCity） */
+function recordClock(q,ok){
+  if(ok)return recordLens(q,null);
+  const p=getProg(q.id),t=Date.now(),day=dayNum(t);p.seen++;p.wrong++;p.lastResult=false;p.last=p.ck=t;updateSRS(q.id,false);gradeStep(p,false,day);p.gs=p.seen;weakStep(p,false,day);saveProgress();session.results.push({q:q,correct:false});logSession(t,false);}
+function clockBest(n){
+  var o=store.get("dq_clock_v1",{}),u=currentUser,r=o&&o[u],b=r&&r.t>lwv("r|"+u)?Math.max(0,Math.round(Number(r.n))||0):0,p=coinsOf(u).p;Object.keys(p).forEach(function(k){if(p[k].a==="clock")b=Math.max(b,Math.floor(p[k].w/CK.pay));});
+  if(n>b){b=n;if(!o||typeof o!=="object"||Array.isArray(o))o={};o[u]={n:n,t:Date.now()};store.set("dq_clock_v1",o);}return b;}
+function openClock(trial){
+  if(quizActive||document.getElementById("ck"))return;const qs=clockQs();
+  if(qs.length<5){toast("60秒で読める短い選択問題が5問以上あると入れます");return;}
+  clockFont();
+  const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},still=calm(),art=n=>"town/"+n+".webp?v="+TOWN_VER;
+  const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;},pic=(n,c)=>{const i=new Image();i.src=art(n);i.alt="";if(c)i.className=c;return i;};
+  let S=null,ac=null,A=null,snd=store.get("dq_clocksnd_v1",1)!==0,spin=.25,G=0,shown=0,last=0;
+  const ui=placeShell("ck","時計塔",()=>{if(S&&!S.over){S.over=true;S.on=false;P("hum",0);return result();}if(S)return home();leave();}),P=(k,...a)=>{if(A&&snd)A[k](...a);};
+  const leave=()=>{S=null;session=before;if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);ui.close(2);};
+  /* 場面 */
+  const sc=E("div","sc"),rm=E("div","rm"),m=E("main"),dl=c=>{const d=E("div","dl "+c);rm.appendChild(d);return d;};sc.appendChild(rm);ui.show(sc,m);rm.appendChild(pic("ck","bg"));
+  const elp=dl("el"),sh=dl("sh"),hot=dl("hot"),s1=pic("ck1"),s2=pic("ck2");s1.style.cssText="width:74%;left:-14%;top:34%";s2.style.cssText="width:50%;left:46%;top:14%";sh.append(s1,s2);
+  rm.insertAdjacentHTML("beforeend",'<svg class="dl hd" viewBox="-100 -100 200 200" aria-hidden="true"><g><path d="M-2.6 30 L-1.6 -62 Q-7 -66 0 -92 Q7 -66 1.6 -62 L2.6 30 Q8 40 0 45 Q-8 40 -2.6 30Z" fill="#1a1210" stroke="#5a4025" stroke-width=".7"/></g><circle r="8" fill="#241914" stroke="#a47a3b" stroke-width="1.6"/><circle r="2.6" fill="#b98a45"/></svg>');
+  const hand=rm.querySelector(".hd g");
+  /* 歯車: 絵、歯の数、中心のx、y、向き、ずれ。歯の数と半径をそろえて、かみ合わせる */
+  const UN={1:1.065,2:1.108,3:1.044},GR=[[1,30,-.46,.44,1,0],[2,18,-.2107,.4984,-1,6],[3,44,-.83,.31,-1,2],[3,44,.53,-.47,1,0],[2,18,.2,-.4745,-1,10],[1,30,.905,-.345,-1,4]].map(g=>{const i=pic("ck"+g[0],"g"),w=g[1]*.16/30*2.42/UN[g[0]];i.style.cssText=`width:calc(var(--u)*${w});margin:calc(var(--u)*${g[3]-w/2}) 0 0 calc(var(--u)*${g[2]-w/2})`;rm.appendChild(i);return{i,n:g[1],d:g[4],o:g[5]};});
+  const pop=E("div","pop");rm.appendChild(pop);
+  const again=(e,c)=>{e.classList.remove("k1","k2","go");void e.offsetWidth;e.classList.add(c);},say=(t,c)=>{pop.textContent=t;pop.className="pop "+c;again(pop,"go");};
+  const sb=E("button","",""),snm=()=>{sb.textContent=snd?"音を消す":"音を出す";};snm();ui.back.nextSibling.replaceWith(sb);sb.onclick=()=>{snd=!snd;store.set("dq_clocksnd_v1",snd?1:0);snm();if(A)A.out.gain.value=snd?.8:0;};
+  const audio=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();A=clockSound(ac);A.out.gain.value=snd?.8:0;}ac.resume();}catch(e){A=null;}};
+  const vis=()=>{if(ac)document.hidden?ac.suspend():ac.resume();};document.addEventListener("visibilitychange",vis);
+  const key=e=>{const i=e.key==="ArrowLeft"?0:e.key==="ArrowRight"?1:-1,c=m.querySelectorAll(".ch")[i];if(c&&!e.repeat){e.preventDefault();c.click();}};document.addEventListener("keydown",key);
+  requestAnimationFrame(function frame(t){if(!ui.root.isConnected)return;const dt=Math.min(.1,Math.max(0,(t-(last||t))/1000));last=t;
+    if(S&&S.on&&!document.hidden){S.left-=dt;const n=Math.ceil(S.left);if(n!==S.sec&&n>=0){S.sec=n;if(n>0)P("tick",n,n<=10);hud();}if(S.left<=0){S.left=0;end();}}
+    const want=!S?.25:S.over?0:S.on?1+Math.min(S.combo,12)*.28+(S.left<=10?1.2:0):.4;spin+=(want-spin)*Math.min(1,dt*4);G+=(still?0:spin)*dt*110;
+    for(const g of GR)g.i.style.transform=`rotate(${g.d*G*21.6/g.n+g.o}deg)`;s1.style.transform=`rotate(${G*.4}deg)`;s2.style.transform=`rotate(${-G*.6}deg)`;
+    shown+=((S?CK.sec-S.left:0)-shown)*Math.min(1,dt*(still?60:9));const a=shown/CK.sec*360;hand.setAttribute("transform",`rotate(${a.toFixed(2)})`);elp.style.background=`conic-gradient(#3a2415d9 ${a}deg,#fff0 ${a+.4}deg)`;
+    hot.style.opacity=S&&!S.over&&S.left<=10?.5+(still?0:.3*Math.abs(Math.sin(S.left*Math.PI))):0;requestAnimationFrame(frame);});
+  function hud(){const h=m.querySelector(".hud");if(!h||!S)return;h.children[0].className=S.left<=10?"h":"";[Math.max(0,S.sec),S.ok,S.combo].forEach((v,i)=>{h.children[i].children[0].textContent=v;});}
+  function reset(){rm.classList.remove("dk");const b=rm.querySelector(".bell");if(b)b.remove();m.textContent="";ui.root.scrollTop=0;}
+  function home(){S=null;reset();ui.back.textContent="← 街へ戻る";const d=E("div","tt"),u=E("ul","rl"),done=playsToday("clock")>0,bs=clockBest(0);m.appendChild(d);
+    d.append(E("h1","","時計塔"),E("p","s","針が1周する"+CK.sec+"秒で、何問正解できるか"),u);["左右どちらかを選ぶ、2択の勝負です。","間違えると、針が"+CK.miss+"秒進みます。",CK.run+"問続けて正解すると、針が"+CK.back+"秒もどります。"].forEach(x=>u.appendChild(E("li","",x)));
+    if(!trial){const b=E("button","b",done?"今日の勝負は終わりました":"今日の勝負を始める（1問"+CK.pay+"枚）");b.disabled=done;b.onclick=()=>playsToday("clock")?home():go(false);d.appendChild(b);}
+    const c=E("button","b"+(trial?"":" d"),trial?"試しに遊ぶ":"練習する（コインなし、何度でも）");c.onclick=()=>go(true);d.append(c,E("p","nt",trial?"試しに入ったときは、記録もコインも残りません。":"コイン "+coinN(coinBalance())+"　自己最高 "+(bs?bs+"問":"まだありません")));}
+  function go(free){audio();P("start");P("hum",1);reset();ui.back.textContent="やめる";S={free,pay:free?null:coinPay(0,"clock"),left:CK.sec,sec:CK.sec,ok:0,combo:0,top:0,n:0,miss:[],best:clockBest(0),qs:shuffle(qs.slice()),on:false,lock:true};
+    if(!trial)delete mine.ht;const h=E("div","hud");[["残り","秒"],["正解","問"],["連続","問"]].forEach(x=>{const s=E("span");s.append(x[0]+" ",E("b","","0"),x[1]);h.appendChild(s);});m.append(h,E("div","q"),E("div","c2"));hud();say("始め","");const s=S;setTimeout(()=>{if(S!==s||s.over)return;S.on=true;next();},still?300:1000);}
+  function next(){if(!S||S.over)return;const q=S.q=S.qs[S.n++%S.qs.length],a=String(q.choices[q.answer]),w=q.choices.filter((c,i)=>i!==+q.answer&&String(c)!==a),c=m.querySelector(".c2");S.a=a;m.querySelector(".q").textContent=q.question;c.textContent="";
+    shuffle([a,String(w[Math.random()*w.length|0])]).forEach(x=>{const b=E("button","ch",x);b.onclick=()=>pick(b,x===a);c.appendChild(b);});S.lock=false;}
+  function pick(b,ok){if(!S||S.over||S.lock)return;S.lock=true;const s=S;if(!trial){session=mine;recordClock(S.q,ok);}
+    if(ok){S.ok++;S.combo++;S.top=Math.max(S.top,S.combo);if(S.pay)S.pay(Math.min(CK.cap,S.ok*CK.pay));b.classList.add("y");again(rm,"k1");P("good",S.combo);P("hum",1+Math.min(S.combo,12)/4);if(S.combo%CK.run===0){S.left=Math.min(CK.sec,S.left+CK.back);S.sec=Math.ceil(S.left);say(CK.back+"秒もどる","");P("back");}hud();setTimeout(()=>{if(S===s)next();},240);}
+    else{S.combo=0;S.miss.push(S.q);b.classList.add("n");b.appendChild(E("i","","不正解"));const g=[...m.querySelectorAll(".ch")].find(x=>x!==b);g.classList.add("y");g.appendChild(E("i","","正解"));again(rm,"k2");P("bad");P("hum",1);say(CK.miss+"秒進む","r");S.on=false;S.left=Math.max(0,S.left-CK.miss);S.sec=Math.ceil(S.left);hud();
+      setTimeout(()=>{if(S!==s||s.over)return;S.on=true;if(S.left>0)next();},1300);}}
+  function end(){if(S.over)return;S.over=true;S.on=false;P("hum",0);const s=S;rm.classList.add("dk");rm.appendChild(pic("ckb","bell"));[450,2350,4250].forEach((t,i)=>setTimeout(()=>{if(S===s)P("toll",.5-.09*i);},t));m.querySelectorAll(".ch").forEach(c=>{c.disabled=true;});setTimeout(()=>{if(S===s&&!s.shown)result();},1500);}
+  function result(){S.shown=true;const nb=!trial&&S.ok>S.best,d=E("div","tt"),g=E("p","big",S.ok),l=E("p","ln");if(!trial)clockBest(S.ok);m.textContent="";ui.root.scrollTop=0;ui.back.textContent="← 時計塔の入口";d.style.margin="0";g.appendChild(E("small","","問正解"));
+    [["自己最高 ",Math.max(S.best,S.ok)+"問"+(nb?"（更新）":"")],["最長の連続 ",S.top+"問"]].slice(trial?1:0).forEach(x=>{const s=E("span","",x[0]);s.appendChild(E("b","",x[1]));l.appendChild(s);});
+    d.append(g,l,E("p","s",trial?"試しに遊んだので、記録もコインも残りません。":S.free?"練習なので、コインは増えません。":"コインを"+coinN(Math.min(CK.cap,S.ok*CK.pay))+"受け取りました。"));
+    const a=E("button","b",trial?"もう一度試す":S.free?"もう一度練習する":"練習する（コインなし、何度でも）");a.onclick=()=>go(true);const h=E("button","b d","時計塔の入口へ戻る");h.onclick=home;d.append(a,h);
+    if(S.miss.length){const u=E("ul","ms");[...new Set(S.miss)].forEach(q=>{const i=E("li","",q.question);i.appendChild(E("b","",q.choices[q.answer]));u.appendChild(i);});d.append(E("h2","","間違えた問題"),u);if(!trial)d.appendChild(E("p","nt","間違えた問題は、復習に入ります。"));}
+    m.appendChild(d);}
+  home();
+}
+/* 時計塔の音。すべてその場で合成する */
+function clockSound(ac){
+  const out=ac.createGain(),cmp=ac.createDynamicsCompressor(),rv=ac.createConvolver(),rg=ac.createGain(),dry=ac.createGain();
+  out.gain.value=.8;cmp.threshold.value=-14;cmp.ratio.value=5;cmp.attack.value=.003;cmp.release.value=.2;
+  const N=ac.sampleRate*2.8|0,ir=ac.createBuffer(2,N,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<N;i++){const t=i/N;l+=((Math.random()*2-1)-l)*(.5-.42*t);d[i]=l*Math.pow(1-t,3.2)*(i<900?i/900:1);}}
+  rv.buffer=ir;rg.gain.value=.5;dry.connect(out);dry.connect(rv);rv.connect(rg);rg.connect(out);out.connect(cmp);cmp.connect(ac.destination);
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const now=()=>ac.currentTime+.005;
+  const env=(t,v,a,d)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(dry);return g;};
+  const sin=(t,f,v,d,f2,a)=>{const o=ac.createOscillator();o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);o.connect(env(t,v,a||.002,d));o.start(t);o.stop(t+d+.1);};
+  const nz=(t,type,f,q,v,d)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=nb;b.type=type;b.frequency.value=f;b.Q.value=q;s.connect(b);b.connect(env(t,v,.001,d));s.start(t,Math.random());s.stop(t+d+.05);};
+  const iron=(t,k,v,d)=>[211,347,563,811,1187].forEach((f,i)=>sin(t,f*k,v/(1+i*.7),d/(1+i*.35)));
+  const bell=(t,f,v,d)=>{[[.5,.55,1],[1,.8,.8],[1.19,.5,.6],[1.5,.28,.45],[2,.42,.42],[2.52,.16,.3],[2.99,.18,.25],[4.12,.1,.16],[5.4,.06,.1]].forEach(p=>{sin(t,f*p[0]*.9988,v*p[1]*.5,d*p[2],0,.004);sin(t,f*p[0]*1.0014,v*p[1]*.5,d*p[2],0,.004);});nz(t,'bandpass',f*9,1,v*.5,.06);nz(t,'lowpass',500,.7,v*.7,.09);};
+  /* 機械の低いうなり */
+  const hum=ac.createGain(),hl=ac.createBiquadFilter(),hs=ac.createBufferSource(),ho=ac.createOscillator(),hg=ac.createGain();
+  hum.gain.value=.0001;hl.type='lowpass';hl.frequency.value=130;hs.buffer=nb;hs.loop=true;hs.connect(hl);hl.connect(hum);ho.frequency.value=48;hg.gain.value=.35;ho.connect(hg);hg.connect(hum);hum.connect(dry);hs.start();ho.start();
+  return{
+    tick(i,hot){const t=now(),k=i%2?1:.82;nz(t,'bandpass',2300*k,5,hot?1:.8,.035);sin(t,176*k,hot?.8:.55,.09,120*k);if(hot){iron(t,1.5*k,.12,.18);sin(t+.42,150,.45,.08,100);nz(t+.42,'bandpass',1900,5,.6,.03);}},
+    good(n){const t=now(),k=1+Math.min(n,12)*.035;sin(t,118,1.3,.26,48);nz(t,'lowpass',1000,.8,1.1,.08);iron(t+.012,k*.8,.3,.6);nz(t+.07,'bandpass',1500,3,.25,.035);sin(t+.07,84,.35,.16,50);},
+    bad(){const t=now();sin(t,74,1.6,.55,36);nz(t,'lowpass',420,.7,1.5,.28);iron(t,.47,.3,.9);for(let i=0;i<6;i++)nz(t+.12+i*.075,'bandpass',1500-i*170,4,.42-i*.04,.04);},
+    back(){const t=now();for(let i=0;i<7;i++){nz(t+i*.055,'bandpass',900+i*240,5,.34,.03);sin(t+i*.055,120+i*14,.2,.06);}bell(t+.4,146,.34,2.2);},
+    start(){const t=now();nz(t,'lowpass',700,.8,.8,.16);sin(t,92,.9,.5,36);iron(t,.62,.2,.9);for(let i=0;i<9;i++)nz(t+.2+i*.05,'bandpass',1200+(i%3)*300,4,.2,.03);bell(t+.62,98,.5,3.4);},
+    toll(v){bell(now(),73.4,v||.95,8);},
+    hum(s){hum.gain.setTargetAtTime(s?.05+.05*s:.0001,ac.currentTime,.4);hl.frequency.setTargetAtTime(90+70*(s||0),ac.currentTime,.4);ho.frequency.setTargetAtTime(44+7*(s||0),ac.currentTime,.4);},
+    out
+  };
+}
 /* ---- 図書館 ---- */
 function bookCost(){return hasItem("snow")?BOOK_COST/2:BOOK_COST;}
 let _libFont=null;
@@ -5259,6 +5373,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>コイン</b>：問題に正解したときと、1日の目標を達成したときにたまり、街の名所で遊ぶときに使います。このアプリの中だけのもので、現実のお金とは関係ありません。</li>
      <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、結果や出題の画面の「代金を受け取る」で受け取ると、コインになります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
      <li><b>お店</b>：1日の目標を今月1日達成すると入れます。街の飾りや道具を買うと、名所や勉強にずっと効きます。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
+     <li><b>時計塔</b>：1日の目標を今月3日達成すると入れます。60秒で2択に何問正解できるかを競います。コインが出るのは1日1回の勝負だけで、練習は何度でもできます。2択なので、正解しても建物は育ちません。間違えた問題は復習に入ります。</li>
      <li><b>図書館</b>：1日の目標を今月9日達成すると入れます。コインで論文の本を開くと、その本の5問が、ふだんの出題にも加わります。</li>
      <li><b>途中でやめても大丈夫</b>：クイズを途中で閉じても、次に開いた時に続きから再開できます。</li>
      <li><b>苦手の復習</b>：出題設定で「苦手な問題のみ」を選ぶか、結果画面の「間違えた問題を復習」を押します。</li>
