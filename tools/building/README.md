@@ -10,7 +10,9 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 ```
 
 - 名前は `大きさ(1〜6)` + `種類(a 住まい、b 街なか、c 名建築、大きさ1と2は 0)` + `_覚えた段階(1〜5)`。末尾に `L` が付くものは明かりだけの絵
-- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` 名所（2区画四方）、`m8` 遊技場（3区画四方）、`m8M` 遊技場の電球を交互に光らせる絵。条件は `index.html` の `MARKS` と `PLACES`
+- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場の電球を交互に光らせる絵。条件は `index.html` の `MARKS` と `PLACES`
 - 幅は、建物が480、名所が640、遊技場が960
+- `lib.webp` は図書館の中の絵。`blender --background --factory-startup --python interior.py -- 素材の場所 出力先 day 110 x` で作り、1280×1100 に切り出す
+- `owl.webp` はお店で梟の着せ替えを試すときの絵（`arcade/` の梟と炎を重ねたもの）。`lib.woff2` は図書館の見出しの書体（Shippori Mincho B1、`arcade/OFL-ShipporiMinchoB1.txt`）で、本の題名、ジャンル、出典に出てくる文字だけを入れてある。本を足したら作り直す
 
 絵を差し替えたら、`index.html` の `TOWN_VER` と `sw.js` の `TOWN` の番号を同じ数だけ上げます。形や高さを変えたときは、`TOWN_META`（高さ÷幅と、区画の中心の位置）も直します。終わったら `node tools/csp.mjs` を実行します。

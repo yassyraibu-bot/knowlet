@@ -243,5 +243,48 @@ def cloud(F):
     for x,y,z,r in((0,0,3.2,2.7),(-2.7,-1.4,2.6,2),(2.7,1.6,2.7,2.1),(-4.4,-2.6,2,1.35),(4.5,3,2,1.4),(.9,-1.5,2.2,2),(-1.2,1.4,2.7,2),(1.6,.3,4.2,1.7),(-1.5,-.9,4,1.6)):
         ball('cloudm',x,y,z,r,28)
         for _ in range(9): a,b=rr.uniform(0,2*pi),rr.uniform(-.2,1); q=r*.86; ball('cloudm',x+q*cos(a)*math.sqrt(1-b*b),y+q*sin(a)*math.sqrt(1-b*b),z+q*b,r*rr.uniform(.28,.45),16)
-DEF.update({'m1':m1,'m2':m2,'m3':m3,'m4':m4,'m5':m5,'m6':m6,'m7':m7,'m8':m8,'cloud':cloud})
-SIZE.update({**{f'm{i}':48. for i in range(1,8)},'m8':72.,'cloud':12.})
+def goods(P,u0,u1,z,n0,n1,k=26):
+    """棚に並んだ品物"""
+    for _ in range(k):
+        u=R.uniform(u0,u1-.5); w=R.uniform(.3,.6); h=R.uniform(.3,.95); n=R.uniform(n0,n1-.3); hexa(R.choice(('bk0','bk1','bk2','bk3','bk4','ylw','org','white')),P,u,u+w,z,z+h,n,n+.35)
+def stall(x,y,m):
+    P=side('y',x-2.6,x+2.6,y,0); hexa('wood',P,0,5.2,.17,1.3,-2.6,0); goods(P,.2,5,1.3,-2.5,-.1,34)
+    for u in(.1,5.0):
+        for n in(-2.6,-.1): hexa('wood',P,u,u+.14,.17,4 if n<-1 else 3.4,n,n+.14)
+    for i in range(8):
+        a,b=-.3+i*.725,-.3+(i+1)*.725; c=m if i%2 else 'white'; face(c,[P(a,3.3,.7),P(b,3.3,.7),P(b,4.2,-2.9),P(a,4.2,-2.9)]); face(c,[P(a,2.9,.7),P(b,2.9,.7),P(b,3.3,.7),P(a,3.3,.7)])
+    spot(x,y-.2,2.8,160,(1,.75,.42))
+def m9(F):
+    """お店。1階は明るい売り場、屋根の上に大きな買い物袋"""
+    gnd(48); ring(48,5.5,lambda x,y:tree(x,y,5,1.6,.15,900)); z=.17; x0,x1,y0,y1=-14,13,-8,15; Y,X=side('y',x0,x1,y0,y1),side('x',x0,x1,y0,y1)
+    core('brick',x0,x1,y0,y1,z,z+6); shop(Y,27,z,6,6,'woodg','gold','awn','woodg',door=2); shop(X,23,z,6,5,'woodg','gold','awn','woodg')
+    for P,W,n in((Y,27,6),(X,23,5)):
+        for b in range(n):
+            if P is Y and b==2: continue
+            for q in(.55,2,3.4): goods(P,b*W/n+.5,(b+1)*W/n-.5,z+q,-.16,.16,9)
+    box('brick',x1-.5,x1+.03,y0-.03,y0+.5,z,z+6); cornice('gold',x0,x1,y0,y1,z+6,.35,.3); a=z+6.35
+    t=block(x0,x1,y0,y1,a,2,4.2,7,6,'brick',ww=.44,wh=2.5,sill=.9,fr='white',trans=1,lintel='trim'); cornice('trim',x0,x1,y0,y1,t,.6,.7); hip('rfB',x0,x1,y0,y1,t+.6,4.4,.3,.55); q=t+5
+    # 大きな買い物袋
+    cx,cy=-.5,3.5; s=6.2; d=3.6; H=12; e=lambda f:s+.7*f
+    G_=lambda a,b,c:(cx+a*(1+.1*c/H),cy+b*(1+.1*c/H),q+c); hexa('red0',G_,-s,s,-d,d,0,H); hexa('dark',G_,-s+.25,s-.25,-d+.25,d-.25,H-.05,H+.03)
+    for v in(-d,d):
+        L=[(cx+3.1*cos(pi*i/14)*1.1,cy+v*1.08,q+H-.6+5*sin(pi*i/14)) for i in range(15)]; [bar('gold',p,r,.34,8) for p,r in zip(L,L[1:])]
+    f=lambda r,g,n:(cx+r*cos(g),cy-d*1.06-n,q+6+r*sin(g)); face('gold',[f(4,pi*i/24,.1) for i in range(48)]); face('goldf',[f(3.3,pi*i/24,.2) for i in range(48)]); K=lambda a,b,c:(cx+a,cy-d*1.06-c,q+6+b)
+    # 袋のしるし（ブロック3つ）
+    for a,b in((-1.5,-1.6),(.1,-1.6),(-.7,0)): hexa('white',K,a,a+1.4,b,b+1.4,.2,.75)
+    g=lambda r,h,n:(cx+s*1.06+n,cy+r*cos(h),q+6+r*sin(h)); face('gold',[g(2.7,pi*i/24,.1) for i in range(48)])
+    for x in range(-5,6): bar('metal',(x*2.6-.5,-8.1,z+7),(x*2.6-.5,-13,z+6.4),.03,4) if 0 else None
+    for k,(p,r) in enumerate((((-14,-8.6),(-14,-17)),((13,-8.6),(13,-17)))):
+        bar('dark',(r[0],r[1],z),(r[0],r[1],z+6.6),.13,8)
+    L=[(-14+27*i/18,-17,z+6.5-1.1*sin(pi*i/18*1)) for i in range(19)]; [bar('dark',p,r,.04,4) for p,r in zip(L,L[1:])]; [ball('blA' if i%2 else 'blB',*(p[0],p[1],p[2]-.3),.3,8) for i,p in enumerate(L)]
+    stall(-9.5,-12.2,'grn'); stall(8.6,-12.2,'org'); flag(x0+.8,y0+.8,t+.7,5,'gold'); flag(x1-.8,y0+.8,t+.7,5,'gold')
+    for x in(-11,-3,5,11): spot(x,-10.5,4,420,(1,.76,.45))
+    for y in(-4,4,11): spot(16,y,4,420,(1,.76,.45))
+    spot(cx-3,cy-d-6,q+4,1500,(1,.82,.6)); spot(cx+s+6,cy,q+4,1100,(1,.82,.6)); planters(-4,4,-10.4,2)
+def balloon(F):
+    x=y=0; cs=('red0','white'); n=16; pr=[(.5,2.2),(1.6,3.6),(2.7,5.2),(3.2,6.8),(3,8.3),(2.2,9.6),(1.1,10.3),(0,10.5)]
+    for i in range(n):
+        for (r0,z0),(r1,z1) in zip(pr,pr[1:]): a,b=2*pi*i/n,2*pi*(i+1)/n; face(cs[i%2],[(r0*cos(a),r0*sin(a),z0),(r0*cos(b),r0*sin(b),z0),(r1*cos(b),r1*sin(b),z1),(r1*cos(a),r1*sin(a),z1)],True)
+    lathe('gold',0,0,[(3.24,6.5),(3.26,7.1)],32); cbox('wood',0,0,1,1,0,.8); cbox('gold',0,0,1.1,1.1,.8,.92); [bar('dark',(a*.45,b*.45,.9),(a*.42,b*.42,2.3),.03,4) for a in(-1,1) for b in(-1,1)]; ball('blA',0,0,1.6,.18,8); spot(0,0,2.6,90,(1,.6,.25))
+DEF.update({'balloon':balloon,'m9':m9,'m1':m1,'m2':m2,'m3':m3,'m4':m4,'m5':m5,'m6':m6,'m7':m7,'m8':m8,'cloud':cloud})
+SIZE.update({**{f'm{i}':48. for i in range(1,10)},'m8':72.,'cloud':12.,'balloon':12.})
