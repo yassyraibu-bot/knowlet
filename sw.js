@@ -1,5 +1,6 @@
 /* Knowlet — Service Worker (オフライン対応) */
-const CACHE = "dq-cache-v96"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
+const CACHE = "dq-cache-v97"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
+const ARC = "kn-arcade-1"; /* 遊技場の絵と音。版が上がっても消さない。差し替えたら index.html の ARC_VER と同じ番号にする */
 const ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +21,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== ARC).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -60,6 +61,15 @@ self.addEventListener("fetch", (e) => {
         fromCache().then((r) => { clearTimeout(timer); finish(r || Response.error()); });
       });
     }));
+    return;
+  }
+
+  // 遊技場の絵と音。入ったときに保存し、次からは保存済みを使う
+  if (url.origin === location.origin && url.pathname.includes("/arcade/")) {
+    e.respondWith(caches.open(ARC).then((c) => c.match(req).then((hit) => hit || fetch(req).then((resp) => {
+      if (resp && resp.ok) c.put(req, resp.clone()).catch(() => {});
+      return resp;
+    }))));
     return;
   }
 
