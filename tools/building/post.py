@@ -12,5 +12,7 @@ for d,ks in(('30',(('b',400),)),('50',(('t',170),))):
                 if kind=='d':a[...,:3]=np.clip(a[...,:3]*1.08+2,0,255)
                 im=Image.fromarray(a.astype(np.uint8))
                 if kind=='l':b=Image.new('RGB',im.size);b.paste(im,mask=im.getchannel('A'));im=b
-                for k,w in ks:im.resize((w,w),3).save(f'out/{k}{n}{"L" if kind=="l" else ""}.webp',quality=78 if kind=='d' else 60,method=6)
+                for k,w in ks:
+                    if n[0]=='M':w=240
+                    im.resize((w,w),3).save(f'out/{k}{n}{"L" if kind=="l" else ""}.webp',quality=78 if kind=='d' else 60,method=6)
 print(sum(os.path.getsize(f) for f in glob.glob('out/*'))>>10,'KB')
