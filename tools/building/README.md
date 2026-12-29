@@ -15,5 +15,17 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 - `lib.webp` は図書館の中の絵。`blender --background --factory-startup --python interior.py -- 素材の場所 出力先 day 110 x` で作り、1280×1100 に切り出す
 - `owl.webp` はお店で梟の着せ替えを試すときの絵（`arcade/` の梟と炎を重ねたもの）。`lib.woff2` は図書館の見出しの書体（Shippori Mincho B1、`arcade/OFL-ShipporiMinchoB1.txt`）で、本の題名、ジャンル、出典に出てくる文字だけを入れてある。本を足したら作り直す
 - `coin.webp`、`key.webp`、`hanko.webp` は建築代金を受け取る画面のコイン、鍵、判子。`python props.py 出力先`（`bpy` が要る）で描き、余白を切って長い辺を240にする。`pay.woff2` は受領書の書体（Yuji Syuku、`OFL-YujiSyuku.txt`）で、受、領、書の3文字だけを入れてある
+- `ck.webp`（大時計の部屋）、`ck1.webp`〜`ck3.webp`（歯車）、`ckb.webp`（鐘）は時計塔の中の絵。`python clock.py -- 素材の場所 出力先 room 100 960` のように描く（`bpy` が要る。ほかは `gear1 80 560`、`gear2 80 480`、`gear3 80 640`、`bell 112 760`）。文字盤の数字の書体 `ShipporiMinchoB1-ExtraBold.ttf` も素材の場所に置く。文字盤の中心は絵の中心、ガラスの半径は高さの0.289倍で、針はこれに合わせて重ねている。`clock.woff2` は時計塔の見出しの書体（Shippori Mincho B1）で、使う文字だけを入れてある
 
 絵を差し替えたら、`index.html` の `TOWN_VER` と `sw.js` の `TOWN` の番号を同じ数だけ上げます。形や高さを変えたときは、`TOWN_META`（高さ÷幅と、区画の中心の位置）も直します。終わったら `node tools/csp.mjs` を実行します。
+
+## 街の背景
+
+街と1棟の絵の後ろは、空と遠くの山（`skyd`・`skye`・`skyn`）と、まわりの地面の2枚を重ねています。地面は `bg4`〜`bg6`（1か月の街。数字は週の数）、`bgw`（今週の街）、`bg1`（1棟の絵）で、末尾に `L` が付くものは明かりだけの絵です。区画と同じ角度と光で描き、位置は `index.html` の `drawBack` に渡す値で合わせています。
+
+```
+blender --background --factory-startup --python haikei.py -- 素材の場所 出力先 both 24 bg4,bg5,bg6,bgw,bg1,far
+python pack_bg.py 出力先 ../../town
+```
+
+名所の場所（`spotOf`）を変えたら、`haikei.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft_m7.py` は、灯台の海の縁の線を切り落として背景の海になじませるもので、`m7` を描き直したときに使います。
