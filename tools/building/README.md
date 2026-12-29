@@ -14,5 +14,6 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 - 幅は、建物が480、名所が640、遊技場が960
 - `lib.webp` は図書館の中の絵。`blender --background --factory-startup --python interior.py -- 素材の場所 出力先 day 110 x` で作り、1280×1100 に切り出す
 - `owl.webp` はお店で梟の着せ替えを試すときの絵（`arcade/` の梟と炎を重ねたもの）。`lib.woff2` は図書館の見出しの書体（Shippori Mincho B1、`arcade/OFL-ShipporiMinchoB1.txt`）で、本の題名、ジャンル、出典に出てくる文字だけを入れてある。本を足したら作り直す
+- `coin.webp`、`key.webp`、`hanko.webp` は建築代金を受け取る画面のコイン、鍵、判子。`python props.py 出力先`（`bpy` が要る）で描き、余白を切って長い辺を240にする。`pay.woff2` は受領書の書体（Yuji Syuku、`OFL-YujiSyuku.txt`）で、受、領、書の3文字だけを入れてある
 
 絵を差し替えたら、`index.html` の `TOWN_VER` と `sw.js` の `TOWN` の番号を同じ数だけ上げます。形や高さを変えたときは、`TOWN_META`（高さ÷幅と、区画の中心の位置）も直します。終わったら `node tools/csp.mjs` を実行します。

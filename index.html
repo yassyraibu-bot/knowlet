@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-MkIJvB8ZW6xwMCuFL/PE8/nJEwtvwOf/Bq2DD3N0SeU=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-fP7TRKHA86MLFg89RCGzCjGEu5/MUp940eRXKCdcymY=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -460,6 +460,24 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 #arc #wrap{padding:env(safe-area-inset-top) 10px max(10px,env(safe-area-inset-bottom))}#arc #lab>div{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom))}#arc #end>div{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .coinbox{max-width:560px;margin:22px auto 0;font-size:13px} .coinbox p{margin:0;line-height:1.6} .coinbox b{font-size:18px;font-variant-numeric:tabular-nums}
 .arcbox{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 14px;align-items:start;max-width:560px;margin:22px auto 0;font-size:13px} .arcbox .mkimg{width:72px;grid-row:span 9} .arcbox h3{margin:0;font-size:16px} .arcbox p{margin:0;line-height:1.6} .arcbox .bar{height:10px;border-radius:5px;background:#e6ecf8;overflow:hidden;margin:6px 0} .arcbox .bar i{display:block;height:100%;background:#ffcf33;border-radius:5px} .arcbox .btn{justify-self:start;margin-top:8px} .arcbox .txtbtn{justify-self:start}
+  /* 建築代金の受け取り(#pay)。.pl9 の枠に、鍵(.sA)か判子(.sB)の場面を出す */
+.payrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:10px 0} .payrow p{margin:0;font-size:15px} .payrow b{font-size:18px;font-variant-numeric:tabular-nums} .payrow .btn{background:#ffcf33;color:#10203f;box-shadow:0 4px 0 #d49f00;font-weight:800} .payrow .btn:active{transform:translateY(3px);box-shadow:none}
+#pay{color:#0f1b3d;color-scheme:light;overflow-x:hidden;user-select:none;-webkit-user-select:none} #pay .st{position:relative;max-width:560px;height:100%;min-height:540px;margin:auto;overflow:hidden} #pay img{display:block;pointer-events:none;-webkit-user-drag:none} #pay .abs{position:absolute}
+#pay .bar{left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:30;display:flex;align-items:center;gap:6px} #pay .bar button{border:0;background:none;color:#fff;font-weight:700;font-size:15px;min-height:44px;padding:0 6px} #pay .pu{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:5px 14px 5px 6px;font-weight:900;font-size:18px;line-height:30px;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 #0f1b3d33} #pay .pu img{width:30px;height:30px}
+#pay .fly{position:absolute;left:0;top:0;width:34px;height:34px;z-index:40}
+#pay h1{font-size:22px;font-weight:900;line-height:1.3} #pay .hd{left:16px;right:16px;top:calc(60px + env(safe-area-inset-top));color:#fff;z-index:5} #pay .hd p{font-size:15px}
+#pay .msg{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;background:#fff;border-radius:16px;padding:14px 16px 18px;box-shadow:0 4px 0 #0f1b3d22} #pay .msg p{font-size:16px} #pay .msg .fr{font-size:14px;color:#51608a} #pay .bill{margin:8px 0 14px;padding:8px 0 0;border-top:1px solid #d8e0f2;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px} #pay .bill b{font-variant-numeric:tabular-nums}
+#pay .go{display:block;width:100%}
+#pay.sA{background:linear-gradient(#39407c,#a56a8a calc(var(--g,64%)*.7),#f0a878 var(--g,64%),#6b5876 var(--g,64%),#4c4362)} #pay .hs{left:50%;translate:-50% 0} #pay .hs canvas{display:block;width:100%} #pay .hs .on{position:absolute;inset:0;opacity:0;transition:opacity .9s} #pay.lit .hs .on{opacity:1}
+#pay .dr{width:96px;height:96px;margin:-48px;border-radius:50%;border:3px dashed #fff;animation:paydr 1.6s infinite} @keyframes paydr{50%{transform:scale(1.14);opacity:.55}} #pay.held .dr{animation:none} #pay.lit .dr{display:none} #pay.near .dr{border-style:solid;border-color:#ffcf33;background:#ffcf3344}
+#pay .ky{left:50%;bottom:calc(50px + env(safe-area-inset-bottom));width:96px;min-height:80px;margin-left:-48px;z-index:15;border:0;background:none;padding:10px;color:#fff;touch-action:none;cursor:grab} #pay .ky img{width:100%;filter:drop-shadow(0 6px 5px #0006)}
+#pay .act{left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-weight:700;z-index:12}
+#pay.sB{background:#1d4ea8 linear-gradient(#ffffff1f 1px,#0000 1px) 0 0/24px 24px;background-image:linear-gradient(#ffffff1f 1px,#0000 1px),linear-gradient(90deg,#ffffff1f 1px,#0000 1px)}
+#pay .pp{left:50%;top:calc(70px + env(safe-area-inset-top));width:min(330px,86%);translate:-50% 0;background:#fffdf6;border-radius:4px;padding:16px 20px 18px;box-shadow:0 10px 0 -4px #0b2a66aa,0 18px 30px #0007;rotate:-1.2deg} #pay .pp h1{text-align:center;font:400 27px/1.2 "Knowlet Pay","Hiragino Mincho ProN","Yu Mincho",serif} #pay .pp>p{margin:4px 0 8px;font-size:14px;line-height:1.5;text-align:center;color:#51608a}
+#pay dl{margin:0;border-top:2px solid #0f1b3d;font-size:15px} #pay dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #d9d3c0} #pay dt,#pay dd{margin:0} #pay dd{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums} #pay dl .sum{font-size:20px;border:0} #pay .sum *{font-weight:900}
+#pay .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font-size:14px;line-height:1.5} #pay .se{position:relative;flex:none;width:88px;height:88px;border:2px dashed #c98a86;border-radius:10px} #pay .sl{position:absolute;inset:3px;border:5px solid #c8201c;border-radius:9px;color:#c8201c;display:grid;place-items:center;font:400 32px/1 "Knowlet Pay","Hiragino Mincho ProN","Yu Mincho",serif;opacity:0;text-align:center;rotate:-5deg} #pay.done .sl{opacity:.93} #pay.done .se{border-color:#0000}
+#pay .hk{left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:170px;margin-left:-85px;border:0;background:none;padding:0;z-index:16;touch-action:none;-webkit-touch-callout:none;display:grid;justify-items:center;color:#fff;font-weight:700;font-size:15px} #pay .hk img{height:min(112px,17vh);filter:drop-shadow(0 8px 5px #0006)} #pay .gg{width:120px;height:8px;border-radius:8px;background:#ffffff44;overflow:hidden;margin:6px 0 2px} #pay .gg i{display:block;height:100%;width:0;background:#ffcf33} #pay .ok{left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:16}
+@media(prefers-reduced-motion:reduce){#pay *{animation:none!important;transition:none!important}}
   /* 図書館(#lib)とお店(#shop)。画面いっぱいに重ねて出す */
 .pl9{position:fixed;inset:0;z-index:900;overflow-y:auto;overscroll-behavior:contain;font-size:16px;line-height:1.65} .pl9,.pl9 *{box-sizing:border-box;min-width:0} .pl9 h1,.pl9 h2,.pl9 h3,.pl9 p,.pl9 ul{margin:0;padding:0} .pl9 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent} .pl9 [hidden]{display:none!important} .pl9 :focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
 .pl9>header{display:block;position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) 14px 0;border:0;color:#fff} .pl9>header>div{max-width:1052px;margin:auto;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px} .pl9>header button{border:0;background:none;color:#fff;font-weight:700;min-height:44px;padding:0} .pl9>header span{font-weight:700;font-variant-numeric:tabular-nums}
@@ -523,7 +541,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=101; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=102; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -1051,7 +1069,9 @@ function saveMarks(){store.set(LS_MARKBYU,markByU);}
 function myMarks(){return markByU[currentUser]||(markByU[currentUser]={m:{},c:{}});}
 markByU=markByU&&typeof markByU==="object"&&!Array.isArray(markByU)?markByU:{};Object.keys(markByU).forEach(function(u){markByU[u]=cleanMark(markByU[u]);});
 /* ====================== コイン（アプリの中だけのお金） ======================
-   coinByU[ユーザー]={d:{日付:"問題の目印4文字＋難しさ1文字"の並び}, p:{遊んだ回の番号:{t:時刻,c:使った枚数,w:もらった枚数,a:名所の名前}}}
+   coinByU[ユーザー]={d:{日付:"問題の目印4文字＋難しさ1文字"の並び}, g:{日付:受け取った分の目印の並び}, p:{遊んだ回の番号:{t:時刻,c:使った枚数,w:もらった枚数,a:名所の名前}}}
+   稼いだ分(d と目標のごほうび)は「建築代金」で、受け取ると g に目印が入り、残高に数えるようになる（openPay）。
+   受け取っていない分は消えずに残る。g も足し合わせるだけなので、2台で別々に受け取っても1回分にしかならない。"****" は1日の目標のごほうび
    残高は保存せず、この記録から毎回数え直す。同期では記録を足し合わせるだけなので、同じ問題や同じ回を二重に数えない。
    ・正解した問題は、1問につき1日1回だけ数える
    ・1日の目標のごほうびは、街の記録の「達成した日」から数える（この機能が入る前の達成日も含む）
@@ -1060,34 +1080,50 @@ markByU=markByU&&typeof markByU==="object"&&!Array.isArray(markByU)?markByU:{};O
 const COIN_Q=[0,10,15,20],COIN_GOAL=50;
 function coinMarks(s){var m={};for(var i=0;i<(s||"").length;i+=5){var k=s.substr(i,4),c=+s[i+4];m[k]=Math.max(m[k]||0,c);}return m;}
 function coinPack(m){return Object.keys(m).sort().map(function(k){return k+m[k];}).join("");}
-function cleanCoin(o){var r={d:{},p:{}};if(!o||typeof o!=="object")return r;
+const PAY_GOAL="****";
+function gotMarks(s){var m={};for(var i=0;i<(s||"").length;i+=4)m[s.substr(i,4)]=1;return m;}
+function gotPack(m){return Object.keys(m).sort().join("");}
+function cleanCoin(o){var r={d:{},g:{},p:{}};if(!o||typeof o!=="object")return r;
+  Object.keys(o.g||{}).forEach(function(k){var v=o.g[k];if(/^\d{8}$/.test(k)&&typeof v==="string"&&/^([0-9a-z]{4}|\*{4})+$/.test(v))r.g[k]=v;});
   Object.keys(o.d||{}).forEach(function(k){var v=o.d[k];if(/^\d{8}$/.test(k)&&typeof v==="string"&&/^([0-9a-z]{4}[1-3])+$/.test(v))r.d[k]=v;});
   Object.keys(o.p||{}).forEach(function(k){var v=o.p[k];if(!/^[0-9a-z]{6,24}$/.test(k)||!v||!(Number(v.t)>0&&Number(v.t)<4e12))return;
     var n=function(x){return Math.min(1e5,Math.max(0,Math.round(Number(x))||0));};r.p[k]={t:Number(v.t),c:n(v.c),w:n(v.w)};if(typeof v.a==="string"&&/^[a-z0-9]{1,12}$/.test(v.a))r.p[k].a=v.a;});
   return r;}
 function mergeCoin(a,b){var r=cleanCoin(a);b=cleanCoin(b);
   Object.keys(b.d).forEach(function(k){r.d[k]=coinPack(coinMarks((r.d[k]||"")+b.d[k]));});
+  Object.keys(b.g).forEach(function(k){r.g[k]=gotPack(gotMarks((r.g[k]||"")+b.g[k]));});
   Object.keys(b.p).forEach(function(k){var x=r.p[k],y=b.p[k];r.p[k]=x?Object.assign({},y,x,{t:Math.min(x.t,y.t),c:Math.max(x.c,y.c),w:Math.max(x.w,y.w)}):y;});return r;}
 /* 成績を消した時刻より前の記録を除く。消した当日の分は、そのあとに解いた問題だけ残す */
-function pruneCoin(o,at,prog){if(!o||!at)return;var rd=dayNum(at),keep=new Set(Object.keys(prog||{}).map(qMark));
+function pruneCoin(o,at,prog){if(!o||!at)return;var rd=dayNum(at),all=!prog,keep=new Set(Object.keys(prog||{}).map(qMark));
   Object.keys(o.p).forEach(function(k){if(!(o.p[k].t>at))delete o.p[k];});
-  Object.keys(o.d).forEach(function(k){if(+k>rd)return;var m=coinMarks(o.d[k]);Object.keys(m).forEach(function(q){if(+k<rd||!keep.has(q))delete m[q];});if(Object.keys(m).length)o.d[k]=coinPack(m);else delete o.d[k];});}
-let coinByU=store.get(LS_COINBYU,{});coinByU=coinByU&&typeof coinByU==="object"&&!Array.isArray(coinByU)?coinByU:{};Object.keys(coinByU).forEach(function(u){coinByU[u]=cleanCoin(coinByU[u]);});
+  Object.keys(o.d).forEach(function(k){if(+k>rd)return;var m=coinMarks(o.d[k]);Object.keys(m).forEach(function(q){if(+k<rd||!all&&!keep.has(q))delete m[q];});if(Object.keys(m).length)o.d[k]=coinPack(m);else delete o.d[k];});
+  Object.keys(o.g||{}).forEach(function(k){if(+k>rd)return;var m=gotMarks(o.g[k]);Object.keys(m).forEach(function(q){if(+k<rd||!all&&q!==PAY_GOAL&&!keep.has(q))delete m[q];});if(Object.keys(m).length)o.g[k]=gotPack(m);else delete o.g[k];});}
+let coinByU=store.get(LS_COINBYU,{});coinByU=coinByU&&typeof coinByU==="object"&&!Array.isArray(coinByU)?coinByU:{};Object.keys(coinByU).forEach(function(u){
+  /* v101 までは正解した時点で受け取っていたので、その端末にある分は受け取り済みにする */
+  var o=coinByU[u],old=o&&typeof o==="object"&&!o.g,c=coinByU[u]=cleanCoin(o),gl=cityByU[u]||{};if(!old||!Object.keys(c.d).length&&!Object.keys(c.p).length)return;
+  Object.keys(c.d).forEach(function(k){c.g[k]=gotPack(coinMarks(c.d[k]));});Object.keys(gl).forEach(function(k){if(gl[k]&&gl[k].ok)c.g[k]=gotPack(gotMarks((c.g[k]||"")+PAY_GOAL));});});
 function saveCoins(){store.set(LS_COINBYU,coinByU);}
-function coinsOf(uid){return coinByU[uid]||(coinByU[uid]={d:{},p:{}});}
-/* 買ったもの。支払いの記録(p)の a が "it"+品 か "bk"+本 のもの。いちばん早い時刻を返す（なければ0）。成績のリセットではコインと一緒に消える */
+function coinsOf(uid){return coinByU[uid]||(coinByU[uid]={d:{},g:{},p:{}});}
+/* 買ったもの。支払いの記録(p)の a が "it"+品 か "bk"+本 のもの。いちばん早い時刻を返す（なければ0）。「全部を最初から」ではコインと一緒に消える */
 function bought(a,uid){var p=coinsOf(uid||currentUser).p,t=0;for(var k in p)if(p[k].a===a&&(!t||p[k].t<t))t=p[k].t;return t;}
 function hasItem(id,uid){return bought("it"+id,uid)>0;}
 /* 桜吹雪を買った日からは、1日の目標のごほうびが2倍 */
 function coinGoal(day,uid){var t=bought("itsaku",uid);return t&&+day>=dayNum(t)?COIN_GOAL*2:COIN_GOAL;}
 function coinBalance(uid){uid=uid||currentUser;var o=coinsOf(uid),gl=cityByU[uid]||{},day={},add=function(k,n){day[k]=(day[k]||0)+n;},b=0;
-  Object.keys(gl).forEach(function(k){if(gl[k]&&gl[k].ok)add(k,coinGoal(k,uid));});
-  Object.keys(o.d).forEach(function(k){var m=coinMarks(o.d[k]);Object.keys(m).forEach(function(q){add(k,COIN_Q[m[q]]);});});
+  Object.keys(gl).forEach(function(k){if(gl[k]&&gl[k].ok&&gotMarks(o.g[k])[PAY_GOAL])add(k,coinGoal(k,uid));});
+  Object.keys(o.d).forEach(function(k){var m=coinMarks(o.d[k]),g=gotMarks(o.g[k]);Object.keys(m).forEach(function(q){if(g[q])add(k,COIN_Q[m[q]]);});});
   /* 同じ品や本を2台で別々に買っていたら、早い方の1回だけを数える */
   var ks=Object.keys(o.p).sort(function(a,b){return o.p[a].t-o.p[b].t||(a<b?-1:1);}),got={};
   ks.forEach(function(k){var v=o.p[k];if(/^(it|bk)/.test(v.a||"")){if(got[v.a])return;got[v.a]=1;}add(dayNum(v.t),v.w-v.c);});
   Object.keys(day).sort().forEach(function(k){b=Math.max(0,b+day[k]);});return b;}
-/* 正解した問題のコイン。今日すでにもらった問題なら0 */
+/* まだ受け取っていない代金。sum=合計 n=難しさごとの問題数 days=日付の一覧 goals=目標を達成した日 pay=目標のごほうびの合計 take=受け取ると付ける目印 */
+function payDue(uid){uid=uid||currentUser;var o=coinsOf(uid),gl=cityByU[uid]||{},r={sum:0,n:[0,0,0,0],goals:[],pay:0,take:{}},put=function(k,q,n){r.sum+=n;(r.take[k]=r.take[k]||{})[q]=1;};
+  if(isGuest())return Object.assign(r,{days:[]});
+  Object.keys(o.d).forEach(function(k){var m=coinMarks(o.d[k]),g=gotMarks(o.g[k]);Object.keys(m).forEach(function(q){if(!g[q]){r.n[m[q]]++;put(k,q,COIN_Q[m[q]]);}});});
+  Object.keys(gl).sort().forEach(function(k){if(gl[k]&&gl[k].ok&&!gotMarks(o.g[k])[PAY_GOAL]){r.goals.push(k);r.pay+=coinGoal(k,uid);put(k,PAY_GOAL,coinGoal(k,uid));}});
+  r.days=Object.keys(r.take).sort();return r;}
+function payTake(r,uid){var g=coinsOf(uid||currentUser).g;r.days.forEach(function(k){g[k]=gotPack(Object.assign(gotMarks(g[k]),r.take[k]));});saveCoins();}
+/* 正解した問題の代金。今日すでに数えた問題なら0 */
 function coinEarn(q,day){var o=coinsOf(currentUser),m=coinMarks(o.d[day]),k=qMark(q.id);if(m[k])return 0;m[k]=cutOf(q);o.d[day]=coinPack(m);saveCoins();return COIN_Q[m[k]];}
 /* 名所で1回遊ぶ分を払う。place は名所の名前（半角の英小文字と数字）。足りなければ null。返した関数に、その回でもらえる合計の枚数を渡すと残高に足される */
 function coinPay(cost,place){if(coinBalance()<cost)return null;var uid=currentUser,id=Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,"0"),t=Date.now();coinsOf(uid).p[id]={t:t,c:cost,w:0,a:place};saveCoins();
@@ -1123,7 +1159,7 @@ const GIST_FILE="display-quiz-data.json";
 /* ---- 消した・直したことの記録 ----
    同期は端末どうしのデータを足し合わせるので、消しただけではクラウドに残った古いデータが戻ってくる。
    そこで「いつ、どうしたか」をここに残し、同期のたびに新しい方に合わせる。形は 名前 → {v:内容, t:時刻}
-     r|ユーザー=成績を消した時刻  u|ユーザー=1なら削除  c|ユーザー|リスト=1なら削除  m|ユーザー|リスト=リスト名
+     r|ユーザー=全部（成績、街、コイン）を最初からにした時刻。取り消すと前の値に戻す  p|ユーザー=成績だけを消した時刻  u|ユーザー=1なら削除  c|ユーザー|リスト=1なら削除  m|ユーザー|リスト=リスト名
      q|ユーザー|リスト|問題=1なら登録,0なら解除  n|ユーザー|問題=メモを直した時刻  s|問題=おすすめ(1/0)
      g|ジャンル=公開設定  usage=料金ログを消した時刻  srs=復習の間隔  issue=「問題なし」の一覧を空にした時刻 */
 function cleanLww(o){var r={};if(o&&typeof o==="object"&&!Array.isArray(o))Object.keys(o).forEach(function(k){var e=o[k],v,t;if(!e||typeof e!=="object")return;t=Number(e.t);v=e.v;if(!(t>0))return;
@@ -1138,13 +1174,14 @@ function collKey(k,c,qid){return k+"|"+currentUser+"|"+c.id+(qid==null?"":"|"+qi
 /* 消した時刻より前の成績・履歴を除く */
 function pruneProg(p,at){if(at&&p)Object.keys(p).forEach(function(id){if(!p[id]||!((p[id].last||0)>at))delete p[id];});return p;}
 function pruneHist(h,at){return at?(h||[]).filter(function(x){return x&&x.t>at;}):h;}
-function pruneCity(gl,at,prog){if(!at||!gl)return;var rd=dayNum(at),keep=new Set(Object.keys(prog||{}).map(qMark));
+/* prog=null は「消した当日の分をすべて残す」。全部を最初からにした同じ日に、あとから成績だけを消すと、成績からは見分けられないため */
+function pruneCity(gl,at,prog){if(!at||!gl)return;var rd=dayNum(at),keep=prog&&new Set(Object.keys(prog).map(qMark));if(!keep){Object.keys(gl).forEach(function(day){if(+day<rd)delete gl[day];});return;}
   Object.keys(gl).forEach(function(day){if(+day<rd){delete gl[day];return;}if(+day>rd)return;
     var a=cityBlocks(gl[day]),b=a.filter(function(x){return keep.has(x.k);});if(b.length===a.length)return;
     if(!b.length){delete gl[day];return;}gl[day]={b:cityPack(b),ok:0};cityGoal(gl,day);});}
 /* バックアップを「足し合わせて」取り込むときは、消したものも本人が戻そうとしているので、消した記録を取り下げる */
 function reviveFrom(d){
-  Object.keys(d.progByU||{}).concat(Object.keys(d.histByU||{})).forEach(function(u){if(lwv("r|"+u))stamp("r|"+u,0);});
+  Object.keys(d.progByU||{}).concat(Object.keys(d.histByU||{})).forEach(function(u){["r|","p|"].forEach(function(z){if(lwv(z+u))stamp(z+u,0);});});
   (d.users||[]).forEach(function(u){if(u&&lwv("u|"+u.id))stamp("u|"+u.id,0);});
   if((d.usage||[]).length&&lwv("usage"))stamp("usage",0);
   (d.selection||[]).forEach(function(id){var k="s|"+id;if(lww[k]&&!lww[k].v)stamp(k,1);});
@@ -1326,7 +1363,7 @@ function mergeCloud(cloud){
   if(cloud.history&&!cloud.histByU)cHist[currentUser]=cloud.history;
   if(cloud.collections&&!cloud.collByU)cColl[currentUser]=cloud.collections;
   if(cloud.notes&&!cloud.notesByU)cNotes[currentUser]=cloud.notes;
-  each("r",function(uid,at){pruneProg(progByU[uid],at);pruneProg(cProg[uid],at);if(histByU[uid])histByU[uid]=pruneHist(histByU[uid],at);if(cHist[uid])cHist[uid]=pruneHist(cHist[uid],at);});
+  ["r","p"].forEach(function(z){each(z,function(uid,at){pruneProg(progByU[uid],at);pruneProg(cProg[uid],at);if(histByU[uid])histByU[uid]=pruneHist(histByU[uid],at);if(cHist[uid])cHist[uid]=pruneHist(cHist[uid],at);});});
   Object.keys(cProg).forEach(function(uid){progByU[uid]=mProg(progByU[uid],cProg[uid]);});
   Object.keys(cHist).forEach(function(uid){histByU[uid]=mHist(histByU[uid],cHist[uid]);});
   Object.keys(cColl).forEach(function(uid){collByU[uid]=mColl(collByU[uid],cColl[uid]);});
@@ -1337,7 +1374,7 @@ function mergeCloud(cloud){
   var cCity=cloud.cityByU;if(cCity&&typeof cCity==="object")Object.keys(cCity).forEach(function(uid){cityByU[uid]=mergeCity(cityByU[uid],cCity[uid]);});
   var cMark=cloud.markByU;if(cMark&&typeof cMark==="object")Object.keys(cMark).forEach(function(uid){markByU[uid]=mergeMark(markByU[uid],cMark[uid]);});
   var cCoin=cloud.coinByU;if(cCoin&&typeof cCoin==="object")Object.keys(cCoin).forEach(function(uid){coinByU[uid]=mergeCoin(coinByU[uid],cCoin[uid]);});
-  each("r",function(uid,at){pruneCity(cityByU[uid],at,progByU[uid]);pruneMark(markByU[uid],at);pruneCoin(coinByU[uid],at,progByU[uid]);});
+  each("r",function(uid,at){var pr=lwv("p|"+uid)>at?null:progByU[uid]||{};pruneCity(cityByU[uid],at,pr);pruneMark(markByU[uid],at);pruneCoin(coinByU[uid],at,pr);});
   each("u",function(uid,v){if(v&&!users.some(function(u){return u.id===uid;}))[progByU,histByU,collByU,notesByU,cityByU,markByU,coinByU].forEach(function(o){delete o[uid];});});
   syncCity();
   progress=progByU[currentUser]||(progByU[currentUser]={});
@@ -1894,7 +1931,7 @@ function todayRec(){return (cityByU[currentUser]||{})[dayNum(Date.now())];}
 function todayTown(hide){var r=todayRec(),a=r&&r.b?dayBlocks(r,markMap()):[];
   if(hide)a.forEach(function(b){b.bad=false;b.l=1;});return townState(a,hide||!r?0:r.l);}
 
-const PART={d:["#fff",.3],e:["#ffc9a0",.75],n:["#6575bb",1]};
+const PART={d:["#fff",.3],e:["#ffc9a0",.75],n:["#6575bb",1],x:["#9684b0",0],y:["#9684b0",1]}; /* x と y は鍵を渡す場面の、明かりがつく前と後 */
 const _art={},_artP={},_spr=new Map();
 function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
 function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0;i.onload=function(){_art[k]=i;ok(true);};
@@ -2244,7 +2281,7 @@ function cityCard(){
    100枚で遊ぶとき、全問正解なら極なしで平均130枚、極に入ると平均約590枚。正答率8割なら全体の平均で約93枚（計算した値） */
 const ARC_DAY=3,ARC_PAY={n:40,g:100,clear:110};
 function coinBox(){var b=el("div","coinbox");b.appendChild(el("p",null,"所持コイン　<b>"+coinN(coinBalance())+"</b>"));
-  b.appendChild(el("p","muted","正解すると、難しさに応じて"+COIN_Q[1]+"、"+COIN_Q[2]+"、"+COIN_Q[3]+"枚もらえます（同じ問題は1日1回）。1日の目標を達成すると、さらに"+coinGoal(dayNum(Date.now()))+"枚。街の名所で使えます。"));return b;}
+  b.appendChild(el("p","muted","正解すると、難しさに応じて"+COIN_Q[1]+"、"+COIN_Q[2]+"、"+COIN_Q[3]+"枚の建築代金が出ます（同じ問題は1日1回）。1日の目標を達成すると、さらに"+coinGoal(dayNum(Date.now()))+"枚。受け取ると、街の名所で使えます。"));var due=payRow(renderHome);if(due)b.insertBefore(due,b.lastChild);return b;}
 const ARC_COST=100;
 /* 蒼炎の梟があると、1日の最初の1回が無料 */
 function arcFree(){return hasItem("owl")&&!playsToday("arcade");}
@@ -2256,7 +2293,7 @@ function monthGoals(base){var gl=cityByU[currentUser]||{};return Object.keys(gl)
 function placeBox(P){
   var b=el("div","arcbox"),n=monthGoals(Math.floor(dayNum(Date.now())/100)*100),need=needOf(P),open=n>=need;b.dataset.art=P.art;b.appendChild(markPic(P.art,open));
   b.appendChild(el("h3",null,P.name));b.appendChild(el("p",null,P.how));b.appendChild(el("p",null,P.price()));
-  if(open){b.appendChild(el("p","muted","今月の達成が"+need+"日になり、開きました。今月の終わりまで入れます。"));var go=el("button","btn",P.name+"に入る");go.onclick=function(){P.go(false);};b.appendChild(go);return b;}
+  if(open){b.appendChild(el("p","muted","今月の達成が"+need+"日になり、開きました。今月の終わりまで入れます。"));var go=el("button","btn",P.name+"に入る");go.onclick=function(){openPay(function(){P.go(false);});};b.appendChild(go);return b;}
   var bar=el("div","bar",'<i style="width:'+Math.floor(n/need*100)+'%"></i>');b.appendChild(bar);
   b.appendChild(el("p",null,"1日の目標を今月"+need+"日達成すると開きます。今"+n+"日、あと"+(need-n)+"日"));
   if(isLeader()&&P.art!==9){var t=el("button","txtbtn main","管理者として試しに入る");t.onclick=function(){P.go(true);};b.appendChild(t);}
@@ -2365,7 +2402,7 @@ function openLibrary(trial){
       shuffle(q.c.map(function(_,k){return k;})).forEach(function(k){var c=el("button",null,escapeHtml(q.c[k]));c.dataset.k=k;c.onclick=function(){
         if(done)return;done=true;var ok=k===0,step=answer(qs[i],ok);r[i]=ok;st.children[i].className=ok?"ok":"ng";
         [].forEach.call(ch.children,function(z){z.disabled=true;if(z.dataset.k==="0")z.classList.add("ok");});if(!ok)c.classList.add("ng");ui.head("本棚へ戻る");
-        var got=step?step.coin+step.coinGoal:0,v=el("p","v "+(ok?"ok":"ng"),(ok?"予想どおりの結果でした":"予想と違う結果でした")+(got?"　+"+coinN(got):""));v.setAttribute("role","status");p.appendChild(v);
+        var got=step?step.coin+step.coinGoal:0,v=el("p","v "+(ok?"ok":"ng"),(ok?"予想どおりの結果でした":"予想と違う結果でした")+(got?"　代金 +"+coinN(got):""));v.setAttribute("role","status");p.appendChild(v);
         if(step&&step.coinGoal)p.appendChild(el("p","s","1日の目標も達成しました。"));
         if(q.line||q.bars)p.appendChild(bookChart(q));p.appendChild(el("p",null,escapeHtml(q.e)));
         var nx=el("button","b",r.filter(function(v){return v!==undefined;}).length<qs.length?"次の問題":"読み終える");nx.onclick=function(){next(-1);};p.appendChild(nx);v.scrollIntoView({behavior:calm()?"auto":"smooth",block:"center"});};ch.appendChild(c);});
@@ -2421,6 +2458,82 @@ function lensBtn(q,area){
   var b=el("button","btn sec","虫めがねで1つ消す（今日あと"+lensLeft()+"回）");b.onclick=function(){
     if(session.__answered)return;var a=[].filter.call(area.querySelectorAll(".choice"),function(c){return +c.dataset.i!==+q.answer&&!c.disabled;});if(a.length<2||!coinPay(0,"lens"))return;
     var c=a[Math.random()*a.length|0];c.disabled=true;c.classList.add("cutout");session.lens=q.id;b.disabled=true;b.textContent="虫めがねを使いました（今日あと"+lensLeft()+"回）";};return b;}
+/* ====================== 建築代金の受け取り ======================
+   プレイヤーは建築家。解いた問題の代金を、1日の目標を達成した日は施主に鍵を渡して、届かない日は受領書に判子を押して受け取る。
+   記録するのは、鍵が届いた瞬間か判子を押した瞬間（payTake）。その前に閉じた分は、次に開いたときに受け取れる。
+   コイン、鍵、判子の絵と書体（受、領、書の3文字だけ）は town/ にある。音はその場で合成する */
+const OWNER={"10":["家族","「小さくても、初めてのわが家です。大事に住みます」"],"20":["家族","「庭に何を植えるか、もう話し合っています」"],"3a":["大家","「れんがの色が気に入りました。すぐに住む人が決まりそうです」"],"3b":["店主","「来月から、ここで店を開きます。いい建物をありがとう」"],"3c":["館長","「最初の展示は、この街の風景画にします」"],
+  "4a":["管理組合","「どの部屋にも、よく日が入りますね」"],"4b":["社長","「新しい仕事を、ここから始めます」"],"4c":["館長","「静かで明るい、本を読みたくなる建物です」"],"5a":["オーナー","「上の階から、街の全部が見えました」"],"5b":["支配人","「開店の日には、行列ができそうです」"],"5c":["館長","「遠くの街からも、人が見に来ます」"],
+  "6a":["オーナー","「この街でいちばんの住まいになりました」"],"6b":["社長","「朝の光が入ると、見とれてしまいます」"],"6c":["市長","「街の新しい顔ができました。ありがとうございます」"]};
+let _payFont=null;
+function payFont(){return _payFont||(_payFont=fetch("town/pay.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Pay",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_payFont=null;}));}
+/* 「未受け取り」の行。受け取るものがなければ null。after=画面を閉じたあとの動き */
+function payRow(after){
+  if(isGuest())return null;const d=payDue();if(!d.sum)return null;const r=el("div","payrow"),b=el("button","btn","代金を受け取る");r.appendChild(el("p",null,"未受け取りの建築代金 <b>"+coinN(d.sum)+"</b>"));r.appendChild(b);
+  b.onclick=()=>openPay(after||(()=>{const n=payRow(after);r.replaceWith(n||el("p","streak","所持コイン <b>"+coinN(coinBalance())+"</b>"));}));return r;}
+/* 受け取る画面。受け取るものがなければ、すぐ next へ進む */
+function openPay(next){
+  const due=payDue();if(document.getElementById("pay"))return;if(!due.sum)return next();
+  const still=calm(),uid=currentUser,wait=ms=>new Promise(r=>setTimeout(r,still?Math.min(ms,60):ms)),dstr=k=>Math.floor(k/100)%100+"月"+k%100+"日",A=(e,k,o)=>still?Promise.resolve():e.animate(k,o).finished.catch(()=>{});
+  /* 鍵を渡すのは、いちばん新しい達成日の建物 */
+  const gd=due.goals[due.goals.length-1],rec=gd&&(cityByU[uid]||{})[gd],home=rec&&rec.b?Object.assign(townState(dayBlocks(rec,markMap()),rec.l),{bad:0}):null,isKey=!!(home&&home.key);
+  const span=due.days.length>1?dstr(due.days[0])+"から"+dstr(due.days[due.days.length-1])+"まで":dstr(due.days[0]);
+  const bill=[1,2,3].filter(c=>due.n[c]).map(c=>[["","やさしい","ふつうの","むずかしい"][c]+"問題 "+due.n[c]+"問",due.n[c]*COIN_Q[c]]).concat(due.goals.length?[["1日の目標を達成"+(due.goals.length>1?" "+due.goals.length+"日":""),due.pay]]:[]);
+  /* 音。最初に押したときに作る */
+  let ac=null,snd=store.get("dq_paysnd_v1",1)!==0,open=true,took=false;
+  const au=()=>{if(!snd)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}return ac;};
+  const tone=(f,t,d,v,type,f2)=>{const c=au();if(!c)return;const o=c.createOscillator(),g=c.createGain(),n=c.currentTime+t;o.type=type||"sine";o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.003);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d);};
+  const noise=(t,d,v,fr)=>{const c=au();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length)**3;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="lowpass";f.frequency.value=fr;g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t);};
+  const S={coin:i=>{const k=1+(i%5)*.03;[[2093,.1],[3371,.06],[5120,.035],[6890,.02]].forEach(([f,v])=>tone(f*k,0,.22,v));},thud(){tone(120,0,.28,.7,"sine",42);noise(0,.12,.6,900);noise(.02,.05,.25,4000);},click(){noise(0,.03,.5,5000);tone(900,0,.04,.12,"square");noise(.11,.05,.6,2600);tone(170,.11,.12,.4,"sine",90);},done(){[523,659,784].forEach((f,i)=>tone(f,i*.07,.9,.09,"triangle"));}};
+  const art=n=>"town/"+n+".webp?v="+TOWN_VER,root=el("div","pl9 "+(isKey?"sA":"sB")),st=el("div","st"),bar=el("div","abs bar"),bk=el("button",null,"あとで受け取る"),sb=el("button"),pu=el("div","pu",'<img src="'+art("coin")+'" alt="コイン"><span></span>'),$1=s=>root.querySelector(s);
+  root.id="pay";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","建築代金の受け取り");[bk,sb,pu].forEach(e=>bar.appendChild(e));st.appendChild(bar);root.appendChild(st);
+  let shown=coinBalance();const show=()=>{pu.lastChild.textContent=coinN(shown);},say=()=>{sb.textContent=snd?"音オン":"音オフ";sb.setAttribute("aria-pressed",String(snd));};show();say();
+  sb.onclick=()=>{snd=!snd;store.set("dq_paysnd_v1",snd?1:0);say();};
+  const close=()=>{if(!open)return;open=false;document.removeEventListener("keydown",esc,true);if(ac)ac.close().catch(()=>{});root.remove();document.documentElement.style.overflow=ov0;next();};
+  const esc=e=>{if(e.key==="Escape"&&!e.isComposing){e.stopPropagation();close();}};const ov0=document.documentElement.style.overflow;
+  document.addEventListener("keydown",esc,true);bk.onclick=close;document.documentElement.style.overflow="hidden";
+  const add=(tag,cls,h)=>{const e=el(tag,cls,h);st.appendChild(e);return e;},mid=e=>{const a=e.getBoundingClientRect(),b=st.getBoundingClientRect();return [a.left-b.left+a.width/2,a.top-b.top+a.height/2];};
+  const take=()=>{took=true;bk.style.visibility="hidden";payTake(due,uid);};
+  const okBtn=p=>{const b=el("button","b go","閉じる");b.onclick=close;p.appendChild(b);b.focus({preventScroll:true});return b;};
+  /* (x,y) から右上の財布へコインを飛ばす。最後は実際の残高に合わせる */
+  async function fly(x,y){
+    const end=coinBalance(),from=shown,c=Math.max(3,Math.min(14,Math.round(due.sum/9))),q=pu.firstChild.getBoundingClientRect(),b=st.getBoundingClientRect(),X=q.left-b.left-2,Y=q.top-b.top-2;let got=0;
+    await Promise.all(Array.from({length:c},async(_,i)=>{await wait(i*70);if(!open)return;
+      if(!still){const e=new Image();e.src=art("coin");e.className="fly";e.alt="";st.appendChild(e);const a=Math.random()*6.28,r=30+Math.random()*46,mx=x+Math.cos(a)*r-17,my=y+Math.sin(a)*r*.6-40;
+        await A(e,[{transform:`translate(${x-17}px,${y-17}px) scale(.3,.3)`},{transform:`translate(${mx}px,${my}px) scale(1.15,1.15)`,offset:.34,easing:"ease-in"},{transform:`translate(${(mx+X)/2+14}px,${(my+Y)/2}px) scale(.15,1)`,offset:.68},{transform:`translate(${X}px,${Y}px) scale(.9,.9)`}],{duration:820,easing:"ease-out"});e.remove();}
+      if(!open)return;got++;shown=from+Math.round((end-from)*got/c);show();S.coin(i);A(pu,[{transform:"scale(1.09)"},{transform:"none"}],{duration:130});}));}
+  /* 目標を達成した日。鍵を建物まで運ぶ。押すだけでも渡せる */
+  function keyScene(){
+    const n=townArt(home),m=TOWN_META[n],hd=add("div","abs hd"),hs=add("div","abs hs"),dr=add("div","abs dr"),k=add("button","abs ky",'<img src="'+art("key")+'" alt="鍵">'),act=add("p","abs act","鍵を建物まで運ぶ"),name=TOWN_NAME[home.key];k.type="button";k.setAttribute("aria-label","鍵を施主に渡す");
+    hd.appendChild(el("h1",null,name+"が完成"));hd.appendChild(el("p",null,dstr(gd)+"の建物を、施主に引き渡します"));
+    const W=st.clientWidth,H=st.clientHeight,top=mid(hd)[1]+hd.offsetHeight/2+8,room=H-(H-k.offsetTop)-top-10,w=Math.min(W*.92,430,room/m[0]),y0=top+(room-w*m[0])*.75,cy=y0+w*m[0]*m[1];
+    hs.style.width=w+"px";hs.style.height=w*m[0]+"px";hs.style.top=y0+"px";dr.style.left=W/2+"px";dr.style.top=cy+w*.06+"px";root.style.setProperty("--g",Math.round(cy-w*.2)+"px");
+    const K=Math.min(2,window.devicePixelRatio||1);loadTown([n],"n").then(()=>["x","y"].forEach((t,i)=>{const c=mkCanvas(Math.round(w*K),Math.round(w*m[0]*K));if(i)c.className="on";c.setAttribute("aria-hidden","true");putTown(c.getContext("2d"),n,w*K/2,w*K*m[0]*m[1],w*K,t,1);hs.appendChild(c);}));
+    let s=null,mv=0,x=0,y=0;const near=()=>{const a=mid(k),b=mid(dr);return Math.hypot(a[0]-b[0],a[1]-b[1])<62;};
+    async function give(){
+      if(took||!open)return;take();const a=mid(k),b=mid(dr),x0=x,y0=y;x+=b[0]-a[0]+6;y+=b[1]-a[1]+20;act.remove();const at=`translate(${x}px,${y}px) `;
+      await A(k,[{transform:`translate(${x0}px,${y0}px)`},{transform:at+"scale(.62)"}],{duration:260,easing:"ease-out",fill:"forwards"});if(!open)return;S.click();
+      await A(k,[{transform:at+"scale(.62)"},{transform:at+"scale(.62) rotateY(80deg)",offset:.6},{transform:at+"scale(.5) rotateY(80deg)",opacity:0}],{duration:420,fill:"forwards"});if(!open)return;k.remove();root.classList.add("lit");S.done();hd.lastChild.textContent="引き渡しました";await wait(750);if(!open)return;
+      const c=add("div","abs msg"),o=OWNER[home.key];c.appendChild(el("p","fr",o[0]+"より"));c.appendChild(el("p",null,o[1]));c.appendChild(el("div","bill",(due.days.length>1?"<span>"+span+"の代金</span>":"")+bill.map(v=>"<span>"+v[0]+" <b>"+coinN(v[1])+"</b></span>").join("")));okBtn(c);const up=Math.min(y0-top,hs.offsetTop+hs.offsetHeight-c.offsetTop);if(up>0){hs.style.top=y0-up+"px";root.style.setProperty("--g",Math.round(cy-w*.2-up)+"px");A(hs,[{transform:`translateY(${up}px)`},{transform:"none"}],{duration:420,easing:"ease-out"});}A(c,[{transform:"translateY(120%)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.9,.3,1.1)"});await wait(500);if(open)fly(b[0],b[1]-Math.max(0,up));}
+    k.onpointerdown=e=>{if(took)return;au();s=[e.clientX-x,e.clientY-y];mv=0;try{k.setPointerCapture(e.pointerId);}catch(_){}root.classList.add("held");};
+    k.onpointermove=e=>{if(!s||took)return;x=e.clientX-s[0];y=e.clientY-s[1];mv=Math.max(mv,Math.hypot(x,y));k.style.transform=`translate(${x}px,${y}px)`;root.classList.toggle("near",near());};
+    const up=()=>{if(!s||took)return;s=null;root.classList.remove("held","near");if(near())return give();if(mv<8){x=y=0;k.style.transform="";return;}const a=[x,y];x=y=0;k.style.transform="";A(k,[{transform:`translate(${a[0]}px,${a[1]}px)`},{transform:"none"}],{duration:260,easing:"ease-out"});};
+    k.onpointerup=up;k.onpointercancel=()=>{mv=99;up();};k.onclick=()=>{if(mv<8)give();mv=0;};k.focus({preventScroll:true});}
+  /* 目標に届いていない日。判子を長押しする */
+  function sealScene(){
+    payFont();const pp=add("div","abs pp",'<h1>受領書</h1><p></p><dl></dl><div class="ft"><span>上の代金を<br>受け取りました。</span><div class="se"><div class="sl">受<br>領</div></div></div>'),dl=pp.querySelector("dl"),h=add("button","abs hk",'<img src="'+art("hanko")+'" alt="判子"><div class="gg"><i></i></div><span>長押しで判子を押す</span>'),im=h.firstChild,g=h.querySelector("i"),LEN=480;h.type="button";h.setAttribute("aria-label","判子を押して代金を受け取る");
+    pp.querySelector("p").textContent=span+"の工事";bill.concat([["工事代金",due.sum]]).forEach((v,i,a)=>{dl.appendChild(el("div",i===a.length-1?"sum":null,"<dt>"+v[0]+"</dt><dd>"+coinN(v[1])+"</dd>"));});
+    let t0=0;const tick=()=>{if(!t0||took||!open)return;const p=Math.min(1,(performance.now()-t0)/LEN);g.style.width=p*100+"%";if(!still)im.style.transform=`translateY(${-14*p}px) scale(${1+.08*p})`;if(p>=1)return press();requestAnimationFrame(tick);};
+    async function press(){
+      if(took||!open)return;take();t0=0;const a=mid(im),b=mid($1(".se")),dx=b[0]-a[0],dy=b[1]-a[1]-42;h.lastChild.textContent="";h.children[1].style.visibility="hidden";
+      await A(im,[{transform:"translateY(-14px) scale(1.08)"},{transform:`translate(${dx}px,${dy-54}px) scale(1.2)`,offset:.68,easing:"cubic-bezier(.7,0,1,1)"},{transform:`translate(${dx}px,${dy}px) scale(1)`}],{duration:460,easing:"ease-out",fill:"forwards"});if(!open)return;
+      S.thud();if(navigator.vibrate)try{navigator.vibrate(25);}catch(e){}root.classList.add("done");A(pp,[{transform:"translateY(5px) scale(.985)"},{transform:"none"}],{duration:220,easing:"ease-out"});await wait(170);
+      await A(im,[{transform:`translate(${dx}px,${dy}px)`,opacity:1},{transform:`translate(${dx+40}px,${dy-120}px)`,opacity:0}],{duration:320,easing:"ease-in",fill:"forwards"});if(!open)return;h.remove();okBtn(add("div","abs ok"));await fly(b[0],b[1]);if(open)S.done();}
+    h.onpointerdown=e=>{if(took)return;au();try{h.setPointerCapture(e.pointerId);}catch(_){}t0=performance.now();tick();};h.onpointerup=h.onpointercancel=()=>{if(took)return;t0=0;g.style.width=0;im.style.transform="";};h.oncontextmenu=e=>e.preventDefault();
+    /* キーボードと読み上げでは、押すだけで進む */
+    h.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();au();press();}};h.onclick=e=>{if(!e.detail&&!e.pointerType)press();};h.focus({preventScroll:true});}
+  document.body.appendChild(root);if(isKey)keyScene();else sealScene();
+}
 /* ====================== 遊技場「梟ノ刻」 ======================
    絵、音、書体は arcade/ の別ファイルで、入ったときに読む。差し替えたら ARC_VER と sw.js の ARC の番号を同じ数だけ上げる。作り方は tools/arcade/ */
 const ARC_VER=1,arcBuf={},arcWait={};
@@ -2698,14 +2811,14 @@ function renderHome(){
   var quickCard=el("div","quick");
   (function(){
     var goal=settings.dailyGoal||10;
-    var res=todayBlocks(),n=res.length,st=streakInfo(),yes=new Date(),slip=badQuestions(),rec=todayRec(),bs=rec&&rec.b?dayBlocks(rec,markMap()):[],lv=rec?rec.l:0,now=townState(bs,lv);
+    var res=todayBlocks(),n=Math.max(res.length,cityBlocks(todayRec()).length),st=streakInfo(),yes=new Date(),slip=badQuestions(),rec=todayRec(),bs=rec&&rec.b?dayBlocks(rec,markMap()):[],lv=rec?rec.l:0,now=townState(bs,lv);
     var sky=el("section","sky"),inn=el("div","skyin");
     inn.appendChild(townBox(now,{done:cityDone,plan:todayPlan(bs,lv),fix:badOf(bs)}));cityDone=false;
     var side=el("div","side");side.appendChild(el("h2",null,"今日の学習"));
     side.appendChild(el("div","today",`<span class="n">${n}<small> / ${goal}問</small></span><span class="msg">${n>=goal?"今日の目標を達成しました":n?"あと"+(goal-n)+"問で目標達成です":"1問解くと、最初の家が建ちます"}</span>`));
     yes.setDate(yes.getDate()-1);
     if(st.run)side.appendChild(el("p","streak",(!n&&st.used.indexOf(dayNum(yes))>=0?"休んだ日にお休み券を使ったので、連続日数は切れていません。<br>":"")+"<b>"+st.run+"日連続</b>　"+(st.rest?"お休み券 "+st.rest+"枚（1枚で1日休めます）":"あと"+(REST_EVERY-st.run%REST_EVERY)+"日で、お休み券が1枚もらえます")));
-    if(!isGuest())side.appendChild(el("p","streak","コイン <b>"+coinN(coinBalance())+"</b>"));
+    if(!isGuest()){side.appendChild(el("p","streak","コイン <b>"+coinN(coinBalance())+"</b>"));const due=payRow(renderHome);if(due)side.appendChild(due);}
     if(now.key)side.appendChild(el("p","streak","今日の建物は「<b>"+TOWN_NAME[now.key]+"</b>」（大きさ "+now.t+" / 6）"+(n<goal?"。目標に届くと、街に残ります":"")));
     if(bs.length)side.appendChild(growBox(bs,"今日の建物"));
     if(now.bad)side.appendChild(el("p","small note","雨雲の数字は、間違えたままの問題の数です。建物を押すと解き直せて、全部正解すると晴れます。"));
@@ -3132,7 +3245,7 @@ function afterAnswer(q,correct,area){
   const vh=el("div","vh"),vm=el("div");fb.appendChild(vh);vh.appendChild(vm);vh.appendChild(sessionTower(true));
   vm.appendChild(el("p","vt",icon(correct?"check":"x")+(correct?"正解":"不正解")));
   vm.appendChild(el("p","vs",stepText(correct)));
-  if(!isGuest()&&session.step.coin+session.step.coinGoal)vm.appendChild(el("p","vs",[session.step.coin?"<b>コイン +"+session.step.coin+"枚</b>":"",session.step.coinGoal?"<b>1日の目標達成で +"+session.step.coinGoal+"枚</b>":""].filter(Boolean).join("　")));
+  if(!isGuest()&&session.step.coin+session.step.coinGoal)vm.appendChild(el("p","vs",[session.step.coin?"<b>建築代金 +"+session.step.coin+"枚</b>":"",session.step.coinGoal?"<b>1日の目標達成で +"+session.step.coinGoal+"枚</b>":""].filter(Boolean).join("　")));
   if(session.step.rest)vm.appendChild(el("p","vs","<b>"+REST_EVERY+"日続いたので、お休み券を1枚もらいました。</b>"));
   if(session.step.marks.length){const nb=newsBox(session.step.marks);nb.style.margin="12px 0 0";fb.appendChild(nb);}
   area.appendChild(fb);
@@ -3320,7 +3433,8 @@ function showResult(){
   const row=el("div","row acts");side.appendChild(row);inn.appendChild(side);sky.appendChild(inn);m.appendChild(sky);
   if(chc&&!flag)side.appendChild(el("p","streak","旗は全問正解で立ちます。次の挑戦は、日曜日に始まります。"));
   if(session.marks&&session.marks.length)card.appendChild(newsBox(session.marks));
-  if(!isGuest()&&session.coins)side.appendChild(el("p","streak","<b>コイン +"+coinN(session.coins)+"</b>　所持 "+coinN(coinBalance())));
+  if(!isGuest()&&session.coins)side.appendChild(el("p","streak","今回の建築代金 <b>+"+coinN(session.coins)+"</b>"));
+  const due=payRow();if(due)side.appendChild(due);
   if(session.rest)card.appendChild(el("p","small","<b>"+REST_EVERY+"日続いたので、お休み券を1枚もらいました。</b>1日休んでも、連続日数が切れません。"));
   if(flag)m.appendChild(cityCard());
   if(!session.exam)card.appendChild(el("p","small muted","問題をタップすると、全文・正解・解説を見られます。"));
@@ -4345,6 +4459,30 @@ function barChartSVG(data){
   });
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%">${s}</svg>`;
 }
+/* ---- 記録のリセット ----
+   成績だけ: 覚えた度合いと解答の履歴だけを消す（p|ユーザー）。街、名所、コイン、買った品、本、連続日数は残る。
+   全部: 街とコインなども消す（r|ユーザー）。消す前の内容をこの端末に控え（dq_undo_v1）、7日以内なら取り消せる */
+const UNDO_DAYS=7;
+function undoRec(){var o=store.get("dq_undo_v1",null);if(!o||typeof o!=="object"||!(o.t>0))return null;if(Date.now()-o.t>UNDO_DAYS*DAY){try{localStorage.removeItem("dq_undo_v1");}catch(e){}return null;}return o.u===currentUser?o:null;}
+function resetProgress(){stamp("p|"+currentUser,Date.now()-1);progress={};history=[];saveProgress();saveHistory();}
+function resetAll(){
+  var u=currentUser,any=Object.keys(progress).some(function(k){return (progress[k]||{}).seen>0;})||history.length||Object.keys(cityByU[u]||{}).length||Object.keys(coinsOf(u).p).length;
+  /* 空の状態でもう一度押しても、前の控えは消さない */
+  if(any&&!lsSet("dq_undo_v1",JSON.stringify({u:u,t:Date.now(),r:lwv("r|"+u),p:lwv("p|"+u),prog:progress,hist:history,city:cityByU[u]||{},mark:myMarks(),coin:coinsOf(u)}))&&!confirm("保存容量が足りず、取り消し用の控えを残せませんでした。取り消せなくなりますが、続けますか？"))return false;
+  stamp("r|"+u,Date.now()-1);progress={};history=[];cityByU[u]={};markByU[u]={m:{},c:{}};coinByU[u]={d:{},g:{},p:{}};_news=[];saveCoins();saveProgress();saveHistory();saveCity();saveMarks();return true;}
+/* 控えを、今の記録に足し合わせて戻す。最初からにしたあとに解いた分も残る */
+function undoReset(){
+  var o=undoRec();if(!o)return false;var u=o.u,one=function(v){var r={};r[u]=v;return r;};stamp("r|"+u,o.r||0);stamp("p|"+u,o.p||0);progByU[u]=progress;histByU[u]=history;
+  mergeCloud({progByU:one(o.prog),histByU:one(o.hist),cityByU:one(o.city),markByU:one(o.mark),coinByU:one(o.coin)});
+  try{localStorage.removeItem("dq_undo_v1");}catch(e){}saveCoins();return true;}
+function resetCard(){
+  var c=el("div","card"),o=undoRec(),day=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日";},p=function(t,cls){var e=el("p","small"+(cls||""),t);c.appendChild(e);return e;};c.id="resetCard";c.appendChild(el("h2",null,"記録のリセット"));
+  if(o){p("<b>"+day(o.t)+"に、全部を最初からにしました。</b>"+day(o.t+UNDO_DAYS*DAY)+"までは、この端末で取り消せます。そのあとに解いた分も残ります。");var ub=el("button","btn","取り消して元に戻す");ub.onclick=function(){if(undoReset()){toast("元に戻しました");renderStats();}};c.appendChild(ub);}
+  p("覚えた度合いと解答の履歴を消して、覚え直します。街、コイン、買った品、図書館の本、連続日数は残ります。").style.marginTop=o?"18px":"";
+  var a=el("button","btn sec","成績だけリセット");a.onclick=function(){if(!confirm("成績と解答の履歴を消しますか？ この操作は取り消せません。街、コイン、買った品、本は残ります。まだ建っていない名所のうち、正解した問題の数で建つものは数え直しになります。"))return;resetProgress();toast("成績をリセットしました");renderStats();};c.appendChild(a);
+  p("街、名所、コイン、買った品、本も消して、はじめの状態に戻します。"+UNDO_DAYS+"日以内なら、この端末で取り消せます。").style.marginTop="18px";
+  var b=el("button","btn sec","全部を最初から");b.onclick=function(){if(!confirm("成績、街、名所と旗、コイン、買った品、図書館で開いた本をすべて消して、最初からにしますか？（問題は消えません。"+UNDO_DAYS+"日以内なら、この端末で取り消せます）"))return;if(resetAll()){toast("最初からにしました");renderStats();}};c.appendChild(b);
+  return c;}
 function renderStats(){
   const m=$("#main");m.innerHTML="";
   appendSyncBar(m);
@@ -4410,10 +4548,7 @@ function renderStats(){
   }
   m.appendChild(wc);typeset(wc);
 
-  const reset=el("button","btn sec","成績・履歴をリセット");
-  reset.onclick=()=>{if(confirm("成績記録と履歴グラフ、街（名所と旗も）、コイン、お店で買った品、図書館で開いた本をすべて消去しますか？（問題は消えません）")){
-    stamp("r|"+currentUser,Date.now()-1);progress={};history=[];cityByU[currentUser]={};markByU[currentUser]={m:{},c:{}};coinByU[currentUser]={d:{},p:{}};_news=[];saveCoins();saveProgress();saveHistory();saveCity();saveMarks();toast("リセットしました");renderStats();}};
-  m.appendChild(reset);
+  m.appendChild(resetCard());
 }
 
 /* ====================== 設定 ====================== */
@@ -5122,7 +5257,8 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>苦手への挑戦</b>：週に1回（日曜始まり）、よく間違える5問が出ます。全問正解すると、その日の建物に旗が立ちます。間違えたことのある問題が5問以上になると始められます。</li>
      <li><b>街の名所</b>：続けた日数や克服した苦手の数などで、街に特別な建物が7つまで建ちます。条件は、街の下の一覧を押すと見られます。</li>
      <li><b>コイン</b>：問題に正解したときと、1日の目標を達成したときにたまり、街の名所で遊ぶときに使います。このアプリの中だけのもので、現実のお金とは関係ありません。</li>
-     <li><b>お店</b>：1日の目標を今月1日達成すると入れます。街の飾りや道具を買うと、名所や勉強にずっと効きます。成績をリセットすると、買った品もなくなります。</li>
+     <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、結果や出題の画面の「代金を受け取る」で受け取ると、コインになります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
+     <li><b>お店</b>：1日の目標を今月1日達成すると入れます。街の飾りや道具を買うと、名所や勉強にずっと効きます。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
      <li><b>図書館</b>：1日の目標を今月9日達成すると入れます。コインで論文の本を開くと、その本の5問が、ふだんの出題にも加わります。</li>
      <li><b>途中でやめても大丈夫</b>：クイズを途中で閉じても、次に開いた時に続きから再開できます。</li>
      <li><b>苦手の復習</b>：出題設定で「苦手な問題のみ」を選ぶか、結果画面の「間違えた問題を復習」を押します。</li>
