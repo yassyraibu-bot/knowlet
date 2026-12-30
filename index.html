@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-e8D4bB5LhsPvFP3Cohn1O1SbKtga8p0WOZ7SXQJkLIM=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-gQckZGuvVcFnYuiPrDXPFecLeQYvit744SK5AoCetxs=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2f6bff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -559,17 +559,50 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 .pl9>header{display:block;position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) 14px 0;border:0;color:#fff} .pl9>header>div{max-width:1052px;margin:auto;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px} .pl9>header button{border:0;background:none;color:#fff;font-weight:700;min-height:44px;padding:0} .pl9>header span{font-weight:700;font-variant-numeric:tabular-nums}
 .pl9 .b{border:0;border-radius:10px;background:#ffcf33;box-shadow:0 4px 0 #d49f00;font-weight:800;min-height:48px;padding:8px 20px;color:#10203f} .pl9 .b:active{transform:translateY(3px);box-shadow:none} .pl9 .b:disabled{background:#e4e8f0;box-shadow:none;color:#5d687e;cursor:default;transform:none}
 .pl9 .l{border:0;background:none;color:#1f57e0;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
-#lib{background:#0c0806;color:#efe4d2;color-scheme:dark} #lib>header{background:#1a100a}
-#lib .hero{position:relative;max-width:1080px;margin:auto;height:min(56vh,520px);background:url(town/lib.webp) 50% 62%/cover} #lib .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#0c0806)} #lib .hero h1{position:absolute;z-index:1;left:16px;bottom:14px;font:800 34px/1.25 "Knowlet Lib",serif;color:#f4dfb6;text-shadow:0 2px 12px #000}
-#lib .w{max-width:1080px;margin:auto;padding:0 16px 48px} #lib .m{color:#c6b69f;font-size:15px} #lib .w>.m{margin:14px 0 18px}
-#lib .bk{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid #3a2a1c} #lib .bk h2{font:800 19px/1.45 "Knowlet Lib",serif;color:#f7e6c6} #lib .bk .m{margin:4px 0 12px} #lib .bk .g{font-size:14px;color:#e6b566;font-weight:700;margin-top:10px}
-#lib .cov{height:108px;border-radius:2px 5px 5px 2px;position:relative;box-shadow:inset 7px 0 0 #0005,inset 9px 0 0 #d9a95a,inset 0 0 0 1px #0006,4px 5px 10px #000a;color:#f2d79c;font:800 13px/1.35 "Knowlet Lib",serif;padding:12px 6px 0 15px} #lib .cov:after{content:"";position:absolute;left:15px;right:7px;bottom:10px;height:7px;border-block:1px solid #d9a95a} #lib .done .cov{background:linear-gradient(120deg,#8a5d1a,#e8bd62 45%,#a87423)!important;color:#2c1a05}
-#lib .pg{background:#fbfaf7;color:#1d1a17;color-scheme:light;border-radius:4px;padding:22px 18px 26px;max-width:720px;margin:16px auto 40px;box-shadow:0 0 60px #000} #lib .in{padding:0 10px} #lib .pg h1{font:800 24px/1.45 "Knowlet Lib",serif;color:#1d1a17} #lib .pg h2{font-size:15px;margin:20px 0 6px;color:#7a4b12} #lib .pg li{margin:0 0 8px 1.3em} #lib .pg .s{font-size:14px;color:#5d5750;margin-top:8px;overflow-wrap:anywhere} #lib .pg .q{font-weight:700;font-size:18px;line-height:1.6;margin:0 0 14px} #lib .pg details{margin:0 0 14px} #lib .pg summary{cursor:pointer;min-height:44px;line-height:44px} #lib .pg .b{margin-top:18px} #lib .pg .l{color:#7a4b12;display:inline-flex;align-items:center}
-#lib .ch{display:grid;gap:10px} #lib .ch button{text-align:left;border:2px solid #cfc7b8;background:#fff;color:#1d1a17;border-radius:8px;padding:11px 14px;min-height:54px;font-weight:600;line-height:1.5} #lib .ch button:disabled{cursor:default;color:#4a453f} #lib .ch .ok{border-color:#0b8457;background:#e5f6ee;color:#064a31!important} #lib .ch .ng{border-color:#c62f2f;background:#fdecec;color:#7a1515!important}
-#lib .v{font-weight:800;font-size:20px;margin:20px 0 4px} #lib .v.ok{color:#0b7a50} #lib .v.ng{color:#c62f2f}
-#lib .st{display:flex;gap:6px;margin-bottom:8px} #lib .st i{flex:1;height:6px;border-radius:3px;background:#ddd5c6} #lib .st .on{background:#d49f00} #lib .st .ok{background:#0b8457} #lib .st .ng{background:#c62f2f}
-#lib figure{margin:16px 0} #lib figure svg{display:block;width:100%;overflow:visible} #lib figcaption{font-size:14px;color:#5d5750} #lib .r{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;font-size:14px} #lib .r i{display:block;height:26px;border-radius:0 4px 4px 0;background:#6f809c;font-style:normal;color:#fff;font-weight:700;padding:1px 8px;text-align:right} #lib .r:last-of-type i{background:#a3231f}
-@media(min-width:900px){#lib .bks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px} #lib .hero h1{font-size:44px}}
+#lib{background:#1b100a;color:#2a1c10;color-scheme:light;overflow:hidden;user-select:none;-webkit-user-select:none} #lib>header{position:absolute;left:0;right:0;z-index:10;padding:calc(6px + env(safe-area-inset-top)) 12px 0;background:none;pointer-events:none} #lib>header>div{max-width:none} #lib>header>div>*{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:#24140bdd;color:#fff1d6;font-weight:700;font-size:15px;box-shadow:0 0 0 1px #c99a4a,0 3px 10px #0007} #lib>header span:empty{display:none}
+#lib>header .bk0:before{content:"";width:9px;height:9px;border:solid #ffd88a;border-width:0 0 3px 3px;transform:rotate(45deg);margin-left:3px} #lib h1,#lib h2,#lib .mi{font-family:"Knowlet Lib","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;line-height:1.4;color:inherit} #lib button{border:0;background:none;touch-action:manipulation} #lib>div{position:absolute;inset:0}
+#lib .lv{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}#lib .lv.on{opacity:1;visibility:visible;transition:opacity .45s}
+/* 絵の箱。いつも画面をおおい、中の位置は絵に対する割合で決める */
+#lib .box{position:absolute;left:50%;top:var(--py,50%);width:max(100vw,100dvh*var(--ar));aspect-ratio:var(--ar);transform:translate(-50%,calc(var(--py,50%)*-1));background-size:100% 100%}
+#lib .hall .box{--ar:.53;--py:46%;background-image:url(town/lb_p.webp)}
+#lib .hall .zm{position:absolute;inset:0;transition:transform .75s cubic-bezier(.6,0,.35,1)}
+#lib .hall .rays{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from 148deg at 50% 32%,#0000 0 6deg,#ffdf9a3d 11deg,#0000 17deg,#ffdf9a2e 24deg,#0000 31deg,#ffdf9a3a 38deg,#0000 46deg,#ffdf9a2a 53deg,#0000 60deg);-webkit-mask:linear-gradient(#0000 34%,#000 48%,#0000 88%);mask:linear-gradient(#0000 34%,#000 48%,#0000 88%);animation:lib-ray 9s ease-in-out infinite alternate}
+#lib .lv canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lib .hs{position:absolute;border-radius:50% 50% 6px 6px/28% 28% 3px 3px}#lib .hs:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #ffe6a0,0 0 26px 6px #ffc64ecc,inset 0 0 30px #ffcf6a88;opacity:0;animation:lib-inv 6.4s ease-in-out infinite;animation-delay:calc(var(--i)*.8s + 1s)}
+#lib .hs:hover:before,#lib .hs:active:before,#lib .hs.go:before{animation:none;opacity:1}
+#lib .pl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:118%;padding:5px 11px 6px;border-radius:4px;background:linear-gradient(#f9e4ae,#d9a94e 55%,#c08c33);box-shadow:0 0 0 1px #7a5214,inset 0 0 0 2px #fff3cc88,0 4px 10px #000a;color:#2c1804;font-size:15px;line-height:1.3;white-space:nowrap;text-align:center}#lib .pl small{display:block;font:700 12.5px/1.35 -apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#432706}
+#lib .foot{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:70px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#1a0d07e6 62%);color:#fff3dd;text-align:center;pointer-events:none}#lib .foot>*{pointer-events:auto}#lib .foot h1{font-size:30px;text-shadow:0 2px 10px #000}#lib .foot p{font-size:15px;text-wrap:balance}
+#lib .b{min-height:50px;padding:9px 22px;border-radius:8px;background:linear-gradient(#ffdc86,#e8ae3b);box-shadow:0 0 0 1px #8a5d14,inset 0 1px #fff4cd,0 4px 10px #0005;color:#2c1804;font-weight:800}#lib .b:active{transform:translateY(2px)}#lib .b:disabled{background:#d8cbb4;color:#5e503d;box-shadow:0 0 0 1px #a8977b;cursor:default;transform:none}#lib .b.s{background:#fff8ea;box-shadow:0 0 0 1px #a98a55}
+#lib .cont{display:block;width:min(100%,430px);margin:10px auto 0;text-align:left;padding:8px 16px;line-height:1.45}#lib .cont small{display:block;font-size:13px;font-weight:700;color:#5c3a0c}
+/* 本棚 */
+#lib .shelf .box{--ar:1.3;--py:46%}#lib .shelf .box:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 50% 45%,#0000 55%,#120804a8)}
+#lib .cv{position:absolute;aspect-ratio:.48/.7;background:0 0/100% 100% no-repeat;color:#ffe7b5;container-type:inline-size;filter:drop-shadow(5px 7px 6px #0009);z-index:2;text-align:left}
+#lib button.cv{transition:transform .22s}#lib button.cv:hover{transform:translateY(-3%) scale(1.02)}#lib button.cv:active{transform:translateY(-6%) scale(1.04)}
+#lib .cv b{position:absolute;left:23%;right:12%;top:13%;font:800 max(14px,10.6cqw)/1.42 "Knowlet Lib","Hiragino Mincho ProN","Yu Mincho",serif;line-break:strict;word-break:auto-phrase}#lib .cv.au{color:#3a1d04}#lib .cv i{position:absolute;left:18%;right:6%;top:76.5%;text-align:center;font:700 max(12.5px,8.4cqw)/1.3 -apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif}
+#lib .cv.au{filter:drop-shadow(5px 7px 6px #0009) brightness(1.65) saturate(.95)}#lib .cv.soon{filter:drop-shadow(5px 7px 6px #0009) saturate(.45) brightness(.8)}
+#lib .lcard{position:absolute;z-index:2;background:linear-gradient(#fffaf0,#f3e6cb);box-shadow:0 0 0 1px #b18c4e,0 8px 14px #0008;border-radius:3px;padding:10px 12px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}#lib .lcard h2{font-size:20px}#lib .lcard p{font-size:14px;line-height:1.5;text-wrap:balance;word-break:auto-phrase}
+#lib .shelf nav{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:44px 12px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;background:linear-gradient(#0000,#1a0d07e0 55%)}#lib .shelf nav>*{width:100%;max-width:300px;padding:6px 8px;font-size:15px;line-height:1.35}#lib .shelf nav>:first-child{justify-self:end}#lib .shelf nav small{display:block;font-size:12.5px;color:#5c3a0c}
+/* 手に取った本 */
+#lib .held{z-index:7;background:#140a05d9;overflow-y:auto;overscroll-behavior:contain;padding:calc(64px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:grid;align-content:safe center;justify-items:center;gap:16px}
+#lib .held .cv{position:relative;width:min(230px,56vw,34dvh)}#lib .held.on .cv{animation:lib-take .5s cubic-bezier(.2,1.2,.4,1)}
+#lib .pn{background:linear-gradient(#fffaf0,#f6ead2);border-radius:8px;box-shadow:0 0 0 1px #b18c4e,0 14px 40px #000a;padding:18px 18px 20px;width:min(100%,460px);display:grid;gap:10px}#lib .pn h2{font-size:21px;word-break:auto-phrase}#lib .pn .m{font-size:14px;color:#5b4832;overflow-wrap:anywhere}#lib .pn p{font-size:15px;line-height:1.6}#lib .lrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+#lib .dt{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}#lib .dt i{width:26px;height:7px;border-radius:4px;background:#d9ccb2}#lib .dt i.ok{background:#0b7a50}#lib .dt i.ng{background:#b9311f}
+/* 読む */
+#lib .read{z-index:8;background:#2a180d url(town/lb_p.webp) 50% 74%/cover}#lib .read:before{content:"";position:absolute;inset:0;background:#1c0f07b8;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#lib .bk{position:absolute;inset:calc(64px + env(safe-area-inset-top)) 0 0;margin:auto;max-width:740px;display:flex;flex-direction:column;filter:drop-shadow(0 0 26px #000a)}
+#lib .pg{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 10px;padding:20px 20px 28px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#d9c8a4,#f8f0df 16px,#fdf8ec 40px,#fdf8ec 96%,#eee0c4);user-select:text;-webkit-user-select:text}#lib .pg:focus{outline:0}
+#lib .pg h1{font-size:25px;word-break:auto-phrase}#lib .pg h2{font-size:18px;color:#7a3a12;margin:20px 0 8px}#lib .pg li{margin:0 0 9px 1.3em}#lib .pg .s{font-size:14px;color:#5d4d3b;margin-top:6px;overflow-wrap:anywhere}#lib .pg .q{font-weight:700;font-size:18px;line-height:1.6;margin:12px 0 14px}#lib .pg details{border-block:1px solid #d8c6a0;padding:8px 0}#lib .pg summary{font-weight:700;color:#7a3a12;min-height:28px;cursor:pointer}
+#lib .ch{display:grid;gap:10px}#lib .ch button{text-align:left;border:2px solid #cdb98f;background:#fff;border-radius:8px;padding:11px 14px;min-height:54px;font-weight:600;line-height:1.5}#lib .ch button:disabled{cursor:default;color:#4a4037}#lib .ch .ok{border-color:#0b7a50;background:#e3f5ec;color:#064a31!important}#lib .ch .ng{border-color:#b9311f;background:#fdebe7;color:#7a1515!important}
+#lib .v{font-weight:800;font-size:20px;margin:18px 0 6px;scroll-margin-top:16px}#lib .v.ok{color:#0b7a50}#lib .v.ng{color:#b9311f}
+#lib .lbar{flex:none;margin:0 10px;padding:11px 16px calc(13px + env(safe-area-inset-bottom));background:#efe2c6;box-shadow:0 -1px #cbb487;display:flex;gap:12px;align-items:center;justify-content:space-between}#lib .lbar .b{flex:1;max-width:330px}
+#lib figure{margin:16px 0}#lib figure svg{display:block;width:100%;overflow:visible}#lib figcaption{font-size:14px;color:#5d5750}#lib .r{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:8px;align-items:center;margin:7px 0;font-size:14px}#lib .r i{display:block;height:26px;border-radius:0 4px 4px 0;background:#6f809c;font-style:normal;color:#fff;font-weight:700;padding:1px 8px;text-align:right}#lib .r:last-of-type i{background:#a3231f}
+#lib .res{border-top:1px solid #d8c6a0;padding:14px 0}#lib .res b{display:block;color:#0b5c3c;margin:4px 0}#lib .l{color:#7a3a12;font-weight:700;display:inline-block;padding:10px 0}
+@media(min-aspect-ratio:1/1){#lib .hall .box{--ar:1.6;--py:42%;background-image:url(town/lb_w.webp)}#lib .hall .rays{background-position:0 0}#lib .read{background-image:url(town/lb_w.webp)}#lib .pl{font-size:17px}#lib .foot{padding-top:50px}#lib .foot h1{font-size:34px}#lib .shelf nav{grid-template-columns:auto auto;justify-content:space-between}#lib .shelf nav>*{width:auto;padding:6px 24px}#lib .held{grid-template-columns:auto minmax(0,460px);justify-content:center;align-items:center;gap:36px}#lib .held .cv{width:min(300px,30vw,48dvh)}}
+@container (max-width:115px){#lib .cv b{font-size:12.5px;line-height:1.35;word-break:normal;top:11%;right:10%}}
+@media(max-height:640px){#lib .held{padding-top:calc(60px + env(safe-area-inset-top));gap:10px}#lib .held .cv{width:min(150px,30dvh)}#lib .pn{padding:12px 16px 14px;gap:7px}}
+@media(max-height:560px){#lib .shelf nav{padding-top:0;background:none;pointer-events:none}#lib .shelf nav>*{pointer-events:auto}#lib .foot h1{display:none}#lib .foot{padding-top:30px;padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){#lib *{animation:none!important;transition:none!important}#lib .hs:before{opacity:.45}}
+@keyframes lib-ray{from{opacity:.55}to{opacity:1}} @keyframes lib-inv{0%,24%,100%{opacity:0}10%{opacity:.95}} @keyframes lib-take{from{transform:translateY(40px) scale(.6) rotate(-4deg)}}
   /* お店(#shop)。.pl9 の枠に、店主の場面(.sc)と、RPG風の窓(.wn)を並べる。--u は場面の高さ */
 #shop{background:#120b08;color:#f5ead2;color-scheme:dark;line-height:1.6;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)} #shop>div{flex:1;min-height:0;display:flex;flex-direction:column} #shop>header{position:absolute;left:0;right:0;top:env(safe-area-inset-top);padding:0 14px;background:none} #shop>header button{font-size:14px;color:#f5ead2;text-shadow:0 1px 4px #000,0 0 8px #000} #shop>header .bk0{display:flex;align-items:center;gap:8px;padding:0 14px 0 11px;font-size:15px;color:#1e1206;text-shadow:none;background:linear-gradient(#f0c465,#b97d24);border:2px solid #ffe9b6;border-radius:7px;box-shadow:0 0 0 2px #2a1608,0 4px 12px #000a}
 #shop>header .bk0:before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%231e1206' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3h8v16h-8M13 11H3M7 6.5 2.5 11 7 15.5'/%3E%3C/svg%3E")} #shop button{border:0;background:none;text-align:left}
@@ -694,7 +727,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=111; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=112; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -2514,7 +2547,7 @@ const CS={gates:10,life:3,cost:100,prize:{3:30,6:50,10:170},clean:50,min:12};
 const PLACES=[{art:9,lead:"街や勉強に役立つ品を買う",now:function(){var a=SHOP.filter(function(x){return !hasItem(x.id);}),b=coinBalance(),n=a.filter(function(x){return x.p<=b;}).length,lo=Math.min.apply(null,a.map(function(x){return x.p;}));return a.length?{t:coinN(lo)+"から",tag:n?["買える品 "+n+"つ","g"]:["あと"+coinN(lo-b),"r"]}:{t:"",tag:["品はすべてそろいました","g"]};},name:"お店",need:1,go:openShop,how:"コインをためて、店主の梟から、街や勉強に役立つ品を買えます。効果はずっと続きます。値段の交渉もできます。",price:function(){return "品は <b>"+coinN(1400)+"</b> から";}},
   {art:2,lead:"60秒の早解き勝負",earn:true,now:function(){return playsToday("clock")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:{t:"無料",tag:["正解1問で"+CK.pay+"枚もらえる","g"]};},name:"時計塔",need:3,go:openClock,how:"60秒で、左右の2択に何問正解できるかを競います。間違えると針が"+CK.miss+"秒進み、"+CK.run+"問続けて正解すると"+CK.back+"秒もどります。",price:function(){return "<b>無料</b>　1日1回の勝負で、1問正解につきコイン"+CK.pay+"枚（"+(playsToday("clock")?"今日は終わりました":"今日はまだです")+"）";}},
   {art:3,lead:"苦手な問題で橋を架ける",now:function(){return playsToday("bridge")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(BR.cost,"1回 ");},name:"橋",need:6,go:openBridge,how:"苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後にトラックを渡すときに、同じ問題で締め直します。渡りきれば開通です。",price:function(){return "1回 <b>"+coinN(BR.cost)+"</b>　1日1回（"+(playsToday("bridge")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
-  {art:4,lead:"論文の結果を予想する難問",now:function(){return BOOKS.every(function(b){return bought("bk"+b.id);})?{t:"",tag:["どの本も読めます","g"]}:shortOf(bookCost(),"1冊 ");},name:"図書館",need:9,go:openLibrary,how:"論文の実験の条件を読み、結果を予想します。いちばん難しい問題です。開いた本の問題は、ふだんの出題にも加わります。",price:function(){return "1冊 <b>"+coinN(bookCost())+"</b>（ずっと読めます）";}},
+  {art:4,lead:"論文の結果を予想する難問",now:function(){return BOOKS.every(function(b){return bought("bk"+b.id);})?{t:"",tag:["どの本も読めます","g"]}:shortOf(bookCost(),"1冊 ");},name:"図書館",need:9,go:openLibrary,how:"本棚から論文の本を選び、実験の条件を読んで結果を予想します。いちばん難しい問題です。開いた本の問題は、ふだんの出題にも加わります。",price:function(){return "1冊 <b>"+coinN(bookCost())+"</b>（ずっと読めます）";}},
   {art:6,lead:"10の門を破り、天守へ",now:function(){return playsToday("castle")?{t:"稽古は無料",tag:["今日は終わり"],go:"稽古する",weak:true}:shortOf(CS.cost,"1回 ");},name:"城",need:16,go:openCastle,how:"4択の問題に正解するたびに門が開きます。"+CS.gates+"の門を破り、天守を目指します。"+CS.life+"回間違えると終わりです。",price:function(){return "1回 <b>"+coinN(CS.cost)+"</b>　1日1回（"+(playsToday("castle")?"今日は終わりました":"今日はまだです")+"）。稽古は無料";}},
   {art:8,lead:"7を揃えてコインを増やす",now:function(){return !arcLeft()?{t:"",tag:["今日は"+arcDay()+"回遊びました"],weak:true}:arcFree()?{t:"無料",tag:["今日の最初の1回","g"]}:shortOf(ARC_COST,"1回 ",["今日あと"+arcLeft()+"回"]);},name:"遊技場",need:25,price:function(){return "1回 <b>"+(arcFree()?"無料</b>（今日の最初の1回）":coinN(ARC_COST)+"</b>")+"　1日"+arcDay()+"回まで（今日はあと"+arcLeft()+"回）";},go:openArcade,how:"8ゲームの勝負です。ときどき入るカットインで、右のリールから1問ずつ3択問題が出ます。3問とも正解すると7が1つ揃い、コインを"+ARC_PAY.n+"枚もらえます。金眼ノ試練を越えた「梟ノ刻 極」の間は、1つ"+ARC_PAY.g+"枚です。1問ごとに制限時間があり、台の設定で変わります。詳しくは台の横の遊技説明書にあります。"}];
 function needOf(P){return P.art!==8&&hasItem("ball")?Math.max(1,P.need-3):P.need;}
@@ -3061,54 +3094,84 @@ function castleSound(ac){
 /* ---- 図書館 ---- */
 function bookCost(){return hasItem("card")?BOOK_COST/2:BOOK_COST;}
 let _libFont=null;
-function libFont(){return _libFont||(_libFont=fetch("town/lib.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Lib",b,{weight:"800"}).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_libFont=null;}));}
+function libFont(){return _libFont||(_libFont=fetch("town/lib2.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Lib",b,{weight:"800"}).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_libFont=null;}));}
+/* 館内の4つの本棚から1つを選ぶと、その棚の論文の本が並ぶ。本は BOOKS のジャンルで棚に分かれる。
+   絵は town/ の lb_*.webp（lb_p 館内の縦長、lb_w 横長、lb_s 本棚、lb_c 表紙。lb_c4 は読み終えた本）。LIB_POS は絵の中の本棚の位置で、tools/building/library.py が書き出す
+   soon は入荷予定の本。問題を作って BOOKS に足したら、ここから消す。1つの棚に並ぶのは4冊まで */
+const LIB_SHELF=[
+ {g:"AI・データ活用",n:"AI・データ",d:"AIの得意と苦手を、実験で確かめた論文",soon:[["考える途中を書かせると、AIは賢くなるか","Wei ほか「Chain-of-Thought Prompting Elicits Reasoning in Large Language Models」NeurIPS, 2022"]]},
+ {g:"ディスプレイ関連",n:"ディスプレイ",d:"画面を支える材料と、TFTの論文",soon:[["曲がるシートの上に、TFTは作れるか","Nomura ほか「Room-temperature fabrication of transparent flexible thin-film transistors using amorphous oxide semiconductors」Nature, 2004"]]},
+ {g:"投資・お金",n:"投資・お金",d:"市場と、人のお金の使い方を調べた論文",soon:[["上がった株は、その後も上がるのか","Jegadeesh, Titman「Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency」The Journal of Finance, 1993"]]},
+ {g:"学び方と記憶",n:"学び方と記憶",d:"覚え方と忘れ方を、実験で比べた論文",soon:[["復習は、何日あけるのがよいか","Cepeda ほか「Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention」Psychological Science, 2008"]]}];
+/* 本棚の枠[左,上,右,下]と、本棚の中で本を置く所[左,下の線]。どれも絵の幅と高さに対する割合 */
+const LIB_POS={"p":[[0.0792,0.2192,0.3718,0.4138],[0.6282,0.2192,0.9208,0.4138],[0.0792,0.477,0.3718,0.7093],[0.6282,0.477,0.9208,0.7093]],"w":[[0.3083,0.1306,0.4419,0.3993],[0.5581,0.1306,0.6917,0.3993],[0.3083,0.4852,0.4419,0.8048],[0.5581,0.4852,0.6917,0.8048]],"s":{"x":[0.3514,0.5165],"y":[0.5286,0.7789],"w":0.1321,"card":[0.3528,0.5752,0.6472,0.7749]}};
 function openLibrary(trial){
   if(quizActive||document.getElementById("lib"))return;libFont();
-  var news=[],inBook=false,ui=placeShell("lib","図書館",function(){if(inBook)return shelf();_news=_news.concat(news);ui.close(4);});
-  var owns=function(b){return trial||bought("bk"+b.id);},tried={};
-  /* 答えた結果。試しに入ったときは、この画面の中だけで覚える */
-  var res=function(b){return BOOK_QS[BOOKS.indexOf(b)].map(function(q){if(trial)return tried[q.id];var p=progress[q.id];return p&&p.seen?p.lastResult!==false:undefined;});};
-  function shelf(){
-    inBook=false;ui.head("街へ戻る");var hero=el("div","hero"),w=el("div","w"),g=el("div","bks"),cost=bookCost();hero.appendChild(el("h1",null,"図書館"));
-    w.appendChild(el("p","m",(trial?"試しに入っています。コインは減らず、成績にも残りません。":"論文1本が、1冊の本です。"+coinN(cost)+"で開くと、ずっと読めます。"+(cost<BOOK_COST?"雪の効果で、半分の値段です。":"")+"開いた本の5問は、ふだんの出題にも加わります。")+"実験の条件を読み、結果を予想してください。"));
-    BOOKS.forEach(function(b){
-      var r=res(b),n=r.filter(function(v){return v!==undefined;}).length,done=n===r.length,e=el("article","bk"+(done&&owns(b)?" done":"")),cov=el("div","cov",escapeHtml(b.genre)),d=el("div");cov.style.background=b.color;
-      d.appendChild(el("h2",null,escapeHtml(b.title)));d.appendChild(el("p","m",escapeHtml(b.src)));
-      if(owns(b)){var rd=el("button","b",done?"もう一度読む":n?"続きを読む":"読む");rd.onclick=function(){book(b);};d.appendChild(rd);}
-      else if(coinBalance()<cost){var no=el("button","b","あと"+coinN(cost-coinBalance()));no.disabled=true;d.appendChild(no);}
-      else d.appendChild(buyBtn(coinN(cost)+"で開く","もう一度押すと開きます",null,function(){buyBook(b);}));
-      if(done&&owns(b))d.appendChild(el("p","g","読了　"+r.filter(Boolean).length+" / "+r.length+"問 正解"));
-      e.appendChild(cov);e.appendChild(d);g.appendChild(e);});
-    w.appendChild(g);ui.show(hero,w);}
+  const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;},src=n=>"town/"+n+".webp?v="+TOWN_VER,still=calm(),wait=ms=>new Promise(r=>setTimeout(r,still?0:ms)),wide=matchMedia("(min-aspect-ratio:1/1)");
+  let news=[],at="hall",cur=0,last=null,busy=false;const tried={},over={};
+  const ui=placeShell("lib","図書館",()=>{if(at==="hall"){wide.removeEventListener("change",turn);_news=_news.concat(news);ui.close(4);}else if(at==="shelf")hall();else{delete over[last];shelf(cur);}});
+  const V={};["hall","shelf","held","read"].forEach(k=>{V[k]=E("section","lv "+k);});
+  const zm=E("div","zm"),hb=E("div","box"),cv=E("canvas"),foot=E("div","foot"),tip=E("p","","気になる本棚を選ぶと、論文の本が並びます"+(trial?"（試しに入っています。コインも成績も変わりません）":"")),cont=E("button","b cont"),sb=E("div","box"),nav=E("nav"),bk=E("div","bk"),pg=E("div","pg"),bar=E("div","lbar");
+  hb.appendChild(E("div","rays"));zm.append(hb,cv);foot.append(E("h1","","図書館"),tip,cont);V.hall.append(zm,foot);V.shelf.append(sb,nav);pg.tabIndex=-1;bk.append(pg,bar);V.read.appendChild(bk);ui.show(V.hall,V.shelf,V.held,V.read);
+  const owns=b=>trial||bought("bk"+b.id),qsOf=b=>BOOK_QS[BOOKS.indexOf(b)],shelfOf=b=>Math.max(0,LIB_SHELF.findIndex(s=>s.g===b.genre));
+  /* 答えた結果。試しに入ったときは、この画面の中だけで覚える。もう一度予想している間は over に書く */
+  const kept=b=>qsOf(b).map(q=>{if(trial)return tried[q.id];const p=progress[q.id];return p&&p.seen?p.lastResult!==false:undefined;}),res=b=>over[b.id]||kept(b),cnt=r=>r.filter(v=>v!==undefined).length,done=b=>owns(b)&&cnt(kept(b))===b.qs.length;
+  const LB={hall:"街へ戻る",shelf:"館内へ戻る",held:"本を棚に戻す",read:"本を閉じる"};
+  function head(){ui.head("");ui.back.textContent=LB[at];}
+  function go(v){at=v;Object.keys(V).forEach(k=>{V[k].classList.toggle("on",k===v||v==="held"&&k==="shelf");V[k].inert=k!==v;});head();}
+  const put=(e,l,t,r,b)=>{e.style.left=l*100+"%";e.style.top=t*100+"%";e.style.width=(r-l)*100+"%";e.style.height=(b-t)*100+"%";};
+  /* ---- 館内 ---- */
+  function hall(){
+    hb.querySelectorAll(".hs").forEach(x=>x.remove());zm.style.transform="";
+    LIB_SHELF.forEach((s,i)=>{const h=E("button","hs"),p=E("span","pl mi",s.n),bs=BOOKS.filter(b=>shelfOf(b)===i),n=bs.filter(done).length,t=n?"読了 "+n+"冊":bs.length?"読める本 "+bs.length+"冊":"入荷予定 "+s.soon.length+"冊";h.style.setProperty("--i",i);p.appendChild(E("small","",t));h.appendChild(p);h.setAttribute("aria-label",s.g+"の本棚、"+t);put(h,...LIB_POS[wide.matches?"w":"p"][i]);h.onclick=()=>enter(i,h);hb.appendChild(h);});
+    const half=b=>{const n=cnt(kept(b));return owns(b)&&n>0&&n<b.qs.length;},b=BOOKS.find(x=>x.id===last&&half(x))||BOOKS.find(half);cont.hidden=!b;tip.hidden=!!b;
+    if(b){cont.textContent="";cont.append(E("small","","続きを読む（"+cnt(kept(b))+" / "+b.qs.length+"問）"),b.title);cont.onclick=()=>{cur=shelfOf(b);read(b);};}
+    go("hall");}
+  const turn=()=>{if(at==="hall"&&!busy)hall();};wide.addEventListener("change",turn);
+  /* 選んだ本棚に近づいてから、本棚の正面に替える */
+  async function enter(i,h){if(busy)return;busy=true;h.classList.add("go");const r=h.getBoundingClientRect(),k=2.6;zm.style.transformOrigin="0 0";zm.style.transform="translate("+(innerWidth/2-(r.x+r.width/2)*k)+"px,"+(innerHeight/2-(r.y+r.height/2)*k)+"px) scale("+k+")";await wait(430);busy=false;if(!ui.root.isConnected||at!=="hall")return;shelf(i);await wait(500);if(at!=="hall")zm.style.transform="";}
+  /* ---- 本棚 ---- */
+  function cover(t,k,label,o){const e=E(o.tag||"div","cv"+(o.gold?" au":"")+(o.soon?" soon":""));e.style.backgroundImage="url("+src("lb_c"+(o.gold?4:k))+")";e.append(E("b","",t),E("i","",label));return e;}
+  const state=b=>done(b)?"読了":!owns(b)?coinN(bookCost()):cnt(kept(b))?cnt(kept(b))+" / "+b.qs.length+"問":"読める";
+  function shelf(i){
+    cur=i;const s=LIB_SHELF[i],P=LIB_POS.s,L=BOOKS.filter(b=>shelfOf(b)===i).map(b=>({b})).concat(s.soon.map(x=>({x}))).slice(0,4);sb.textContent="";sb.style.backgroundImage="url("+src("lb_s"+i)+")";
+    L.forEach((o,j)=>{const x=L.length===1?(P.x[0]+P.x[1])/2:P.x[j%2],y=P.y[j>>1],t=o.b?o.b.title:o.x[0],lb=o.b?state(o.b):"入荷予定",c=cover(t,i,lb,{tag:"button",gold:o.b&&done(o.b),soon:!o.b});c.style.left=x*100+"%";c.style.width=P.w*100+"%";c.style.top=(y-P.w*1.3*.7/.48*.932)*100+"%";c.setAttribute("aria-label",t+"、"+lb);c.onclick=()=>held(i,o);sb.appendChild(c);});
+    if(L.length<3){const k=E("div","lcard");put(k,...P.card);k.append(E("h2","",s.g),E("p","",s.d),E("p","","本を選ぶと、手に取って見られます"));sb.appendChild(k);}
+    nav.textContent="";[[3,"前の本棚"],[1,"次の本棚"]].forEach(([d,t])=>{const j=(i+d)%4,x=E("button","b s");x.append(E("small","",t),LIB_SHELF[j].n);x.onclick=()=>shelf(j);nav.appendChild(x);});go("shelf");}
+  const dots=(b,r,k)=>{const d=E("div","dt");b.qs.forEach((_,i)=>{const e=E("i",r[i]===undefined?"":r[i]?"ok":"ng");if(i===k)e.style.background="#d69a22";d.appendChild(e);});return d;};
+  /* 手に取った本。ここで開く */
+  function held(i,o){
+    const h=V.held,p=E("div","pn"),b=o.b;h.textContent="";h.append(b?cover(b.title,i,state(b),{gold:done(b)}):cover(o.x[0],i,"入荷予定",{soon:1}),p);p.append(E("h2","",b?b.title:o.x[0]),E("p","m",b?b.src:o.x[1]));
+    if(!b)p.appendChild(E("p","","まだ読めません。入荷すると、ここで開けます。"));
+    else if(!owns(b)){const c=bookCost(),n=c-coinBalance(),x=E("button","b",n>0?"あと"+coinN(n)+"で開けます":coinN(c)+"で本を開く");p.appendChild(E("p","","実験の条件を読み、結果を"+b.qs.length+"問で予想します。一度開くとずっと読めて、問題はふだんの出題にも加わります。"));if(c<BOOK_COST)p.appendChild(E("p","","図書館の貸出カードで、半分の値段です。"));x.disabled=n>0;x.onclick=()=>buyBook(b);p.appendChild(x);}
+    else{const r=kept(b),n=cnt(r),d=dots(b,r),w=E("div","lrow");d.append(done(b)?r.filter(Boolean).length+"問 言い当てました":n+" / "+b.qs.length+"問");p.append(d,w);
+      if(done(b)){const x=E("button","b","結果を見返す"),y=E("button","b s","もう一度予想");x.onclick=()=>review(b);y.onclick=()=>{over[b.id]=[];read(b);};w.append(x,y);}else{const x=E("button","b",n?"続きを読む":"読む");x.onclick=()=>read(b);w.appendChild(x);}}
+    go("held");h.scrollTop=0;}
   function buyBook(b){
-    if(!bought("bk"+b.id)&&!coinPay(bookCost(),"bk"+b.id)){toast("コインが足りません");return shelf();}
+    if(!bought("bk"+b.id)&&!coinPay(bookCost(),"bk"+b.id)){toast("コインが足りません");return shelf(cur);}
     /* その本のジャンルがまだなければ作る。隠していたら出す */
     if(visibleGenres().indexOf(b.genre)<0){if(genres.indexOf(b.genre)<0)genres.push(b.genre);genreCfg.hidden[b.genre]={h:0,t:Date.now()};saveGenreCfg();saveGenres();}
-    toast("本を開きました。5問が「"+b.genre+"」の出題に加わりました");book(b);}
-  function book(b){
-    var qs=BOOK_QS[BOOKS.indexOf(b)],r=res(b),n=r.filter(function(v){return v!==undefined;}).length,again=n===qs.length,wrap=el("div","in");if(again)r=[];inBook=true;ui.show(wrap);
-    var page=function(){var p=el("div","pg");wrap.innerHTML="";wrap.appendChild(p);ui.root.scrollTop=0;ui.head("本棚へ戻る");return p;};
-    function intro(){var p=page(),u=el("ul"),b1=el("button","b",n&&!again?"続きから予想する":"結果を予想する");p.appendChild(el("h1",null,escapeHtml(b.title)));p.appendChild(el("p","s",escapeHtml(b.src)));p.appendChild(el("h2",null,"この実験"));b.setup.forEach(function(t){u.appendChild(el("li",null,escapeHtml(t)));});p.appendChild(u);
-      b1.onclick=function(){next(-1);};p.appendChild(b1);}
-    function next(i){for(i++;i<qs.length;i++)if(r[i]===undefined)return ask(i);end();}
-    function ask(i){
-      var p=page(),q=b.qs[i],st=el("div","st"),dt=el("details"),ch=el("div","ch"),done=false;
-      qs.forEach(function(_,k){st.appendChild(el("i",r[k]!==undefined?r[k]?"ok":"ng":k===i?"on":null));});dt.appendChild(el("summary",null,"実験の条件を見る"));b.setup.forEach(function(t){dt.appendChild(el("p","s",escapeHtml(t)));});
-      shuffle(q.c.map(function(_,k){return k;})).forEach(function(k){var c=el("button",null,escapeHtml(q.c[k]));c.dataset.k=k;c.onclick=function(){
-        if(done)return;done=true;var ok=k===0,step=answer(qs[i],ok);r[i]=ok;st.children[i].className=ok?"ok":"ng";
-        [].forEach.call(ch.children,function(z){z.disabled=true;if(z.dataset.k==="0")z.classList.add("ok");});if(!ok)c.classList.add("ng");ui.head("本棚へ戻る");
-        var got=step?step.coin+step.coinGoal:0,v=el("p","v "+(ok?"ok":"ng"),(ok?"予想どおりの結果でした":"予想と違う結果でした")+(got?"　代金 +"+coinN(got):""));v.setAttribute("role","status");p.appendChild(v);
-        if(step&&step.coinGoal)p.appendChild(el("p","s","1日の目標も達成しました。"));
-        if(q.line||q.bars)p.appendChild(bookChart(q));p.appendChild(el("p",null,escapeHtml(q.e)));
-        var nx=el("button","b",r.filter(function(v){return v!==undefined;}).length<qs.length?"次の問題":"読み終える");nx.onclick=function(){next(-1);};p.appendChild(nx);v.scrollIntoView({behavior:calm()?"auto":"smooth",block:"center"});};ch.appendChild(c);});
-      p.appendChild(st);p.appendChild(dt);p.appendChild(el("p","q",escapeHtml(q.q)));p.appendChild(ch);}
-    function end(){var p=page(),a=el("a","l","もとの論文を読む"),bk=el("button","b","本棚へ戻る"),ok=r.filter(Boolean).length,t=el("p",null,qs.length+"問のうち"+ok+"問、結果を言い当てました。この本の表紙は金色になります。");t.style.margin="14px 0 6px";
-      a.href=b.url;a.target="_blank";a.rel="noopener";bk.onclick=shelf;p.appendChild(el("h1",null,"読み終えました"));p.appendChild(el("p","s",escapeHtml(b.title)));p.appendChild(t);p.appendChild(a);p.appendChild(el("br"));p.appendChild(bk);}
-    intro();}
+    toast("本を開きました。"+b.qs.length+"問が「"+b.genre+"」の出題に加わりました");read(b);}
+  /* ---- 本の中 ---- */
+  function page(){pg.textContent="";bar.textContent="";go("read");pg.scrollTop=0;}
+  function read(b){last=b.id;cur=shelfOf(b);const r=res(b),u=E("ul"),n=E("button","b",cnt(r)?"続きから予想する":"結果を予想する");page();pg.append(E("h1","",b.title),E("p","s",b.src),E("h2","","この実験"),u);b.setup.forEach(t=>u.appendChild(E("li","",t)));pg.appendChild(E("p","s","読み終えたら、結果がどうなったかを"+b.qs.length+"問で予想します。"));n.onclick=()=>next(b,r);bar.append(dots(b,r),n);}
+  function next(b,r){for(let i=0;i<b.qs.length;i++)if(r[i]===undefined)return ask(b,r,i);end(b,r);}
+  function ask(b,r,i){
+    page();const q=b.qs[i],d=E("details"),c=E("div","ch");d.appendChild(E("summary","","実験の条件を見る"));b.setup.forEach(t=>d.appendChild(E("p","s",t)));pg.append(d,E("p","q",q.q),c);bar.append(dots(b,r,i),E("span","dt",i+1+" / "+b.qs.length+"問"));let end_=false;
+    shuffle(q.c.map((_,k)=>k)).forEach(k=>{const x=E("button","",q.c[k]);x.dataset.k=k;x.onclick=()=>{if(end_)return;end_=true;const ok=k===0,step=answer(qsOf(b)[i],ok);r[i]=ok;[].forEach.call(c.children,z=>{z.disabled=true;if(z.dataset.k==="0")z.classList.add("ok");});if(!ok)x.classList.add("ng");head();
+      const got=step?step.coin+step.coinGoal:0,v=E("p","v "+(ok?"ok":"ng"),(ok?"予想どおりの結果でした":"予想と違う結果でした")+(got?"　代金 +"+coinN(got):""));v.setAttribute("role","status");pg.appendChild(v);if(step&&step.coinGoal)pg.appendChild(E("p","s","1日の目標も達成しました。"));
+      if(q.line||q.bars)pg.appendChild(bookChart(q));pg.appendChild(E("p","",q.e));const n=E("button","b",cnt(r)<b.qs.length?"次の問題":"読み終える");n.onclick=()=>next(b,r);bar.textContent="";bar.append(dots(b,r),n);v.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});};c.appendChild(x);});}
+  const link=b=>{const a=E("a","l","もとの論文を読む");a.href=b.url;a.target="_blank";a.rel="noopener";return a;},toShelf=b=>{const n=E("button","b","本棚へ戻る");n.onclick=()=>{delete over[b.id];shelf(shelfOf(b));};return n;};
+  function end(b,r){page();const x=E("button","b s","結果を見返す");pg.append(E("h1","","読み終えました"),E("p","s",b.title),E("p","q",b.qs.length+"問のうち"+r.filter(Boolean).length+"問、結果を言い当てました。"),E("p","","この本は金色の表紙になり、いつでも結果を見返せます。"),link(b));x.onclick=()=>review(b);bar.append(x,toShelf(b));}
+  function review(b){last=b.id;page();pg.append(E("h1","",b.title),E("p","s",b.src),E("h2","","わかったこと"));b.qs.forEach(q=>{const d=E("div","res");d.append(E("p","",q.q),E("b","",q.c[0]));if(q.line||q.bars)d.appendChild(bookChart(q));d.appendChild(E("p","s",q.e));pg.appendChild(d);});pg.appendChild(link(b));bar.append(dots(b,res(b)),toShelf(b));}
   /* ふつうのクイズと同じく成績に残す。途中のクイズの記録（keep）は消さない */
-  function answer(q,ok){if(trial){tried[q.id]=ok;return null;}var before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},mineQ=allQuestions().filter(function(x){return x.id===q.id;})[0]||q;
+  function answer(q,ok){if(trial){tried[q.id]=ok;return null;}const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},mineQ=allQuestions().filter(x=>x.id===q.id)[0]||q;
     if(answer.ht)mine.ht=answer.ht;recordResult(mineQ,ok);answer.ht=mine.ht;news=news.concat(mine.marks||[]);session=before;return mine.step;}
-  shelf();}
+  /* 光の中を舞うほこり */
+  const cx=cv.getContext("2d"),D=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.5,k:Math.random()*7,v:.004+Math.random()*.01}));let W=0,H=0,pt=0;
+  const ro=new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=ui.root.clientWidth;H=ui.root.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);});ro.observe(ui.root);
+  if(!still)requestAnimationFrame(function dust(t){if(!ui.root.isConnected)return ro.disconnect();const dt=Math.min(.05,(t-pt)/1000);pt=t;if(at==="hall"&&!document.hidden){cx.clearRect(0,0,W,H);for(const p of D){p.y+=p.v*dt;p.x+=Math.sin(t/2600+p.k)*.006*dt;if(p.y>1)p.y=0;const a=(.25+.35*Math.sin(t/1300+p.k))*Math.max(0,1-Math.abs(p.x-.5)*2.3);if(a>0){cx.fillStyle="rgba(255,238,190,"+a+")";cx.beginPath();cx.arc(p.x*W,(.3+p.y*.55)*H,p.r,0,7);cx.fill();}}}requestAnimationFrame(dust);});
+  hall();[0,1,2,3].forEach(i=>{["lb_s","lb_c"].forEach(n=>{new Image().src=src(n+i);});});new Image().src=src("lb_c4");}
 /* 答えのあとに出すグラフ */
 function bookChart(q){
   var f=el("figure");
@@ -6162,7 +6225,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>時計塔</b>：1日の目標を今月3日達成すると入れます。60秒で2択に何問正解できるかを競います。コインが出るのは1日1回の勝負だけで、練習は何度でもできます。2択なので、正解しても建物は育ちません。間違えた問題は復習に入ります。</li>
      <li><b>城</b>：1日の目標を今月16日達成すると入れます。4択に正解すると門が1つ開き、10の門の先の天守を目指します。3回間違えると終わりです。コインのほうびが出るのは1日1回の登城（100枚）だけで、稽古は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
      <li><b>橋</b>：1日の目標を今月6日達成すると入れます。苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後にトラックを渡すときに、同じ問題で締め直します。コインのほうびが出るのは1日1回の工事（100枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
-     <li><b>図書館</b>：1日の目標を今月9日達成すると入れます。コインで論文の本を開くと、その本の5問が、ふだんの出題にも加わります。</li>
+     <li><b>図書館</b>：1日の目標を今月9日達成すると入れます。館内の本棚を選ぶと論文の本が並び、コインで本を開くと、その本の5問が、ふだんの出題にも加わります。</li>
      <li><b>途中でやめても大丈夫</b>：クイズを途中で閉じても、次に開いた時に続きから再開できます。</li>
      <li><b>苦手の復習</b>：出題画面の「苦手な問題」からすぐに始められます。全部の問題文は「成績」の「苦手な問題」で読めて、1問ずつ選んで解けます。出題設定で「苦手な問題のみ」を選ぶか、結果画面の「間違えた問題を復習」を押します。</li>
      <li><b>忘れかけた問題の復習</b>：復習の時期が来た問題があると、出題画面の「クイズを始める」の横に「復習」ボタンが出ます。正解するほど次の復習までの間隔が延びます。間隔は「設定」で変えられます。</li>
