@@ -16,6 +16,7 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 - `owl.webp` はお店で梟の着せ替えを試すときの絵（`arcade/` の梟と炎を重ねたもの）。`lib.woff2` は図書館の見出しの書体（Shippori Mincho B1、`arcade/OFL-ShipporiMinchoB1.txt`）で、本の題名、ジャンル、出典に出てくる文字だけを入れてある。本を足したら作り直す
 - `coin.webp`、`key.webp`、`hanko.webp` は建築代金を受け取る画面のコイン、鍵、判子。`python props.py 出力先`（`bpy` が要る）で描き、余白を切って長い辺を240にする。`pay.woff2` は受領書の書体（Yuji Syuku、`OFL-YujiSyuku.txt`）で、受、領、書の3文字だけを入れてある
 - `ck.webp`（大時計の部屋）、`ck1.webp`〜`ck3.webp`（歯車）、`ckb.webp`（鐘）は時計塔の中の絵。`python clock.py -- 素材の場所 出力先 room 100 960` のように描く（`bpy` が要る。ほかは `gear1 80 560`、`gear2 80 480`、`gear3 80 640`、`bell 112 760`）。文字盤の数字の書体 `ShipporiMinchoB1-ExtraBold.ttf` も素材の場所に置く。文字盤の中心は絵の中心、ガラスの半径は高さの0.289倍で、針はこれに合わせて重ねている。`clock.woff2` は時計塔の見出しの書体（Shippori Mincho B1）で、使う文字だけを入れてある
+- `cad1.webp`〜`cad10.webp`（十の門の扉。左の1枚で、右は左右を返して使う）、`cag1.webp`〜`cag3.webp`（門の構え。木、黒漆、朱）、`cap.webp`（奥の石段）、`cak.webp`（天守）、`cal1.webp`・`cal0.webp`（提灯の明かりあり、なし）は城の中の絵。`python castle.py -- 素材の場所 出力先 door1 80 640` のように、このフォルダで描く（`clock.py` の部品を読む。ほかは `gate` `gate2` `gate3` が `110 900`、`path 110 900`、`keep 110 1000`、`lamp1` `lamp0` が `64 300`）。`castle.woff2` は城の見出しの書体（Yuji Boku、`OFL-YujiBoku.txt`）で、使う文字だけを入れてある
 
 絵を差し替えたら、`index.html` の `TOWN_VER` と `sw.js` の `TOWN` の番号を同じ数だけ上げます。形や高さを変えたときは、`TOWN_META`（高さ÷幅と、区画の中心の位置）も直します。終わったら `node tools/csp.mjs` を実行します。
 
