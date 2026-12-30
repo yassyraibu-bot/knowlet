@@ -12,10 +12,10 @@ def area(a,w):
 def save(a,f,q,alpha=True,fmt='WEBP'):
     h,w=a.shape[:2]; i=bpy.data.images.new('o',w,h,alpha=alpha); i.pixels.foreach_set(a.ravel()); i.file_format=fmt; i.save(filepath=f,quality=q); bpy.data.images.remove(i); return os.path.getsize(f)
 for f in sorted(glob.glob(S+'/*.png')):
-    n=os.path.basename(f)[:-4]; L=n.endswith('L'); a=area(load(f),W); b=save(a,f'{O}/{n}.webp',QL if L else Q,not L); tot+=b; day[n]=a; print(n,a.shape[1],a.shape[0],round(b/1024,1),'KB')
+    n=os.path.basename(f)[:-4]; L=n[-1] in 'LM'; a=area(load(f),W); b=save(a,f'{O}/{n}.webp',QL if L else Q,not L); tot+=b; day[n]=a; print(n,a.shape[1],a.shape[0],round(b/1024,1),'KB')
 print('TOTAL',round(tot/1024),'KB')
 if len(A)>5:
-    ks=[k for k in day if not k.endswith('L')]; c=5; g=W; rows=[ks[i:i+c] for i in range(0,len(ks),c)]; out=[]
+    ks=[k for k in day if k[-1] not in 'LM']; c=5; g=W; rows=[ks[i:i+c] for i in range(0,len(ks),c)]; out=[]
     for r in rows:
         H=max(day[k].shape[0] for k in r); row=np.full((H,g*c,4),(.62,.72,.8,1),np.float32)
         for j,k in enumerate(r): a=day[k]; h=a.shape[0]; al=a[...,3:]; row[:h,j*g:j*g+g,:3]=a[...,:3]*al+row[:h,j*g:j*g+g,:3]*(1-al)

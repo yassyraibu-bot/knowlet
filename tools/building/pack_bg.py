@@ -1,4 +1,4 @@
-"""haikei.py の画像を WebP にする。空は、昼の絵から夕方と夜の色を作る。
+"""celt_bg.py の画像を WebP にする。空は、昼の絵から夕方と夜の色を作る。
 使い方: python pack_bg.py 元 出力（Pillow と numpy が必要）"""
 import sys,os,json,numpy as np
 from PIL import Image,ImageFilter
@@ -28,5 +28,5 @@ if os.path.exists(f):
     R=np.random.default_rng(5); st=np.zeros((h,w),np.float32)
     for _ in range(330): px,py,b=R.integers(1,w-2),int(R.random()**1.3*h*.5),R.random()**2; st[py:py+2,px:px+2]=np.maximum(st[py:py+2,px:px+2],.35+.65*b)
     n=n+st[...,None]*(1-cl*.95); d=np.hypot(x-w*.88,y-h*.20)[...,None]; mo=np.clip((21-d)/1.5,0,1); n=n+np.array([.55,.62,.85])*.35*np.exp(-d/70); n=n*(1-mo)+np.array([1,.96,.84])*mo*(.88+.12*np.sin(x/6+y/9))[...,None]
-    out(n*sky+a*c('3a4a86')*.62*(1-sky),'skyn')
+    out(n*sky+a*c('4a5c98')*1.0*(1-sky),'skyn')
 print('TOTAL',round(tot/1024),'KB')

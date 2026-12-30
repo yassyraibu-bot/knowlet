@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-LEBGcQJ9l8J5aldz+LQEZLLnbT2mofx8/pUuX9DEPuw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-BMXrltoF6lhnrTAxHUozp2Si/29PiDOvChD5aCbj0zo=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -784,7 +784,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=118; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=119; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -2794,11 +2794,11 @@ function setLook(k){syncWallet(true);endTyping();$("#main").className=k?"flat lo
    ・屋根と敷地の色は、その日の問題にいちばん多い「覚えた段階」(1〜5)
    ・間違えたままの問題があると、灰色になって雨雲がかかる
    絵は town/ の別ファイルで、使うものだけを読む。差し替えたら TOWN_VER と sw.js の TOWN の番号を同じ数だけ上げる。作り方は tools/building/ */
-const TOWN_VER=1,TIER_AT=[0,4,9,15,24,40],CUT_PT=[0,1,1.5,2],CUT_NAME=["","やさしい","ふつうの","むずかしい"];
-const TOWN_NAME={"10":"小さな家","20":"庭つきの家","3a":"れんがの集合住宅","3b":"角の商店","3c":"小さな美術館","4a":"中層マンション","4b":"オフィスビル","4c":"図書館","5a":"タワーマンション","5b":"百貨店","5c":"大きな美術館","6a":"高級タワー","6b":"高層ビル","6c":"超高層ビル"};
-const LV_NAME=["","標準","緑","桜","水","金"],LV_LOOK=["","","緑の並木","桜並木","水路と青い屋根","金色"];
+const TOWN_VER=2,TIER_AT=[0,4,9,15,24,40],CUT_PT=[0,1,1.5,2],CUT_NAME=["","やさしい","ふつうの","むずかしい"];
+const TOWN_NAME={"10":"茅の小屋","20":"塔のある農家","3a":"石の長屋","3b":"宿屋","3c":"丸屋根の集会所","4a":"塔の家","4b":"石の風車","4c":"写本の館","5a":"見張りの塔","5b":"市の館","5c":"詩人の館","6a":"双子塔の館","6b":"星見の塔","6c":"丘の城館"};
+const LV_NAME=["","標準","緑","紫","水","金"],LV_LOOK=["","","緑の屋根とツタ","紫の屋根とヒースの花","水路と青い屋根","金色"];
 /* 絵の[高さ÷幅, 区画の中心の位置(上から)] */
-const TOWN_META={"10_1":[0.652,0.507],"10_2":[0.692,0.535],"10_3":[0.701,0.541],"10_4":[0.695,0.538],"10_5":[0.673,0.522],"20_1":[0.652,0.507],"20_2":[0.696,0.538],"20_3":[0.696,0.538],"20_4":[0.698,0.54],"20_5":[0.696,0.538],"3a_1":[0.756,0.575],"3a_2":[0.756,0.575],"3a_3":[0.756,0.575],"3a_4":[0.756,0.575],"3a_5":[0.756,0.575],"3b_1":[0.762,0.579],"3b_2":[0.762,0.579],"3b_3":[0.762,0.579],"3b_4":[0.762,0.579],"3b_5":[0.791,0.594],"3c_1":[0.706,0.545],"3c_2":[0.706,0.545],"3c_3":[0.706,0.545],"3c_4":[0.706,0.545],"3c_5":[0.706,0.545],"4a_1":[0.946,0.66],"4a_2":[0.946,0.66],"4a_3":[0.946,0.66],"4a_4":[0.946,0.66],"4a_5":[1.055,0.695],"4b_1":[1.035,0.69],"4b_2":[1.035,0.69],"4b_3":[1.035,0.69],"4b_4":[1.035,0.69],"4b_5":[1.035,0.69],"4c_1":[0.794,0.595],"4c_2":[0.794,0.595],"4c_3":[0.794,0.595],"4c_4":[0.794,0.595],"4c_5":[0.932,0.655],"5a_1":[1.184,0.729],"5a_2":[1.184,0.729],"5a_3":[1.184,0.729],"5a_4":[1.184,0.729],"5a_5":[1.184,0.729],"5b_1":[1.157,0.722],"5b_2":[1.157,0.722],"5b_3":[1.157,0.722],"5b_4":[1.157,0.722],"5b_5":[1.295,0.752],"5c_1":[0.959,0.665],"5c_2":[0.959,0.665],"5c_3":[0.959,0.665],"5c_4":[0.959,0.665],"5c_5":[1.097,0.707],"6a_1":[1.417,0.773],"6a_2":[1.417,0.773],"6a_3":[1.417,0.773],"6a_4":[1.417,0.773],"6a_5":[1.555,0.793],"6b_1":[1.513,0.787],"6b_2":[1.513,0.787],"6b_3":[1.513,0.787],"6b_4":[1.513,0.787],"6b_5":[1.651,0.805],"6c_1":[1.577,0.796],"6c_2":[1.577,0.796],"6c_3":[1.577,0.796],"6c_4":[1.577,0.796],"6c_5":[1.715,0.813],"cloud":[0.674,0.523],"lot":[0.652,0.507],"m1":[0.647,0.503],"m2":[1.109,0.71],"m3":[0.827,0.612],"m4":[0.711,0.548],"m5":[0.913,0.648],"m6":[0.926,0.653],"m7":[0.931,0.655],"m8":[0.97,0.669],"m9":[0.798,0.597],"balloon":[0.856,0.624]};
+const TOWN_META={"10_1":[0.652,0.507],"10_2":[0.681,0.528],"10_3":[0.687,0.532],"10_4":[0.674,0.523],"10_5":[0.721,0.554],"20_1":[0.659,0.512],"20_2":[0.693,0.536],"20_3":[0.688,0.533],"20_4":[0.672,0.522],"20_5":[0.797,0.597],"3a_1":[0.729,0.559],"3a_2":[0.729,0.559],"3a_3":[0.729,0.559],"3a_4":[0.729,0.559],"3a_5":[0.756,0.575],"3b_1":[0.8,0.599],"3b_2":[0.8,0.599],"3b_3":[0.8,0.599],"3b_4":[0.8,0.599],"3b_5":[0.933,0.655],"3c_1":[0.673,0.522],"3c_2":[0.685,0.531],"3c_3":[0.69,0.534],"3c_4":[0.678,0.526],"3c_5":[0.793,0.595],"4a_1":[0.986,0.674],"4a_2":[0.986,0.674],"4a_3":[0.986,0.674],"4a_4":[0.986,0.674],"4a_5":[1.119,0.713],"4b_1":[0.882,0.635],"4b_2":[0.882,0.635],"4b_3":[0.882,0.635],"4b_4":[0.882,0.635],"4b_5":[1.02,0.685],"4c_1":[0.802,0.599],"4c_2":[0.802,0.599],"4c_3":[0.802,0.599],"4c_4":[0.802,0.599],"4c_5":[0.937,0.657],"5a_1":[1.125,0.714],"5a_2":[1.125,0.714],"5a_3":[1.125,0.714],"5a_4":[1.125,0.714],"5a_5":[1.262,0.745],"5b_1":[0.897,0.642],"5b_2":[0.897,0.642],"5b_3":[0.897,0.642],"5b_4":[0.897,0.642],"5b_5":[0.98,0.672],"5c_1":[0.964,0.667],"5c_2":[0.964,0.667],"5c_3":[0.964,0.667],"5c_4":[0.964,0.667],"5c_5":[1.012,0.682],"6a_1":[1.12,0.713],"6a_2":[1.12,0.713],"6a_3":[1.12,0.713],"6a_4":[1.12,0.713],"6a_5":[1.258,0.745],"6b_1":[1.114,0.712],"6b_2":[1.114,0.712],"6b_3":[1.114,0.712],"6b_4":[1.114,0.712],"6b_5":[1.247,0.742],"6c_1":[1.201,0.732],"6c_2":[1.201,0.732],"6c_3":[1.201,0.732],"6c_4":[1.201,0.732],"6c_5":[1.339,0.76],"cloud":[0.674,0.523],"lot":[0.652,0.507],"m1":[0.664,0.516],"m2":[1.015,0.683],"m3":[0.807,0.602],"m4":[0.753,0.573],"m5":[0.899,0.642],"m6":[0.985,0.674],"m7":[0.945,0.66],"m8":[0.818,0.607],"m9":[0.738,0.564],"balloon":[0.856,0.624]};
 let _snow=false; /* 雪の飾り。街を描く間だけ true にする */
 const calm=function(){return matchMedia("(prefers-reduced-motion:reduce)").matches;};
 function cutOf(q){return Math.min(3,Math.max(1,Math.round(q&&q.difficulty)||2));}
@@ -2821,7 +2821,7 @@ function todayTown(hide){var r=todayRec(),a=r&&r.b?dayBlocks(r,markMap()):[];
 const PART={d:["#fff",.3],e:["#ffc9a0",.75],n:["#6575bb",1],x:["#9684b0",0],y:["#9684b0",1]}; /* x と y は鍵を渡す場面の、明かりがつく前と後 */
 const _art={},_artP={},_spr=new Map();
 function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
-function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0,ver=TOWN_VER+(k==="m7"?"b":"");/* m7 は灯台の絵だけを一度差し替えた印 */i.onload=function(){_art[k]=i;ok(true);};
+function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0,ver=TOWN_VER;i.onload=function(){_art[k]=i;ok(true);};
   /* 読めなかったら1回だけやり直す。それでも読めないとき（圏外など）は、次に使うときにもう一度読む */
   i.onerror=function(){if(n++){delete _artP[k];return ok(false);}setTimeout(function(){i.src="town/"+k+".webp?v="+ver;},700);};i.src="town/"+k+".webp?v="+ver;}));}
 /* 使う絵を読む。1枚は昼の絵と明かりだけの絵(末尾L)の組。読めないときは、同じ建物で読み込み済みの色を代わりに使う */
@@ -3004,7 +3004,7 @@ function drawBack(x,W,H,t,K,nm,l,y,w,s,f){
   var a=_art["sky"+t],b=_art[nm],L=_art[nm+"L"],A=Math.max(W,s*1.9),B=A*.7;if(a){x.imageSmoothingQuality="high";x.drawImage(a,(W-A)*.75,s-B*.515,A,B);}if(!b)return;
   var c=mkCanvas(W*K,Math.round(H*K)),q=c.getContext("2d"),h=w*b.height/b.width;q.setTransform(K,0,0,K,0,0);q.imageSmoothingQuality="high";q.drawImage(b,l,y,w,h);
   /* 雪の飾りの間は、海と川を除いた地面も白くする */
-  if(_snow)try{var D=q.getImageData(0,0,c.width,c.height),p=D.data;for(var i=0;i<p.length;i+=4)if(p[i+2]<p[i+1]*1.06){var m=.3+.45*Math.min(1,(p[i]+p[i+1]+p[i+2])/380);p[i]+=(240-p[i])*m;p[i+1]+=(245-p[i+1])*m;p[i+2]+=(252-p[i+2])*m;}q.putImageData(D,0,0);}catch(e){}
+  if(_snow)try{var D=q.getImageData(0,0,c.width,c.height),p=D.data;for(var i=0;i<p.length;i+=4){var m=Math.max(0,Math.min(1,(1-p[i+2]/(p[i+1]+1))/.04))*(.3+.45*Math.min(1,(p[i]+p[i+1]+p[i+2])/380));if(!m)continue;p[i]+=(240-p[i])*m;p[i+1]+=(245-p[i+1])*m;p[i+2]+=(252-p[i+2])*m;}q.putImageData(D,0,0);}catch(e){}
   if(t!=="d"){q.globalCompositeOperation="multiply";q.fillStyle=PART[t][0];q.fillRect(0,0,W,H);if(L){q.globalCompositeOperation="lighter";q.globalAlpha=PART[t][1];q.drawImage(L,l,y,w,h);q.globalAlpha=1;}}
   g=q.createLinearGradient(0,f[0],0,f[1]);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.5,"rgba(0,0,0,.5)");g.addColorStop(1,"#000");q.globalCompositeOperation="destination-in";q.fillStyle=g;q.fillRect(0,0,W,H);
   x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);x.restore();}
@@ -4198,13 +4198,13 @@ function openShop(){
 const SFX={
  im:{},load(ns){return Promise.all(ns.map(n=>this.im[n]||new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(this.im[n]=i);i.src="town/"+(SFX.file[n]||n)+".webp?v="+TOWN_VER;})));},
  need:{saku:['town_d','i_tree0','i_tree1','coin'],card:['town_d'],ball:['town_d','balloon'],fire:['town_n'],lens:['i_lens'],rest:['i_rest'],owl:['owl_blue','i_owl']},
- file:{town_d:'shd',town_n:'shn',i_tree0:'tree0',i_tree1:'tree1',owl_blue:'owlb',i_lens:'si_lens',i_rest:'si_rest',i_rest_f:'si_rest_f',i_owl:'si_owl'},
+ file:{coin:'coin2',town_d:'shd',town_n:'shn',i_tree0:'tree0',i_tree1:'tree1',owl_blue:'owlb',i_lens:'si_lens',i_rest:'si_rest',i_rest_f:'si_rest_f',i_owl:'si_owl'},
  len:{saku:8,card:8,ball:9,fire:9,lens:7,rest:8,owl:8}
 };
 function shopFx(id,cv,calm){
   const W=400,H=350,x=cv.getContext('2d'),R=Math.random,I=SFX.im,D=SFX.len[id],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E=v=>{v=cl(v);return v*v*(3-2*v);},B=v=>{v=cl(v)-1;return 1+2.7*v*v*v+1.7*v*v;},ps=[],TAU=6.2832;cv.width=W*2;cv.height=H*2;
   let t=0,pt=0,cam=[0,0,400];const at=v=>pt<v&&t>=v,X=a=>(a-cam[0])*W/cam[2],Y=a=>(a-cam[1])*W/cam[2],Z=a=>a*W/cam[2];
-  const town=n=>{const i=I[n],s=W/cam[2];x.drawImage(i,X(0),Y(0),400*s,532*s);if(cam[1]<0){const y0=Y(0),g=x.createLinearGradient(0,y0,0,y0+46);x.fillStyle='rgb(43,58,105)';x.fillRect(0,0,W,y0+1);g.addColorStop(0,'rgb(43,58,105)');g.addColorStop(1,'rgba(43,58,105,0)');x.fillStyle=g;x.fillRect(0,y0,W,46);x.fillStyle='#fff';for(let j=0;j<40;j++){x.globalAlpha=.25+(j%5)*.12;x.fillRect((j*97)%W,(j*53)%(y0+20),1.3,1.3);}x.globalAlpha=1;}};
+  const town=n=>{const i=I[n],s=W/cam[2];x.drawImage(i,X(0),Y(0),400*s,502*s);if(cam[1]<0){const y0=Y(0),g=x.createLinearGradient(0,y0,0,y0+46);x.fillStyle='rgb(43,58,105)';x.fillRect(0,0,W,y0+1);g.addColorStop(0,'rgb(43,58,105)');g.addColorStop(1,'rgba(43,58,105,0)');x.fillStyle=g;x.fillRect(0,y0,W,46);x.fillStyle='#fff';for(let j=0;j<40;j++){x.globalAlpha=.25+(j%5)*.12;x.fillRect((j*97)%W,(j*53)%(y0+20),1.3,1.3);}x.globalAlpha=1;}};
   /* 札。cx は中央、y は下の先 */
   const tag=(s,cx,y,o={})=>{const k=o.k==null?1:o.k;if(k<=0)return;x.save();x.translate(cx,y);x.scale(k,k);x.font='800 '+(o.f||15)+'px "Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif';const parts=[].concat(s),ws=parts.map(p=>x.measureText(p.s||p).width),w=ws.reduce((a,b)=>a+b,0)+(parts.length-1)*8+22,h=(o.f||15)+15;
     x.fillStyle=o.bg||'#ffd23f';x.shadowColor='#0008';x.shadowBlur=8;x.shadowOffsetY=2;x.beginPath();x.roundRect(-w/2,-h-(o.flat?0:7),w,h,7);x.fill();if(!o.flat){x.beginPath();x.moveTo(-7,-8);x.lineTo(7,-8);x.lineTo(0,0);x.fill();}x.shadowColor='#0000';x.textBaseline='middle';let u=-w/2+11;const my=-h/2-(o.flat?0:7)+1;
@@ -4213,21 +4213,21 @@ function shopFx(id,cv,calm){
   const parts=(dt,f)=>{for(let i=ps.length;i--;){const p=ps[i];p.l-=dt/p.m;if(p.l<=0){ps.splice(i,1);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt;f(p);}};
   const petal=(px,py)=>ps.push({x:px,y:py,vx:18+R()*34,vy:-14+R()*30,g:9,l:1,m:3+R()*2,r:2.4+R()*2.4,k:R()*7,c:['#ffd3e2','#f7a3c2','#fff0f5'][R()*3|0]});
   const flame=(px,py,s)=>ps.push({x:px+(R()-.5)*s*.5,y:py,vx:(R()-.5)*8,vy:-s*(1+R()*1.1),l:1,m:.7+R()*.4,r:s*(.17+R()*.16),fl:1});
-  const TR=[[18,350,40],[36,372,34],[20,418,46],[45,434,44],[70,450,46],[95,466,44],[121,482,46],[203,424,42],[236,440,44],[262,424,38],[8,392,36],[150,500,46]].sort((a,b)=>a[1]-b[1]);
+  const TR=[[18,319,40],[36,341,34],[20,387,46],[45,403,44],[70,419,46],[95,435,44],[121,451,46],[203,393,42],[236,409,44],[262,393,38],[8,361,36],[150,469,46]].sort((a,b)=>a[1]-b[1]);
   const S={
-   saku(dt){cam=[0,262,270];town('town_d');const b=t-2.4;TR.forEach((a,i)=>{const k=B((b-i*.1)/.45),w=Z(a[2])*1.35;x.fillStyle='#0a1a0833';x.beginPath();x.ellipse(X(a[0])+w*.08,Y(a[1])-1,w*.3,w*.1,0,0,TAU);x.fill();if(b-i*.1<=0)img('i_tree0',X(a[0]),Y(a[1])+w*.1,w);else img('i_tree1',X(a[0]),Y(a[1])+w*.1,w*(.7+.3*k),{r:Math.sin(t*1.6+i)*.018});if(at(2.4+i*.1))for(let j=0;j<(calm?0:9);j++)petal(X(a[0])+(R()-.5)*w*.6,Y(a[1])-w*(.4+R()*.4));});
+   saku(dt){cam=[0,231,270];town('town_d');const b=t-2.4;TR.forEach((a,i)=>{const k=B((b-i*.1)/.45),w=Z(a[2])*1.35;x.fillStyle='#0a1a0833';x.beginPath();x.ellipse(X(a[0])+w*.08,Y(a[1])-1,w*.3,w*.1,0,0,TAU);x.fill();if(b-i*.1<=0)img('i_tree0',X(a[0]),Y(a[1])+w*.1,w);else img('i_tree1',X(a[0]),Y(a[1])+w*.1,w*(.7+.3*k),{r:Math.sin(t*1.6+i)*.018});if(at(2.4+i*.1))for(let j=0;j<(calm?0:9);j++)petal(X(a[0])+(R()-.5)*w*.6,Y(a[1])-w*(.4+R()*.4));});
      if(b>0&&!calm)for(let j=0;j<2;j++)if(R()<dt*24)petal(-10+R()*W,-6);if(calm&&!ps.length)for(let j=0;j<60;j++)ps.push({x:R()*W,y:R()*H,vx:0,vy:0,l:1,m:1e9,r:3+R()*2,k:R()*7,c:'#ffd3e2'});
      parts(dt,p=>{x.save();x.translate(p.x,p.y);x.rotate(p.k+(calm?0:t*2));x.scale(1,.5+.4*Math.sin(t*3+p.k));x.globalAlpha=cl(p.l*3);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.r,p.r*.65,0,0,TAU);x.fill();x.restore();});
      if(b<0)tag('今日の目標まで あと1問',W/2,58,{k:B(t/.35),bg:'#fff'});else{tag('目標達成',W/2,58,{k:B(b/.35)});if(t>4){const k=B((t-4)/.4);img('coin',W/2-92,H-20,44*k);tag(['お祝い',{s:'50枚',x:E((t-4.5)/.3)},'100枚'],W/2+18,H-24,{k,flat:1,f:17,bg:'#1b2547',c:'#ffe3a3'});}}},
-   card(dt){const z=E(t/1.6);cam=[52-30*(1-z),322-50*(1-z),170+60*(1-z)];town('town_d');const g=E((t-1.4)/.9),lx=X(134),ly=Y(418);x.fillStyle='rgba(8,12,40,'+.34*g+')';x.fillRect(0,0,W,H);
+   card(dt){const z=E(t/1.6);cam=[46-24*(1-z),280-42*(1-z),170+60*(1-z)];town('town_d');const g=E((t-1.4)/.9),lx=X(128),ly=Y(366);x.fillStyle='rgba(8,12,40,'+.34*g+')';x.fillRect(0,0,W,H);
      if(g>0){x.globalCompositeOperation='lighter';const q=x.createRadialGradient(lx,ly,0,lx,ly,Z(66));q.addColorStop(0,`rgba(255,190,90,${.62*g})`);q.addColorStop(.55,`rgba(255,150,60,${.24*g})`);q.addColorStop(1,'rgba(255,140,40,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';}
-     if(t>1.9&&t<7&&!calm&&R()<dt*5)ps.push({x:lx+(R()-.5)*Z(40),y:Y(400),vx:(R()-.5)*50,vy:-46-R()*34,l:1,m:3.4,k:R()*7,s:14+R()*9,c:['#8c2320','#274b7d','#1f5a44','#b07a22'][R()*4|0]});if(calm&&!ps.length)[[-70,-60],[-20,-110],[44,-74],[84,-120],[-104,-130]].forEach((a,i)=>ps.push({x:lx+a[0],y:Y(400)+a[1],vx:0,vy:0,l:.7,m:1e9,k:i,s:19,c:['#8c2320','#274b7d','#1f5a44'][i%3]}));
+     if(t>1.9&&t<7&&!calm&&R()<dt*5)ps.push({x:lx+(R()-.5)*Z(40),y:Y(354),vx:(R()-.5)*50,vy:-46-R()*34,l:1,m:3.4,k:R()*7,s:14+R()*9,c:['#8c2320','#274b7d','#1f5a44','#b07a22'][R()*4|0]});if(calm&&!ps.length)[[-70,-60],[-20,-110],[44,-74],[84,-120],[-104,-130]].forEach((a,i)=>ps.push({x:lx+a[0],y:Y(354)+a[1],vx:0,vy:0,l:.7,m:1e9,k:i,s:19,c:['#8c2320','#274b7d','#1f5a44'][i%3]}));
      /* 開いた本が羽ばたいて舞い上がる */
      parts(dt,p=>{const f=.35+.65*Math.abs(Math.sin((calm?1:t*5)+p.k)),s=p.s;x.save();x.translate(p.x+Math.sin(t*1.4+p.k)*8,p.y);x.rotate(Math.sin(t+p.k)*.22);x.globalAlpha=cl(p.l*4)*cl((1-p.l)*8);for(const q of[-1,1]){x.fillStyle=p.c;x.beginPath();x.moveTo(0,s*.62);x.lineTo(q*s*1.12,s*(.62-f*.75));x.lineTo(q*s*1.12,-s*(.5+f*.62));x.lineTo(0,-s*.42);x.fill();x.fillStyle=q<0?'#fff8e6':'#f1e4c4';x.beginPath();x.moveTo(0,s*.5);x.lineTo(q*s,s*(.48-f*.7));x.lineTo(q*s,-s*(.44+f*.6));x.lineTo(0,-s*.46);x.fill();x.strokeStyle='#b9a57a';x.lineWidth=.8;for(let j=1;j<4;j++){x.beginPath();x.moveTo(q*s*.16,-s*.4+j*s*.2-f*s*.06);x.lineTo(q*s*.84,-s*.4+j*s*.2-f*s*.52);x.stroke();}}x.restore();});
      tag(['図書館の本　1冊',{s:'300枚',x:E((t-3)/.35)}].concat(t>3.2?['150枚']:[]),W/2,H-16,{flat:1,k:t>3.2&&t<3.7?1+.18*Math.sin((t-3.2)*6.28):B((t-1.2)/.35),f:17,bg:t>3.2?'#ffd23f':'#fff'});},
-   ball(dt){cam=[190,66,210];town('town_d');const k=E((t-1.3)/3),cx=X(298),top=Y(156),bw=104,hx=cx-34,bx=-70+(hx+70)*k,by=top-24-(1-k)*20+Math.sin(t*1.5)*(calm?0:3)-24*Math.sin(k*3.14),ar=t>4.4,rp=E((t-4.2)/.6);
+   ball(dt){cam=[190,44,210];town('town_d');const k=E((t-1.3)/3),cx=X(298),top=Y(133),bw=104,hx=cx-34,bx=-70+(hx+70)*k,by=top-24-(1-k)*20+Math.sin(t*1.5)*(calm?0:3)-24*Math.sin(k*3.14),ar=t>4.4,rp=E((t-4.2)/.6);
      if(rp>0){x.strokeStyle='#5a3a1c';x.lineWidth=1.6;const L=30*rp;for(const q of[-4,4]){x.beginPath();x.moveTo(bx+q,by-2);x.lineTo(bx+q,by+L);x.stroke();}for(let j=4;j<L;j+=6){x.beginPath();x.moveTo(bx-4,by+j);x.lineTo(bx+4,by+j);x.stroke();}}
-     if(ar){x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,Y(210),0,cx,Y(210),Z(60)),v=.34*E((t-4.6)/.5);q.addColorStop(0,`rgba(255,220,120,${v})`);q.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';}
+     if(ar){x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,Y(188),0,cx,Y(188),Z(60)),v=.34*E((t-4.6)/.5);q.addColorStop(0,`rgba(255,220,120,${v})`);q.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';}
      img('balloon',bx,by,bw,{r:(1-k)*.06*(k>0?1:0)});if(!ar)tag('時計塔　開くまで あと3日',W/2,H-16,{flat:1,f:17,k:B(t/.35),bg:'#e6e9f2',c:'#3d475f'});else tag('時計塔　もう入れます',W/2,H-16,{flat:1,f:17,k:B((t-4.6)/.35)});},
    fire(dt){cam=[0,-74,268];town('town_n');const rx=X(134),ry=Y(38);if(!calm){if(t>1&&t<8&&R()<dt*1.9)ps.push({x:rx+(R()-.5)*Z(80),y:ry,vx:(R()-.5)*50,vy:-150-R()*50,g:70,l:1,m:.95,rk:1,c:['255,205,110','255,110,130','130,200,255','200,150,255','140,240,180'][R()*5|0]});}
      else if(!ps.length)[[-86,-44],[14,-84],[92,-40]].forEach((a,i)=>{for(let j=0;j<70;j++){const an=j/70*TAU*3,s=.4+(j%7)/10;ps.push({x:rx+a[0]+Math.cos(an)*46*s,y:ry+a[1]+Math.sin(an)*46*s,vx:0,vy:0,dx:Math.cos(an),dy:Math.sin(an),l:.9,m:1e9,c:['255,205,110','255,110,130','130,200,255'][i]});}});
@@ -4295,9 +4295,9 @@ function lensBtn(q,area){
    プレイヤーは建築家。解いた問題の代金を、1日の目標を達成した日は施主に鍵を渡して、届かない日は受領書に判子を押して受け取る。
    記録するのは、鍵が届いた瞬間か判子を押した瞬間（payTake）。その前に閉じた分は、次に開いたときに受け取れる。
    コイン、鍵、判子の絵と書体（受、領、書の3文字だけ）は town/ にある。音はその場で合成する */
-const OWNER={"10":["家族","「小さくても、初めてのわが家です。大事に住みます」"],"20":["家族","「庭に何を植えるか、もう話し合っています」"],"3a":["大家","「れんがの色が気に入りました。すぐに住む人が決まりそうです」"],"3b":["店主","「来月から、ここで店を開きます。いい建物をありがとう」"],"3c":["館長","「最初の展示は、この街の風景画にします」"],
-  "4a":["管理組合","「どの部屋にも、よく日が入りますね」"],"4b":["社長","「新しい仕事を、ここから始めます」"],"4c":["館長","「静かで明るい、本を読みたくなる建物です」"],"5a":["オーナー","「上の階から、街の全部が見えました」"],"5b":["支配人","「開店の日には、行列ができそうです」"],"5c":["館長","「遠くの街からも、人が見に来ます」"],
-  "6a":["オーナー","「この街でいちばんの住まいになりました」"],"6b":["社長","「朝の光が入ると、見とれてしまいます」"],"6c":["市長","「街の新しい顔ができました。ありがとうございます」"]};
+const OWNER={"10":["家族","「小さくても、初めてのわが家です。大事に住みます」"],"20":["農家","「塔の部屋から、畑の全部が見えます」"],"3a":["長屋の三家族","「お隣と、毎日お茶を飲むことにしました」"],"3b":["宿の主人","「今夜から泊まれます。旅の人に、街の自慢をしますよ」"],"3c":["村のまとめ役","「最初の集まりは、歌と踊りの夜にします」"],
+  "4a":["家の主人","「どの階の窓にも、よく日が入りますね」"],"4b":["粉ひき","「いい風が来ました。明日の朝は、焼きたてのパンです」"],"4c":["写本の職人","「静かで明るい。よい字が書けそうです」"],"5a":["見張り番","「上の階から、街の全部が見えました」"],"5b":["市の世話役","「初めての市の日には、行列ができそうです」"],"5c":["詩人","「この館の最初の詩は、この街の歌にします」"],
+  "6a":["館の主人","「二つの塔の灯りを、毎晩ともします」"],"6b":["星の学者","「今夜は、いちばん遠い星を探します」"],"6c":["城主","「街の新しい顔ができました。ありがとうございます」"]};
 let _payFont=null;
 function payFont(){return _payFont||(_payFont=fetch("town/pay.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Pay",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_payFont=null;}));}
 /* 「未受け取り」の行。受け取るものがなければ null */
@@ -7159,7 +7159,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>バックアップ</b>：設定の「同期・バックアップ」から、全データをファイルに保存・復元できます。</li>
      <li><b>今日の1問</b>：その日まだ解いていないときは、出題画面のいちばん上に1問が出ます。選択肢を押すとそのまま解答になり、続けて解くこともできます。</li>
      <li><b>建物の大きさと種類</b>：1問目から完成した家が建ち、解くほど大きな建物に建て替わります。1問の点数は、やさしい1点、ふつう1.5点、むずかしい2点で、4、9、15、24、40点で大きくなります。種類は、解いた問題の難しさで変わります。</li>
-     <li><b>建物の色</b>：その日の問題をどれだけ覚えたかで、標準、緑、桜、水、金の順に変わります。次の段階に上がるのは、別の日に正解したときです。</li>
+     <li><b>建物の色</b>：その日の問題をどれだけ覚えたかで、標準、緑、紫、水、金の順に変わります。次の段階に上がるのは、別の日に正解したときです。</li>
      <li><b>雨雲</b>：間違えたままの問題があると、建物が灰色になって雨雲がかかります。数字は残りの問題数で、全部正解すると晴れます。</li>
      <li><b>お休み券</b>：7日続けて学習するごとに1枚もらえます（2枚まで。お店の「お休み券入れ」があれば4枚まで）。学習しなかった日に自動で使われ、連続日数が切れません。</li>
      <li><b>苦手への挑戦</b>：週に1回（日曜始まり）、よく間違える5問が出ます。全問正解すると、その日の建物に旗が立ちます。間違えたことのある問題が5問以上になると始められます。</li>

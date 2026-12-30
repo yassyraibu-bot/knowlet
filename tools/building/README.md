@@ -2,15 +2,15 @@
 
 `town/` に入っている画像の作り方です。形と照明はスクリプトで組み立てています。表面の質感と空には Poly Haven の素材（CC0）を使っています。
 
-Blender 5.2 と、Poly Haven の素材（1k の `diff`・`nor_gl`・`rough` の jpg と、空の `kloofendal_48d_partly_cloudy_puresky_2k.hdr`）を1つのフォルダに入れて使います。素材の名前は `city.py` にあります。看板の文字には Windows の游ゴシックを使います。
+Blender 5.2 と、Poly Haven の素材（1k の `diff`・`nor_gl`・`rough` の jpg と、空の `kloofendal_48d_partly_cloudy_puresky_2k.hdr`）を1つのフォルダに入れて使います。素材の名前は `city.py` と `celt.py` にあります。街の外観は「霧の丘の石の町」（苔むした石、茅と石板の急な屋根、丸い塔、橙色の灯り）でそろえています。`city.py` が土台（光、カメラ、部品）で、`celt.py` が材質と石造りの部品、`celt_d.py` が毎日の建物の一部、`celt_m.py` が名所の外観です。前の外観（`city.py` と `meisho.py` の建物）は使っていません。`cloud` と `balloon` だけは `city.py` で描いたものです。
 
 ```
-blender --background --factory-startup --python city.py -- 素材の場所 出力先 both 64 3b_1,3b_2,lot
+blender --background --factory-startup --python celt.py -- 素材の場所 出力先 both 64 3b_1,3b_2,lot
 blender --background --factory-startup --python pack.py -- 出力先 ../../town 480 80 60
 ```
 
 - 名前は `大きさ(1〜6)` + `種類(a 住まい、b 街なか、c 名建築、大きさ1と2は 0)` + `_覚えた段階(1〜5)`。末尾に `L` が付くものは明かりだけの絵
-- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場の電球を交互に光らせる絵。条件は `index.html` の `MARKS` と `PLACES`
+- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場のランタンを交互に光らせる絵（`both` の代わりに `blink` で描くと、`m8L` と `m8M` が出る）。条件は `index.html` の `MARKS` と `PLACES`
 - 幅は、建物が480、名所が640、遊技場が960
 - `lb_p.webp`・`lb_w.webp`（図書館の館内。縦長、横長）、`lb_s0`〜`lb_s3`（本棚の正面。AI、ディスプレイ、投資、学び方の順）、`lb_c0`〜`lb_c4`（本の表紙。4は読み終えた金の本）は図書館の絵。`blender --background --factory-startup --python library.py -- 素材の場所 出力先 hallp 160 1080` のように描く（ほかは `hallw 160 1800`、`shelf0`〜`shelf3` が `120 1700`、`cov0`〜`cov4` が `64 440`）。webp と、本棚と本の位置の json が出る。位置を変えたら `index.html` の `LIB_POS` も直す。素材の場所の `models/` に、Poly Haven の家具の3D（CC0、gltf の 1k。名前は `library.py` の `model(` にある）も置く
 - `lib4.woff2` は図書館の見出しの書体（Shippori Mincho B1、`OFL-ShipporiMinchoB1.txt`）で、本の題名、棚の名前、見出しに出てくる文字だけを入れてある。本や棚を足したら作り直し、名前の数字を上げる
@@ -30,8 +30,10 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 街と1棟の絵の後ろは、空と遠くの山（`skyd`・`skye`・`skyn`）と、まわりの地面の2枚を重ねています。地面は `bg4`〜`bg6`（1か月の街。数字は週の数）、`bgw`（今週の街）、`bg1`（1棟の絵）で、末尾に `L` が付くものは明かりだけの絵です。区画と同じ角度と光で描き、位置は `index.html` の `drawBack` に渡す値で合わせています。
 
 ```
-blender --background --factory-startup --python haikei.py -- 素材の場所 出力先 both 24 bg4,bg5,bg6,bgw,bg1,far
+blender --background --factory-startup --python celt_bg.py -- 素材の場所 出力先 both 40 bg4,bg5,bg6,bgw,bg1,far
 python pack_bg.py 出力先 ../../town
 ```
 
-名所の場所（`spotOf`）を変えたら、`haikei.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft_m7.py` は、灯台の海の縁の線を切り落として背景の海になじませるもので、`m7` を描き直したときに使います。
+名所の場所（`spotOf`）を変えたら、`celt_bg.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft.py` は、灯台（`m7`）の海の縁と橋（`m3`）の区画の縁を切り落として、背景の水になじませるものです。`pack.py` のあとに使います（`--python soft.py -- 作業の場所`。その中の `t48` から読み、`town` に書く）。
+
+お店で品の効果を見せる `shd`・`shn` は、日曜始まりで5週ある月の街を、アプリで幅1200に描いて写したものです。名所の形を変えたら写し直し、`shopFx` の中の位置も合わせます。
