@@ -13,7 +13,7 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 - `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場の電球を交互に光らせる絵。条件は `index.html` の `MARKS` と `PLACES`
 - 幅は、建物が480、名所が640、遊技場が960
 - `lb_p.webp`・`lb_w.webp`（図書館の館内。縦長、横長）、`lb_s0`〜`lb_s3`（本棚の正面。AI、ディスプレイ、投資、学び方の順）、`lb_c0`〜`lb_c4`（本の表紙。4は読み終えた金の本）は図書館の絵。`blender --background --factory-startup --python library.py -- 素材の場所 出力先 hallp 160 1080` のように描く（ほかは `hallw 160 1800`、`shelf0`〜`shelf3` が `120 1700`、`cov0`〜`cov4` が `64 440`）。webp と、本棚と本の位置の json が出る。位置を変えたら `index.html` の `LIB_POS` も直す。素材の場所の `models/` に、Poly Haven の家具の3D（CC0、gltf の 1k。名前は `library.py` の `model(` にある）も置く
-- `lib2.woff2` は図書館の見出しの書体（Shippori Mincho B1、`OFL-ShipporiMinchoB1.txt`）で、本の題名、棚の名前、見出しに出てくる文字だけを入れてある。本や棚を足したら作り直し、名前の数字を上げる
+- `lib3.woff2` は図書館の見出しの書体（Shippori Mincho B1、`OFL-ShipporiMinchoB1.txt`）で、本の題名、棚の名前、見出しに出てくる文字だけを入れてある。本や棚を足したら作り直し、名前の数字を上げる
 - `coin2.webp`（梟の金貨）、`coin2s.webp`（半回転する20枚の連番）、`coin2f.webp`（積むための寝かせた絵）は右上のコインと受け取りの絵。`python coin.py 出力先 owl 1 480 64`（1枚）、`owl 20 200 40`（連番）、`owl 0 320 64`（寝かせた絵）で描き（`bpy` が要る）、幅240、1枚160の横並び、200×116 にする
 - `go_m番号.webp` は、右上のコインを押すと開く一覧の、名所の絵（840×360、見せたい物を右に寄せる）。名所の中の絵を切り出して作る。名所を足したら1枚足す（ないときは街の名所の絵が出る）
 - `key.webp`、`hanko.webp` は建築代金を受け取る画面の鍵、判子。`python props.py 出力先`（`bpy` が要る）で描き、余白を切って長い辺を240にする。`pay.woff2` は受領書の書体（Yuji Syuku、`OFL-YujiSyuku.txt`）で、受、領、書の3文字だけを入れてある
