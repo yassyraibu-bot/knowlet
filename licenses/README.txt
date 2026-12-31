@@ -8,7 +8,7 @@ Kaisei Decol … SIL Open Font License 1.1 → OFL-KaiseiDecol.txt
 Uncial Antiqua（変更版。アプリの中では KnUncial という名前）… SIL Open Font License 1.1 → OFL-UncialAntiqua.txt
 Shippori Mincho B1 … SIL Open Font License 1.1 → ../town/OFL-ShipporiMinchoB1.txt、../arcade/OFL-ShipporiMinchoB1.txt
 Yuji Syuku … SIL Open Font License 1.1 → ../town/OFL-YujiSyuku.txt
-Yuji Boku … SIL Open Font License 1.1 → ../town/OFL-YujiBoku.txt、../arcade/OFL-YujiBoku.txt
+Yuji Boku … SIL Open Font License 1.1 → ../arcade/OFL-YujiBoku.txt
 
 ■ アイコン
 Lucide … ISC License（一部は Feather、MIT License）→ Lucide-ISC.txt
