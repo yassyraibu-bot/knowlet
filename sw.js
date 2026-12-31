@@ -1,5 +1,5 @@
 /* Knowlet — Service Worker (オフライン対応) */
-const CACHE = "dq-cache-v124"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
+const CACHE = "dq-cache-v125"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
 const ARC = "kn-arcade-2"; /* 遊技場の絵と音。版が上がっても消さない。差し替えたら index.html の ARC_VER と同じ番号にする */
 const TOWN = "kn-town-2"; /* 街の建物の絵。同じく消さない。差し替えたら index.html の TOWN_VER と同じ番号にする */
 const SOUND = "kn-sound-1"; /* BGMと操作音。同じく消さない。差し替えたら index.html の SOUND_VER と同じ番号にする */
@@ -39,7 +39,23 @@ self.addEventListener("fetch", (e) => {
   // sw.js 自体（版数チェックに使う）はキャッシュしない
   if (url.origin === location.origin && url.pathname.endsWith("/sw.js")) return;
 
-  // HTMLドキュメントはネットワーク優先。GitHub Pages の約10分のキャッシュを使わず毎回最新を確認する。
+  // アプリ本体は、保存済みの版をすぐ開く（通信を待つ間の白い画面をなくす）。最新版は裏で取得し、次に開いたときに使う。
+  // 新しい版があることは、画面上のお知らせ（checkUpdate）で伝える
+  const root = new URL("./", self.location).pathname;
+  if (req.mode === "navigate" && url.origin === location.origin && (url.pathname === root || url.pathname === root + "index.html")) {
+    const store = caches.open(CACHE);
+    const net = () => fetch("./index.html", { cache: "no-cache" }).then((resp) => {
+      if (!resp.ok || resp.redirected) return resp;
+      const copy = resp.clone();
+      return store.then((c) => c.put("./index.html", copy)).catch(() => {}).then(() => resp);
+    });
+    const hit = store.then((c) => c.match("./index.html")).catch(() => undefined);
+    e.waitUntil(hit.then((r) => r && net()).catch(() => {}));
+    e.respondWith(hit.then((r) => r || net()));
+    return;
+  }
+
+  // そのほかのHTMLドキュメントはネットワーク優先。GitHub Pages の約10分のキャッシュを使わず毎回最新を確認する。
   // ただし電波が弱く 3.5 秒たっても届かないときは、保存済みの版をすぐ表示する（最新版は裏で取得して次回に反映）。
   // 404/500 などのときも保存済みの版を表示する（更新作業中の一瞬のエラー対策）
   if (req.mode === "navigate" || req.destination === "document") {
