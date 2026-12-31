@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-MC1epMwo2CxTQTiEbsuhpx00wM1ev/h9/oeHo2KUh2c=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-rQH6gYmCEuc9qBd/jhPal1E4Z2KR/rYm4OrmGGjbK4E=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -736,42 +736,41 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 @media(max-height:700px){#spot .pn{max-height:64dvh;gap:7px;padding-top:9px} #spot .st{min-height:180px} #spot .q{font-size:16px;min-height:0} #spot .ch{min-height:44px;padding-block:5px;font-size:15px} #spot .ch.lg{font-size:14px} #spot .cs{gap:6px} #spot ul{font-size:14px} #spot h1{font-size:20px} #spot .bt{min-height:46px} #spot .rw{padding:3px 0}}
 @media(max-height:480px){#spot>div{flex-direction:row} #spot>header{right:52%} #spot .big~.lo{display:none} #spot .st{min-height:0} #spot .lo{flex:0 0 52%;overflow:hidden} #spot .pn{max-height:calc(100dvh - 20px);padding-right:max(16px,env(safe-area-inset-right))} #spot .cs.w{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#spot .plq.on{animation:none}}
-  /* 橋(#brg)。.pl9 の枠に、橋の場面(.st、canvas)と設計図の面(.lo)を出す。画面は動かさず、設計図の面の中(.pn)だけが動く */
-#brg{background:#0c2036;color:#f3efe6;color-scheme:dark;line-height:1.6;overflow:hidden} #brg>div{height:100%;display:flex;flex-direction:column} #brg button{border:0;touch-action:manipulation} #brg :focus-visible{outline-color:#ffb021}
-#brg>header{position:absolute;left:0;right:0;top:env(safe-area-inset-top);padding:8px 10px;background:none;pointer-events:none} #brg>header>div{height:auto;max-width:none} #brg>header button{pointer-events:auto;padding:0 14px;border-radius:4px;background:#0c2036d9;font-size:14px;color:#f3efe6}
-#brg .st{position:relative;flex:1 1 0;min-height:200px;overflow:hidden;background:#b08d80;user-select:none;-webkit-user-select:none} #brg canvas{position:absolute;inset:0;width:100%;height:100%} #brg .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:60px 24px 20px;background:#0c2036;word-break:auto-phrase}
-#brg .lo{position:relative;border-top:5px solid #b3200f;box-shadow:0 -1px 0 #e0573c inset;background:#0f2c4a;background-image:linear-gradient(#ffffff0d 1px,#0000 1px),linear-gradient(90deg,#ffffff0d 1px,#0000 1px);background-size:22px 22px} #brg .big+.lo{border-top-width:0}
-#brg .pn{width:100%;max-width:760px;max-height:62dvh;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start} #brg .pn:empty{display:none}
-#brg h1{font-family:inherit;letter-spacing:0;font-size:24px;line-height:1.35;font-weight:800;color:inherit} #brg ul{padding-left:1.2em;display:grid;gap:4px;font-size:15px;word-break:auto-phrase} #brg .s{font-size:13px;color:#b9cadb;margin:0;word-break:auto-phrase}
-#brg .hd{position:static;display:flex;align-items:center;gap:14px} #brg .hd b{flex:none;font-size:16px;color:#ffc65c;min-width:4.4em} #brg .pl{flex:1;max-width:340px} #brg .pl svg{display:block;width:100%;overflow:visible} #brg .pl path{fill:none;stroke:#9fc0dd;stroke-width:1.4} #brg .pl .h{stroke-width:.8;opacity:.6} #brg .pl .t{stroke-width:3} #brg .g{fill:#0f2c4a;stroke:#6f93b4;stroke-width:1;stroke-dasharray:3 2} #brg .g.y{fill:#e2452b;stroke:#ff9a80;stroke-dasharray:none} #brg .g.w{fill:#ffb021;stroke:#ffe0a0;stroke-dasharray:none} #brg .g.c{stroke:#fff;stroke-width:2;stroke-dasharray:none} #brg .g.x{stroke:#ff6a50}
+  /* 橋(#brg)。観覧車などの #spot と同じ見た目で、橋の場面(.st、canvas)と面(.lo)を出す。画面は動かさず、面の中(.pn)だけが動く */
+#brg{--bg:#16201f;--sb:#b9c3b8;--ac:#ffcf87;--b1:#2a4440;--b2:#1b302d;--bd:#7d6433;background:var(--bg);color:#f2ede0;color-scheme:dark;line-height:1.6;overflow:hidden} #brg>div{height:100%;display:flex;flex-direction:column} #brg button{border:0;touch-action:manipulation} #brg :focus-visible{outline-color:var(--ac)}
+#brg>header{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top);padding:8px 10px;background:none;pointer-events:none} #brg>header>div{height:auto;max-width:none} #brg>header button{pointer-events:auto;min-height:44px;padding:0 14px;border-radius:4px;background:#101a1de0;font-size:14px;color:#f4efe2;box-shadow:inset 0 0 0 1px #c79a4580}
+#brg .st{position:relative;flex:1 1 0;min-height:200px;overflow:hidden;background:#9fb0ae;user-select:none;-webkit-user-select:none} #brg canvas{position:absolute;inset:0;width:100%;height:100%} #brg .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:60px 24px 20px;background:#131a19;word-break:auto-phrase}
+#brg .lo{position:relative;z-index:1;background:var(--bg) radial-gradient(#ffffff0a 1px,#0000 1.5px) 0 0/7px 7px} #brg .lo:before{content:"";display:block;height:20px;background:#1a1712 var(--band) center/auto 20px repeat-x;box-shadow:0 1px 0 #0006,0 -1px 0 #0009} #brg .big+.lo:before{display:none}
+#brg .pn{width:100%;max-width:760px;max-height:62dvh;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start} #brg .pn:empty{display:none}
+#brg h1{font-family:"Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:0;font-size:24px;line-height:1.35;font-weight:700;color:inherit} #brg ul{padding-left:1.2em;display:grid;gap:4px;font-size:15px;word-break:auto-phrase} #brg .s{font-size:13px;color:var(--sb);margin:0;word-break:auto-phrase}
+#brg .hd{position:static;display:flex;align-items:center;gap:14px} #brg .hd b{flex:none;font-family:"Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;color:var(--ac);min-width:4.4em} #brg .pl{flex:1;max-width:340px} #brg .pl svg{display:block;width:100%;overflow:visible} #brg .pl path{fill:none;stroke:#a9b5a8;stroke-width:1.4} #brg .pl .h{stroke-width:.8;opacity:.6} #brg .pl .t{stroke-width:3} #brg .g{fill:#16201f;stroke:#7f8f84;stroke-width:1;stroke-dasharray:3 2} #brg .g.y{fill:#c79a45;stroke:#f3dca4;stroke-dasharray:none} #brg .g.w{fill:#8e3b33;stroke:#eaa597;stroke-dasharray:none} #brg .g.c{stroke:#fff;stroke-width:2;stroke-dasharray:none} #brg .g.x{stroke:#ff8a74}
 #brg .q{font-size:18px;font-weight:700;line-height:1.55;word-break:auto-phrase;overflow-wrap:anywhere;min-height:3.1em;margin:0} #brg .q0{word-break:auto-phrase} #brg .cs{display:grid;gap:8px}
-#brg .ch{position:relative;text-align:left;min-height:50px;padding:9px 26px;border-radius:3px;font-weight:700;line-height:1.45;word-break:auto-phrase;overflow-wrap:anywhere;color:#fff;background:linear-gradient(#a92512,#861608);box-shadow:inset 0 1px #e2634a,inset 0 -3px #5c0d04,0 2px 5px #0007}
-#brg .ch:before,#brg .ch:after{content:"";position:absolute;top:9px;bottom:9px;width:7px;background:radial-gradient(circle at 50% 3.5px,#f0a797 0 1.4px,#5a0e05 2.4px 3.2px,#0000 3.6px),radial-gradient(circle at 50% calc(100% - 3.5px),#f0a797 0 1.4px,#5a0e05 2.4px 3.2px,#0000 3.6px)} #brg .ch:before{left:8px} #brg .ch:after{right:8px}
-#brg .ch:active:not(:disabled){transform:translateY(1px)} #brg .ch:disabled{cursor:default;opacity:.45} #brg .ch.y{opacity:1;background:linear-gradient(#f4ecd9,#dccfae);color:#1a1a1a;box-shadow:0 0 0 2px #ffc65c} #brg .ch.y:before,#brg .ch.y:after{opacity:0} #brg .ch.n{opacity:1;background:#3a4756;color:#dfe6ec;box-shadow:none;text-decoration:line-through}
-#brg .bt{min-height:52px;padding:8px 18px;border-radius:4px;font-weight:800;background:#20476e} #brg .bt.p{background:linear-gradient(#ffc248,#f09a12);color:#1b1206;box-shadow:inset 0 1px #ffe6ac,0 3px 0 #a5610a} #brg .bt:active{transform:translateY(2px)} #brg .bt:disabled{background:#17324e;color:#9db2c6;box-shadow:inset 0 0 0 1px #35557a;cursor:default;transform:none}
-#brg .nt{border-left:4px solid #ffb021;padding:2px 0 2px 12px} #brg .nt b{color:#ffc65c} #brg .nt p{font-size:15px;word-break:auto-phrase;overflow-wrap:anywhere} #brg .rw{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #ffffff26} #brg .rw b{font-variant-numeric:tabular-nums;white-space:nowrap} #brg .sm{font-weight:800;font-size:18px;color:#ffc65c;border:0} #brg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px} #brg .two .bt{padding-inline:6px;font-size:15px}
-#brg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px} #brg .bd div{padding:8px 0 10px;border-top:1px solid #ffffff26;font-size:15px;overflow-wrap:anywhere}
-#brg .plq{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;opacity:0;visibility:hidden;text-align:center;white-space:nowrap;padding:22px 34px 20px;border-radius:5px;font-family:"Knowlet Bridge",serif;color:#2a1708;background:linear-gradient(115deg,#6f4a1e,#d9a95a 28%,#f4d793 42%,#b98238 62%,#8a5d28);box-shadow:inset 0 0 0 4px #5b3a14,inset 0 0 0 6px #e8c581,0 14px 40px #000c} #brg .plq b{display:block;font-size:40px;line-height:1.2;font-weight:400;text-shadow:0 1px #ffe9b8} #brg .plq span{font-size:17px} #brg .plq.on{opacity:1;visibility:visible;animation:brg-pq .6s cubic-bezier(.2,.9,.3,1.1)} @keyframes brg-pq{0%{opacity:0;transform:scale(2.3)}60%{opacity:1;transform:scale(.97)}}
-@media(min-width:700px){#brg .cs{grid-template-columns:1fr 1fr} #brg .plq b{font-size:60px} #brg .pn{padding-top:18px}}
+#brg .ch{text-align:left;min-height:50px;padding:8px 14px;border-radius:5px;font-weight:700;line-height:1.45;word-break:auto-phrase;overflow-wrap:anywhere;color:inherit;background:linear-gradient(var(--b1),var(--b2));box-shadow:inset 0 0 0 1px var(--bd),inset 0 1px 0 1px #ffffff1c,0 2px 4px #0005}
+#brg .ch:active:not(:disabled){transform:translateY(1px)} #brg .ch:disabled{cursor:default;opacity:.5} #brg .ch.y{opacity:1;background:#ffe3ad;color:#241a08;box-shadow:inset 0 0 0 2px #c78a22} #brg .ch.n{opacity:1;text-decoration:line-through}
+#brg .bt{min-height:52px;padding:7px 14px;border-radius:5px;font-weight:800;line-height:1.35;color:inherit;background:linear-gradient(var(--b1),var(--b2));box-shadow:inset 0 0 0 1px var(--bd)} #brg .bt.p{background:linear-gradient(#f0c877,#c98f33);color:#1d1404;box-shadow:inset 0 1px #ffeec6,inset 0 0 0 1px #8a5f1c,0 2px 5px #0006} #brg .bt:active{transform:translateY(1px)} #brg .bt:disabled{background:none;color:var(--sb);box-shadow:inset 0 0 0 1px var(--bd);cursor:default;transform:none}
+#brg .nt{border-left:4px solid #c79a45;padding:2px 0 2px 12px} #brg .nt b{color:var(--ac)} #brg .nt p{font-size:15px;word-break:auto-phrase;overflow-wrap:anywhere} #brg .rw{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #ffffff2e} #brg .rw b{font-variant-numeric:tabular-nums;white-space:nowrap} #brg .sm{font-weight:800;font-size:18px;color:var(--ac);border:0} #brg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px} #brg .two .bt{padding-inline:6px;font-size:15px}
+#brg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px} #brg .bd div{padding:8px 0 10px;border-top:1px solid #ffffff2e;font-size:15px;overflow-wrap:anywhere}
+#brg .plq{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;opacity:0;visibility:hidden;text-align:center;white-space:nowrap;padding:30px 34px 32px;border-radius:5px;font-family:"Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;color:#ffe9be;background:var(--band) center 6px/auto 18px repeat-x,var(--band) center calc(100% - 6px)/auto 18px repeat-x,#0e1a18f0;box-shadow:inset 0 0 0 1px #c79a45,0 0 0 4px #0e1a18,0 0 0 5px #7d6433,0 14px 40px #000c} #brg .plq b{display:block;font-size:38px;line-height:1.25} #brg .plq span{font-size:18px} #brg .plq.on{opacity:1;visibility:visible;animation:brg-pq 1.2s ease-out} @keyframes brg-pq{from{opacity:0;letter-spacing:.25em}}
+@media(min-width:700px){#brg .cs{grid-template-columns:1fr 1fr} #brg .plq b{font-size:56px} #brg .pn{padding-top:16px}}
 @media(max-height:700px){#brg .pn{max-height:66dvh;gap:7px;padding-top:9px} #brg .st{min-height:180px} #brg .q{font-size:16px;min-height:0} #brg .ch{min-height:44px;padding-block:6px;font-size:15px} #brg .cs{gap:6px} #brg ul{font-size:14px} #brg h1{font-size:20px} #brg .bt{min-height:46px;padding:6px 12px} #brg .rw{padding:3px 0}}
-@media(max-height:480px){#brg>div{flex-direction:row} #brg>header{right:52%} #brg .st{min-height:0} #brg .lo{flex:0 0 52%;border-top:0;border-left:5px solid #b3200f} #brg .big+.lo{flex-basis:0;border:0} #brg .pn{max-height:100dvh;padding-right:max(16px,env(safe-area-inset-right))}}
+@media(max-height:480px){#brg>div{flex-direction:row} #brg>header{right:52%} #brg .st{min-height:0} #brg .lo{flex:0 0 52%;overflow:hidden} #brg .big+.lo{flex-basis:0} #brg .pn{max-height:calc(100dvh - 20px);padding-right:max(16px,env(safe-area-inset-right))}}
 @media(prefers-reduced-motion:reduce){#brg .plq.on{animation:none}}
-  /* 城(#cas)。.pl9 の枠に、門の場面(.sc)と4択を出す。--u は場面の高さ、--k は遠くの天守の大きさ */
-#cas{background:#0b0f20;color:#ece3d0;color-scheme:dark;display:flex;flex-direction:column;overflow-x:hidden;padding-top:env(safe-area-inset-top)} #cas>header{position:sticky;top:0;flex:none;margin-bottom:-52px;padding:0 14px;background:none} #cas>header .bk0{padding:0 12px;border-radius:7px;background:#0b0f20d0} #cas>header button{font-size:14px;color:#f0e4c8;text-shadow:0 1px 4px #000,0 0 8px #000} #cas>div{flex:1;display:flex;flex-direction:column}
-#cas .sc{--u:min(35dvh,100vw);position:relative;height:var(--u);flex:none;overflow:hidden;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 18% 20%,#f8f0d6 0 4.2%,#fff3c833 4.6%,#fff0 17%),linear-gradient(#0a1130,#1d2b57 60%,#3b3f62);background-size:calc(var(--u)*1.1) 100%,auto;background-position:calc(50% - var(--u)*.02) 0,0 0;background-repeat:no-repeat} #cas .sc:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 80%,#0b0f20)} #cas .w{position:absolute;inset:0;transform-origin:50% 71%} #cas .w>*{position:absolute;left:50%} #cas .kp{height:calc(var(--u)*var(--k,.62));bottom:18%;translate:-50% 0;transition:height .9s} #cas .gt,#cas .gw{position:absolute;inset:0} #cas .gw>*{position:absolute;left:50%} #cas .pt{height:84%;top:16%;translate:-50% 0;filter:brightness(.85)} #cas .gi{height:84%;top:16%;translate:-50% 0;max-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000);mask:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000)}
+  /* 城(#cas)。.pl9 の枠に、門の場面(.sc)と4択を出す。--u は場面の高さ、--k は遠くの王の塔の大きさ */
+#cas{background:#16201f radial-gradient(#ffffff0a 1px,#0000 1.5px) 0 0/7px 7px;color:#f2ede0;color-scheme:dark;display:flex;flex-direction:column;overflow-x:hidden;padding-top:env(safe-area-inset-top)} #cas>header{position:sticky;top:0;flex:none;margin-bottom:-52px;padding:0 14px;background:none} #cas>header button{min-height:44px;padding:0 14px;border-radius:4px;background:#101a1de0;font-size:14px;color:#f4efe2;box-shadow:inset 0 0 0 1px #c79a4580} #cas>div{flex:1;display:flex;flex-direction:column}
+#cas .sc{--u:min(35dvh,100vw);position:relative;height:var(--u);flex:none;overflow:hidden;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% 50%,#f4efdc 0 9%,#e8e6cf40 10%,#e8e6cf14 26%,#0000 50%) calc(50% - var(--u)*.4) 9%/calc(var(--u)*.5) calc(var(--u)*.5) no-repeat,linear-gradient(#0000 45%,#9fb9b86b 74%,#0000) 0 0/100% 100%,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23385a5e' d='M0 130C110 60 190 60 300 115S470 120 560 80S740 70 830 110S1010 130 1080 80S1160 60 1200 75V300H0Z'/%3E%3Cpath fill='%23253f42' d='M0 190C120 140 230 150 340 195S560 210 680 165S880 160 980 195S1140 170 1200 150V300H0Z'/%3E%3C/svg%3E") center 100%/max(100%,1200px) calc(var(--u)*.5) no-repeat,linear-gradient(#0d2027,#1f3f46 45%,#56787a 80%)} #cas .sc:after{content:"";position:absolute;inset:0;pointer-events:none;background:#0000 var(--band) center bottom/auto 20px repeat-x;border-bottom:1px solid #0009} #cas .w{position:absolute;inset:0;transform-origin:50% 71%} #cas .w>*{position:absolute;left:50%} #cas .kp{height:calc(var(--u)*var(--k,.56));bottom:37%;translate:-50% 0;transition:height .9s} #cas .gt,#cas .gw{position:absolute;inset:0} #cas .gw>*{position:absolute;left:50%} #cas .pt{height:84%;top:16%;translate:-50% 0;filter:brightness(.85)} #cas .gi{height:84%;top:16%;translate:-50% 0;max-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000);mask:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000)}
 #cas .dr{top:54.97%;height:33.9%;width:calc(var(--u)*.1626);perspective:calc(var(--u)*.9)} #cas .dr img{width:100%;height:100%;display:block} #cas .dr.l{margin-left:calc(var(--u)*-.1626)} #cas .dr.l img{transform-origin:0 50%} #cas .dr.r{scale:-1 1} #cas .dr.r img{transform-origin:0 50%} #cas .op .dr img{transition:transform .95s cubic-bezier(.5,.05,.7,1),filter .95s;transform:rotateY(82deg);filter:brightness(.4)} #cas .w.in{transition:transform .95s cubic-bezier(.6,0,.9,.6);transform:scale(3.4)}
 #cas .fl{width:100%;height:100%;left:0!important;top:0;pointer-events:none} #cas .gl{inset:0;left:0!important;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at calc(50% - var(--u)*.42) 72%,#ff8a2a66,#0000 calc(var(--u)*.3)),radial-gradient(circle at calc(50% + var(--u)*.42) 72%,#ff8a2a66,#0000 calc(var(--u)*.3))}
-#cas .bk{position:absolute;inset:0;background:#05070f;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2} #cas .w.ar{animation:cas-ar 1.1s cubic-bezier(.3,0,.2,1)} @keyframes cas-ar{0%,22%{transform:scale(2)}} #cas .w.sh{animation:cas-sh .45s} @keyframes cas-sh{15%{transform:translate(-6px,2px)}35%{transform:translate(5px,-2px)}55%{transform:translate(-4px,1px)}75%{transform:translate(2px)}}
-#cas .pop{position:absolute;z-index:3;left:50%;top:36%;translate:-50% -50%;font:calc(var(--u)*.15)/1.1 "Knowlet Castle",serif;white-space:nowrap;color:#fff0cf;-webkit-text-stroke:calc(var(--u)*.022) #14070a;paint-order:stroke fill;opacity:0;pointer-events:none;text-align:center} #cas .pop.r{color:#ff7a5c} #cas .pop small{display:block;font:700 .42em/1.3 sans-serif;color:#ffd37a;margin-top:.25em} #cas .pop.go{animation:cas-pop 1.5s cubic-bezier(.2,1.3,.4,1)} @keyframes cas-pop{0%{opacity:0;scale:1.7}14%{opacity:1;scale:1}78%{opacity:1}100%{opacity:0}} #cas .sc.dk .w{filter:brightness(.38) saturate(.6);transition:filter 1.2s} #cas .sc.top .gw,#cas .sc.top .gl,#cas .sc.top .fl{opacity:0} #cas .sc.top .kp{bottom:-3%} #cas main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column} #cas .hud{display:flex;align-items:center;justify-content:space-between;padding:2px 0 8px;gap:12px}
-#cas .lp{display:flex;gap:5px} #cas .lp i{position:relative;width:31px;height:43px;display:block} #cas .lp img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s} #cas .lp .on{filter:drop-shadow(0 0 7px #ff8a2a)} #cas .lp .x .on{opacity:0} #cas .gn{text-align:right;font:23px/1.2 "Knowlet Castle",serif;color:#fbe6b8} #cas .pg{display:flex;gap:3px;margin-top:6px;justify-content:flex-end} #cas .pg i{width:13px;height:6px;background:#39415f} #cas .pg .d{background:#e4aa45} #cas .pg .c{background:#fff3d2}
-#cas .q{background:#f1e6cd linear-gradient(100deg,#fff6 0,#0000 30%,#fff5 60%,#0000);color:#1d1510;font-size:17px;font-weight:600;line-height:1.65;padding:14px 16px;border-radius:2px;word-break:auto-phrase;box-shadow:0 0 0 1px #cdb98c,0 6px 18px #0008} #cas .c4{display:grid;gap:9px;margin-top:12px}
-#cas .ch{border:0;position:relative;text-align:left;min-height:52px;padding:10px 14px 10px 22px;font-weight:600;line-height:1.5;border-radius:3px;background:linear-gradient(#2c211d,#1a1311);box-shadow:inset 0 1px #6a4d38,inset 0 0 0 1px #46332a,0 3px 0 #06070d;word-break:auto-phrase;overflow-wrap:anywhere} #cas .ch:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:4px;background:#b5301f} #cas .ch:active{transform:translateY(2px)} #cas .ch:disabled{cursor:default;color:#b9ac98} #cas .ch.y{background:linear-gradient(#e9bb60,#b07722);color:#1d1005!important} #cas .ch.y:before{background:#1d1005} #cas .ch.n{background:linear-gradient(#64201a,#35100d);color:#f3c4ba!important} #cas .ex{margin-top:12px;font-size:15px;color:#d9ceb8;word-break:auto-phrase} #cas .ex b{display:block;color:#ffb09c;font-size:16px} #cas .tt{text-align:center;margin:auto 0;padding:6px 0} #cas h1{font:48px/1.15 "Knowlet Castle",serif;color:#fbe6b8} #cas h1.r{color:#ff8a6c}
-#cas .s1{color:#cfc4ac;margin:6px 0 14px;word-break:auto-phrase;text-wrap:balance}
-#cas .b{display:block;width:100%;max-width:420px;margin:10px auto 0;min-height:54px;padding:9px 16px;border-radius:3px;font-weight:700;background:linear-gradient(#c8402b,#8f2114);color:#fff5e4;box-shadow:inset 0 1px #ec8670,0 4px 0 #430d07} #cas .b:active{transform:translateY(3px);box-shadow:none} #cas .b.d{background:linear-gradient(#2c211d,#1a1311);color:#f0e2c4;box-shadow:inset 0 0 0 1px #6a4d38,0 4px 0 #06070d} #cas .b:disabled{background:#1b1f31;color:#939ab4;box-shadow:inset 0 0 0 1px #343b58;cursor:default}
-#cas .nt{font-size:14px;color:#b7b2a6;margin-top:14px;word-break:auto-phrase} #cas .nt button{text-decoration:underline;min-height:44px;color:#ffd58a} #cas .rl{margin:0 auto!important;display:grid;gap:6px;text-align:left;max-width:420px;padding-left:1.3em!important;font-size:15px;color:#dcd2bd;word-break:auto-phrase} #cas table{width:100%;max-width:420px;margin:14px auto 0;border-collapse:collapse;font-size:15px;text-align:left} #cas tr,#cas td{border:0;background:none} #cas td{padding:6px 0;border-top:1px solid #333b5c} #cas td+td{text-align:right;padding-left:34px;color:#ffd58a;font-weight:700} #cas h2{font:21px "Knowlet Castle",serif;color:#fbe6b8;text-align:left;margin-top:24px}
-#cas .ms{list-style:none;text-align:left;margin-top:6px!important} #cas .ms li{padding:11px 0;border-top:1px solid #333b5c;font-size:15px} #cas .ms b{display:block;color:#ffd58a;margin-top:3px} @media(max-height:640px){#cas .sc{--u:min(38dvh,100vw)}
+#cas .bk{position:absolute;inset:0;background:#0a1413;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2} #cas .w.ar{animation:cas-ar 1.1s cubic-bezier(.3,0,.2,1)} @keyframes cas-ar{0%,22%{transform:scale(2)}} #cas .w.sh{animation:cas-sh .45s} @keyframes cas-sh{15%{transform:translate(-6px,2px)}35%{transform:translate(5px,-2px)}55%{transform:translate(-4px,1px)}75%{transform:translate(2px)}}
+#cas .pop{position:absolute;z-index:3;left:50%;top:36%;translate:-50% -50%;font:calc(var(--u)*.125)/1.15 "Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;white-space:nowrap;color:#fff0cf;font-weight:700;-webkit-text-stroke:calc(var(--u)*.022) #0c1917;paint-order:stroke fill;opacity:0;pointer-events:none;text-align:center} #cas .pop.r{color:#ffb39f} #cas .pop small{display:block;font:700 .46em/1.3 sans-serif;color:#ffd37a;margin-top:.25em} #cas .pop.go{animation:cas-pop 1.5s cubic-bezier(.2,1.3,.4,1)} @keyframes cas-pop{0%{opacity:0;scale:1.7}14%{opacity:1;scale:1}78%{opacity:1}100%{opacity:0}} #cas .sc.dk .w{filter:brightness(.38) saturate(.6);transition:filter 1.2s} #cas .sc.top .gw,#cas .sc.top .gl,#cas .sc.top .fl{opacity:0} #cas .sc.top .kp{bottom:-3%} #cas main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column} #cas .hud{display:flex;align-items:center;justify-content:space-between;padding:10px 0 8px;gap:12px}
+#cas .lp{display:flex;gap:5px} #cas .lp i{position:relative;width:31px;height:43px;display:block} #cas .lp img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s} #cas .lp img{filter:brightness(1.6) drop-shadow(0 0 1px #c9b88a)} #cas .lp .on{filter:drop-shadow(0 0 7px #ffa03c)} #cas .lp .x .on{opacity:0} #cas .gn{text-align:right;font:700 22px/1.2 "Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe9be} #cas .pg{display:flex;gap:3px;margin-top:6px;justify-content:flex-end} #cas .pg i{width:13px;height:6px;background:#3b4f49} #cas .pg .d{background:#c79a45} #cas .pg .c{background:#fff3d2}
+#cas .q{background:#efe8d6;color:#1c2b27;font-size:17px;font-weight:600;line-height:1.65;padding:14px 16px;border-radius:4px;word-break:auto-phrase;box-shadow:inset 0 0 0 1px #c79a45,inset 0 0 0 4px #efe8d6,inset 0 0 0 5px #c79a4566,0 3px 10px #0006} #cas .c4{display:grid;gap:9px;margin-top:12px}
+#cas .ch{border:0;position:relative;text-align:left;min-height:52px;padding:8px 14px;font-weight:700;line-height:1.5;border-radius:5px;background:linear-gradient(#2a4440,#1b302d);box-shadow:inset 0 0 0 1px #7d6433,inset 0 1px 0 1px #ffffff1c,0 2px 4px #0005;word-break:auto-phrase;overflow-wrap:anywhere} #cas .ch:active{transform:translateY(1px)} #cas .ch:disabled{cursor:default;color:#a9b5a8} #cas .ch.y{background:#ffe3ad;color:#241a08!important;box-shadow:inset 0 0 0 2px #c78a22} #cas .ch.n{color:#f2ede0!important;text-decoration:line-through} #cas .ex{margin-top:12px;font-size:15px;color:#d9d8c9;word-break:auto-phrase} #cas .ex b{display:block;color:#ffb9a6;font-size:16px} #cas .tt{text-align:center;margin:auto 0;padding:6px 0} #cas h1{font:700 min(46px,11.5vw)/1.2 "Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe9be} #cas h1.r{color:#ffb9a6}
+#cas .s1{color:#c4ccbf;margin:6px 0 14px;word-break:auto-phrase;text-wrap:balance}
+#cas .b{display:block;width:100%;max-width:420px;margin:10px auto 0;min-height:54px;padding:9px 16px;border-radius:5px;font-weight:800;color:#1d1404;background:linear-gradient(#f0c877,#c98f33);box-shadow:inset 0 1px #ffeec6,inset 0 0 0 1px #8a5f1c,0 2px 5px #0006} #cas .b:active{transform:translateY(1px)} #cas .b.d{background:linear-gradient(#2a4440,#1b302d);color:#f2ede0;box-shadow:inset 0 0 0 1px #7d6433} #cas .b:disabled{background:none;color:#b9c3b8;box-shadow:inset 0 0 0 1px #7d6433;cursor:default}
+#cas .nt{font-size:14px;color:#b9c3b8;margin-top:14px;word-break:auto-phrase} #cas .nt button{text-decoration:underline;min-height:44px;color:#ffcf87} #cas .rl{margin:0 auto!important;display:grid;gap:6px;text-align:left;max-width:420px;padding-left:1.3em!important;font-size:15px;color:#dcdccd;word-break:auto-phrase} #cas table{width:100%;max-width:420px;margin:14px auto 0;border-collapse:collapse;font-size:15px;text-align:left} #cas tr,#cas td{border:0;background:none} #cas td{padding:6px 0;border-top:1px solid #ffffff2e} #cas td+td{text-align:right;padding-left:34px;color:#ffcf87;font-weight:700} #cas h2{font:700 21px "Knowlet Inner","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe9be;text-align:left;margin-top:24px}
+#cas .ms{list-style:none;text-align:left;margin-top:6px!important} #cas .ms li{padding:11px 0;border-top:1px solid #ffffff2e;font-size:15px} #cas .ms b{display:block;color:#ffcf87;margin-top:3px} @media(max-height:640px){#cas .sc{--u:min(38dvh,100vw)}
 #cas .q{font-size:16px;padding:10px 13px}
-#cas .ch{min-height:46px;padding-block:7px;font-size:15px} #cas .c4{gap:7px;margin-top:9px} #cas h1{font-size:38px}} @media(min-width:760px){#cas .q{font-size:20px;padding:20px 24px} #cas .c4{grid-template-columns:1fr 1fr;gap:12px}
+#cas .ch{min-height:46px;padding-block:7px;font-size:15px} #cas .c4{gap:7px;margin-top:9px} #cas h1{font-size:min(36px,11vw)}} @media(min-width:760px){#cas .q{font-size:20px;padding:20px 24px} #cas .c4{grid-template-columns:1fr 1fr;gap:12px}
 #cas .ch{min-height:64px}} @media(prefers-reduced-motion:reduce){#cas .w.sh,#cas .w.ar{animation:none} #cas .w.in{transform:none} #cas .op .dr img,#cas .kp{transition:none} #cas .pop.go{animation:cas-fd 1.5s} @keyframes cas-fd{0%,85%{opacity:1}100%{opacity:0}}}
 #arc.blue:before,#arc.blue #stage canvas,#arc.blue #fx canvas{filter:hue-rotate(205deg) saturate(1.15) brightness(1.15)} #arc.blue #fx .t:not(.gd){text-shadow:0 0 4px #000,0 .03em .06em #000,0 0 .22em #0a6cff,0 0 .5em #0038b0;color:#e2f1ff}
   .lensfx{position:fixed;z-index:60;width:120px;left:0;top:0;pointer-events:none}
@@ -853,7 +852,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=133; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=134; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3589,7 +3588,7 @@ function cityCard(done){
    今月、1日の目標を達成した日数で名所が順に開き、毎月1日に閉まる（MARKS の「建つ条件」とは別に数える）。
    名所を増やすときは PLACES に足す。art は名所の絵の番号、need は開くのに要る今月の達成日数（先回りの気球があると、遊技場のほかは3日早い。needOf）、price は料金の説明、go は入ったときの動き。
    右上のコインの一覧（openCoinMenu）には、lead（13字くらいまでの説明）と now() を使う。now() は {t:料金, tag:[小さな札, r=足りない g=うれしい], go:ボタンの文字, weak:今日は終わったか足りないとき true}。earn:true は「コインをもらう」の組に入る。
-   一覧の絵は town/go_m番号.webp（840×360、見せたい物を右に寄せる）。ないときは街の名所の絵を出す
+   一覧の絵は town/go_m番号.webp（同じ番号で描き直したら、名前を変えて pic に書く）（840×360、見せたい物を右に寄せる）。ないときは街の名所の絵を出す
    遊技場の ARC_PAY は、7が1つ揃うごとにもらえるコイン（n ふつう、g 梟ノ刻 極の間）と、1問も間違えずに終えたときに最低でももらえるコイン（clear）。
    ARC_DAY は1日に遊べる回数。答えを覚えた問題で増やし続けられないようにする。遊んだ回の記録から数えるので、同期した端末どうしで合計になる
    100枚で遊ぶとき、全問正解なら極なしで平均130枚、極に入ると平均約590枚。正答率8割なら全体の平均で約93枚（計算した値） */
@@ -3607,10 +3606,10 @@ const CS={gates:10,life:3,cost:100,prize:{3:30,6:50,10:170},clean:50,min:12};
 const PLACES=[{art:9,lead:"街や勉強に役立つ品を買う",now:function(){var a=shopLeft(),b=coinBalance(),n=a.filter(function(p){return p<=b;}).length,lo=Math.min.apply(null,a);return a.length?{t:coinN(lo)+"から",tag:n?["買える品 "+n+"つ","g"]:["あと"+coinN(lo-b),"r"]}:{t:"",tag:["品はすべてそろいました","g"]};},name:"お店",need:1,go:openShop,how:"コインをためて、店主の梟から、街や勉強に役立つ品を買えます。効果はずっと続きます。値段の交渉もできます。",price:function(){var a=shopLeft();return a.length?"品は <b>"+coinN(Math.min.apply(null,a))+"</b> から":"品はすべてそろいました";}},
   {art:1,lead:"間違えるまで水を上げる",now:function(){return spotNow("fountain");},name:"噴水",need:1,go:function(t){openSpot("fountain",t);},how:"1問正解するごとに、泉の水が高く上がります。1つ間違えると終わりです。続けるか、水を止めてコインを受け取るかを毎回選びます。3問ごとに石の皿が満ち、満ちた分のコインは間違えても残ります。",price:function(){return "1回 <b>"+coinN(FTN.cost)+"</b>　1日1回（"+(playsToday("fountain")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:2,lead:"60秒の早解き勝負",earn:true,now:function(){return playsToday("clock")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:{t:"無料",tag:["正解1問で"+CK.pay+"枚もらえる","g"]};},name:"時計塔",need:3,go:openClock,how:"60秒で、左右の2択に何問正解できるかを競います。間違えると針が"+CK.miss+"秒進み、"+CK.run+"問続けて正解すると"+CK.back+"秒もどります。",price:function(){return "<b>無料</b>　1日1回の勝負で、1問正解につきコイン"+CK.pay+"枚（"+(playsToday("clock")?"今日は終わりました":"今日はまだです")+"）";}},
-  {art:3,lead:"苦手な問題で橋を架ける",now:function(){return playsToday("bridge")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(BR.cost,"1回 ");},name:"橋",need:6,go:openBridge,how:"苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後にトラックを渡すときに、同じ問題で締め直します。渡りきれば開通です。",price:function(){return "1回 <b>"+coinN(BR.cost)+"</b>　1日1回（"+(playsToday("bridge")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
+  {art:3,pic:"m3b",lead:"苦手な問題で橋を架ける",now:function(){return playsToday("bridge")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(BR.cost,"1回 ");},name:"橋",need:6,go:openBridge,how:"苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後に石を積んだ馬車を渡すときに、同じ問題で締め直します。渡りきれば開通です。",price:function(){return "1回 <b>"+coinN(BR.cost)+"</b>　1日1回（"+(playsToday("bridge")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:4,lead:"論文の結果を予想する難問",now:function(){return BOOKS.every(ownsBook)?{t:"",tag:["どの本も読めます","g"]}:shortOf(bookCost(),"1冊 ");},name:"図書館",need:9,go:openLibrary,how:"本棚から論文の本を選び、実験の条件を読んで結果を予想します。いちばん難しい問題です。開いた本の問題は、ふだんの出題にも加わります。",price:function(){return "1冊 <b>"+coinN(bookCost())+"</b>（ずっと読めます）";}},
   {art:5,lead:"8つのかごに灯りをともす",now:function(){return spotNow("wheel");},name:"観覧車",need:12,go:function(t){openSpot("wheel",t);},how:"8つのかごに、カテゴリーごとの問題が乗っています。正解すると灯りがともり、暗いかごは2周目にもう一度おりてきます。すべてともすと、いちばん上から夜の町を見られます。",price:function(){return "1回 <b>"+coinN(WHL.cost)+"</b>　1日1回（"+(playsToday("wheel")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
-  {art:6,lead:"10の門を破り、天守へ",now:function(){return playsToday("castle")?{t:"稽古は無料",tag:["今日は終わり"],go:"稽古する",weak:true}:shortOf(CS.cost,"1回 ");},name:"城",need:16,go:openCastle,how:"4択の問題に正解するたびに門が開きます。"+CS.gates+"の門を破り、天守を目指します。"+CS.life+"回間違えると終わりです。",price:function(){return "1回 <b>"+coinN(CS.cost)+"</b>　1日1回（"+(playsToday("castle")?"今日は終わりました":"今日はまだです")+"）。稽古は無料";}},
+  {art:6,pic:"m6b",lead:"10の門を開けて、王の塔へ",now:function(){return playsToday("castle")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(CS.cost,"1回 ");},name:"城",need:16,go:openCastle,how:"4択の問題に正解するたびに門が開きます。"+CS.gates+"の門の先にある、王の塔を目指します。"+CS.life+"回間違えると終わりです。",price:function(){return "1回 <b>"+coinN(CS.cost)+"</b>　1日1回（"+(playsToday("castle")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:7,lead:"霧の海の船を港へ導く",now:function(){return spotNow("light");},name:"灯台",need:20,go:function(t){openSpot("light",t);},how:"長く解いていない問題が、霧の海の船になります。4つの答えは4つの水路です。選んだ所を灯台の灯りが照らし、正解なら船が港に入ります。間違えても、もう一度だけ選べます。",price:function(){return "1回 <b>"+coinN(LHT.cost)+"</b>　1日1回（"+(playsToday("light")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:8,lead:"7を揃えてコインを増やす",now:function(){return !arcLeft()?{t:"",tag:["今日は"+arcDay()+"回遊びました"],weak:true}:arcFree()?{t:"無料",tag:["今日の最初の1回","g"]}:shortOf(ARC_COST,"1回 ",["今日あと"+arcLeft()+"回"]);},name:"遊技場",need:25,price:function(){return "1回 <b>"+(arcFree()?"無料</b>（今日の最初の1回）":coinN(ARC_COST)+"</b>")+"　1日"+arcDay()+"回まで（今日はあと"+arcLeft()+"回）";},go:openArcade,how:"8ゲームの勝負です。ときどき入るカットインで、右のリールから1問ずつ3択問題が出ます。3問とも正解すると7が1つ揃い、コインを"+ARC_PAY.n+"枚もらえます。金眼ノ試練を越えた「梟ノ刻 極」の間は、1つ"+ARC_PAY.g+"枚です。1問ごとに制限時間があり、台の設定で変わります。詳しくは台の横の遊技説明書にあります。"}];
 function spotNow(k){return playsToday(k)?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(SPOTS[k].cost(),"1回 ");}
@@ -3656,7 +3655,7 @@ function openCoinMenu(){
   var left=shopLeft().filter(function(p){return p>bal;}),open1=placeState(PLACES[0],R).open,hint=!open1?"目標を1日達成すると、お店が開きます":left.length?"次の品まで、あと"+coinN(Math.min.apply(null,left)-bal):shopLeft().length?"どの品でも買えます":"品はすべてそろいました";
   tx.appendChild(el("p",null,"持っているコイン"));tx.appendChild(el("b",null,bal.toLocaleString("ja-JP")+"<small>枚</small>"));tx.appendChild(el("p","nx",hint));
   x.type="button";x.setAttribute("aria-label","閉じる");top.appendChild(tx);top.appendChild(coinPile(bal));top.appendChild(x);
-  function shell(P,tagName,cls){var c=el(tagName,"card "+cls),im=new Image(),d=el("span","d");im.alt="";im.onerror=function(){im.onerror=null;im.className="alt";im.src="town/m"+P.art+".webp?v="+TOWN_VER;};im.src="town/go_m"+P.art+".webp?v="+TOWN_VER;c.dataset.art=P.art;c.appendChild(im);c.appendChild(d);d.appendChild(el("strong",null,P.name));d.appendChild(el("span","h",P.lead||""));c._d=d;return c;}
+  function shell(P,tagName,cls){var c=el(tagName,"card "+cls),im=new Image(),d=el("span","d");im.alt="";im.onerror=function(){im.onerror=null;im.className="alt";im.src="town/m"+P.art+".webp?v="+TOWN_VER;};im.src="town/go_"+(P.pic||"m"+P.art)+".webp?v="+TOWN_VER;c.dataset.art=P.art;c.appendChild(im);c.appendChild(d);d.appendChild(el("strong",null,P.name));d.appendChild(el("span","h",P.lead||""));c._d=d;return c;}
   PLACES.forEach(function(P){
     var S=placeState(P,R);if(!S.open){shut.push([S.need,P,S]);return;}
     var v=P.now?P.now():{t:""},c=shell(P,"button","on"),pay=/\d枚/.test(v.t);c.type="button";
@@ -4138,12 +4137,13 @@ return {kit,sound:placeSound,wheel:wheelScene,light:lightScene,fountain:founScen
 })();
 
 /* ---- 橋 ----
-   苦手な問題8問で、海峡につり橋を架ける。正解した橋桁は本締め、間違えた橋桁は仮止めになって傾く。
-   最後にトラックを渡し、仮止めの所で同じ問題をもう一度出す。正解で締め直し、間違えると橋桁が落ちて、そこで終わり。渡りきると開通。
+   苦手な問題8問で、霧の湖につり橋を架ける。正解した橋桁は本締め、間違えた橋桁は仮止めになって傾く。
+   最後に石を積んだ馬車を渡し、仮止めの所で同じ問題をもう一度出す。正解で締め直し、間違えると橋桁が落ちて、そこで終わり。渡りきると開通。
    コインが出るのは1日1回の工事だけ（coinPay の a は "bridge"。もらうたびに書き足すので、途中でやめても残る）。練習は無料で何度でもできる。
-   どちらも recordResult で記録するので、間違えた問題は復習に入り、建物も育つ。場面は canvas に部品の絵 town/br_*.webp を重ねて描く（bridgeScene） */
-let _brgFont=null;
-function bridgeFont(){return _brgFont||(_brgFont=fetch("town/bridge.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Bridge",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_brgFont=null;}));}
+   どちらも recordResult で記録するので、間違えた問題は復習に入り、建物も育つ。場面は canvas に部品の絵 town/bs_*.webp を重ねて描く（bridgeScene） */
+let _innFont=null;
+/* 橋と城の見出しの書体（Kaisei Decol。使う字だけ）。文を変えたら town/inner.woff2 を作り直す */
+function innerFont(){return _innFont||(_innFont=fetch("town/inner.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Inner",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_innFont=null;}));}
 /* 今回の8問。苦手な問題（今日まだ解いていない問題を先に）、間違えたことのある問題、しばらく解いていない問題、まだの問題の順に選び、同じ組の中では今のジャンルを先にする。weak は苦手な問題の数 */
 function bridgeQs(){
   const vis=visibleGenres(),today=dayNum(Date.now()),ok=q=>q.type==="mc"&&Array.isArray(q.choices)&&q.choices.length>2&&q.choices[q.answer]!=null&&!q.figure&&!q.book&&!hidden.has(q.id)&&isApprovedQ(q)&&(inGenre(q)||vis.indexOf(q.genre||seedGenreName())>=0)&&!/[$\\]/.test(q.question)&&q.choices.every(c=>!/[$\\]|上記|以上の(すべて|いずれ)/.test(String(c)));
@@ -4152,20 +4152,20 @@ function bridgeQs(){
 function openBridge(trial){
   if(quizActive||document.getElementById("brg"))return;
   if(bridgeQs().qs.length<BR.n){toast("選択式の問題が"+BR.n+"問以上あると入れます");return;}
-  bridgeFont();
+  innerFont();
   const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},still=calm(),D=ms=>still?Math.min(ms,60):ms;
   const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;},wait=ms=>new Promise(r=>setTimeout(r,ms)),until=async f=>{while(!f())await wait(30);};
   let G=null,run=0,gone=false,ac=null,A=null,snd=store.get("dq_bridgesnd_v1",1)!==0;
   const on=id=>!gone&&run===id,P=(k,...a)=>{if(A&&snd)A[k](...a);};
   /* 左上のボタン。工事の途中なら結果へ、結果なら入口へ、入口なら街へ */
   const ui=placeShell("brg","橋",()=>{if(G&&!G.over){run++;return result(G.win,!G.win);}if(G)return home();leave();});
-  const leave=()=>{gone=true;run++;session=before;sc.end();if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);if(mine.marks&&mine.marks.length)_news=_news.concat(mine.marks);ui.close(3);};
-  const st=E("div","st"),cv=E("canvas"),plq=E("div","plq"),ld=E("div","ld","絵を読み込んでいます"),lo=E("div","lo"),m=E("div","pn");cv.setAttribute("role","img");cv.setAttribute("aria-label","海峡に架ける、赤いつり橋");plq.append(E("b","","海峡大橋"),E("span","","開通"));st.append(cv,plq,ld);lo.appendChild(m);ui.show(st,lo);ui.back.textContent="← 街へ戻る";
+  const leave=()=>{gone=true;run++;session=before;sc.end();if(A)A.stop();if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);if(mine.marks&&mine.marks.length)_news=_news.concat(mine.marks);ui.close(3);};
+  const st=E("div","st"),cv=E("canvas"),plq=E("div","plq"),ld=E("div","ld","絵を読み込んでいます"),lo=E("div","lo"),m=E("div","pn");cv.setAttribute("role","img");cv.setAttribute("aria-label","霧の湖に架ける、石の塔と木のつり橋");plq.append(E("b","","霧の大橋"),E("span","","開通"));st.append(cv,plq,ld);lo.appendChild(m);ui.show(st,lo);ui.back.textContent="← 街へ戻る";
   const sb=E("button"),snm=()=>{sb.textContent=snd?"音を消す":"音を出す";};snm();ui.back.nextSibling.replaceWith(sb);sb.onclick=()=>{snd=!snd;store.set("dq_bridgesnd_v1",snd?1:0);snm();if(A)aVol(A.out,snd?.75:0);};
   const audio=()=>{try{if(!ac){ac=newAC();A=bridgeSound(ac);A.out.gain.value=snd?.75:0;}ac.resume();}catch(e){A=null;}};
   const vis=()=>{if(ac)document.hidden?ac.suspend():ac.resume();};document.addEventListener("visibilitychange",vis);
   const key=e=>{if(!/^[1-9]$/.test(e.key)||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const c=m.querySelectorAll(".ch")[+e.key-1];if(c&&!c.disabled){e.preventDefault();c.click();}};document.addEventListener("keydown",key);
-  const sc=bridgeScene(cv,{still,src:n=>"town/br_"+n+".webp?v="+TOWN_VER,on:k=>{if(k==="splash"){P("splash");sc.shake(9);}}}),S=sc.S;
+  const sc=bridgeScene(cv,{still,src:n=>"town/bs_"+n+".webp?v="+TOWN_VER,on:k=>{if(k==="splash"){P("splash");sc.shake(9);}}}),S=sc.S;
   const btn=(t,f,c)=>{const b=E("button","bt "+(c||""),t);b.onclick=()=>{audio();P("tap");f();};return b;},show=(...n)=>{m.replaceChildren(...n.filter(Boolean));m.scrollTop=0;},text=q=>{const x=String(q.explanation||"").split("\n")[0].trim();return /[$\\]/.test(x)?"":x;};
   /* 橋の図。8つの橋桁の、今の状態を見せる。k は架けようとしている橋桁 */
   function plan(k){const d=E("div","pl"),c=S.seg.map((s,i)=>s.st==="ok"?"y":s.st==="loose"?"w":s.st==="none"&&G&&G.lost===i?"x":i===k?"c":"");d.setAttribute("role","img");d.setAttribute("aria-label","架けた橋桁 "+c.filter(v=>v==="y").length+"、仮止め "+c.filter(v=>v==="w").length);
@@ -4175,7 +4175,7 @@ function openBridge(trial){
   function reset(){S.seg.forEach(s=>Object.assign(s,{st:"none",z:0,vz:0,tilt:0,vt:0,rot:0,wet:0,al:1,sw:0,load:0}));sc.u.fill(0);sc.v.fill(0);S.truck.on=false;S.cars.length=0;S.lamps=0;S.hook=null;S.barge.on=true;S.barge.load=false;S.barge.x=S.barge.to=6;sc.night(0,true);sc.tick=null;plq.className="plq";st.className="st";P("stop");}
   function home(){G=null;reset();for(const i of[0,1,2])S.seg[i].st="ok";S.barge.x=S.barge.to=66;S.barge.load=true;ui.back.textContent="← 街へ戻る";
     const u=E("ul"),done=playsToday("bridge")>0,bal=coinBalance(),w=bridgeQs().weak,b=trial?null:btn(done?"今日の工事は終わりました":bal<BR.cost?"工事を始める（あと"+coinN(BR.cost-bal)+"足りません）":"工事を始める（"+coinN(BR.cost)+"、1日1回）",()=>go(false),"p");if(b)b.disabled=done||bal<BR.cost;
-    ["苦手な問題に1つ正解するごとに、橋桁を1つ架けます。全部で"+BR.n+"つです。","間違えた橋桁は仮止めになり、傾いたままです。","最後に重いトラックを渡します。仮止めの所で止まるので、同じ問題に答えて締め直します。渡りきれば開通です。"].forEach(t=>u.append(E("li","",t)));
+    ["苦手な問題に1つ正解するごとに、橋桁を1つ架けます。全部で"+BR.n+"つです。","間違えた橋桁は仮止めになり、傾いたままです。","最後に、石を積んだ重い馬車を渡します。仮止めの所で止まるので、同じ問題に答えて締め直します。渡りきれば開通です。"].forEach(t=>u.append(E("li","",t)));
     show(E("h1","","橋を架ける"),u,b,btn(trial?"試しに遊ぶ":"練習する（無料、ほうびなし）",()=>go(true),trial?"p":""),
       E("p","s",trial?"試しに入ったときは、記録もコインも残りません。":"ほうびは、一度で架けた橋桁が"+coinN(BR.ok)+"、締め直しが"+coinN(BR.fix)+"、開通が"+coinN(BR.open)+"です。"+(w<BR.n?(w?"橋に出せる苦手な問題（選択式）が"+w+"問なので、残りは":"橋に出せる苦手な問題（選択式）がないので、")+"前に間違えた問題や、しばらく解いていない問題から出ます。":"")));whole(true);}
   function go(free){let pay=null;if(!free&&(playsToday("bridge")||!(pay=coinPay(BR.cost,"bridge"))))return home();
@@ -4193,18 +4193,18 @@ function openBridge(trial){
     for(let k=0;k<BR.n;k++){const q=g.qs[k];if(k)site(k);hoist(k,id);const ok=await ask(q,k);if(!on(id))return;if(ok){g.first++;earn(g,BR.ok);}else g.bad.push(k);await until(()=>!on(id)||S.seg[k].st==="lift");if(!on(id))return;const s=place(k,ok,id);
       if(ok){await s;await wait(D(950));}else{note("仮止めになりました",text(q));await Promise.all([s,next(k<BR.n-1?"次の橋桁へ":"架け終える")]);}if(!on(id))return;}
     S.barge.to=170;const n=g.bad.length,h=E("div","hd");h.append(E("b","",n?"仮止めが"+n+"か所":"すべて本締め"),plan(-1));
-    show(h,E("p","q",n?"これから、砂利を積んだトラックを渡します。仮止めの所で止まったら、同じ問題に答えて締め直してください。間違えると、橋桁は海に落ちます。":"これから、砂利を積んだトラックを渡します。渡りきれば開通です。"),btn("トラックを渡す",()=>cross(id),"p"));whole();}
-  async function cross(id){const g=G,T=S.truck,h=E("div","hd"),say=E("p","q",""),tell=t=>{say.textContent=t;};h.append(E("b","","荷重試験"),plan(-1));show(h,say);tell("トラックが橋へ向かいます。");
-    Object.assign(T,{x:-52,y:3,k:"truck",dir:1,on:true,b:0});let v=0,goal=11,cr=0;P("engine",true,3);
+    show(h,E("p","q",n?"これから、石を積んだ馬車を渡します。仮止めの所で止まったら、同じ問題に答えて締め直してください。間違えると、橋桁は海に落ちます。":"これから、石を積んだ馬車を渡します。渡りきれば開通です。"),btn("馬車を渡す",()=>cross(id),"p"));whole();}
+  async function cross(id){const g=G,T=S.truck,h=E("div","hd"),say=E("p","q",""),tell=t=>{say.textContent=t;};h.append(E("b","","試し渡り"),plan(-1));show(h,say);tell("馬車が橋へ向かいます。");
+    Object.assign(T,{x:-52,y:3,k:"cart",dir:1,on:true,b:0});let v=0,goal=9,cr=0;P("engine",true,3);
     sc.tick=(dt,t)=>{v+=Math.max(-26*dt,Math.min(6*dt,goal-v));T.x+=v*dt;T.b=Math.abs(v)>.5?Math.sin(t*23)*.035:0;P("engine",true,Math.abs(v));if(T.x>-40&&T.x<136)sc.look(T.x+5,-3,Math.max(innerWidth<700?54:80,46/sc.aspect()));cr-=dt;if(cr<0&&T.x>4&&T.x<92&&Math.abs(v)>3){cr=1.5+Math.random();P("creak",.35);}S.seg.forEach((s,i)=>{s.load=s.st==="loose"&&T.x+4>i*12&&T.x<i*12+16?1:0;});};
     for(const k of g.bad){await until(()=>!on(id)||T.x>k*12-7);if(!on(id))return;goal=0;P("brake");tell("橋桁が傾いています。");await until(()=>!on(id)||v<.05);if(!on(id))return;P("creak",.9);sc.hit(k,2);await wait(D(700));if(!on(id))return;
       const q=g.qs[k],ok=await ask(q,k,true),s=S.seg[k];if(!on(id))return;
-      if(ok){g.fix++;earn(g,BR.fix);Object.assign(s,{st:"ok",vt:0,tilt:0,load:0});sc.hit(k,-2.5);sc.shake(4);P("dock");sc.sparks(k*12+11.5,26);sc.sparks(k*12+.5,14);setTimeout(()=>on(id)&&P("bolt"),200);await wait(D(1250));if(!on(id))return;h.replaceChildren(E("b","","荷重試験"),plan(-1));show(h,say);tell("締め直しました。進みます。");goal=11;}
+      if(ok){g.fix++;earn(g,BR.fix);Object.assign(s,{st:"ok",vt:0,tilt:0,load:0});sc.hit(k,-2.5);sc.shake(4);P("dock");sc.sparks(k*12+11.5,26);sc.sparks(k*12+.5,14);setTimeout(()=>on(id)&&P("bolt"),200);await wait(D(1250));if(!on(id))return;h.replaceChildren(E("b","","試し渡り"),plan(-1));show(h,say);tell("締め直しました。進みます。");goal=9;}
       else{note("締め直せませんでした",text(q));P("snap");sc.shake(12);Object.assign(s,{st:"fall",z:-1,vz:-1,vr:.35,rot:.05,wet:0,al:1});sc.hit(k,-3);g.lost=k;goal=-6;await Promise.all([wait(D(2600)),next("結果を見る")]);if(on(id))result(false);return;}}
-    for(const [x,t] of[[24,"鉄が重みを受け止めています。"],[66,"あと少しで向こう岸です。"],[108,"渡りきりました。"]]){await until(()=>!on(id)||T.x>x);if(!on(id))return;tell(t);}
-    g.win=true;earn(g,BR.open);goal=16;await until(()=>!on(id)||T.x>128);if(on(id))open(id);}
+    for(const [x,t] of[[24,"橋が重みを受け止めています。"],[66,"あと少しで向こう岸です。"],[108,"渡りきりました。"]]){await until(()=>!on(id)||T.x>x);if(!on(id))return;tell(t);}
+    g.win=true;earn(g,BR.open);goal=11;await until(()=>!on(id)||T.x>128);if(on(id))open(id);}
   /* 開通。日が暮れ、明かりがともり、車が流れる */
-  function lights(){let n=0,cn=.2;const ks=["car1","car2","bus"],t0=performance.now();sc.tick=dt=>{S.lamps=Math.min(1,(performance.now()-t0)/D(3000));const i=Math.floor(S.lamps*8);if(i>n&&n<8){n=i;P("lamp",n);}cn-=dt;if(cn<0&&S.cars.length<16){cn=.55+Math.random()*.9;const d=Math.random()<.5?1:-1,k=ks[Math.random()*3|0];if(!S.cars.some(c=>c.dir===d&&Math.abs(c.x-(d>0?-64:160))<15))S.cars.push({k:d>0?k:k+"r",x:d>0?-64:160,y:d>0?3:-3,v:d*13.5,dir:d,b:0});}};}
+  function lights(){let n=0,cn=.2;const ks=["w1","w2"],t0=performance.now();sc.tick=dt=>{S.lamps=Math.min(1,(performance.now()-t0)/D(3000));const i=Math.floor(S.lamps*8);if(i>n&&n<8){n=i;P("lamp",n);}cn-=dt;if(cn<0&&S.cars.length<16){cn=.7+Math.random()*1.1;const d=Math.random()<.5?1:-1,k=ks[Math.random()*2|0];if(!S.cars.some(c=>c.dir===d&&Math.abs(c.x-(d>0?-64:160))<17))S.cars.push({k:d>0?k:k+"r",x:d>0?-64:160,y:d>0?3:-3,v:d*9,dir:d,b:0});}};}
   async function open(id){sc.tick=null;P("engine",false);S.truck.on=false;show();st.classList.add("big");whole();P("horn");sc.night(1);await wait(D(1500));if(!on(id))return;P("open");lights();
     await wait(D(1700));if(!on(id))return;plq.classList.add("on");P("dock");sc.shake(4);await wait(still?2200:3200);if(on(id))result(true);}
   function result(win,quit){const g=G,paid=!!g.pay,d=E("div"),row=(a,b,c)=>{const r=E("p","rw "+(c||""));r.append(E("span","",a),E("b","",b));d.append(r);},y=g.first*BR.ok+g.fix*BR.fix+(win?BR.open:0);
@@ -4219,16 +4219,16 @@ function openBridge(trial){
 /* 橋の場面。座標は m。x は橋の向き(右が向こう岸)、y は奥、z は上。主塔は x=0 と 96、その間に橋桁8つ */
 function bridgeScene(cv,opt){
   const x=cv.getContext('2d'),R=Math.random,CA=Math.cos(24*Math.PI/180),SA=Math.sin(24*Math.PI/180),CT=Math.cos(13*Math.PI/180),ST=Math.sin(13*Math.PI/180),N=8,L=12,SEA=-32,still=opt.still,IM={},cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=v=>{v=cl(v);return v*v*(3-2*v);},mix=(a,b,k)=>a+(b-a)*k;
-  const SP={girB:[18,12,-1.6],girF:[18,12,-1.6],towB:[30,96,3],towF:[30,96,3],clfL:[84,72,-14,-14],clfR:[84,72,-14,14],barge:[38,20,2],truck:[12,7,1.7],car1:[6.4,4,.8],car2:[6.4,4.2,.9],bus:[12.4,7.4,1.6],car1r:[6.4,4,.8],car2r:[6.4,4.2,.9],busr:[12.4,7.4,1.6]};
+  const SP={girB:[18,12,-1.6],girF:[18,12,-1.6],towB:[30,96,3],towF:[30,96,3],clfL:[84,72,-14,-14],clfR:[84,72,-14,14],barge:[38,20,2],cart:[12.6,7,1.9],w1:[12.6,7,1.9],w1r:[12.6,7,1.9],w2:[12.6,7,1.9],w2r:[12.6,7,1.9]},FR=6;
   let W=0,H=0,D=1,K=9,cx=48,cz=0,T={x:48,z:-10,w:60},t=0,last=0,raf=0,night=0,nightTo=0,shake=0,dead=false,miss=0,BG=[0,0,0];
   const u=new Float64Array(N+1),v=new Float64Array(N+1),seg=Array.from({length:N},()=>({st:'none',z:0,vz:0,tilt:0,vt:0,p:0})),ps=[],cars=[];
   const S={seg,barge:{x:6,to:6,load:false,on:true},truck:{x:-62,v:0,on:false,z:0},cars,lamps:0,wind:1,hook:null};
   const PX=(a,b)=>W/2+((a-cx)*CA-b*SA)*K,PY=(a,b,c)=>H*.5-((c-cz)*CT+(b*CA+(a-cx)*SA)*ST)*K;
   const load=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(IM[n]=i);i.onerror=()=>{miss++;r();};i.src=opt.src(n);});
   const size=()=>{D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;};
-  /* 1枚の絵。(a,b,c) は絵の基準の点、rot は画面の中での傾き */
-  function put(n,a,b,c,rot,al){const i=IM[n],s=SP[n];if(!i)return;const w=s[0]*K,h=s[1]*K,X=PX(a+(s[3]||0),b),Y=PY(a+(s[3]||0),b,c+s[2]);if(X+w/2<-30||X-w/2>W+30||Y-h/2>H+30||Y+h/2<-30)return;
-    if(al!=null)x.globalAlpha=al;if(rot){x.save();x.translate(PX(a,b),PY(a,b,c));x.rotate(rot);x.drawImage(i,X-PX(a,b)-w/2,Y-PY(a,b,c)-h/2,w,h);x.restore();}else x.drawImage(i,X-w/2,Y-h/2,w,h);x.globalAlpha=1;}
+  /* 1枚の絵。(a,b,c) は絵の基準の点、rot は画面の中での傾き、f は馬車のコマ(横に FR 枚並ぶ) */
+  function put(n,a,b,c,rot,al,f){const i=IM[n],s=SP[n];if(!i)return;const w=s[0]*K,h=s[1]*K,X=PX(a+(s[3]||0),b),Y=PY(a+(s[3]||0),b,c+s[2]);if(X+w/2<-30||X-w/2>W+30||Y-h/2>H+30||Y+h/2<-30)return;
+    const q=i.width/FR,pic=(l,t)=>f==null?x.drawImage(i,l,t,w,h):x.drawImage(i,f*q,0,q,i.height,l,t,w,h);if(al!=null)x.globalAlpha=al;if(rot){x.save();x.translate(PX(a,b),PY(a,b,c));x.rotate(rot);pic(X-PX(a,b)-w/2,Y-PY(a,b,c)-h/2);x.restore();}else pic(X-w/2,Y-h/2);x.globalAlpha=1;}
   /* 路面の高さ。橋桁のない所は null */
   function deck(a){if(a<0||a>N*L)return 0;const i=Math.min(N-1,Math.floor(a/L)),s=seg[i],k=(a-i*L)/L;if(s.st!=='ok'&&s.st!=='loose')return null;return mix(u[i],u[i+1],k)+s.tilt*(k-.15);}
   const slope=(z0,z1,l)=>-Math.atan2((z1-z0)*CT,l*CA);
@@ -4236,27 +4236,27 @@ function bridgeScene(cv,opt){
   function line(P,w,c){x.lineWidth=Math.max(.6,w*K);x.strokeStyle=c;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();}
   function cable(y){const P=[];for(let a=-40;a<=136;a+=2)P.push([PX(a,y),PY(a,y,cab(a))]);
     x.lineCap='round';
-    for(let a=-33;a<=129;a+=6){if(Math.abs(a)<3||Math.abs(a-96)<3)continue;const i=Math.floor(a/L),m=a>0&&a<96;if(m&&seg[i].st!=='ok'&&seg[i].st!=='loose')continue;const d=m?deck(a):0;let z=d+.3;const s=m?seg[i]:null;if(s&&s.st==='loose'&&a-i*L>6){/* 外れたつり綱 */const zc=cab(a),q=Math.sin(t*2.3+i)*.9;x.lineWidth=Math.max(.7,.13*K);x.strokeStyle='#d8c9bd';x.beginPath();x.moveTo(PX(a,y),PY(a,y,zc));x.quadraticCurveTo(PX(a+q*.4,y),PY(a,y,mix(zc,z,.5)),PX(a+q,y),PY(a,y,mix(zc,z,.72)));x.stroke();continue;}
-      line([[PX(a,y),PY(a,y,cab(a))],[PX(a,y),PY(a,y,z)]],.15,y>0?'#a88c84':'#d6c2b8');}
-    line(P,.95,y>0?'#4d0d08':'#6a120a');x.save();x.translate(0,-.16*K);line(P,.42,y>0?'#8f1a0e':'#cf3018');x.restore();}
+    for(let a=-33;a<=129;a+=6){if(Math.abs(a)<3||Math.abs(a-96)<3)continue;const i=Math.floor(a/L),m=a>0&&a<96;if(m&&seg[i].st!=='ok'&&seg[i].st!=='loose')continue;const d=m?deck(a):0;let z=d+.3;const s=m?seg[i]:null;if(s&&s.st==='loose'&&a-i*L>6){/* 外れたつり綱 */const zc=cab(a),q=Math.sin(t*2.3+i)*.9;x.lineWidth=Math.max(.7,.13*K);x.strokeStyle='#5f5541';x.beginPath();x.moveTo(PX(a,y),PY(a,y,zc));x.quadraticCurveTo(PX(a+q*.4,y),PY(a,y,mix(zc,z,.5)),PX(a+q,y),PY(a,y,mix(zc,z,.72)));x.stroke();continue;}
+      line([[PX(a,y),PY(a,y,cab(a))],[PX(a,y),PY(a,y,z)]],.15,y>0?'#6f6a5a':'#5f5541');}
+    line(P,.95,y>0?'#3a3427':'#453c2c');x.save();x.translate(0,-.12*K);x.lineCap='butt';x.setLineDash([.95*K,.2*K]);line(P,.46,y>0?'#6d6148':'#8f7f5e');x.restore();}
   /* つり上げ機。ケーブルの上に載り、2本の綱で橋桁を引き上げる */
-  function gantry(h){const c=h.x;for(const y of[7.2,-7.2]){for(const d of[-4.5,4.5]){const a=c+d,z=cab(a);line([[PX(a,y),PY(a,y,z)],[PX(a+h.sw*.3,y),PY(a,y,h.z+.4)]],.16,'#2b2a2c');}
-      line([[PX(c-5.4,y),PY(c-5.4,y,cab(c-5.4)+1)],[PX(c+5.4,y),PY(c+5.4,y,cab(c+5.4)+1)]],.95,'#8a5a08');line([[PX(c-5.4,y),PY(c-5.4,y,cab(c-5.4)+1.2)],[PX(c+5.4,y),PY(c+5.4,y,cab(c+5.4)+1.2)]],.5,'#f3b226');}
-    for(const d of[-4.5,4.5])line([[PX(c+d,7.2),PY(c+d,7.2,cab(c+d)+1.1)],[PX(c+d,-7.2),PY(c+d,-7.2,cab(c+d)+1.1)]],.55,'#d8930f');}
+  function gantry(h){const c=h.x;for(const y of[7.2,-7.2]){for(const d of[-4.5,4.5]){const a=c+d,z=cab(a);line([[PX(a,y),PY(a,y,z)],[PX(a+h.sw*.3,y),PY(a,y,h.z+.4)]],.16,'#4b3f2c');}
+      line([[PX(c-5.4,y),PY(c-5.4,y,cab(c-5.4)+1)],[PX(c+5.4,y),PY(c+5.4,y,cab(c+5.4)+1)]],.95,'#3a2817');line([[PX(c-5.4,y),PY(c-5.4,y,cab(c-5.4)+1.2)],[PX(c+5.4,y),PY(c+5.4,y,cab(c+5.4)+1.2)]],.5,'#8a6238');}
+    for(const d of[-4.5,4.5])line([[PX(c+d,7.2),PY(c+d,7.2,cab(c+d)+1.1)],[PX(c+d,-7.2),PY(c+d,-7.2,cab(c+d)+1.1)]],.55,'#6d4b2a');}
   function girder(n,i){const s=seg[i],c=i*L+6;if(s.st==='none')return;if(s.st==='ok'||s.st==='loose'){const z0=u[i]-s.tilt*.15,z1=u[i+1]+s.tilt*.85;put(n,c,0,(z0+z1)/2,slope(z0,z1,L));}
     else put(n,c+(s.sw||0),0,s.z,(s.sw||0)*.012+(s.rot||0),s.al);}
   function sea(){const i=IM.bg;if(!i)return;const hz=PY(cx,0,cz)-(13-cz)*CT*K*.55-H*.02,Hy=cl(hz,H*.14,H*.62),i0=.469*i.height,bw=Math.max(W*1.22,(H-Hy)/(i.height-i0)*i.width*1.02,Hy/i0*i.width*1.02),k=bw/i.width,ox=(W-bw)*cl(.5+(cx-48)/220,.02,.98);BG=[ox,bw,Hy];
     x.drawImage(i,0,0,i.width,i0,ox,Hy-i0*k,bw,i0*k);const n=still?1:Math.ceil((H-Hy)/3);if(n===1){x.drawImage(i,0,i0,i.width,i.height-i0,ox,Hy,bw,(i.height-i0)*k);return;}
     for(let j=0;j<n;j++){const y=Hy+j*3,d=j/n,sy=i0+j*3/k+Math.sin(t*1.5+j*.35)*(.4+d*3.2);if(sy>=i.height-4)break;x.drawImage(i,0,Math.max(i0,sy),i.width,3.4/k,ox+Math.sin(t*.9+j*.55)*d*5,y,bw,3.6);}
-    x.globalCompositeOperation='lighter';for(let j=0;j<46;j++){const q=(j*.6180339)%1,y=Hy+4+Math.pow((j*.381966)%1,1.6)*(H-Hy),a=Math.max(0,Math.sin(t*(1.2+q)+j*2.1));x.globalAlpha=a*.32*(1-night*.7);x.fillStyle='#ffc890';const w=(3+q*12)*(.3+(y-Hy)/(H-Hy));x.fillRect((q*W*1.3+cx*-.8+W*2)%W,y,w,1.1);}x.globalAlpha=1;x.globalCompositeOperation='source-over';}
+    x.globalCompositeOperation='lighter';for(let j=0;j<46;j++){const q=(j*.6180339)%1,y=Hy+4+Math.pow((j*.381966)%1,1.6)*(H-Hy),a=Math.max(0,Math.sin(t*(1.2+q)+j*2.1));x.globalAlpha=a*.32*(1-night*.7);x.fillStyle='#eef4ea';const w=(3+q*12)*(.3+(y-Hy)/(H-Hy));x.fillRect((q*W*1.3+cx*-.8+W*2)%W,y,w,1.1);}x.globalAlpha=1;x.globalCompositeOperation='source-over';}
   /* 向こう岸の町の明かり */
   function city(){if(night<.02)return;for(let j=0;j<130;j++){const q=(j*.6180339)%1,e=(j*.7548777)%1,X=BG[0]+BG[1]*q*q*.6,Y=BG[2]-1-e*BG[1]*.012*(q<.45?1:.4);x.fillStyle=j%5?'#ffe2a8':'#dcefff';x.globalAlpha=night*(.45+.55*((j*.32)%1));x.fillRect(X,Y,1.5,1.5);}x.globalAlpha=1;}
-  function foam(a,b,w){const X=PX(a,b),Y=PY(a,b,SEA);x.strokeStyle='#ffe9d8';x.lineWidth=Math.max(.8,.18*K);x.globalAlpha=.42;for(let j=0;j<3;j++){const k=(t*.35+j/3)%1;x.globalAlpha=.4*(1-k);x.beginPath();x.ellipse(X,Y,w*K*(.92+k*.25),w*K*(.2+k*.08),0,.1,3.1);x.stroke();}x.globalAlpha=1;}
+  function foam(a,b,w){const X=PX(a,b),Y=PY(a,b,SEA);x.strokeStyle='#eef5f0';x.lineWidth=Math.max(.8,.18*K);x.globalAlpha=.42;for(let j=0;j<3;j++){const k=(t*.35+j/3)%1;x.globalAlpha=.4*(1-k);x.beginPath();x.ellipse(X,Y,w*K*(.92+k*.25),w*K*(.2+k*.08),0,.1,3.1);x.stroke();}x.globalAlpha=1;}
   function glow(X,Y,r,c,a){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.25,`rgba(${c},${a*.4})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2);}
-  function veh(c){const z=deck(c.x);if(z==null)return;const a=deck(c.x-3.2),b=deck(c.x+3.2);put(c.k,c.x,c.y,z+(c.b||0),a==null||b==null?0:slope(a,b,6.4));}
+  function veh(c){const z=deck(c.x);if(z==null)return;const a=deck(c.x-3.2),b=deck(c.x+3.2);put(c.k,c.x,c.y,z+(c.b||0),a==null||b==null?0:slope(a,b,6.4),null,Math.floor((((c.x*(c.dir>0?1:-1)/4.6)%1)+1)%1*FR));}
   function step(dt){
     /* 橋桁の継ぎ目の上下。つり綱のばね、となりとのつながり、車の重み、風 */
-    const w=new Float64Array(N+1),loads=(S.truck.on?[[S.truck.x+2.4,1],[S.truck.x-2.6,1.5]]:[]).concat(cars.map(c=>[c.x,c.k.startsWith('bus')?.45:.14]));
+    const w=new Float64Array(N+1),loads=(S.truck.on?[[S.truck.x+2.4,1],[S.truck.x-2.6,1.5]]:[]).concat(cars.map(c=>[c.x,c.k.startsWith('w2')?.4:.25]));
     loads.forEach(([a,m])=>{if(a<=0||a>=96)return;const k=a/L,i=Math.floor(k),f=k-i;w[i]-=m*(1-f);w[i+1]-=m*f;});
     const sub=4,h=dt/sub;for(let q=0;q<sub;q++){for(let i=1;i<N;i++){const l=seg[i-1].st,r=seg[i].st,fa=l==='ok'||l==='loose',fb=r==='ok'||r==='loose';let a=-(26+(fa?5:0)+(fb?5:0))*u[i]-1.5*v[i]+w[i]*30+Math.sin(t*1.25+i*.8)*.55*S.wind;if(fa)a+=(l==='loose'?7:30)*(u[i-1]-u[i]);if(fb)a+=(r==='loose'?7:30)*(u[i+1]-u[i]);v[i]+=a*h;}
       for(let i=1;i<N;i++)u[i]+=v[i]*h;
@@ -4270,7 +4270,7 @@ function bridgeScene(cv,opt){
   function draw(){
     x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);if(shake>.05)x.translate((R()-.5)*shake,(R()-.5)*shake);sea();city();
     put('clfR',132,0,0);foam(96,0,15);put('towB',96,0,0);foam(0,0,15);put('towB',0,0,0);
-    const b=S.barge;if(b.on){const by=SEA+1.7+Math.sin(t*1.1)*.18;if(Math.abs(b.v||0)>1){x.globalAlpha=.5;x.fillStyle='#ffeedd';for(let j=0;j<7;j++)x.fillRect(PX(b.x-Math.sign(b.v)*(17+j*3),-3+(j%3)),PY(b.x-Math.sign(b.v)*(17+j*3),0,SEA),2.2*K*(1-j/9),1.2);x.globalAlpha=1;}put('barge',b.x,0,by,Math.sin(t*.8)*.006);if(b.load){put('girB',b.x,0,by+6.4);put('girF',b.x,0,by+6.4);}}
+    const b=S.barge;if(b.on){const by=SEA+1.7+Math.sin(t*1.1)*.18;if(Math.abs(b.v||0)>1){x.globalAlpha=.5;x.fillStyle='#eef5f0';for(let j=0;j<7;j++)x.fillRect(PX(b.x-Math.sign(b.v)*(17+j*3),-3+(j%3)),PY(b.x-Math.sign(b.v)*(17+j*3),0,SEA),2.2*K*(1-j/9),1.2);x.globalAlpha=1;}put('barge',b.x,0,by,Math.sin(t*.8)*.006);if(b.load){put('girB',b.x,0,by+6.4);put('girF',b.x,0,by+6.4);}}
     cable(7.6);
     for(let i=2;i>=0;i--)put('girB',102+12*i,0,0);for(let i=N-1;i>=0;i--)girder('girB',i);for(let i=2;i>=0;i--)put('girB',-30+12*i,0,0);
     const vs=cars.concat(S.truck.on?[S.truck]:[]).sort((p,q)=>q.y-p.y||q.x-p.x);vs.forEach(veh);
@@ -4278,20 +4278,20 @@ function bridgeScene(cv,opt){
     if(S.hook)gantry(S.hook);cable(-7.6);
     put('towF',96,0,0);put('towF',0,0,0);put('clfL',-36,0,0);
     ps.forEach(p=>{const X=PX(p.x,p.y),Y=PY(p.x,p.y,p.z);x.globalAlpha=cl(p.l*1.4);if(p.k==='sp'){x.globalCompositeOperation='lighter';x.strokeStyle=p.l>.6?'#fff3c4':'#ff9a2e';x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(X,Y);x.lineTo(X-p.vx*.045*K,Y+p.vz*.045*K);x.stroke();x.globalCompositeOperation='source-over';}else{x.fillStyle=p.c;x.beginPath();x.arc(X,Y,p.r*K,0,7);x.fill();}});x.globalAlpha=1;
-    if(night>.01){x.globalCompositeOperation='multiply';x.fillStyle=`rgba(${mix(255,74,night)|0},${mix(255,88,night)|0},${mix(255,150,night)|0},1)`;x.fillRect(-9,-9,W+18,H+18);x.globalCompositeOperation='lighter';
+    if(night>.01){x.globalCompositeOperation='multiply';x.fillStyle=`rgba(${mix(255,50,night)|0},${mix(255,80,night)|0},${mix(255,106,night)|0},1)`;x.fillRect(-9,-9,W+18,H+18);x.globalCompositeOperation='lighter';
       /* ケーブルの明かり。左から順にともる */
       for(const y of[7.6,-7.6])for(let a=-36;a<=132;a+=4){const k=cl(S.lamps*190-(a+36))/1;if(k<=0)continue;const X=PX(a,y),Y=PY(a,y,cab(a)+.5);if(X<-20||X>W+20)continue;const f=night*k*(y>0?.6:1);glow(X,Y,Math.max(7,2.2*K),'255,190,110',f*.85);x.fillStyle=`rgba(255,244,214,${f})`;x.beginPath();x.arc(X,Y,Math.max(1,.26*K),0,7);x.fill();/* 海に映る光 */const Q=PY(a,y,SEA)+(PY(a,y,SEA)-Y)*.42,ww=Math.max(1.4,.5*K)*(1+.35*Math.sin(t*2+a)),hh=9*K,g=x.createLinearGradient(0,Q-hh,0,Q+hh);if(Q<H+hh){g.addColorStop(0,'rgba(255,180,95,0)');g.addColorStop(.5,`rgba(255,180,95,${f*.34})`);g.addColorStop(1,'rgba(255,180,95,0)');x.fillStyle=g;x.fillRect(X-ww+Math.sin(t*1.3+a)*.4*K,Q-hh,ww*2,hh*2);}}
-      for(const a of[0,96])for(const y of[9.2,-9.2])glow(PX(a,y),PY(a,y,45),6*K,'255,205,140',night*.9);
-      for(const a of[0,96])for(const z of[8,24])glow(PX(a,-9),PY(a,-9,z),15*K,'255,96,50',night*.42);for(let a=6;a<96;a+=12)glow(PX(a,-7),PY(a,-7,-2),9*K,'255,110,60',night*.2*cl(S.lamps*8-a/12));
-      vs.forEach(c=>{const z=deck(c.x);if(z==null)return;const q=c.k==='truck'?4.6:c.k.startsWith('bus')?5.3:2.3,f=c.dir>0?1:-1;glow(PX(c.x+f*q,c.y),PY(c.x+f*q,c.y,z+.8),2.6*K,'255,236,190',night*.95);glow(PX(c.x+f*(q+4),c.y),PY(c.x+f*(q+4),c.y,z),4.5*K,'255,220,160',night*.35);glow(PX(c.x-f*q,c.y),PY(c.x-f*q,c.y,z+.9),1.5*K,'255,40,20',night*.9);});
+      for(const a of[0,96])for(const y of[9.2,-9.2])for(const z of[33.6,19.6,.4,-14.6])glow(PX(a,y)-1.3*K*(y<0?1:0),PY(a,y-3,z),(y<0?3.4:2.4)*K,'255,190,105',night*(y<0?.95:.5));
+      for(const a of[0,96])glow(PX(a,-9),PY(a,-9,14),17*K,'255,170,95',night*.3);for(let a=6;a<96;a+=12)glow(PX(a,-7),PY(a,-7,-2),9*K,'255,175,95',night*.2*cl(S.lamps*8-a/12));
+      vs.forEach(c=>{const z=deck(c.x);if(z==null)return;const f=c.dir>0?1:-1;glow(PX(c.x+f*.9,c.y-1.2),PY(c.x+f*.9,c.y-1.2,z+2.3),3.2*K,'255,205,130',night*.95);glow(PX(c.x+f*2.6,c.y),PY(c.x+f*2.6,c.y,z),4.6*K,'255,190,110',night*.3);if(c.k.startsWith('w2'))for(const w of[-3.75,-2.2,-.65])glow(PX(c.x+f*w,c.y-1.1),PY(c.x+f*w,c.y-1.1,z+2.6),1.3*K,'255,200,120',night*.8);});
       x.globalCompositeOperation='source-over';}
     /* 仮止めの橋桁の警告灯 */
-    seg.forEach((s,i)=>{if(s.st!=='loose')return;const on=still||Math.sin(t*5+i*2)>0,a=i*L+6,z=deck(a);x.fillStyle='#17130f';const X=PX(a,-7.2),Y=PY(a,-7.2,z+2.2);x.fillRect(X-.35*K,Y,.7*K,1.1*K);x.fillStyle=on?'#ffb021':'#6b4310';x.beginPath();x.arc(X,Y,.62*K,0,7);x.fill();if(on){x.globalCompositeOperation='lighter';glow(X,Y,4.6*K,'255,150,30',.75);x.globalCompositeOperation='source-over';}});}
+    seg.forEach((s,i)=>{if(s.st!=='loose')return;const on=still||Math.sin(t*5+i*2)>0,a=i*L+6,z=deck(a);x.fillStyle='#17130f';const X=PX(a,-7.2),Y=PY(a,-7.2,z+2.2);x.fillRect(X-.35*K,Y,.7*K,1.1*K);x.fillStyle=on?'#ffc46a':'#6b4310';x.beginPath();x.arc(X,Y,.42*K,0,7);x.fill();if(on){x.globalCompositeOperation='lighter';glow(X,Y,4*K,'255,150,50',.55);x.globalCompositeOperation='source-over';}});}
   function loop(n){if(dead)return;raf=requestAnimationFrame(loop);if(document.hidden)return;const dt=Math.min(.045,(n-last)/1000);if(dt<.012)return;last=n;t+=dt;if(cv.clientWidth!==W||cv.clientHeight!==H)size();if(api.tick)api.tick(dt,t);step(dt);draw();}
-  const api={S,u,v,deck,cab,L,N,ready:Promise.all(['bg','girB','girF','towB','towF','clfL','clfR','barge','truck','car1','car2','bus','car1r','car2r','busr'].map(load)).then(()=>{if(dead||miss)return miss;size();K=W/CA/T.w;requestAnimationFrame(n=>{last=n;loop(n);});return 0;}),
+  const api={S,u,v,deck,cab,L,N,ready:Promise.all(['bg','girB','girF','towB','towF','clfL','clfR','barge','cart','w1','w1r','w2','w2r'].map(load)).then(()=>{if(dead||miss)return miss;size();K=W/CA/T.w;requestAnimationFrame(n=>{last=n;loop(n);});return 0;}),
     look(a,z,w,now){T={x:a,z:z,w:w};if(now){cx=a;cz=z;K=W/CA/w;}},night(k,now){nightTo=k;if(now)night=k;},hit(i,p){v[i]-=p;v[i+1]-=p;},shake(p){if(!still)shake=p;},aspect:()=>H/W,
     sparks(a,n){for(const y of[-7.4])for(let i=0;i<n;i++)ps.push({k:'sp',x:a+(R()-.5)*.8,y,z:(deck(a)||0)-R()*4,vx:(R()-.5)*17,vz:3+R()*11,l:1,m:.5+R()*.6});},
-    splash(a){for(let i=0;i<90;i++){const q=(R()-.5)*2;ps.push({k:'w',c:R()<.5?'#fff3e8':'#c9b9bd',x:a+q*7,y:(R()-.5)*8,z:SEA+.5,vx:q*8,vz:8+R()*19*(1-Math.abs(q)*.5),l:1,m:1+R()*.8,r:.16+R()*.42});}},
+    splash(a){for(let i=0;i<90;i++){const q=(R()-.5)*2;ps.push({k:'w',c:R()<.5?'#f4faf6':'#b4c8c6',x:a+q*7,y:(R()-.5)*8,z:SEA+.5,vx:q*8,vz:8+R()*19*(1-Math.abs(q)*.5),l:1,m:1+R()*.8,r:.16+R()*.42});}},
     end(){dead=true;cancelAnimationFrame(raf);}};
   return api;
 }
@@ -4308,17 +4308,16 @@ function bridgeSound(ac){
   const iron=(t,f,v,d)=>{[[1,1,1],[1.52,.6,.8],[2.31,.5,.55],[3.17,.33,.4],[4.73,.2,.26],[6.9,.1,.16]].forEach(([m,g,l])=>osc('sine',t,f*m,v*g*.5,.002,d*l));nz(t,'lowpass',1700,.6,v*.9,.002,.09,240);osc('sine',t,74,v,.003,.42,33);};
   const loopN=(ty,f,q)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;b.type=ty;b.frequency.value=f;b.Q.value=q;g.gain.value=0;s.connect(b);b.connect(g);g.connect(out);s.start();return{f:b.frequency,g:g.gain};};
   const wave=loopN('lowpass',420,.3),lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.13;lg.gain.value=.022;lf.connect(lg);lg.connect(wave.g);lf.start();wave.g.value=.05;
-  const mk=(f,cut)=>{const g=ac.createGain(),b=ac.createBiquadFilter(),o=[1,1.007,.5].map((m,i)=>{const q=ac.createOscillator();q.type=i<2?'sawtooth':'square';q.frequency.value=f*m;q.connect(b);q.start();return q;});b.type='lowpass';b.frequency.value=cut;g.gain.value=0;b.connect(g);g.connect(out);return{g:g.gain,cut:b.frequency,set(h){o.forEach((q,i)=>q.frequency.setTargetAtTime(h*[1,1.007,.5][i],ac.currentTime,.12));}};};
-  const eng=mk(42,300),win=mk(96,620),to=(p,v,k)=>p.setTargetAtTime(v,ac.currentTime,k||.12);
+  const rum=loopN('lowpass',170,.8),to=(p,v,k)=>p.setTargetAtTime(v,ac.currentTime,k||.12);let wt=0,hf=0,ho=0;
   return {out,
     tap(){const t=now();nz(t,'bandpass',2100,3,.3,.001,.03);osc('sine',t,240,.25,.002,.05,130);},
-    winch(on){to(win.g,on?.085:0,.08);win.set(on?118:70);if(on)nz(now(),'bandpass',900,2,.25,.01,.12);},
+    winch(on){clearInterval(wt);if(!on)return;let k=0;const f=()=>{const t=now();nz(t,'bandpass',1150+(k%2)*260,6,.22,.001,.03);osc('sine',t,210-(k%2)*30,.12,.002,.05,120);if(k++%6===0)nz(t,'bandpass',330,20,.3,.03,.24);};f();wt=setInterval(f,135);},
     dock(){const t=now();iron(t,132,1,1.7);iron(t+.07,97,.7,1.9);},
     bolt(){const t=now();for(let k=0;k<4;k++){const s=t+k*.2;for(let j=0;j<5;j++){nz(s+j*.026,'bandpass',2600+j*120,4,.32,.001,.018);}iron(s+.13,310+k*38,.22,.3);}},
-    loose(){const t=now();iron(t,111,.7,1.1);nz(t+.18,'bandpass',3400,9,.5,.002,.3,900);osc('sawtooth',t+.2,190,.12,.004,.5,58);[0,.42].forEach(q=>{osc('square',t+.7+q,466,.05,.01,.24);osc('square',t+.7+q,349,.05,.01,.24);});},
+    loose(){const t=now();iron(t,111,.7,1.1);nz(t+.18,'bandpass',3400,9,.5,.002,.3,900);osc('sawtooth',t+.2,190,.12,.004,.5,58);iron(t+.7,196,.28,1.5);},
     creak(v){const t=now();for(let k=0;k<7;k++)nz(t+k*.075+Math.random()*.03,'bandpass',260+k*36+Math.random()*60,22,(v||.5)*.9,.012,.07);osc('sawtooth',t,64,.05*(v||.5),.12,.6,88);},
-    engine(on,sp){to(eng.g,on?.13:0,.25);eng.set(34+(sp||0)*3.4);to(eng.cut,220+(sp||0)*26);},
-    brake(){const t=now();nz(t,'bandpass',2900,14,.22,.03,.5,2100);nz(t+.55,'highpass',2600,.6,.25,.01,.5);},
+    engine(on,sp){sp=on?sp||0:0;to(rum.g,Math.min(.2,sp*.022),.2);const t=now();if(sp<.5||t<hf)return;hf=t+[.17,.27][ho%2]*(9/Math.max(4,sp));ho++;nz(t,'bandpass',ho%2?760:620,3,.4,.001,.05);osc('sine',t,ho%2?150:128,.4,.002,.07,70);},
+    brake(){const t=now();nz(t,'bandpass',420,16,.5,.04,.4,300);nz(t+.12,'lowpass',500,.8,.5,.01,.3,160);},
     snap(){const t=now();nz(t,'highpass',1500,.7,.8,.001,.12);iron(t,176,1,1.2);osc('sawtooth',t,420,.18,.002,.6,50);},
     splash(){const t=now();nz(t,'lowpass',1500,.4,1.1,.03,1.7,170);osc('sine',t,58,.9,.01,.8,26);nz(t+.25,'bandpass',2300,.6,.25,.2,1.4,700);},
     horn(){const t=now();[[0,2.4],[2.7,.0]].slice(0,1).forEach(([q,d])=>{[98,98.6,146.8,196.4].forEach((f,i)=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;b.type='lowpass';b.frequency.setValueAtTime(180,t+q);b.frequency.linearRampToValueAtTime(760,t+q+.35);g.gain.setValueAtTime(.0001,t+q);g.gain.linearRampToValueAtTime([.15,.13,.1,.05][i],t+q+.16);g.gain.setValueAtTime([.15,.13,.1,.05][i],t+q+d-.4);g.gain.linearRampToValueAtTime(.0001,t+q+d);o.connect(b);b.connect(g);g.connect(dry);o.start(t+q);o.stop(t+q+d+.1);});});},
@@ -4326,25 +4325,23 @@ function bridgeSound(ac){
     open(){const t=now();[[0,[65.4,98,130.8,196]],[1.5,[73.4,110,146.8,220,293.7]],[3,[65.4,98,130.8,196,261.6,329.6,392]]].forEach(([q,fs],k)=>{osc('sine',t+q,fs[0]*.5*2,.55,.02,2.2);fs.forEach((f,i)=>{for(const d of[.997,1.003]){const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain(),D=k===2?4.6:1.7;o.type='sawtooth';o.frequency.value=f*d;b.type='lowpass';b.frequency.setValueAtTime(260,t+q);b.frequency.exponentialRampToValueAtTime(k===2?2600:1300,t+q+.7);b.frequency.exponentialRampToValueAtTime(300,t+q+D);g.gain.setValueAtTime(.0001,t+q);g.gain.linearRampToValueAtTime(.052/(1+i*.18),t+q+.14);g.gain.exponentialRampToValueAtTime(.0001,t+q+D);o.connect(b);b.connect(g);g.connect(dry);o.start(t+q);o.stop(t+q+D+.1);}});nz(t+q,'lowpass',500,.4,.5,.01,.9,80);});},
     lamp(i){const t=now();osc('sine',t,392*Math.pow(2,[0,2,5,7,9,12,14,17][i%8]/12),.07,.004,.9);nz(t,'highpass',5000,1,.05,.001,.03);},
     coin(){const t=now();[2093,3371,5120].forEach((f,i)=>osc('sine',t,f*(1+Math.random()*.03),[.1,.06,.03][i],.002,.25));},
-    stop(){to(eng.g,0);to(win.g,0);}
+    stop(){to(rum.g,0);clearInterval(wt);}
   };
 }
 
 /* ---- 城 ----
-   4択に正解すると門が1つ開き、CS.gates の門の先の天守を目指す。間違えると提灯が1つ消え、同じ門に別の問題で挑む。CS.life 回間違えると終わり。
-   門1〜3は やさしい、4〜7は ふつう、8からは むずかしい問題。扉は門ごとに違い、進むほど豪華になる（cad1〜cad10）。
-   ほうびが出るのは1日1回の登城だけ（coinPay の a は "castle"。門を破るごとに書き足すので、途中でやめても残る）。稽古は無料で何度でもできる。
-   ふつうの4択なので、登城も稽古も recordResult で記録し、建物も育つ。
-   最高記録はこの端末に覚え（dq_castle_v1）、登城の記録からも数える。絵と書体は town/ の ca*.webp、castle.woff2 */
-let _casFont=null;
-function castleFont(){return _casFont||(_casFont=fetch("town/castle.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Castle",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_casFont=null;}));}
+   4択に正解すると門が1つ開き、CS.gates の門の先の王の塔を目指す。間違えるとランタンの灯りが1つ消え、同じ門に別の問題で挑む。CS.life 回間違えると終わり。
+   門1〜3は やさしい、4〜7は ふつう、8からは むずかしい問題。扉は門ごとに違い、進むほど豪華になる（cs_d1〜cs_d10）。
+   ほうびが出るのは1日1回の挑戦だけ（coinPay の a は "castle"。門を開けるごとに書き足すので、途中でやめても残る）。練習は無料で何度でもできる。
+   ふつうの4択なので、挑戦も練習も recordResult で記録し、建物も育つ。
+   最高記録はこの端末に覚え（dq_castle_v1）、挑戦の記録からも数える。絵は town/ の cs_*.webp */
 /* 難しさごとの問題。今のジャンルで足りない難しさだけ、ほかのジャンルから足す */
 function castleQs(){
   var vis=visibleGenres(),ok=function(q){return q.type==="mc"&&Array.isArray(q.choices)&&q.choices.length>2&&q.choices[q.answer]!=null&&!q.figure&&!q.book&&!hidden.has(q.id)&&isApprovedQ(q)&&!/[$\\]/.test(q.question)&&q.choices.every(function(c){return !/[$\\]|上記|以上の(すべて|いずれ)/.test(String(c));});},
     all=dedupeForServe(allQuestions().filter(ok));
   return [1,2,3].map(function(d){var a=all.filter(function(q){return cutOf(q)===d;}),mine=a.filter(inGenre);
     return mine.length>=CS.min?mine:mine.concat(shuffle(a.filter(function(q){return !inGenre(q)&&vis.indexOf(q.genre||seedGenreName())>=0;})).slice(0,CS.min-mine.length));});}
-/* 破った門の数の最高。天守に着いたら CS.gates+1。登城の記録からは、もらった枚数で分かる分だけを数える */
+/* 開けた門の数の最高。王の塔に着いたら CS.gates+1。挑戦の記録からは、もらった枚数で分かる分だけを数える */
 function castleBest(n){
   var o=store.get("dq_castle_v1",{}),u=currentUser,r=o&&o[u],b=r&&r.t>lwv("r|"+u)?Math.min(CS.gates+1,Math.max(0,Math.round(Number(r.n))||0)):0,p=coinsOf(u).p,s=0,step=Object.keys(CS.prize).map(function(g){s+=CS.prize[g];return [s,+g===CS.gates?CS.gates+1:+g];});
   Object.keys(p).forEach(function(k){if(p[k].a==="castle")step.forEach(function(x){if(p[k].w>=x[0])b=Math.max(b,x[1]);});});
@@ -4352,24 +4349,24 @@ function castleBest(n){
 function openCastle(trial){
   if(quizActive||document.getElementById("cas"))return;const pool=castleQs();
   if(pool[0].length+pool[1].length+pool[2].length<CS.min){toast("選択式の問題が"+CS.min+"問以上あると入れます");return;}
-  castleFont();
-  const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},still=calm(),NUM="一二三四五六七八九十",LV=g=>g<=3?0:g<=7?1:2,GT=g=>g<=4?1:g<=7?2:3;
+  innerFont();
+  const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},still=calm(),NUM="一二三四五六七八九十",LV=g=>g<=3?0:g<=7?1:2,GT=g=>g<=4?1:g<=7?2:3,GN=g=>"第"+NUM[g-1]+"の門";
   const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;},src=n=>"town/"+n+".webp?v="+TOWN_VER,pic=(n,c)=>{const i=new Image();i.src=src(n);i.alt="";if(c)i.className=c;return i;},wait=ms=>new Promise(r=>setTimeout(r,ms));
   let S=null,ac=null,A=null,snd=store.get("dq_castlesnd_v1",1)!==0;
   const ui=placeShell("cas","城",()=>{if(S&&!S.over)return finish(false,true);if(S)return home();leave();}),P=(k,...a)=>{if(A&&snd)A[k](...a);};
   const leave=()=>{S=null;session=before;if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);ro.disconnect();if(mine.marks&&mine.marks.length)_news=_news.concat(mine.marks);ui.close(6);};
   /* 場面。扉は左の1枚を描き、右は左右を返して使う */
-  const sc=E("div","sc"),w=E("div","w"),gw=E("div","gw"),bk=E("div","bk"),pop=E("div","pop"),gl=E("div","gl"),cv=E("canvas","fl"),m=E("main"),dl=E("div","dr l"),dr=E("div","dr r"),d1=pic("cad1"),d2=pic("cad1"),gi=pic("cag1","gi");
-  pop.setAttribute("aria-live","polite");dl.appendChild(d1);dr.appendChild(d2);gw.append(pic("cap","pt"),dl,dr,gi);w.append(pic("cak","kp"),gw,gl,cv);sc.append(w,bk,pop);ui.show(sc,m);
-  const near=[];for(let g=1;g<=CS.gates;g++)near.push(pic("cad"+g));near.push(pic("cag2"),pic("cag3"),pic("cal0"),pic("cal1"));
+  const sc=E("div","sc"),w=E("div","w"),gw=E("div","gw"),bk=E("div","bk"),pop=E("div","pop"),gl=E("div","gl"),cv=E("canvas","fl"),m=E("main"),dl=E("div","dr l"),dr=E("div","dr r"),d1=pic("cs_d1"),d2=pic("cs_d1"),gi=pic("cs_g1","gi");
+  pop.setAttribute("aria-live","polite");dl.appendChild(d1);dr.appendChild(d2);gw.append(pic("cs_p","pt"),dl,dr,gi);w.append(pic("cs_k","kp"),gw,gl,cv);sc.append(w,bk,pop);ui.show(sc,m);
+  const near=[];for(let g=1;g<=CS.gates;g++)near.push(pic("cs_d"+g));near.push(pic("cs_g2"),pic("cs_g3"),pic("cs_l0"),pic("cs_l1"));
   const sb=E("button","",""),snm=()=>{sb.textContent=snd?"音を消す":"音を出す";};snm();ui.back.nextSibling.replaceWith(sb);sb.onclick=()=>{snd=!snd;store.set("dq_castlesnd_v1",snd?1:0);snm();if(A)aVol(A.out,snd?.62:0);};
   const audio=()=>{try{if(!ac){ac=newAC();A=castleSound(ac);A.out.gain.value=snd?.62:0;A.amb(true);}ac.resume();}catch(e){A=null;}};
   const vis=()=>{if(ac)document.hidden?ac.suspend():ac.resume();};document.addEventListener("visibilitychange",vis);
   const key=e=>{if(!/^[1-9]$/.test(e.key)||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const c=m.querySelectorAll(".ch")[+e.key-1];if(c&&!c.disabled){e.preventDefault();c.click();}};document.addEventListener("keydown",key);
   const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c);},say=(t,sub,c)=>{pop.textContent=t;if(sub)pop.appendChild(E("small","",sub));pop.className="pop "+(c||"");again(pop,"go");};
-  /* g 番目の門の扉、門の構え、天守の近さ */
-  const gate=g=>{sc.style.setProperty("--k",g>CS.gates?1:(.6+.024*(g-1)).toFixed(3));if(g>CS.gates)return;[[d1,"cad"+g],[d2,"cad"+g],[gi,"cag"+GT(g)]].forEach(x=>{if(x[0].getAttribute("src")!==src(x[1]))x[0].src=src(x[1]);});};
-  /* かがり火の粒と、天守に着いたときの花びら */
+  /* g 番目の門の扉、門の構え、王の塔の近さ */
+  const gate=g=>{sc.style.setProperty("--k",g>CS.gates?1:(.56+.01*(g-1)).toFixed(3));if(g>CS.gates)return;[[d1,"cs_d"+g],[d2,"cs_d"+g],[gi,"cs_g"+GT(g)]].forEach(x=>{if(x[0].getAttribute("src")!==src(x[1]))x[0].src=src(x[1]);});};
+  /* かがり火の粒と、王の塔に着いたときの花びら */
   const cx=cv.getContext("2d");let ps=[],pt=[],W=0,H=0,out=0,last=0,crack=0;
   const fit=()=>{const r=sc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);},ro=new ResizeObserver(fit);ro.observe(sc);fit();
   requestAnimationFrame(function frame(t){if(!ui.root.isConnected)return;const dt=Math.min(.05,Math.max(0,(t-(last||t))/1000));last=t;if(document.hidden)return requestAnimationFrame(frame);
@@ -4381,32 +4378,32 @@ function openCastle(trial){
     gl.style.opacity=out*(still?.8:.72+.2*Math.sin(t/90)*Math.sin(t/37)+.08*Math.sin(t/21));if(S&&!S.over&&t>crack){P("pop");crack=t+120+Math.random()*900;}requestAnimationFrame(frame);});
   function reset(){pop.className="pop";sc.className="sc";w.className="w";gw.className="gw";bk.style.opacity=0;pt=[];cv.style.opacity="";m.textContent="";ui.root.scrollTop=0;}
   function table(rows){const t=E("table"),b=E("tbody");t.appendChild(b);rows.forEach(r=>{const x=E("tr");r.forEach(c=>x.appendChild(E("td","",c)));b.appendChild(x);});return t;}
-  function home(){S=null;reset();gate(1);ui.back.textContent="← 街へ戻る";const d=E("div","tt"),u=E("ul","rl"),done=playsToday("castle")>0,bs=castleBest(0),bal=coinBalance();m.appendChild(d);d.append(E("h1","","登城"),E("p","s1",CS.gates+"の門を破り、天守を目指す"),u);
-    ["4択の問題に正解すると、門が1つ開きます。進むほど、問題は難しくなり、扉は豪華になります。","間違えると、提灯が1つ消えます。"+CS.life+"つとも消えると、そこで終わりです。","時間の制限はありません。"].forEach(x=>u.appendChild(E("li","",x)));
-    if(!trial){const b=E("button","b",done?"今日の登城は終わりました":bal<CS.cost?"登城する（あと"+coinN(CS.cost-bal)+"足りません）":"登城する（"+coinN(CS.cost)+"、1日1回）");b.disabled=done||bal<CS.cost;b.onclick=()=>go(false);d.appendChild(b);}
-    const c=E("button","b"+(trial?"":" d"),trial?"試しに遊ぶ":"稽古する（無料、ほうびなし）");c.onclick=()=>go(true);d.append(c,table(Object.keys(CS.prize).map((g,i)=>[+g===CS.gates?"天守に着く":NUM[g-1]+"の門を破る",(i?"さらに":"")+coinN(CS.prize[g])]).concat([["一度も間違えずに着く","さらに"+coinN(CS.clean)]])),
-      E("p","nt",trial?"試しに入ったときは、記録もコインも残りません。":"コイン "+coinN(bal)+"　これまでの最高 "+(bs>CS.gates?"天守":bs?NUM[bs-1]+"の門":"まだありません")));}
+  function home(){S=null;reset();gate(1);ui.back.textContent="← 街へ戻る";const d=E("div","tt"),u=E("ul","rl"),done=playsToday("castle")>0,bs=castleBest(0),bal=coinBalance();m.appendChild(d);d.append(E("h1","","城に挑む"),E("p","s1",CS.gates+"の門を開けて、王の塔を目指す"),u);
+    ["4択の問題に正解すると、門が1つ開きます。進むほど、問題は難しくなり、扉は豪華になります。","間違えると、ランタンの灯りが1つ消えます。"+CS.life+"つとも消えると、そこで終わりです。","時間の制限はありません。"].forEach(x=>u.appendChild(E("li","",x)));
+    if(!trial){const b=E("button","b",done?"今日の挑戦は終わりました":bal<CS.cost?"城に挑む（あと"+coinN(CS.cost-bal)+"足りません）":"城に挑む（"+coinN(CS.cost)+"、1日1回）");b.disabled=done||bal<CS.cost;b.onclick=()=>go(false);d.appendChild(b);}
+    const c=E("button","b"+(trial?"":" d"),trial?"試しに遊ぶ":"練習する（無料、ほうびなし）");c.onclick=()=>go(true);d.append(c,table(Object.keys(CS.prize).map((g,i)=>[+g===CS.gates?"王の塔に着く":GN(+g)+"を開ける",(i?"さらに":"")+coinN(CS.prize[g])]).concat([["一度も間違えずに着く","さらに"+coinN(CS.clean)]])),
+      E("p","nt",trial?"試しに入ったときは、記録もコインも残りません。":"コイン "+coinN(bal)+"　これまでの最高 "+(bs>CS.gates?"王の塔":bs?GN(bs):"まだありません")));}
   async function go(free){let pay=null;if(!free&&(playsToday("castle")||!(pay=coinPay(CS.cost,"castle"))))return home();
-    audio();reset();gate(1);if(!trial)delete mine.ht;const s=S={free,pay,g:1,life:CS.life,won:0,miss:[],best:castleBest(0),use:pool.map(a=>shuffle(a.slice())),seen:[],over:false,lock:true};ui.back.textContent="退却する";P("start");say("いざ、登城");await wait(still?600:1750);if(S===s&&!s.over)ask();}
+    audio();reset();gate(1);if(!trial)delete mine.ht;const s=S={free,pay,g:1,life:CS.life,won:0,miss:[],best:castleBest(0),use:pool.map(a=>shuffle(a.slice())),seen:[],over:false,lock:true};ui.back.textContent="引き返す";P("start");say("いざ、城へ");await wait(still?600:1750);if(S===s&&!s.over)ask();}
   /* 次の問題。その難しさを使い切ったら、近い難しさから。全部使い切ったら、もう一度はじめから */
   function draw(){const k=LV(S.g),o=[[0,1,2],[1,2,0],[2,1,0]][k];if(!S.use.some(a=>a.length))S.use=pool.map(a=>shuffle(a.slice()));return S.use[o.find(i=>S.use[i].length)].pop();}
-  function hud(){const h=E("div","hud"),l=E("div","lp"),r=E("div"),p=E("div","pg");l.setAttribute("role","img");l.setAttribute("aria-label","残りの提灯 "+S.life);for(let i=0;i<CS.life;i++){const k=E("i",i<S.life?"":"x");k.append(pic("cal0"),pic("cal1","on"));l.appendChild(k);}
-    for(let i=1;i<=CS.gates;i++)p.appendChild(E("i",i<S.g?"d":i===S.g?"c":""));r.append(E("div","gn",NUM[S.g-1]+"の門"),p);h.append(l,r);return h;}
+  function hud(){const h=E("div","hud"),l=E("div","lp"),r=E("div"),p=E("div","pg");l.setAttribute("role","img");l.setAttribute("aria-label","残りの灯り "+S.life);for(let i=0;i<CS.life;i++){const k=E("i",i<S.life?"":"x");k.append(pic("cs_l0"),pic("cs_l1","on"));l.appendChild(k);}
+    for(let i=1;i<=CS.gates;i++)p.appendChild(E("i",i<S.g?"d":i===S.g?"c":""));r.append(E("div","gn",GN(S.g)),p);h.append(l,r);return h;}
   function ask(){const q=S.q=draw(),c=E("div","c4");S.a=String(q.choices[q.answer]);m.textContent="";ui.root.scrollTop=0;m.append(hud(),E("div","q",q.question),c);
     shuffle(q.choices.map((x,i)=>[String(x),i===+q.answer])).forEach(x=>{const b=E("button","ch",x[0]);b.dataset.y=x[1]?1:"";b.onclick=()=>pick(b,x[1]);c.appendChild(b);});S.lock=false;}
   async function pick(b,ok){if(!S||S.lock||S.over)return;S.lock=true;const s=S;if(!trial){session=mine;recordResult(s.q,ok);}
     m.querySelectorAll(".ch").forEach(x=>{x.disabled=true;if(x.dataset.y)x.classList.add("y");});
     if(ok){P("good",s.g);await wait(420);if(S===s&&!s.over)await open(s);return;}
-    b.classList.add("n");s.life--;s.miss.push(s.q);m.querySelectorAll(".lp i")[s.life].className="x";again(w,"sh");P("bad");say(s.life?"門は開かず":"提灯が尽きた","","r");
-    const e=E("div","ex"),x=String(s.q.explanation||"").split("\n")[0].trim(),n=E("button","b",s.life?"別の問題で、もう一度挑む":"結果を見る");e.append(E("b","",s.life?"提灯が1つ消えました。残り"+s.life+"つです。":"提灯が3つとも消えました。"),/[$\\]/.test(x)?"":x);n.onclick=()=>s.life?ask():finish(false);m.append(e,n);
+    b.classList.add("n");s.life--;s.miss.push(s.q);m.querySelectorAll(".lp i")[s.life].className="x";again(w,"sh");P("bad");say(s.life?"門は開かず":"灯りが尽きた","","r");
+    const e=E("div","ex"),x=String(s.q.explanation||"").split("\n")[0].trim(),n=E("button","b",s.life?"別の問題で、もう一度挑む":"結果を見る");e.append(E("b","",s.life?"灯りが1つ消えました。残り"+s.life+"つです。":"灯りが3つとも消えました。"),/[$\\]/.test(x)?"":x);n.onclick=()=>s.life?ask():finish(false);m.append(e,n);
     if(!s.life){s.over=true;ui.back.textContent="← 城の入口";sc.classList.add("dk");P("lose");}await wait(still?0:1000);if(n.isConnected)n.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"});}
-  async function open(s){const g=s.g,pz=CS.prize[g]||0;ui.root.scrollTo({top:0,behavior:still?"auto":"smooth"});gw.classList.add("op");P("open",g);if(s.pay&&pz){s.won+=pz;s.pay(s.won);}if(!trial)castleBest(g);say(NUM[g-1]+"の門、開く",s.pay&&pz?"ほうび "+coinN(pz):"");
+  async function open(s){const g=s.g,pz=CS.prize[g]||0;ui.root.scrollTo({top:0,behavior:still?"auto":"smooth"});gw.classList.add("op");P("open",g);if(s.pay&&pz){s.won+=pz;s.pay(s.won);}if(!trial)castleBest(g);say(GN(g)+"、開く",s.pay&&pz?"ほうび "+coinN(pz):"");
     await wait(still?500:900);if(S!==s||s.over)return;w.classList.add("in");cv.style.opacity=0;await wait(still?200:500);if(S!==s||s.over)return;bk.style.opacity=1;await wait(still?250:460);if(S!==s||s.over)return;
     gw.className="gw";w.className="w";s.g++;gate(s.g);cv.style.opacity="";if(s.g>CS.gates)return finish(true);try{await Promise.race([Promise.all([d1.decode(),gi.decode()]),wait(700)]);}catch(e){}if(S!==s||s.over)return;ask();w.classList.add("ar");bk.style.opacity=0;}
   function finish(win,quit){const s=S,n=s.g-1,clean=win&&!s.miss.length,old=s.best;s.over=true;ui.back.textContent="← 城の入口";bk.style.opacity=0;if(clean&&s.pay){s.won+=CS.clean;s.pay(s.won);}if(!trial&&win)castleBest(CS.gates+1);
-    if(win){ps=[];out=0;sc.className="sc top";w.className="w";gw.className="gw";pt=Array.from({length:46},()=>({x:Math.random()*W,y:Math.random()*H,v:16+Math.random()*24,r:2.4+Math.random()*2.6,k:Math.random()*7,c:["#ffd3e2","#f7a3c2","#fff"][Math.random()*3|0]}));cv.style.opacity=1;P("win");}else sc.classList.add("dk");
-    m.textContent="";ui.root.scrollTop=0;const d=E("div","tt"),a=E("button","b",trial?"もう一度試す":"稽古する（無料、ほうびなし）"),h=E("button","b d","城の入口へ戻る");d.style.margin="0";d.append(E("h1",win?"":"r",win?"天守に到着":quit?"退却":"登城ならず"),E("p","s1",win?(clean?"一度も間違えずに、":"")+CS.gates+"の門をすべて破りました。":n?NUM[n-1]+"の門まで破りました。天守まで、あと"+(CS.gates-n)+"門でした。":"最初の門は開きませんでした。"));
-    if(s.pay)d.appendChild(table([["ほうび",coinN(s.won)],["登城の代金","−"+coinN(CS.cost)],["差し引き",(s.won>=CS.cost?"+":"−")+coinN(Math.abs(s.won-CS.cost))]]));else d.appendChild(E("p","s1",trial?"試しに遊んだので、記録もコインも残りません。":"稽古なので、ほうびはありません。"));
+    if(win){ps=[];out=0;sc.className="sc top";w.className="w";gw.className="gw";pt=Array.from({length:46},()=>({x:Math.random()*W,y:Math.random()*H,v:16+Math.random()*24,r:2.4+Math.random()*2.6,k:Math.random()*7,c:["#c9a0c4","#e8c987","#f4efe0"][Math.random()*3|0]}));cv.style.opacity=1;P("win");}else sc.classList.add("dk");
+    m.textContent="";ui.root.scrollTop=0;const d=E("div","tt"),a=E("button","b",trial?"もう一度試す":"練習する（無料、ほうびなし）"),h=E("button","b d","城の入口へ戻る");d.style.margin="0";d.append(E("h1",win?"":"r",win?"王の塔に到着":quit?"引き返しました":"今日はここまで"),E("p","s1",win?(clean?"一度も間違えずに、":"")+CS.gates+"の門をすべて開けました。":n?GN(n)+"まで開けました。王の塔まで、あと"+(CS.gates-n)+"門でした。":"最初の門は開きませんでした。"));
+    if(s.pay)d.appendChild(table([["ほうび",coinN(s.won)],["挑戦の代金","−"+coinN(CS.cost)],["差し引き",(s.won>=CS.cost?"+":"−")+coinN(Math.abs(s.won-CS.cost))]]));else d.appendChild(E("p","s1",trial?"試しに遊んだので、記録もコインも残りません。":"練習なので、ほうびはありません。"));
     if(!trial&&old&&(win?CS.gates+1:n)>old)d.appendChild(E("p","nt","これまでの最高を更新しました。"));a.onclick=()=>go(true);h.onclick=home;d.append(a,h);
     if(s.miss.length){const u=E("ul","ms");[...new Set(s.miss)].forEach(q=>{const i=E("li","",q.question);i.appendChild(E("b","",q.choices[q.answer]));u.appendChild(i);});d.append(E("h2","","間違えた問題"),u);if(!trial)d.appendChild(E("p","nt","間違えた問題は、復習に入ります。"));}m.appendChild(d);}
   home();
@@ -4426,18 +4423,21 @@ function castleSound(ac){
   const drum=(t,v,k)=>{k=k||1;sin(t,112*k,1.1*v,.75,52*k);sin(t,176*k,.35*v,.22,96*k);sin(t,61*k,.5*v,1.1);nz(t,'lowpass',900*k,.7,.7*v,.05);nz(t,'bandpass',240*k,1.2,.5*v,.16);};
   const wood=(t,f,v)=>{sin(t,f,.5*v,.07,f*.93);sin(t,f*2.71,.22*v,.04);nz(t,'bandpass',f*1.8,3,.7*v,.03);};
   const creak=(t,d,v)=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=env(t,v,d*.3,d*.8);o.type='sawtooth';b.type='bandpass';b.frequency.value=420;b.Q.value=5;for(let i=0;i<=16;i++)o.frequency.linearRampToValueAtTime(i?38+i*1.6+Math.random()*16:38,t+d*i/16);o.connect(b);b.connect(g);o.start(t);o.stop(t+d*1.3);};
+  /* 竪琴と角笛 */
+  const harp=(t,f,v)=>[[1,1,1.3],[2,.45,.8],[3,.22,.5],[4.01,.1,.35]].forEach(p=>sin(t,f*p[0],v*p[1]*.45,p[2],0,.003));
+  const hornS=(t,f,d)=>[1,1.004,2,3].forEach((m,i)=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*m*.97,t);o.frequency.linearRampToValueAtTime(f*m,t+.12);b.type='lowpass';b.frequency.setValueAtTime(260,t);b.frequency.linearRampToValueAtTime(1100,t+.25);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime([.17,.14,.05,.03][i],t+.1);g.gain.setValueAtTime([.15,.12,.04,.02][i],t+d*.7);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(b);b.connect(g);g.connect(dry);o.start(t);o.stop(t+d+.05);});
   const gong=(t,f,v,d)=>[[1,1],[1.48,.6],[2.09,.5],[2.56,.35],[3.39,.24],[4.08,.14]].forEach(p=>{sin(t,f*p[0]*.997,v*p[1]*.5,d/(p[0]**.6),0,.012);sin(t,f*p[0]*1.003,v*p[1]*.5,d/(p[0]**.6),0,.012);});
   /* 夜風と、かがり火のはぜる音 */
   const w=ac.createBufferSource(),wf=ac.createBiquadFilter(),wg=ac.createGain();w.buffer=nb;w.loop=true;wf.type='lowpass';wf.frequency.value=260;wg.gain.value=.0001;w.connect(wf);wf.connect(wg);wg.connect(dry);w.start();
   return{out,
     amb(on){wg.gain.setTargetAtTime(on?.05:.0001,ac.currentTime,.6);},
     pop(){nz(now(),'bandpass',1400+Math.random()*2600,6,.16+Math.random()*.2,.012+Math.random()*.02);},
-    start(){const t=now();wood(t,1180,.7);wood(t+.42,1180,.8);[0,.2,.37,.51,.62,.71,.78].forEach((x,i)=>wood(t+.85+x,1180,.45+i*.05));drum(t+1.75,.9,.9);},
-    good(n){const t=now();drum(t,.75,1+n*.012);wood(t,820,.35);},
-    open(n){const t=now();nz(t,'lowpass',240,.8,.9,1.1,.25);creak(t+.02,.75,.42);creak(t+.2,.6,.26);drum(t+.72,.95,.82);nz(t+.72,'lowpass',500,.7,.8,.22);if(n%3===0)gong(t+.8,82,.5,3.4);},
+    start(){const t=now();hornS(t,196,.9);hornS(t+.55,293.7,1.5);[1.1,1.35,1.55,1.75].forEach((x,i)=>drum(t+x,.45+i*.13,.95));},
+    good(n){const t=now();drum(t,.6,1+n*.012);[0,4,7].forEach((x,i)=>harp(t+i*.07,293.7*Math.pow(2,(x+[0,2,4,5,7,9,11,12,14,16][(n-1)%10])/12),.4));},
+    open(n){const t=now();nz(t,'lowpass',240,.8,.9,1.1,.25);creak(t+.02,.75,.42);creak(t+.2,.6,.26);drum(t+.72,.95,.82);nz(t+.72,'lowpass',500,.7,.8,.22);if(n%3===0)[0,5,9,12,17].forEach((x,i)=>harp(t+.9+i*.1,293.7*Math.pow(2,x/12),.45));},
     bad(){const t=now();drum(t,.8,.62);nz(t,'lowpass',600,.8,.9,.12);[0,.09,.17].forEach((x,i)=>wood(t+.05+x,330-i*40,.7-i*.15));nz(t+.3,'highpass',2600,.6,.16,.55,.06);},
-    lose(){const t=now();drum(t,.8,.6);drum(t+.7,.65,.56);drum(t+1.55,.65,.5);gong(t+1.55,55,.4,5);},
-    win(){const t=now();[0,.34,.6,.8,.95,1.07,1.17,1.26,1.34].forEach((x,i)=>drum(t+x,.3+i*.03,1.04));drum(t+1.62,.8,.84);gong(t+1.62,73,.5,6);sin(t+1.7,146.8,.16,4,0,.5);sin(t+1.7,220,.13,4,0,.7);sin(t+1.7,293.7,.1,4,0,.9);}
+    lose(){const t=now();drum(t,.8,.6);drum(t+.7,.65,.56);drum(t+1.55,.65,.5);gong(t+1.55,98,.3,4);},
+    win(){const t=now();[0,.34,.6,.8,.95,1.07,1.17,1.26,1.34].forEach((x,i)=>drum(t+x,.3+i*.03,1.04));drum(t+1.62,.8,.84);[0,4,7,12,16,19,24].forEach((x,i)=>harp(t+1.62+i*.12,293.7*Math.pow(2,x/12),.5));hornS(t+1.62,146.8,2.6);sin(t+1.7,146.8,.16,4,0,.5);sin(t+1.7,220,.13,4,0,.7);sin(t+1.7,293.7,.1,4,0,.9);}
   };
 }
 
@@ -7609,11 +7609,11 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、右上の「受け取る」を押すと、コインになります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
      <li><b>お店</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===9))}日達成すると入れます。店主の梟から品を買うと、効果がずっと続きます。1日に1回、値段の交渉もできます。応じてもらえたら、難しい問題3問に全問正解すると、その日だけ1割引きになります。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
      <li><b>時計塔</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===2))}日達成すると入れます。60秒で2択に何問正解できるかを競います。コインが出るのは1日1回の勝負だけで、練習は何度でもできます。2択なので、正解しても建物は育ちません。間違えた問題は復習に入ります。</li>
-     <li><b>城</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===6))}日達成すると入れます。4択に正解すると門が1つ開き、10の門の先の天守を目指します。3回間違えると終わりです。コインのほうびが出るのは1日1回の登城（100枚）だけで、稽古は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
+     <li><b>城</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===6))}日達成すると入れます。4択に正解すると門が1つ開き、10の門の先にある、王の塔を目指します。3回間違えると終わりです。コインのほうびが出るのは1日1回の挑戦（100枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
      <li><b>噴水</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===1))}日達成すると入れます。間違えるまで続く勝負です。1問正解するごとに水が4m上がり、続けるか、水を止めてコインを受け取るかを選びます。3問ごとに石の皿が満ち、満ちた分のコインは間違えても残ります。コインのほうびが出るのは1日1回（50枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
      <li><b>観覧車</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===5))}日達成すると入れます。8つのかごに、カテゴリーごとの問題が乗っています。正解すると灯りがともり、暗いかごには2周目にもう一度挑戦できます。コインのほうびが出るのは1日1回（100枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
      <li><b>灯台</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===7))}日達成すると入れます。長く解いていない問題に答えて、霧の海の船を港へ導きます。間違えても、残りの答えからもう一度だけ選べます（成績に残るのは1回目の答えです）。コインのほうびが出るのは1日1回（100枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
-     <li><b>橋</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===3))}日達成すると入れます。苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後にトラックを渡すときに、同じ問題で締め直します。コインのほうびが出るのは1日1回の工事（100枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
+     <li><b>橋</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===3))}日達成すると入れます。苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後に石を積んだ馬車を渡すときに、同じ問題で締め直します。コインのほうびが出るのは1日1回の工事（100枚）だけで、練習は何度でも無料です。ふつうの問題と同じように、正解すると建物も育ちます。</li>
      <li><b>図書館</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===4))}日達成すると入れます。館内の本棚を選ぶと論文の本が並び、コインで本を開くと、その本の5問が、ふだんの出題にも加わります。</li>
      <li><b>BGMと操作音</b>：「設定」の「音」で、曲と音量を選べます。スマホでは「その他」からも、BGMを止めたり流したりできます。iPhoneなどは、画面を押すまで音を出せない決まりなので、起動画面の「はじめる」を押すと流れ始めます。</li>
      <li><b>途中でやめても大丈夫</b>：クイズを途中で閉じても、次に開いた時に続きから再開できます。</li>
