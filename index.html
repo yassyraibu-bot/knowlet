@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-eD0WVJfk6gXU025qIZycZbSyRhXnDSHLLmp1GwzK2FQ=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-WWlc8c1ghAsvU2C68ajCL7ppo1V7MK/FT8utjO6uN8w=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3353,14 +3353,15 @@ function markPic(n,has){var k="m"+n,m=TOWN_META[k],W=240,H=288,w=Math.min(W*.97,
   (has?loadTown([k],t):getArt(k)).then(function(){var c=sprite(k,t,false,w),x=cv.getContext("2d");if(!c)return;x.drawImage(c,(W-w)/2,H*.985-w*m[0],w,w*m[0]);if(!has){x.globalCompositeOperation="source-in";x.fillStyle="#d5deef";x.fillRect(0,0,W,H);}});return cv;}
 /* 月が変わっても街に残すための条件（MARKS）。中に入れるかどうか（PLACES）とは別なので、必ず「街に残す」の話として書く */
 function markInfo(n,st){var M=MARKS[n],t=myMarks().m[n],box=el("div","mkinfo");
+  if(!M){box.appendChild(el("p",null,"<b>月が変わると街から消えます</b><br>街に残す条件はありません。翌月も、達成した日数がたまると、また開きます。"));return box;}
   if(t){var d=new Date(t);box.appendChild(el("p",null,"<b>月が変わっても街に残ります</b><br>"+d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日に、「"+M.how+"」の条件を満たしました。"));return box;}
   var v=Math.min(M.need-1,(st||markStats())[M.of]);
   box.appendChild(el("p",null,"<b>月が変わっても街に残すには</b><br>"+M.how+"します。今は"+v+M.unit+(M.of==="run"?"連続":"")+"で、"+markLeft(n,st)+(M.of==="run"?"と残ります。":"です。")));
   box.appendChild(el("div","bar",'<i style="width:'+Math.floor(v/M.need*100)+'%"></i>'));return box;}
 /* 名所の一覧。1つの名所を1行にまとめ、右に「今月入れるか」、名前の下に「街に残るか」を出す。絵は、街に見えている名所だけ色が付く */
 function placeList(){
-  var R=monthRoad(),st=markStats(),l=el("div","places");l.appendChild(el("p","small muted","1日の目標を達成した日数で開き、月末に閉まります。名所ごとの条件も満たすと、閉まっている間も街に残ります。"));
-  PLACES.forEach(function(P){var S=placeState(P,R,st);l.appendChild(fold("p"+P.art,P.name,S.hint,function(x){x.appendChild(placeBox(P));if(MARKS[P.art])x.appendChild(markInfo(P.art,st));},{pic:markPic(P.art,S.seen),small:S.keep}));});
+  var R=monthRoad(),st=markStats(),l=el("div","places");l.appendChild(el("p","small muted","1日の目標を達成した日数で開き、月末に閉まります。お店と遊技場のほかは、名所ごとの条件も満たすと、閉まっている間も街に残ります。"));
+  PLACES.forEach(function(P){var S=placeState(P,R,st);l.appendChild(fold("p"+P.art,P.name,S.hint,function(x){x.appendChild(placeBox(P));x.appendChild(markInfo(P.art,st));},{pic:markPic(P.art,S.seen),small:S.keep}));});
   return l;}
 /* 「街に残る名所になりました」のお知らせ。今月もう開いていて街に見えていることがあるので、「建ちました」とは書かない */
 function newsBox(ns,past){var b=el("div","news"+(ns.length>1?" many":"")),p=el("div","pics"),t=el("div");ns.forEach(function(n){var c=markPic(n,true);c.className="";p.appendChild(c);});
@@ -3554,7 +3555,7 @@ function monthRoad(){var d=new Date(),G=todayGoal();
 function placeState(P,R,st){
   var need=needOf(P,R.end),d=need-R.n,open=d<=0,M=MARKS[P.art],t=M&&myMarks().m[P.art]||0,late=!open&&d>R.left;if(R.end&&t>=R.end)t=0;
   return {need:need,due:Math.max(0,d),open:open,late:late,kept:t,seen:open||!!t,hint:open?"開いています":!late?"目標達成 あと"+d+"日":"今月は入れません",
-    keep:!M?"":t?"月が変わっても街に残ります":"街に残すには、"+markLeft(P.art,st)};}
+    keep:!M?"目標を"+need+"日達成で開きます":t?"月が変わっても街に残ります":"街に残すには、"+markLeft(P.art,st)};}
 function markLeft(n,st){var M=MARKS[n],v=Math.min(M.need-1,(st||markStats())[M.of]);return "あと"+(M.need-v)+(M.of==="run"?"日続ける":M.unit);}
 function monthGoals(base){var gl=cityByU[currentUser]||{};return Object.keys(gl).filter(function(k){return gl[k].ok&&+k>base&&+k<=base+31;}).length;}
 function placeBox(P){

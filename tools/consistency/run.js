@@ -37,11 +37,12 @@ function look() {
   same("目標の問題数", {出題画面: num(/\/ ?(\d+)問/, day), 入力欄: $a(".goals input")[0].value, 名所の開き方: num(/1日の目標（(\d+)問）/, mr)});
   same("コイン", coin);
   // 名所。1つの名所が、どの画面でも同じ状態に見えるか
-  const list = {}; $a(".fold.sub").forEach((f) => { const b = f.querySelector(".foldh b").cloneNode(true), s = b.querySelector("small"); if (s) s.remove(); const n = b.textContent; if (list[n]) bad.push("名所が一覧に2回出ています: " + n); list[n] = {hint: tx(f.querySelector(".foldh>span")), box: tx(f.querySelector(".arcbox")), go: $a(".arcbox .btn", f).length > 0}; });
+  const list = {}; $a(".fold.sub").forEach((f) => { const b = f.querySelector(".foldh b").cloneNode(true), s = b.querySelector("small"); if (s) s.remove(); const n = b.textContent; if (list[n]) bad.push("名所が一覧に2回出ています: " + n); list[n] = {small: tx(f.querySelector(".foldh small")), hint: tx(f.querySelector(".foldh>span")), box: tx(f.querySelector(".arcbox")), go: $a(".arcbox .btn", f).length > 0}; });
   const names = PLACES.map((P) => P.name), tags = $a(".citytag").map((e) => e.textContent), lamp = $a(".mkrow button").reduce((o, b) => { o[tx(b)] = b.classList.contains("has"); return o; }, {});
   names.forEach((n) => {
     const kind = (t) => (/開いています/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
     same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
+    if (!list[n].small) bad.push("名所「" + n + "」の名前の下に、条件が書かれていません");
     if (n in lamp && tags.includes(n) && !lamp[n]) bad.push("名所「" + n + "」は街に出ているのに、名所の並びでは建っていない絵");
   });
   const op = num(/名所 (\d+) \//, tx($a(".foldh").find((b) => /街の成長/.test(b.textContent))));
