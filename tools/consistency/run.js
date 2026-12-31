@@ -41,7 +41,7 @@ function look() {
   const names = PLACES.map((P) => P.name), tags = $a(".citytag").map((e) => e.textContent), lamp = $a(".mkrow button").reduce((o, b) => { o[tx(b)] = b.classList.contains("has"); return o; }, {});
   names.forEach((n) => {
     const kind = (t) => (/開いています/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
-    same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /は間に合いません|は閉まっています/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
+    same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
     if (n in lamp && tags.includes(n) && !lamp[n]) bad.push("名所「" + n + "」は街に出ているのに、名所の並びでは建っていない絵");
   });
   const op = num(/名所 (\d+) \//, tx($a(".foldh").find((b) => /街の成長/.test(b.textContent))));

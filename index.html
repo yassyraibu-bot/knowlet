@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-nIoRMzjxz1LtJHo490Itgu7vXkkx6O1yLatVcSzaY9E=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-eD0WVJfk6gXU025qIZycZbSyRhXnDSHLLmp1GwzK2FQ=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -846,7 +846,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=128; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=129; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3231,7 +3231,7 @@ function roadBox(){
   if(isGuest())return box;
   var R=monthRoad(),shut=PLACES.filter(function(P){return !placeState(P,R).open;}).sort(function(a,b){return needOf(a)-needOf(b);}),P=shut[0],S=P&&placeState(P,R);
   if(P&&!S.late)box.appendChild(roadRow([markPic(P.art,true)],"次の名所",P.name,"目標達成 あと<b>"+S.due+"</b>日",pips(R.n,S.need),R.done?"今日の分は達成しました":"今日の分は、あと"+R.rest+"問です",openMarkRoad,"rm"));
-  else box.appendChild(roadRow([markPic(P?P.art:PLACES[PLACES.length-1].art,true)],"今月の名所",P?PLACES.length-shut.length+"か所が開きました":"すべて開きました","",null,P?"ほかの名所は、今月はもう開きません。来月1日から数え直します":"今月の終わりまで入れます",openMarkRoad,"rm"));
+  else box.appendChild(roadRow([markPic(P?P.art:PLACES[PLACES.length-1].art,true)],"今月の名所",P?PLACES.length-shut.length+"か所が開きました":"すべて開きました","",null,P?"ほかの名所は、今月は入れません。来月1日から数え直します":"今月の終わりまで入れます",openMarkRoad,"rm"));
   return box;}
 /* 説明の中の「問題を解く」。出題画面の開始ボタンと同じ動きをする */
 function roadGo(c,close){var s=document.getElementById("home_start");if(!s||s.disabled)return;var b=el("button","btn","問題を解く");b.onclick=function(){close();s.click();};c.appendChild(b);}
@@ -3553,7 +3553,7 @@ function monthRoad(){var d=new Date(),G=todayGoal();
    R=monthRoad()。過ぎた月は {n:その月の達成日数, left:0, end:その月の終わり} */
 function placeState(P,R,st){
   var need=needOf(P,R.end),d=need-R.n,open=d<=0,M=MARKS[P.art],t=M&&myMarks().m[P.art]||0,late=!open&&d>R.left;if(R.end&&t>=R.end)t=0;
-  return {need:need,due:Math.max(0,d),open:open,late:late,kept:t,seen:open||!!t,hint:open?"開いています":!late?"目標達成 あと"+d+"日":t?"今月は閉まっています":"今月は間に合いません",
+  return {need:need,due:Math.max(0,d),open:open,late:late,kept:t,seen:open||!!t,hint:open?"開いています":!late?"目標達成 あと"+d+"日":"今月は入れません",
     keep:!M?"":t?"月が変わっても街に残ります":"街に残すには、"+markLeft(P.art,st)};}
 function markLeft(n,st){var M=MARKS[n],v=Math.min(M.need-1,(st||markStats())[M.of]);return "あと"+(M.need-v)+(M.of==="run"?"日続ける":M.unit);}
 function monthGoals(base){var gl=cityByU[currentUser]||{};return Object.keys(gl).filter(function(k){return gl[k].ok&&+k>base&&+k<=base+31;}).length;}
@@ -3562,7 +3562,7 @@ function placeBox(P){
   b.appendChild(el("h3",null,P.name));b.appendChild(el("p",null,P.how));b.appendChild(el("p",null,P.price()));
   if(S.open){b.appendChild(el("p","muted","今月の達成が"+need+"日になり、開きました。今月の終わりまで入れます。"));var go=el("button","btn",P.name+"に入る");go.onclick=function(){openPay(function(){P.go(false);});};b.appendChild(go);return b;}
   var bar=el("div","bar",'<i style="width:'+Math.floor(n/need*100)+'%"></i>');b.appendChild(bar);
-  if(S.late)b.appendChild(el("p",null,"<b>"+S.hint+"。</b>今月の達成は"+n+"日で、開くには"+need+"日要ります。来月1日から、また数え直します。"+(P.art!==8&&!hasItem("ball")&&need-3-n<=R.left?"お店の「先回りの気球」を買うと、今月も間に合います。":"")));
+  if(S.late)b.appendChild(el("p",null,"<b>"+S.hint+"。</b>今月の達成は"+n+"日で、開くには"+need+"日要ります。来月1日から、また数え直します。"+(P.art!==8&&!hasItem("ball")&&need-3-n<=R.left?"ただし、お店の「先回りの気球」を買えば、今月でもまだ間に合います。":"")));
   else b.appendChild(el("p",null,"1日の目標を今月"+need+"日達成すると開きます。今"+n+"日で、<b>あと"+S.due+"日の達成</b>が要ります。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")));
   if(isLeader()&&P.art!==9){var t=el("button","txtbtn main","管理者として試しに入る");t.onclick=function(){P.go(true);};b.appendChild(t);}
   return b;}
@@ -3591,7 +3591,7 @@ function openCoinMenu(){
     for(i=0;i<a[0];i++)dn.appendChild(el("i",i<n?"y":""));c._d.appendChild(dn);c._d.appendChild(el("span","n","<span>今月 "+n+" / "+a[0]+"日</span><b>"+(a[2].late?"来月また数え直し":a[2].hint)+"</b>"));if(a[2].late)c.classList.add("late");
     if(isLeader()&&a[1].art!==9){var t=el("button","try","試しに入る");t.type="button";t.setAttribute("aria-label","管理者として"+a[1].name+"に試しに入る");t.onclick=function(){close();a[1].go(true);};c.appendChild(t);}
     return c;}).filter(function(c){return !c.classList.contains("late")||!late.push(c);});
-  [["コインを使う",use],["コインをもらう",earn],["これから開ける名所",shut,"1日の目標を達成した日数で開きます。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")],["今月はもう開かない名所",late]].forEach(function(g){if(!g[1].length)return;list.appendChild(el("h2",null,g[0]));if(g[2])list.appendChild(el("p","ex",g[2]));g[1].forEach(function(c){list.appendChild(c);});});
+  [["コインを使う",use],["コインをもらう",earn],["これから開ける名所",shut,"1日の目標を達成した日数で開きます。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")],["今月は入れない名所",late]].forEach(function(g){if(!g[1].length)return;list.appendChild(el("h2",null,g[0]));if(g[2])list.appendChild(el("p","ex",g[2]));g[1].forEach(function(c){list.appendChild(c);});});
   list.querySelectorAll(".card").forEach(function(c,i){c.style.animationDelay=60+i*45+"ms";});
   sh.appendChild(top);sh.appendChild(list);root.appendChild(dim);root.appendChild(sh);document.body.appendChild(root);holdTouch(root);pill.setAttribute("aria-expanded","true");coinSpin(pill.querySelector(".kcoin"),3,1000);
   if(!calm())sh.animate(wide?[{transform:"translateY(-14px) scale(.97)",opacity:0},{transform:"none",opacity:1}]:[{transform:"translateY(100%)"},{transform:"none"}],{duration:wide?200:360,easing:"cubic-bezier(.2,.9,.25,1)"});
