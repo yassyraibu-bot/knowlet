@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-VjejXWrSCozblJZ+/z69cB65C2xLOK/Z/YXM2S1vBpg=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-T+zw0a4y3HREYWvGxJLJy0AG8DIPJrVt+mPdCeOZ2xg=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -292,6 +292,7 @@ window.KN_GUEST="";
   #cm .d{position:absolute;z-index:2;left:14px;top:10px;bottom:12px;right:12px;display:flex;flex-direction:column} #cm strong{font:900 21px/1.3 "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif} #cm .h{font-size:13px;line-height:1.4;max-width:64%;color:#eef3ee}
   #cm .c{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums} #cm .c img{width:22px;height:22px;flex:none} #cm .c i{font-style:normal;font-size:13px;padding:1px 8px;border-radius:99px;background:#ffffff26} #cm .c .r{background:#ffdede;color:#a51616} #cm .c .g{background:#c9f7d8;color:#0d5a2c}
   #cm .in{position:absolute;z-index:3;right:12px;bottom:12px;height:36px;padding:0 17px;border-radius:11px;background:var(--go);color:var(--txt);box-shadow:0 3px 0 var(--go2);font-weight:800;display:grid;place-items:center} #cm .in.s{background:var(--panel);box-shadow:0 3px 0 #b7c4bb}
+  #cm .ex{margin:-6px 4px 0;font-size:13px;color:#cfe0d8} #cm .late .dn .y{background:#8fa39b} #cm .late .n b{color:#b9c9c1;font-weight:400;font-size:13px}
   #cm .off{height:104px} #cm .off>img{filter:grayscale(1) brightness(.5)} #cm .off::after{box-shadow:inset 0 0 0 1.5px #5c7f7466} #cm .off::before{background:linear-gradient(90deg,#0f2a25f2 0,#0f2a25b0 60%,#0f2a2570)}
   #cm .dn{display:flex;gap:2px;margin-top:auto;height:9px} #cm .dn i{flex:1;border-radius:2px;background:#ffffff2e} #cm .dn .y{background:#e6c277} #cm .n{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;color:#eef3ee;font-variant-numeric:tabular-nums} #cm .n b{color:#e6c277;font-size:14px}
   #cm .lock{position:absolute;z-index:3;right:12px;top:11px;width:34px;height:34px;border-radius:50%;background:#06120fc0;display:grid;place-items:center} #cm .lock svg{width:17px;height:17px;stroke:#e6c277;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round} #cm .try{position:absolute;z-index:4;right:52px;top:6px;min-height:44px;border:0;background:none;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}
@@ -457,6 +458,18 @@ window.KN_GUEST="";
   .weaktop{margin:0 0 4px} .weakq{overflow-wrap:anywhere} .weakq .q{font-size:15px;font-weight:600;line-height:1.7;white-space:pre-wrap} .weakq .row{justify-content:space-between;gap:8px 14px} .weakq b.ng{color:var(--ng)} .weakq b.ok{color:var(--ok)}
   @media(max-width:640px){.skyin.top{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 22px} .top .side{display:contents} .top .side>.today{order:-2} .top .side>.start{order:-1;margin:0 0 10px} .top .side>:is(.streak,.goals){margin-top:4px} .gbar{padding-bottom:6px} .top .today .n{font-size:34px} .todayb{grid-template-columns:minmax(0,1fr);gap:12px} .todayb .towerbox{max-width:240px;margin:0 auto;width:100%} .todayb .planwrap{max-width:320px;margin:0 auto;width:100%}}
   @media(prefers-reduced-motion:reduce){.citytag,.citynowtag{animation:none} .citynow{display:none}}
+  /* 次の目標（次の建物と次の名所）。押すと説明が出る */
+  .road{display:grid;gap:8px;margin:14px 0 4px} .rd{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 12px 8px 8px;border:1.5px solid var(--gold);border-radius:14px;background:var(--panel);color:var(--txt);font:inherit;text-align:left;cursor:pointer;text-shadow:none} .rd:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+  .rd .pc{flex:0 0 116px;display:flex;align-items:center;justify-content:center} .rd canvas{display:block;width:60px;height:auto;max-height:64px;object-fit:contain} .rt canvas:first-child:not(:last-child){width:42px;opacity:.75} .rd .ar{flex:none;width:0;height:0;margin:0 3px;border:5px solid transparent;border-left:7px solid var(--go2);border-right:0}
+  .rt canvas:last-child{animation:rdnext 2.2s ease-in-out infinite;transform-origin:50% 100%} .rt.near canvas:last-child{animation-duration:1.2s} @keyframes rdnext{50%{transform:scale(1.12);filter:drop-shadow(0 0 6px #e9b93f)}}
+  .rd .tx{flex:1 1 0;min-width:0;display:grid;gap:5px} .rd .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 8px} .rd strong{font-size:16px;line-height:1.35} .rd strong small{display:block;font-size:12px;font-weight:400;color:var(--muted)} .rd em{font-style:normal;font-size:13px;font-weight:700;line-height:1.4;color:var(--go2);font-variant-numeric:tabular-nums} .rd em b{font-size:20px;margin:0 1px}
+  .rd .nt{font-size:12px;line-height:1.4;color:var(--muted)} .rd.near .nt{color:var(--go2);font-weight:700} .rd .bar,.vn .bar{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden} .rd .bar i,.vn .bar i{display:block;height:100%;border-radius:4px;background:var(--gold)} .pips{display:flex;gap:2px;height:8px} .pips i{flex:1;border-radius:2px;background:var(--soft)} .pips .y{background:var(--gold)}
+  .verdict .upnow{margin:4px 0 8px;padding:7px 12px;border:1.5px solid var(--gold);border-radius:12px;background:var(--has);color:var(--txt);font-size:19px;font-weight:700;line-height:1.35;animation:upnow .7s .25s cubic-bezier(.2,1.5,.4,1) backwards} .upnow small{display:block;font-size:12px;font-weight:400} @keyframes upnow{from{transform:scale(.7);opacity:0}}
+  .verdict .vn{display:grid;gap:4px;margin:8px 0;font-size:13px} .vn b{color:var(--go2);white-space:nowrap}
+  .roadinfo h3{margin:14px 0 2px;color:var(--txt);font-weight:700} .roadinfo p{margin:0;font-size:14px;line-height:1.65} .roadinfo .planwrap,.roadinfo>.towerbox{max-width:260px;margin:0 auto;width:100%} .roadinfo>.btn{width:100%;margin-top:16px;padding:13px} .roadinfo .cnt{margin:12px 0 4px;padding:8px 12px;border-radius:10px;background:var(--has)} .cnt b{font-size:18px;font-variant-numeric:tabular-nums}
+  .rlist>div{display:flex;align-items:center;gap:10px;min-height:50px;border-top:1px solid var(--soft);font-size:14px} .rlist>div:first-child{border-top:0} .rlist canvas{width:38px;height:auto} .rlist span{flex:1 1 0;min-width:0} .rlist small{display:block;font-size:12px;color:var(--muted)} .rlist em{font-style:normal;font-size:13px;font-weight:700;color:var(--go2)} .rlist .open em{color:var(--ok)} .rlist .no{color:var(--muted)} .rlist .no em{font-weight:400;color:var(--muted)}
+  @media(max-width:640px){.top .side>.road{order:-1;margin:0 0 12px}} @media(max-width:359px){.rd{gap:8px} .rd .pc{flex-basis:92px} .rd canvas{width:46px} .rt canvas:first-child:not(:last-child){width:34px}}
+  @media(prefers-reduced-motion:reduce){.rt canvas:last-child,.verdict .upnow{animation:none}}
   /* 街の名所 */
   .side h2.show{display:block}
   /* 遊技場。中の部品はすべて #arc の中だけに効かせる */
@@ -835,7 +848,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=126; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=127; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3090,27 +3103,28 @@ function townBox(st,o){
     for(let j=0;j<16;j++){const a=j/16*Math.PI*2,u=s.w*(.32+.3*e),v=s.w*(.32+.18*e);x.moveTo(cx+Math.cos(a)*v,y+Math.sin(a)*v);x.lineTo(cx+Math.cos(a)*u,y+Math.sin(a)*u);}x.stroke();x.restore();}
   function frame(ms){const s=shot(st);if(ms>=end)return blend(null,s,1);const p=from?clamp((ms-250)/650):1,x=blend(from?shot(from):null,s,p);
     if(from&&(from.key!==st.key||from.l<st.l))spark(x,s,(ms-450)/550);if(o.done)[0,300].forEach(function(d){spark(x,s,(ms-(from?1000:100)-d)/700);});}
-  /* ---- これからの育ち方を、今の姿から順に変えて見せる。最後は今の姿に戻す ---- */
+  /* ---- これからの育ち方を、今の姿から順に変えて見せる。見えている間、くり返す。動きを減らす設定では、ボタンで1つずつ見る ---- */
   let wrap=box,startPlan=null;
   const state=function(i){return i?plan[i-1].st:st;};
   function point(x,n,al){const k=W/Math.max(120,cv.clientWidth||W),fs=Math.min(22,13*k),tx="あと"+n+"問";x.save();x.globalAlpha=al;x.font="700 "+fs+"px -apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif";
     const tw=x.measureText(tx).width+fs*1.1,th=fs*1.8;x.fillStyle="#f4efe0";x.strokeStyle="#1c2b27";x.lineWidth=1.4;x.beginPath();if(x.roundRect)x.roundRect(10,10,tw,th,th/2);else x.rect(10,10,tw,th);x.fill();x.stroke();
     x.fillStyle="#1c2b27";x.textAlign="center";x.textBaseline="middle";x.fillText(tx,10+tw/2,10+th/2+.5);x.restore();}
   if(plan){
-    wrap=el("div","planwrap");wrap.appendChild(box);const cap=el("div","plancap"),txt=el("p"),btn=el("button",null,calm()?"次の姿":"もう一度");btn.type="button";cap.appendChild(txt);cap.appendChild(btn);(o.capTo||wrap).appendChild(cap);
-    const n=plan.length,ST=2600,GO=900;let on=false,at=0,seen=false,acc=0,loops=0,last=0,raf=0,still=0;
+    wrap=el("div","planwrap");wrap.appendChild(box);const cap=el("div","plancap"),txt=el("p"),btn=el("button",null,"次の姿");btn.type="button";cap.appendChild(txt);if(calm())cap.appendChild(btn);(o.capTo||wrap).appendChild(cap);
+    const n=plan.length,ST=2600,GO=900;let at=0,seen=false,acc=0,lap=0,last=0,raf=0,still=0,held="";
     const say=function(i){if(at!==i){at=i;txt.innerHTML=plan[i-1].text;}};
-    const rest=function(){on=false;hold.classList.remove("preview");btn.style.visibility="";blend(null,shot(st),1);say(1);};
-    const tick=function(now){raf=0;if(!on||!cv.isConnected)return;if(!seen){last=0;return;}
-      if(last)acc+=Math.min(100,now-last);last=now;if(acc>=ST*n+500){acc=0;if(++loops>=2)return rest();}
-      const i=Math.min(n,Math.floor(acc/ST)+1),ms=acc-(i-1)*ST,b=shot(state(i)),x=blend(shot(state(i-1)),b,clamp((ms-GO)/500));spark(x,b,(ms-GO-200)/700);point(x,plan[i-1].n,Math.min(1,ms/250));say(i);raf=requestAnimationFrame(tick);};
-    const play=function(){on=true;acc=0;last=0;hold.classList.add("preview");btn.style.visibility="hidden";if(!raf)raf=requestAnimationFrame(tick);};
-    btn.onclick=function(){if(calm()){still=(still+1)%(n+1);if(!still)return rest();hold.classList.add("preview");point(blend(null,shot(state(still)),1),plan[still-1].n,1);say(still);return;}if(on)return;loops=1;play();};
-    say(1);btn.style.visibility=calm()?"":"hidden";
-    startPlan=function(){if(!cv.isConnected)return;if(calm())return rest();frame(1e9);
+    const rest=function(){blend(null,shot(st),1);say(1);};
+    const tick=function(now){raf=0;if(!cv.isConnected)return;if(!seen){last=0;return;}
+      if(last)acc+=Math.min(100,now-last);last=now;if(acc>=ST*n+500){acc=0;lap=1;}raf=requestAnimationFrame(tick);
+      const i=Math.min(n,Math.floor(acc/ST)+1),ms=acc-(i-1)*ST,hush=ms>450&&ms<GO?i+"a":ms>GO+1000?i+"b":"";
+      /* 絵が変わらない間は描き直さない（電池のため） */
+      if(hush&&hush===held)return;held=hush;const b=shot(state(i)),back=i===1&&lap&&ms<400,x=back?blend(shot(state(n)),shot(st),ms/400):blend(shot(state(i-1)),b,clamp((ms-GO)/500));if(!back)spark(x,b,(ms-GO-200)/700);point(x,plan[i-1].n,Math.min(1,ms/250));say(i);};
+    btn.onclick=function(){still=(still+1)%(n+1);if(!still)return rest();point(blend(null,shot(state(still)),1),plan[still-1].n,1);say(still);};
+    say(1);
+    startPlan=function(){if(!cv.isConnected)return;if(calm())return rest();frame(1e9);const go=function(){last=0;held="";if(!raf)raf=requestAnimationFrame(tick);};
       /* 画面に見えている間だけ動かす */
-      if(typeof IntersectionObserver==="undefined"){seen=true;return play();}
-      const io=new IntersectionObserver(function(es){if(!cv.isConnected){io.disconnect();return;}seen=es[es.length-1].isIntersecting;if(seen&&on&&!raf){last=0;raf=requestAnimationFrame(tick);}},{threshold:.6});on=true;hold.classList.add("preview");io.observe(cv);};
+      if(typeof IntersectionObserver==="undefined"){seen=true;return go();}
+      const io=new IntersectionObserver(function(es){if(!cv.isConnected){io.disconnect();return;}seen=es[es.length-1].isIntersecting;if(seen)go();},{threshold:.3});io.observe(cv);};
   }
   const all=[st].concat(from||[],plan?plan.map(function(p){return p.st;}):[]);
   Promise.all([loadBack("bg1",t),loadTown(all.map(townArt),t,all.some(function(s){return s.bad;}))]).then(function(){
@@ -3122,10 +3136,16 @@ function townBox(st,o){
 }
 /* 問題の横に出す今日の建物。moved=答えた直後（前の姿から変わるところを見せる） */
 function sessionTower(moved){const s=session.step;return townBox(todayTown(quizActive&&session.exam),{small:true,from:moved&&s&&!session.exam?s.from:null});}
+/* 答えた直後に、建て替わったことと、次の建物までの残りを伝える */
+function nextLine(){
+  var s=session.step;if(!s||s.lens||!s.to)return null;var T=todayNext(),up=s.from&&s.from.key!==s.to.key,o={};
+  if(up)o.up=el("p","upnow","<small>"+(s.from.key?"建て替わりました":"建ちました")+"</small>"+TOWN_NAME[s.to.key]);
+  if(T.next)o.next=el("p","vn","<span>次は「"+TOWN_NAME[T.next.st.key]+"」　<b>あと"+T.next.n+"問ほど</b></span><span class=\"bar\"><i style=\"width:"+Math.max(4,Math.round(T.pct))+"%\"></i></span>");
+  return o;}
 /* 答えた直後の一言 */
 function stepText(ok){
   if(session.step&&session.step.lens)return "虫めがねを使ったので、コインは出ず、建物も育ちません。";
-  var s=session.step||{},n=LV_NAME[s.now]||"",f=s.from,b=s.to,up=f&&b&&b.key!==f.key?"今日の建物が「"+TOWN_NAME[b.key]+"」になりました。":"";
+  var s=session.step||{},n=LV_NAME[s.now]||"",f=s.from,b=s.to,up="";
   if(!ok)return up+"雨雲がかかりました。"+(s.now<s.was?"この問題の覚えた度合いは「"+LV_NAME[s.was]+"」から「"+n+"」に戻ります。":"")+"もう一度解いて正解すると、雲が晴れます。";
   return up+(s.fixed?(b&&b.bad?"この問題の雨雲が晴れました。今日の建物には、あと"+b.bad+"問残っています。":"雨雲が晴れました。"):"")+(!s.was?"別の日にも正解すると、覚えた度合いが「緑」に上がります。":s.now>s.was?"この問題の覚えた度合いが「"+n+"」に上がりました。":s.fixed?"":"この問題の覚えた度合いは「"+n+"」です。"+(s.now<5?"次に上がるのは、別の日に正解したときです。":""))+(s.grad?"苦手な問題から外れました。":"");
 }
@@ -3163,12 +3183,52 @@ function growPlan(list,lv){
 }
 /* 今日の建物。間違えたままの問題がなければ、次に建て替わる建物を見せる。いちばん大きくなったあとは育ち方を見せる */
 function todayPlan(list,lv){
-  var s=townState(list,lv);if(s.bad||s.t>5&&s.n||list.length>=CITY_MAX)return growPlan(list,lv).steps;
-  var cur=list.slice(),steps=[],was=s;
+  var s=townState(list,lv);return s.bad||s.t>5&&s.n||list.length>=CITY_MAX?growPlan(list,lv).steps:nextTowns(list,s);
+}
+/* ふつうの問題を1問ずつ足して、次に建て替わる建物を2つ先まで求める。s=今の姿 */
+function nextTowns(list,s){
+  var cur=list.slice(),steps=[],was=s;if(s.t>5&&s.n)return steps;
   for(var k=1;cur.length<CITY_MAX&&steps.length<2;k++){cur=cur.concat([{id:null,l:1,c:2,bad:false}]);var now=townState(cur,s.l);
     if(now.key===was.key)continue;steps.push({n:k,st:Object.assign(now,{l:s.l}),text:list.length?"<b>ふつうの問題をあと"+k+"問解く</b>と、「"+TOWN_NAME[now.key]+"」に建て替わります":"<b>"+k+"問解く</b>と、「"+TOWN_NAME[now.key]+"」が建ちます"});was=now;}
   return steps;
 }
+/* 今日の建物と、その次。{now:今の姿, next:次の建物(ないときは null), list, lv, pct:次の建物までの進み具合} */
+function todayNext(){
+  var r=todayRec(),a=r&&r.b?dayBlocks(r,markMap()):[],lv=r?r.l:0,now=townState(a,lv),nx=nextTowns(a,now)[0]||null,from=TIER_AT[now.t-1]||0;
+  return {now:now,next:nx,list:a,lv:lv,pct:nx?Math.max(0,Math.min(100,(now.p-from)/(now.p+nx.n*CUT_PT[2]-from)*100)):100};}
+/* 小さな建物の絵 */
+function townPic(st){var k=townArt(st),W=192,H=192,cv=mkCanvas(W,H),t=dayPart();cv.setAttribute("aria-hidden","true");
+  loadTown([k],t).then(function(){var m=TOWN_META[k],w=Math.min(W*.98,H*.98/m[0]);putTown(cv.getContext("2d"),k,W/2,H*.99-m[0]*(1-m[1])*w,w,t,1,false);});return cv;}
+/* ---- 次の目標 ----
+   出題画面と結果画面に、「次の建物」と「次の名所」までに何をすればよいかを並べる。押すと、くわしい説明が出る */
+function roadRow(pics,small,name,right,body,note,go,cls){
+  var b=el("button","rd "+cls),p=el("span","pc"),t=el("span","tx"),h=el("span","hd");b.type="button";pics.forEach(function(c,i){if(i)p.appendChild(el("i","ar"));p.appendChild(c);});
+  h.appendChild(el("strong",null,"<small>"+small+"</small>"+name));if(right)h.appendChild(el("em",null,right));t.appendChild(h);if(body)t.appendChild(body);if(note)t.appendChild(el("span","nt",note));b.appendChild(p);b.appendChild(t);b.onclick=go;return b;}
+function pips(n,need){var d=el("span","pips");d.setAttribute("aria-hidden","true");for(var i=0;i<need;i++)d.appendChild(el("i",i<n?"y":""));return d;}
+function roadBox(){
+  var box=el("div","road"),T=todayNext(),nx=T.next,bar=el("span","bar",'<i style="width:'+Math.max(4,Math.round(T.pct))+'%"></i>');
+  box.appendChild(nx?roadRow([townPic(T.now),townPic(nx.st)],"次の建物",TOWN_NAME[nx.st.key],"あと<b>"+nx.n+"</b>問"+(T.now.key?"ほど":""),bar,nx.n<3?"もうすぐ"+(T.now.key?"建て替わります":"建ちます"):"",openTownRoad,"rt"+(nx.n<3?" near":"")):
+    roadRow([townPic(T.now)],"今日の建物",TOWN_NAME[T.now.key]||"","",null,T.now.t>5?"いちばん大きな建物になりました":"今日はここまで大きくなりました",openTownRoad,"rt"));
+  if(isGuest())return box;
+  var R=monthRoad(),shut=PLACES.filter(function(P){return needOf(P)>R.n;}).sort(function(a,b){return needOf(a)-needOf(b);}),P=shut[0];
+  if(P&&placeDue(P,R)<=R.left)box.appendChild(roadRow([markPic(P.art,true)],"次の名所",P.name,"目標達成 あと<b>"+placeDue(P,R)+"</b>日",pips(R.n,needOf(P)),R.done?"今日の分は達成しました":"今日の分は、あと"+R.rest+"問です",openMarkRoad,"rm"));
+  else box.appendChild(roadRow([markPic(P?P.art:PLACES[PLACES.length-1].art,true)],"今月の名所",P?PLACES.length-shut.length+"か所が開きました":"すべて開きました","",null,P?"ほかの名所は、今月は間に合いません。来月1日から数え直します":"今月の終わりまで入れます",openMarkRoad,"rm"));
+  return box;}
+/* 説明の中の「問題を解く」。出題画面の開始ボタンと同じ動きをする */
+function roadGo(c,close){var s=document.getElementById("home_start");if(!s||s.disabled)return;var b=el("button","btn","問題を解く");b.onclick=function(){close();s.click();};c.appendChild(b);}
+function openTownRoad(){
+  var c=el("div","roadinfo"),T=todayNext(),R=isGuest()?null:monthRoad(),ov;c.appendChild(el("h2",null,"建物の育て方"));
+  c.appendChild(townBox(T.now,{plan:T.next?nextTowns(T.list,T.now):growPlan(T.list,T.lv).steps}));
+  c.appendChild(el("h3",null,"大きくする"));c.appendChild(el("p",null,"今日まだ解いていない問題を解くたびに育ち、大きな建物に建て替わります。難しい問題ほど早く育ちます。"));
+  if(R){c.appendChild(el("h3",null,"街に残す"));c.appendChild(el("p",null,R.done?"今日の目標を達成したので、この建物は街に残ります。":"今日の目標まで、あと"+R.rest+"問です。達成した日の建物だけが、街に残ります。"));}
+  c.appendChild(el("h3",null,"色を良くする"));c.appendChild(el("p",null,"別の日に同じ問題に正解すると、緑、紫、水、金の順に変わります。過ぎた日の建物も育ちます。"+(T.now.bad?"雨雲は、間違えた問題に正解すると晴れます。":"")));
+  roadGo(c,function(){ov.remove();});ov=showModal(c);}
+function openMarkRoad(){
+  var c=el("div","roadinfo"),R=monthRoad(),l=el("div","rlist"),ov;c.appendChild(el("h2",null,"名所の開き方"));
+  c.appendChild(el("p",null,"<b>1日の目標（"+(settings.dailyGoal||10)+"問）を達成した日数</b>で、順に開きます。待っているだけでは開きません。毎月1日に閉まり、また数え直します。"));
+  c.appendChild(el("p","cnt","今月の達成 <b>"+R.n+"</b>日　今日の分は"+(R.done?"達成しました":"あと<b>"+R.rest+"</b>問")));
+  PLACES.slice().sort(function(a,b){return needOf(a)-needOf(b);}).forEach(function(P){var d=placeDue(P,R),k=d<=0?"open":d>R.left?"no":"yet",r=el("div",k);r.appendChild(markPic(P.art,k!=="no"));r.appendChild(el("span",null,"<b>"+P.name+"</b><small>"+needOf(P)+"日達成で開く</small>"));r.appendChild(el("em",null,placeHint(P,R)));l.appendChild(r);});
+  c.appendChild(l);roadGo(c,function(){ov.remove();});ov=showModal(c);}
 /* 建物があとどれだけ育つか。1問は5段階で、別の日に正解するたびに1段階よくなる。
    full=false なら短い版（青い帯の中）。もうない問題は、これ以上育たないので数えない */
 function growInfo(bs){
@@ -3274,11 +3334,11 @@ function markInfo(n,st){var M=MARKS[n],t=myMarks().m[n],box=el("div","mkinfo");
   if(t){var d=new Date(t);box.appendChild(el("p",null,"<b>"+M.name+"</b>　"+M.how+"して、"+d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日に建ちました。"));return box;}
   var v=Math.min(M.need,(st||markStats())[M.of]);
   box.appendChild(el("p",null,"<b>"+M.name+"</b>　"+M.how+"すると建ちます。"));box.appendChild(el("div","bar",'<i style="width:'+Math.floor(v/M.need*100)+'%"></i>'));
-  box.appendChild(el("p",null,"今"+v+M.unit+"、あと"+(M.need-v)+M.unit));return box;}
+  box.appendChild(el("p",null,"今"+v+M.unit+(M.of==="run"?"連続、あと"+(M.need-v)+"日続けると建ちます":"、あと"+(M.need-v)+M.unit)));return box;}
 /* 街の下の、名所の一覧。はじめは、次に建ちそうな名所の説明を出す */
 function marksBox(){var me=myMarks(),st=markStats(),ids=MARKS.map(function(M,i){return i;}).slice(1),got=ids.filter(function(n){return me.m[n];}).length,
     left=ids.filter(function(n){return !me.m[n];}).sort(function(a,b){return st[MARKS[b].of]/MARKS[b].need-st[MARKS[a].of]/MARKS[a].need||a-b;}),on=left[0]||1;
-  var box=el("div","marks"),row=el("div","mkrow"),info=el("div");box.appendChild(el("div","gh","<span>街の名所</span><span>"+got+" / "+ids.length+"</span>"));box.appendChild(row);box.appendChild(info);
+  var box=el("div","marks"),row=el("div","mkrow"),info=el("div");box.appendChild(el("div","gh","<span>街に建つ名所</span><span>"+got+" / "+ids.length+"</span>"));box.appendChild(el("p","small muted","これまでの記録を満たすと街に建ち、翌月も残ります。中に入れるのは、今月開いている間です。"));box.appendChild(row);box.appendChild(info);
   function pick(n){on=n;[].forEach.call(row.children,function(b,i){b.classList.toggle("on",i+1===n);b.setAttribute("aria-pressed",String(i+1===n));});info.innerHTML="";info.appendChild(markInfo(n,st));}
   ids.forEach(function(n){var b=el("button",me.m[n]?"has":null);b.type="button";b.dataset.mark=n;b.appendChild(markPic(n,!!me.m[n]));b.appendChild(el("span",null,MARKS[n].name));b.onclick=function(){pick(n);};row.appendChild(b);});
   pick(on);return box;}
@@ -3317,7 +3377,7 @@ function cityCard(done){
   [head,view,msg,pick].forEach(function(e){hero.appendChild(e);});
   var gn=monthGoals(Math.floor(today/100)*100),opened=PLACES.filter(function(P){return gn>=needOf(P);}).length;
   card.appendChild(fold("city","街の成長","名所 "+opened+" / "+PLACES.length+" が開いています",function(h){
-    [notes,panel,coinBox()].concat(PLACES.map(function(P){var d=needOf(P)-gn;return fold("p"+P.art,P.name,d>0?"あと"+d+"日で開く":"開いています",function(x){x.appendChild(placeBox(P));},true);}),marksBox()).forEach(function(e){h.appendChild(e);});}));
+    [notes,panel,coinBox()].concat(PLACES.map(function(P){return fold("p"+P.art,P.name,placeHint(P,monthRoad()),function(x){x.appendChild(placeBox(P));},true);}),marksBox()).forEach(function(e){h.appendChild(e);});}));
   function okToday(){var r=recOf(today);return !!(r&&r.ok);}
   function recOf(k){return (cityByU[currentUser]||{})[k];}
   function lotFor(k,n){var r=recOf(k),v=null;if(r&&r.b&&(r.ok||k===today)){v=townState(dayBlocks(r,by),r.l);v.ok=!!r.ok;}return {k:k,n:n,z:1,v:v,art:v?townArt(v):"lot",future:k>today,today:k===today,sel:k===sel,flag:flags.has(k),rest:rests.has(k)};}
@@ -3462,13 +3522,20 @@ const PLACES=[{art:9,lead:"街や勉強に役立つ品を買う",now:function(){
 function spotNow(k){return playsToday(k)?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(SPOTS[k].cost(),"1回 ");}
 function needOf(P){return P.art!==8&&hasItem("ball")?Math.max(1,P.need-3):P.need;}
 function shortOf(cost,unit,tag){var n=cost-coinBalance();return {t:unit+coinN(cost),tag:n>0?["あと"+coinN(n),"r"]:tag,weak:n>0};}
+/* 今月の達成日数の見通し。n=達成した日数 left=これから達成できる日数（今日まだなら今日も入れる） rest=今日の目標まであと何問 */
+function monthRoad(){var d=new Date(),t=dayNum(d),r=todayRec(),done=!!(r&&r.ok);
+  return {n:monthGoals(Math.floor(t/100)*100),left:new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+(done?0:1),done:done,rest:done?0:Math.max(1,Math.min(CITY_MAX,settings.dailyGoal||10)-cityBlocks(r).length)};}
+/* 開くまでに、あと何日の達成が要るか。R.left より多ければ、今月は間に合わない */
+function placeDue(P,R){return needOf(P)-R.n;}
+function placeHint(P,R){var d=placeDue(P,R);return d<=0?"開いています":d>R.left?"今月は間に合いません":"目標達成 あと"+d+"日";}
 function monthGoals(base){var gl=cityByU[currentUser]||{};return Object.keys(gl).filter(function(k){return gl[k].ok&&+k>base&&+k<=base+31;}).length;}
 function placeBox(P){
   var b=el("div","arcbox"),n=monthGoals(Math.floor(dayNum(Date.now())/100)*100),need=needOf(P),open=n>=need;b.dataset.art=P.art;b.appendChild(markPic(P.art,open));
   b.appendChild(el("h3",null,P.name));b.appendChild(el("p",null,P.how));b.appendChild(el("p",null,P.price()));
   if(open){b.appendChild(el("p","muted","今月の達成が"+need+"日になり、開きました。今月の終わりまで入れます。"));var go=el("button","btn",P.name+"に入る");go.onclick=function(){openPay(function(){P.go(false);});};b.appendChild(go);return b;}
   var bar=el("div","bar",'<i style="width:'+Math.floor(n/need*100)+'%"></i>');b.appendChild(bar);
-  b.appendChild(el("p",null,"1日の目標を今月"+need+"日達成すると開きます。今"+n+"日、あと"+(need-n)+"日"));
+  var R=monthRoad();if(need-n>R.left)b.appendChild(el("p",null,"<b>今月は間に合いません。</b>今月の達成は"+n+"日で、開くには"+need+"日要ります。来月1日から、また数え直します。"+(P.art!==8&&!hasItem("ball")&&need-3-n<=R.left?"お店の「先回りの気球」を買うと、今月も間に合います。":"")));
+  else b.appendChild(el("p",null,"1日の目標を今月"+need+"日達成すると開きます。今"+n+"日で、<b>あと"+(need-n)+"日の達成</b>が要ります。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")));
   if(isLeader()&&P.art!==9){var t=el("button","txtbtn main","管理者として試しに入る");t.onclick=function(){P.go(true);};b.appendChild(t);}
   return b;}
 /* ---- 右上のコインを押すと開く、使う場所の一覧 ----
@@ -3480,7 +3547,7 @@ function coinPile(n){
   return box;}
 function openCoinMenu(){
   if(quizActive||isGuest()||document.querySelector("#cm,#pay,#arc,.pl9"))return;
-  var pill=$("#walNow"),pb=pill.getBoundingClientRect(),root=el("div"),dim=el("div","dim"),sh=el("div","sheet"),top=el("div","top"),tx=el("div","tx"),x=el("button","x",icon("x")),list=el("div","list"),bal=coinBalance(),n=monthGoals(Math.floor(dayNum(Date.now())/100)*100),shut=[],use=[],earn=[],wide=innerWidth>640,busy=false;
+  var pill=$("#walNow"),pb=pill.getBoundingClientRect(),root=el("div"),dim=el("div","dim"),sh=el("div","sheet"),top=el("div","top"),tx=el("div","tx"),x=el("button","x",icon("x")),list=el("div","list"),bal=coinBalance(),R=monthRoad(),n=R.n,shut=[],late=[],use=[],earn=[],wide=innerWidth>640,busy=false;
   root.id="cm";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","コインを使う場所");
   root.style.setProperty("--t",Math.max(12,Math.min(innerHeight*.4,pb.bottom+8))+"px");root.style.setProperty("--r",Math.max(12,document.documentElement.clientWidth-pb.right)+"px");
   var left=SHOP.filter(function(i){return !hasItem(i.id)&&i.p>bal;}).map(function(i){return i.p;}),open1=n>=needOf(PLACES[0]),hint=!open1?"目標を1日達成すると、お店が開きます":left.length?"次の品まで、あと"+coinN(Math.min.apply(null,left)-bal):SHOP.some(function(i){return !hasItem(i.id);})?"どの品でも買えます":"品はすべてそろいました";
@@ -3491,12 +3558,12 @@ function openCoinMenu(){
     var need=needOf(P);if(n<need){shut.push([need,P]);return;}
     var v=P.now?P.now():{t:""},c=shell(P,"button","on"),pay=/\d枚/.test(v.t);c.type="button";
     c._d.appendChild(el("span","c",(pay?'<img src="town/coin2.webp?v='+TOWN_VER+'" alt="">':"")+v.t+(v.tag?'<i class="'+(v.tag[1]||"")+'">'+v.tag[0]+"</i>":"")));c.appendChild(el("span","in"+(v.weak?" s":""),v.go||"入る"));c.onclick=function(){enter(P,c);};(P.earn?earn:use).push(c);});
-  shut=shut.sort(function(a,b){return a[0]-b[0];}).map(function(a){
+  shut.sort(function(a,b){return a[0]-b[0];});shut=shut.map(function(a){
     var c=shell(a[1],"div","off"),dn=el("span","dn"),i;c.appendChild(el("span","lock",'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'));
-    for(i=0;i<a[0];i++)dn.appendChild(el("i",i<n?"y":""));c._d.appendChild(dn);c._d.appendChild(el("span","n","<span>今月 "+n+" / "+a[0]+"日</span><b>あと"+(a[0]-n)+"日で開く</b>"));
+    for(i=0;i<a[0];i++)dn.appendChild(el("i",i<n?"y":""));c._d.appendChild(dn);c._d.appendChild(el("span","n","<span>今月 "+n+" / "+a[0]+"日</span><b>"+(a[0]-n>R.left?"来月また数え直し":"目標達成 あと"+(a[0]-n)+"日")+"</b>"));if(a[0]-n>R.left)c.classList.add("late");
     if(isLeader()&&a[1].art!==9){var t=el("button","try","試しに入る");t.type="button";t.setAttribute("aria-label","管理者として"+a[1].name+"に試しに入る");t.onclick=function(){close();a[1].go(true);};c.appendChild(t);}
-    return c;});
-  [["コインを使う",use],["コインをもらう",earn],["これから開く名所",shut]].forEach(function(g){if(!g[1].length)return;list.appendChild(el("h2",null,g[0]));g[1].forEach(function(c){list.appendChild(c);});});
+    return c;}).filter(function(c){return !c.classList.contains("late")||!late.push(c);});
+  [["コインを使う",use],["コインをもらう",earn],["これから開ける名所",shut,"1日の目標を達成した日数で開きます。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")],["今月は間に合わない名所",late]].forEach(function(g){if(!g[1].length)return;list.appendChild(el("h2",null,g[0]));if(g[2])list.appendChild(el("p","ex",g[2]));g[1].forEach(function(c){list.appendChild(c);});});
   list.querySelectorAll(".card").forEach(function(c,i){c.style.animationDelay=60+i*45+"ms";});
   sh.appendChild(top);sh.appendChild(list);root.appendChild(dim);root.appendChild(sh);document.body.appendChild(root);holdTouch(root);pill.setAttribute("aria-expanded","true");coinSpin(pill.querySelector(".kcoin"),3,1000);
   if(!calm())sh.animate(wide?[{transform:"translateY(-14px) scale(.97)",opacity:0},{transform:"none",opacity:1}]:[{transform:"translateY(100%)"},{transform:"none"}],{duration:wide?200:360,easing:"cubic-bezier(.2,.9,.25,1)"});
@@ -4469,7 +4536,7 @@ function shopFx(id,cv,calm){
    ball(dt){cam=[190,44,210];town('town_d');const k=E((t-1.3)/3),cx=X(298),top=Y(133),bw=104,hx=cx-34,bx=-70+(hx+70)*k,by=top-24-(1-k)*20+Math.sin(t*1.5)*(calm?0:3)-24*Math.sin(k*3.14),ar=t>4.4,rp=E((t-4.2)/.6);
      if(rp>0){x.strokeStyle='#5a3a1c';x.lineWidth=1.6;const L=30*rp;for(const q of[-4,4]){x.beginPath();x.moveTo(bx+q,by-2);x.lineTo(bx+q,by+L);x.stroke();}for(let j=4;j<L;j+=6){x.beginPath();x.moveTo(bx-4,by+j);x.lineTo(bx+4,by+j);x.stroke();}}
      if(ar){x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,Y(188),0,cx,Y(188),Z(60)),v=.34*E((t-4.6)/.5);q.addColorStop(0,`rgba(255,220,120,${v})`);q.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';}
-     img('balloon',bx,by,bw,{r:(1-k)*.06*(k>0?1:0)});if(!ar)tag('時計塔　開くまで あと3日',W/2,H-16,{flat:1,f:17,k:B(t/.35),bg:'#e6e9f2',c:'#3d475f'});else tag('時計塔　もう入れます',W/2,H-16,{flat:1,f:17,k:B((t-4.6)/.35)});},
+     img('balloon',bx,by,bw,{r:(1-k)*.06*(k>0?1:0)});if(!ar)tag('時計塔　目標達成 あと3日',W/2,H-16,{flat:1,f:17,k:B(t/.35),bg:'#e6e9f2',c:'#3d475f'});else tag('時計塔　もう入れます',W/2,H-16,{flat:1,f:17,k:B((t-4.6)/.35)});},
    fire(dt){cam=[0,-74,268];town('town_n');const rx=X(134),ry=Y(38);if(!calm){if(t>1&&t<8&&R()<dt*1.9)ps.push({x:rx+(R()-.5)*Z(80),y:ry,vx:(R()-.5)*50,vy:-150-R()*50,g:70,l:1,m:.95,rk:1,c:['255,205,110','255,110,130','130,200,255','200,150,255','140,240,180'][R()*5|0]});}
      else if(!ps.length)[[-86,-44],[14,-84],[92,-40]].forEach((a,i)=>{for(let j=0;j<70;j++){const an=j/70*TAU*3,s=.4+(j%7)/10;ps.push({x:rx+a[0]+Math.cos(an)*46*s,y:ry+a[1]+Math.sin(an)*46*s,vx:0,vy:0,dx:Math.cos(an),dy:Math.sin(an),l:.9,m:1e9,c:['255,205,110','255,110,130','130,200,255'][i]});}});
      x.globalCompositeOperation='lighter';x.lineCap='round';const nw=[];parts(dt,p=>{x.strokeStyle=`rgba(${p.c},${cl(p.l*1.4)})`;x.lineWidth=p.rk?2.6:2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-(p.dx!=null?p.dx*5:p.vx*.07),p.y-(p.dy!=null?p.dy*5:p.vy*.07));x.stroke();if(p.rk&&p.l<.12){p.l=0;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,90);g.addColorStop(0,`rgba(${p.c},.5)`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.fillRect(0,0,W,H);for(let j=0;j<90;j++){const a=j/90*TAU*3,s=(.35+R()*.65)*104;nw.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:24,l:1,m:1.3+R()*.5,c:p.c});}}else if(!p.rk){const d=1-1.2*dt;p.vx*=d;p.vy*=d;}});ps.push(...nw);x.globalCompositeOperation='source-over';
@@ -4956,8 +5023,8 @@ function renderHome(){
     inn.classList.add("top");if(isGuest())inn.appendChild(townBox(now,{done:cityDone,plan:todayPlan(bs,lv),fix:badOf(bs)}));else{city=cityCard(cityDone);inn.appendChild(city.hero);}cityDone=false;
     var side=el("div","side");side.appendChild(el("h2",null,"今日の学習"));
     side.appendChild(el("div","today",`<span class="n">${n}<small> / ${goal}問</small></span><span class="msg">${n>=goal?"今日の目標を達成しました":n?"あと"+(goal-n)+"問で目標達成です":"1問解くと、最初の家が建ちます"}</span>`));
-    side.appendChild(startRow);yes.setDate(yes.getDate()-1);
-    if(st.run)side.appendChild(el("p","streak",(!n&&st.used.indexOf(dayNum(yes))>=0?"休んだ日にお休み券を使ったので、連続日数は切れていません。<br>":"")+"<b>"+st.run+"日連続</b>　"+(st.rest?"お休み券 "+st.rest+"枚（1枚で1日休めます）":"あと"+(REST_EVERY-st.run%REST_EVERY)+"日で、お休み券が1枚もらえます")));
+    side.appendChild(startRow);side.appendChild(roadBox());yes.setDate(yes.getDate()-1);
+    if(st.run)side.appendChild(el("p","streak",(!n&&st.used.indexOf(dayNum(yes))>=0?"休んだ日にお休み券を使ったので、連続日数は切れていません。<br>":"")+"<b>"+st.run+"日連続</b>　"+(st.rest?"お休み券 "+st.rest+"枚（1枚で1日休めます）":"あと"+(REST_EVERY-st.run%REST_EVERY)+"日続けて学習すると、お休み券が1枚もらえます")));
     var gl=el("label","goal","1日の目標");var gi=el("input");gi.type="number";gi.min=1;gi.value=goal;
     gi.onchange=function(){settings.dailyGoal=Math.max(1,parseInt(gi.value)||10);store.set(LS_SET,settings);renderHome();};
     gl.appendChild(gi);gl.appendChild(document.createTextNode("問"));
@@ -5400,7 +5467,8 @@ function afterAnswer(q,correct,area){
   /* スマホでは問題のそばの建物が画面の外に出るので、ここにも出す */
   const vh=el("div","vh"),vm=el("div");fb.appendChild(vh);vh.appendChild(vm);vh.appendChild(sessionTower(true));
   vm.appendChild(el("p","vt",icon(correct?"check":"x")+(correct?"正解":"不正解")));
-  vm.appendChild(el("p","vs",stepText(correct)));
+  const nl=nextLine();if(nl&&nl.up)vm.appendChild(nl.up);
+  vm.appendChild(el("p","vs",stepText(correct)));if(nl&&nl.next)vm.appendChild(nl.next);
   if(!isGuest()&&session.step.coin+session.step.coinGoal)vm.appendChild(el("p","vs",[session.step.coin?"<b>建築代金 +"+session.step.coin+"枚</b>":"",session.step.coinGoal?"<b>1日の目標達成で +"+session.step.coinGoal+"枚</b>":""].filter(Boolean).join("　")));
   const paid=!isGuest()&&session.step.coin+session.step.coinGoal?vm.lastChild:null;
   if(session.step.rest)vm.appendChild(el("p","vs","<b>"+REST_EVERY+"日続いたので、お休み券を1枚もらいました。</b>"));
@@ -5603,6 +5671,7 @@ function showResult(){
   if(session.marks&&session.marks.length)card.appendChild(newsBox(session.marks));
   if(!isGuest()&&session.coins)side.appendChild(el("p","streak","今回の建築代金 <b>+"+coinN(session.coins)+"</b>"));
   const due=payRow();if(due)side.appendChild(due);
+  side.appendChild(roadBox());
   if(session.rest)card.appendChild(el("p","small","<b>"+REST_EVERY+"日続いたので、お休み券を1枚もらいました。</b>1日休んでも、連続日数が切れません。"));
   if(flag){const c=el("section","card city");c.appendChild(cityCard().hero);m.appendChild(c);}
   if(!session.exam)card.appendChild(el("p","small muted","問題をタップすると、全文・正解・解説を見られます。"));
@@ -7415,6 +7484,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>お休み券</b>：7日続けて学習するごとに1枚もらえます（2枚まで。お店の「お休み券入れ」があれば4枚まで）。学習しなかった日に自動で使われ、連続日数が切れません。</li>
      <li><b>苦手への挑戦</b>：週に1回（日曜始まり）、よく間違える5問が出ます。全問正解すると、その日の建物に旗が立ちます。間違えたことのある問題が5問以上になると始められます。</li>
      <li><b>街の名所</b>：続けた日数や克服した苦手の数などで、街に特別な建物が7つまで建ちます。条件は、出題画面の「街の成長」の一覧を押すと見られます。</li>
+     <li><b>名所に入る</b>：1日の目標を達成した日数で、順に開きます。日がたつだけでは開きません。毎月1日に閉まり、数え直します。出題画面の「次の名所」を押すと、あと何日の達成が要るか、今月まだ間に合うかを見られます。</li>
      <li><b>コイン</b>：問題に正解したときと、1日の目標を達成したときにたまり、街の名所で遊ぶときに使います。このアプリの中だけのもので、現実のお金とは関係ありません。</li>
      <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、右上の「受け取る」を押すと、コインになります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
      <li><b>お店</b>：1日の目標を今月1日達成すると入れます。店主の梟から品を買うと、効果がずっと続きます。1日に1回、値段の交渉もできます。応じてもらえたら、難しい問題3問に全問正解すると、その日だけ1割引きになります。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
