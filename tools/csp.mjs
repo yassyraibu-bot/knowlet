@@ -4,6 +4,13 @@
 import {readFileSync, writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {fileURLToPath} from "node:url";
+import {check} from "./check.mjs";
+
+const ng = check();
+if (ng.length) {
+  console.error("NG: 画面の食い違いの元になる書き方があります（tools/check.mjs）\n" + ng.join("\n"));
+  process.exit(1);
+}
 
 const file = fileURLToPath(new URL("../index.html", import.meta.url));
 const html = readFileSync(file, "utf8");
