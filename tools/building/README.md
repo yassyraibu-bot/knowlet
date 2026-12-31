@@ -2,24 +2,25 @@
 
 `town/` に入っている画像の作り方です。形と照明はスクリプトで組み立てています。表面の質感と空には Poly Haven の素材（CC0）を使っています。
 
-Blender 5.2 と、Poly Haven の素材（1k の `diff`・`nor_gl`・`rough` の jpg と、空の `kloofendal_48d_partly_cloudy_puresky_2k.hdr`）を1つのフォルダに入れて使います。素材の名前は `city.py` にあります。看板の文字には Windows の游ゴシックを使います。
+Blender 5.2 と、Poly Haven の素材（1k の `diff`・`nor_gl`・`rough` の jpg と、空の `kloofendal_48d_partly_cloudy_puresky_2k.hdr`）を1つのフォルダに入れて使います。素材の名前は `city.py` と `celt.py` にあります。街の外観は「霧の丘の石の町」（苔むした石、茅と石板の急な屋根、丸い塔、橙色の灯り）でそろえています。`city.py` が土台（光、カメラ、部品）で、`celt.py` が材質と石造りの部品、`celt_d.py` が毎日の建物の一部、`celt_m.py` が名所の外観です。前の外観（`city.py` と `meisho.py` の建物）は使っていません。`cloud` と `balloon` だけは `city.py` で描いたものです。
 
 ```
-blender --background --factory-startup --python city.py -- 素材の場所 出力先 both 64 3b_1,3b_2,lot
+blender --background --factory-startup --python celt.py -- 素材の場所 出力先 both 64 3b_1,3b_2,lot
 blender --background --factory-startup --python pack.py -- 出力先 ../../town 480 80 60
 ```
 
 - 名前は `大きさ(1〜6)` + `種類(a 住まい、b 街なか、c 名建築、大きさ1と2は 0)` + `_覚えた段階(1〜5)`。末尾に `L` が付くものは明かりだけの絵
-- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場の電球を交互に光らせる絵。条件は `index.html` の `MARKS` と `PLACES`
+- `lot` 空き地、`cloud` 雨雲、`m1`〜`m7` と `m9`（お店）名所（2区画四方）、`balloon` お店で買う気球、`m8` 遊技場（3区画四方）、`m8M` 遊技場のランタンを交互に光らせる絵（`both` の代わりに `blink` で描くと、`m8L` と `m8M` が出る）。条件は `index.html` の `MARKS` と `PLACES`
 - 幅は、建物が480、名所が640、遊技場が960
 - `lb_p.webp`・`lb_w.webp`（図書館の館内。縦長、横長）、`lb_s0`〜`lb_s3`（本棚の正面。AI、ディスプレイ、投資、学び方の順）、`lb_c0`〜`lb_c4`（本の表紙。4は読み終えた金の本）は図書館の絵。`blender --background --factory-startup --python library.py -- 素材の場所 出力先 hallp 160 1080` のように描く（ほかは `hallw 160 1800`、`shelf0`〜`shelf3` が `120 1700`、`cov0`〜`cov4` が `64 440`）。webp と、本棚と本の位置の json が出る。位置を変えたら `index.html` の `LIB_POS` も直す。素材の場所の `models/` に、Poly Haven の家具の3D（CC0、gltf の 1k。名前は `library.py` の `model(` にある）も置く
-- `lib2.woff2` は図書館の見出しの書体（Shippori Mincho B1、`OFL-ShipporiMinchoB1.txt`）で、本の題名、棚の名前、見出しに出てくる文字だけを入れてある。本や棚を足したら作り直し、名前の数字を上げる
+- `lib4.woff2` は図書館の見出しの書体（Shippori Mincho B1、`OFL-ShipporiMinchoB1.txt`）で、本の題名、棚の名前、見出しに出てくる文字だけを入れてある。本や棚を足したら作り直し、名前の数字を上げる
 - `coin2.webp`（梟の金貨）、`coin2s.webp`（半回転する20枚の連番）、`coin2f.webp`（積むための寝かせた絵）は右上のコインと受け取りの絵。`python coin.py 出力先 owl 1 480 64`（1枚）、`owl 20 200 40`（連番）、`owl 0 320 64`（寝かせた絵）で描き（`bpy` が要る）、幅240、1枚160の横並び、200×116 にする
 - `go_m番号.webp` は、右上のコインを押すと開く一覧の、名所の絵（840×360、見せたい物を右に寄せる）。名所の中の絵を切り出して作る。名所を足したら1枚足す（ないときは街の名所の絵が出る）
 - `key.webp`、`hanko.webp` は建築代金を受け取る画面の鍵、判子。`python props.py 出力先`（`bpy` が要る）で描き、余白を切って長い辺を240にする。`pay.woff2` は受領書の書体（Yuji Syuku、`OFL-YujiSyuku.txt`）で、受、領、書の3文字だけを入れてある
 - `ck.webp`（大時計の部屋）、`ck1.webp`〜`ck3.webp`（歯車）、`ckb.webp`（鐘）は時計塔の中の絵。`python clock.py -- 素材の場所 出力先 room 100 960` のように描く（`bpy` が要る。ほかは `gear1 80 560`、`gear2 80 480`、`gear3 80 640`、`bell 112 760`）。文字盤の数字の書体 `ShipporiMinchoB1-ExtraBold.ttf` も素材の場所に置く。文字盤の中心は絵の中心、ガラスの半径は高さの0.289倍で、針はこれに合わせて重ねている。`clock.woff2` は時計塔の見出しの書体（Shippori Mincho B1）で、使う文字だけを入れてある
 - `cad1.webp`〜`cad10.webp`（十の門の扉。左の1枚で、右は左右を返して使う）、`cag1.webp`〜`cag3.webp`（門の構え。木、黒漆、朱）、`cap.webp`（奥の石段）、`cak.webp`（天守）、`cal1.webp`・`cal0.webp`（提灯の明かりあり、なし）は城の中の絵。`python castle.py -- 素材の場所 出力先 door1 80 640` のように、このフォルダで描く（`clock.py` の部品を読む。ほかは `gate` `gate2` `gate3` が `110 900`、`path 110 900`、`keep 110 1000`、`lamp1` `lamp0` が `64 300`）。`castle.woff2` は城の見出しの書体（Yuji Boku、`OFL-YujiBoku.txt`）で、使う文字だけを入れてある
 - `br_*.webp` は橋の中の部品（`girB` `girF` 橋桁の奥と手前、`towB` `towF` 主塔、`clfL` `clfR` 両岸、`barge` 台船、`truck` `car1` `car2` `bus` と、`r` の付いた左向きの車、`bg` 空と海）。画面では `bridgeScene` が重ねて動かす。`python bridge.py -- 素材の場所 出力先 girB 90 26` のように、このフォルダで描く（最後の数は1mの画素数。`tow*` と `clf*` は 17、`bg` だけは幅で `bg 90 1800 200`）。大きさを変えたら `bridgeScene` の `SP` も合わせる。`go_m3.webp` はコインの一覧の絵で、`bridgeScene` の場面を 840×360 で写したもの。`bridge.woff2` は橋名板の書体（Shippori Mincho B1 の「海峡大橋開通」だけ）
+- `wh_*.webp`（観覧車）、`lt_*.webp`（灯台）、`fo_*.webp`（噴水）は、3つの名所の中の部品。`spots/` で描く。`cd spots` のあと `python lm.py -- 素材の場所 出力先 w_wh 64 1`（最後の2つはサンプル数と倍率）。名前は `w_`（`wh` 輪、`legF` `legB` 脚、`g0` `g1` 灯りのないかごとあるかご、`bg` 夜の町、`top` 頂上からの眺め）、`l_`（`bgn` `bgd` 夜と夜明けの海、`tow` 灯台、`rk1`〜`rk3` 岩、`sha` `shb` 船）、`f_`（`fo` 噴水、`nea` `far` 近くと遠くの広場）。アプリに置くときは先頭を `wh_` `lt_` `fo_` に変えて webp にする。どれも水平に構えたカメラで、y=0 の面の1mが同じ画素数になるので、`wheelScene` `lightScene` `founScene` はメートルで並べる。`go_m1` `go_m5` `go_m7` はコインの一覧の絵で、アプリの場面をそのまま 840×360 で写したもの（`go_m7` は左右を反転）。`spot.woff2` は Kaisei Decol Bold（OFL）から、3つの名所の見出しと札の字だけを抜いたもの。文を変えたら作り直す。
 - `sh_room.webp`（お店の部屋）、`sh_ct.webp`（帳場）、`sh_n`・`sh_b`・`sh_h`・`sh_q`・`sh_t`（店主の梟。ふつう、まばたき、よろこぶ、考える、話す）、`si_*.webp`（帳場に置く品）、`tree0`・`tree1`（桜の木。つぼみ、満開）はお店の絵。`python keeper.py -- 素材の場所 出力先 owl_n 96 900` のように、このフォルダで描く（`castle.py` の部品を読む。名前はファイルの先頭と `WHAT` の分岐にある）。`si_rest_f` は券入れの手前の面。`owlb.webp`（青い梟）は `arcade/` の梟の色を変えたもの、`shd`・`shn` は効果を見せる画面の後ろに敷く街の昼と夜の絵。`shop.woff2` はお店の見出しの書体（Shippori Mincho B1、`OFL-ShipporiMinchoB1.txt`）で、品の名前などの使う文字だけを入れてある。品の名前を変えたら作り直す
 
 絵を差し替えたら、`index.html` の `TOWN_VER` と `sw.js` の `TOWN` の番号を同じ数だけ上げます。形や高さを変えたときは、`TOWN_META`（高さ÷幅と、区画の中心の位置）も直します。終わったら `node tools/csp.mjs` を実行します。
@@ -29,8 +30,10 @@ blender --background --factory-startup --python pack.py -- 出力先 ../../town 
 街と1棟の絵の後ろは、空と遠くの山（`skyd`・`skye`・`skyn`）と、まわりの地面の2枚を重ねています。地面は `bg4`〜`bg6`（1か月の街。数字は週の数）、`bgw`（今週の街）、`bg1`（1棟の絵）で、末尾に `L` が付くものは明かりだけの絵です。区画と同じ角度と光で描き、位置は `index.html` の `drawBack` に渡す値で合わせています。
 
 ```
-blender --background --factory-startup --python haikei.py -- 素材の場所 出力先 both 24 bg4,bg5,bg6,bgw,bg1,far
+blender --background --factory-startup --python celt_bg.py -- 素材の場所 出力先 both 40 bg4,bg5,bg6,bgw,bg1,far
 python pack_bg.py 出力先 ../../town
 ```
 
-名所の場所（`spotOf`）を変えたら、`haikei.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft_m7.py` は、灯台の海の縁の線を切り落として背景の海になじませるもので、`m7` を描き直したときに使います。
+名所の場所（`spotOf`）を変えたら、`celt_bg.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft.py` は、灯台（`m7`）の海の縁と橋（`m3`）の区画の縁を切り落として、背景の水になじませるものです。`pack.py` のあとに使います（`--python soft.py -- 作業の場所`。その中の `t48` から読み、`town` に書く）。
+
+お店で品の効果を見せる `shd`・`shn` は、日曜始まりで5週ある月の街を、アプリで幅1200に描いて写したものです。名所の形を変えたら写し直し、`shopFx` の中の位置も合わせます。
