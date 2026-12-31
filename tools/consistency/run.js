@@ -47,6 +47,10 @@ function look() {
   });
   const op = num(/名所 (\d+) \//, tx($a(".foldh").find((b) => /街の成長/.test(b.textContent))));
   same("入れる名所の数", {見出し: op, 街の札: tags.length, 一覧: Object.values(list).filter((x) => /まで入れます/.test(x.hint)).length});
+  // 色ごとの問題数と、押したときの説明
+  $a(".grow .lad").forEach((d) => { const v = $a("button", d).map((b) => num(/(\d+)/, tx(b))), up = num(/問題が、(\d+)問/, tx(d.closest(".grow"))) || 0; let u = 0;
+    $a("button", d).forEach((b, i) => { b.click(); const m = document.querySelector(".modal"), t = tx(m); $a(".lvlist em", m).forEach((e, j) => same("色" + (j + 1) + "の問題数", {一覧: v[j], 説明: num(/(\d+)/, tx(e))})); same("色" + (i + 1) + "の問題数", {一覧: v[i], 押した色: num(/」は (\d+) ?問/, t)}); u += num(/このうち(\d+)問/, t) || 0; same("色の問題数の合計", {一覧: v.reduce((x, y) => x + y, 0), 説明: num(/の(\d+)問を、/, t)}); m.remove(); });
+    same("今日上がる問題数", {一覧: up, 説明の合計: u}); });
   // 期限とお知らせ
   same("いつまで入れるか", Object.fromEntries(Object.entries(list).filter(([, x]) => /まで入れます/.test(x.hint)).map(([n, x]) => [n, x.hint])));
   const inBox = $a("#main .news").map(tx).find((t) => /が開きました 1?\d月|が開きました 今日/.test(t)) || "", R0 = monthRoad(), told = openNews().seen;
