@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-qCQz6Ys4K8D5/xeH8eS9JvbnX/mQImj53384C3WoGJw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-ATEuObPij7OCUvSnJZRM6CbUzKK3mgoa0CdH4m6V1Aw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1293,8 +1293,8 @@ const BOOK_COST=300,BOOKS=[
  {q:"もうけた3人を見せた組と見せなかった組の差が、はっきりとは確かめられなかったのは、次のうちどれでしょうか。",c:["取引の回数","株で持つ割合","取引した総額","成績への満足"],
   e:"取引の回数は平均21.5回と25回で、見せた組が多めでしたが、予定していた分析では、偶然といえないほどの差になりませんでした。回数、1回の大きさ、総額を分けて調べたことで見えた違いです。"}]},
 {id:"reddit",genre:"投資・お金",title:"掲示板のおすすめ株を買うと、もうかるか",src:"Reichenbach, Walther「Financial recommendations on Reddit, stock returns and cumulative prospect theory」Digital Finance, 2023",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10111308",lic:"CC BY 4.0",
- ctx:"米国の掲示板サイト Reddit で2008年から2022年8月までにすすめられた株を、毎日の終値で同じ金額ずつ買ったと仮定して、その後の値動きを調べた研究があります。",
- setup:["株の話をする3つの大きな掲示板から、「買い」をすすめる約15万件の投稿を、文章を読み取るプログラムで選び出します。","投稿があった日の終値で買い、1日、1週間、1か月、3か月、1年のあいだ持ち続けたことにします。","米国の株式市場全体を買った場合と、値上がりの平均や、ふれ幅を比べます。"],
+ ctx:"米国の掲示板サイト Reddit で2008年から2022年8月までにすすめられた株を、毎日同じ合計額だけ、すすめる投稿の多い株ほど多く買ったと仮定して、その後の値動きを調べた研究があります。",
+ setup:["株の話をする3つの大きな掲示板から、「買い」をすすめる約15万件の投稿を、文章を読み取るプログラムで選び出します。","投稿があった日の終値で、その日の投稿の数に応じてお金を分けて買い、1日、1週間、1か月、3か月、1年のあいだ持ち続けたことにします。","米国の株式市場全体を買った場合と、値上がりの平均や、ふれ幅を比べます。"],
  qs:[
  {q:"1年持ち続けたときの値上がりの平均は、掲示板の株が約31%、市場全体が約15%でした。結果のばらつき（標準偏差）は、市場全体と比べてどうだったでしょうか。",c:["市場全体の約4倍","市場全体の約2倍","市場全体と同じくらい","市場全体の約半分"],
   e:"掲示板の株は約58%、市場全体は約14%で、約4倍でした。平均は2倍でも、ふれ幅はそれより大きく広がっています。平均だけを見ると、危険を見落とします。",
@@ -1389,8 +1389,8 @@ const BOOK_COST=300,BOOKS=[
   e:"撮ったスライドが31%、撮らなかったスライドが26%で、研究室とは逆になりました。気が散りやすい場所では、撮る動作が画面に注意を戻すきっかけになるのかもしれません。ただし、著者らは、まだ推測だと述べています。"},
  {q:"研究室での2回目の実験で、メモをとらなかった動画では、スライドの内容の正解率は19%でした。手書きでメモをとった動画では、どうだったでしょうか。",c:["約26%","約19%","約12%","約45%"],
   e:"26%に上がりました。メモは見返していないので、書くこと自体に効果があったことになります。オンラインの実験でも、メモをとったほうが良い成績でした。"},
- {q:"研究室での2回目の実験では、途中で合図を鳴らし、「今、ほかのことを考えていたか」と聞きました。写真を撮る動画では57%でした。写真に加えてメモもとる動画では、どうなったでしょうか。",c:["約33%に減った","約57%で同じだった","約75%に増えた","約5%に減った"],
-  e:"33%に減りました。メモをとると、ぼんやりしにくくなります。ただ、ぼんやりが減っても、写真に撮ったスライドの成績は下がったままだったので、写真の悪い影響は、ぼんやりだけでは説明できません。"},
+ {q:"研究室での2回目の実験では、途中で合図を鳴らし、「今、ほかのことを考えていたか」と聞きました。写真だけを撮る動画と比べて、写真に加えてメモもとる動画では、「考えていた」という答えは、どうなったでしょうか。",c:["約4割減った","ほぼ同じだった","約4割増えた","約9割減った"],
+  e:"平均の値が0.57から0.33へ、約4割減りました。メモをとると、ぼんやりしにくくなります。ただ、ぼんやりが減っても、写真に撮ったスライドの成績は下がったままだったので、写真の悪い影響は、ぼんやりだけでは説明できません。"},
  {q:"研究室での2回目の実験で、メモとテストの成績の関係を調べました。成績と結びついていたのは、どちらでしょうか。",c:["大事な内容が入っているかで、語数は関係ない","メモの語数で、大事な内容の有無は関係ない","語数も、大事な内容が入っているかも関係する","語数も、大事な内容が入っているかも関係ない"],
   e:"テストの答えになる内容が書かれているメモほど、成績が良くなりました。語数とは、はっきりした関係がありません。たくさん写すより、大事な点を選んで書くほうがよさそうです。"}]},
 {id:"paper",genre:"学び方と記憶",title:"予定は、紙とスマホのどちらに書くと残るか",src:"Umejima, Ibaraki, Yamazaki, Sakai「Paper Notebooks vs. Mobile Devices: Brain Activation Differences During Memory Retrieval」Frontiers in Behavioral Neuroscience, 2021",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8017158",lic:"CC BY 4.0",
