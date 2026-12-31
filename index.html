@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-4BGCP0lbeqjfzXMCeMVh63x804XWSm6W50AQmj6xWMw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-t33FdZvl4kaGwNrOUHhfYQ25mr1x2GcyK6bMl1HThBs=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -419,10 +419,13 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
   @keyframes citypop{0%,100%{transform:none}28%{transform:translateY(-7%) scale(1.2)}52%{transform:scale(1.03,.97)}70%{transform:translateY(-2%) scale(1.05)}}
   .citytag{position:absolute;transform:translate(-50%,-100%);font:inherit;font-size:12px;font-weight:700;line-height:20px;white-space:nowrap;color:var(--txt);background:var(--on);border:1.5px solid var(--go2);border-radius:7px;padding:0 7px;cursor:pointer;animation:citytag 1.5s ease-in-out infinite} .citytag:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--go2);border-bottom:0} .citytag:before{content:"";position:absolute;inset:-12px -4px}
   @keyframes citytag{50%{margin-top:-5px}}
+  .citynow,.citynowtag,.citynownum{position:absolute;pointer-events:none} .citynow svg{display:block;width:100%;height:auto;overflow:visible} .citynow path{fill:none;stroke:#ffd873;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ffc94a)} .citynow path{transform-origin:0 0;animation:citynow 1.9s ease-out infinite}
+  @keyframes citynow{0%{transform:scale(1);opacity:1}100%{transform:scale(1.75);opacity:0}}
+  .citynowtag{transform:translate(-50%,-100%);font:700 12px/17px "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;white-space:nowrap;color:#1c2b27;background:#f0c869;border:1.5px solid #5c410f;border-radius:7px;padding:0 6px;animation:citytag 1.5s ease-in-out infinite} .citynownum{transform:translate(-50%,-50%);font:700 12px/14px "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;color:#1c2b27;background:#f0c869;border:1.3px solid #5c410f;border-radius:8px;padding:0 5px} .citynowtag:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#5c410f;border-bottom:0}
   .todayb{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center} .todayb .info>:first-child{margin-top:0} .todayb .grow{margin-top:14px}
   .weaktop{margin:0 0 4px} .weakq{overflow-wrap:anywhere} .weakq .q{font-size:15px;font-weight:600;line-height:1.7;white-space:pre-wrap} .weakq .row{justify-content:space-between;gap:8px 14px} .weakq b.ng{color:var(--ng)} .weakq b.ok{color:var(--ok)}
   @media(max-width:640px){.skyin.top{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 22px} .top .side{display:contents} .top .side>.today{order:-2} .top .side>.start{order:-1;margin:0 0 10px} .top .side>:is(.streak,.goals){margin-top:4px} .gbar{padding-bottom:6px} .top .today .n{font-size:34px} .todayb{grid-template-columns:minmax(0,1fr);gap:12px} .todayb .towerbox{max-width:240px;margin:0 auto;width:100%} .todayb .planwrap{max-width:320px;margin:0 auto;width:100%}}
-  @media(prefers-reduced-motion:reduce){.citytag{animation:none}}
+  @media(prefers-reduced-motion:reduce){.citytag,.citynowtag{animation:none} .citynow{display:none}}
   /* 街の名所 */
   .side h2.show{display:block}
   /* 遊技場。中の部品はすべて #arc の中だけに効かせる */
@@ -785,7 +788,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=122; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=124; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3115,7 +3118,7 @@ function growBtn(qs){var b=el("button","btn sec","育てる"+Math.min(qs.length,
 function badQuestions(){return dedupeForServe(questionsActive().filter(function(q){return (progress[q.id]||{}).bad&&isApprovedQ(q);}));}
 
 /* ---- 今月の街 ----
-   目標を達成した日に、その日の建物が1棟建つ。達成しなかった日は、日付の立て札だけが残る */
+   目標を達成した日に、その日の建物が1棟建つ。達成しなかった日は、日付を刻んだ石だけが残る */
 let cityWeek=false,cityDone=false; /* cityWeek=今週の街を出している */
 /* 街の記録から、その日の問題を並べる（段階はその日のもの、間違えたままかどうかは今の成績） */
 function dayBlocks(rec,by){return cityBlocks(rec).map(function(b){var q=by[b.k];return {id:q?q.id:null,l:b.l,c:b.c,bad:!!(q&&(progress[q.id]||{}).bad&&isApprovedQ(q))};});}
@@ -3135,27 +3138,41 @@ function drawBack(x,W,H,t,K,nm,l,y,w,s,f){
   if(t!=="d"){q.globalCompositeOperation="multiply";q.fillStyle=PART[t][0];q.fillRect(0,0,W,H);if(L){q.globalCompositeOperation="lighter";q.globalAlpha=PART[t][1];q.drawImage(L,l,y,w,h);q.globalAlpha=1;}}
   g=q.createLinearGradient(0,f[0],0,f[1]);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.5,"rgba(0,0,0,.5)");g.addColorStop(1,"#000");q.globalCompositeOperation="destination-in";q.fillStyle=g;q.fillRect(0,0,W,H);
   x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);x.restore();}
-function drawNum(x,cx,y,n){x.fillStyle="#1c2b27";x.font="700 12px -apple-system,'Segoe UI',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(n,cx,y+.5);}
-/* 立て札はどの時間帯でも白地に濃い字。まだ来ていない日は札だけ */
-function drawSign(x,cx,y,n,soft,rest){if(!soft){x.fillStyle="#8a6a4a";x.fillRect(cx-1.2,y-9,2.4,12);}var Y=y-(soft?8:23);x.fillStyle=rest?"#a9e4ff":"#fff";x.strokeStyle=soft?"#c3cee0":"#8a6a4a";x.lineWidth=1.2;x.beginPath();if(x.roundRect)x.roundRect(cx-11,Y,22,16,4);else x.rect(cx-11,Y,22,16);x.fill();x.stroke();drawNum(x,cx,Y+8,n);}
+function drawNum(x,cx,y,n,c,z){x.fillStyle=c;x.font="700 "+z+"px KnCelt,'Hiragino Mincho ProN','Yu Mincho',serif";x.textAlign="center";x.textBaseline="middle";x.fillText(n,cx,y+.5);}
+/* 建物の無い日は、区画に置いた平たい石に日付を刻む。まだ来ていない日は薄く、お休み券を使った日は青い石 */
+function drawStone(x,cx,y,n,soft,rest){
+  x.save();x.translate(cx,y);if(soft)x.globalAlpha=.62;var c=rest?["#dcf3fc","#93c6dc","#3f7389"]:["#f1e9d5","#c9bfa4","#7d735a"],P=[[-13,1],[-10,-6],[-2,-8.4],[7,-7.4],[13,-1.5],[11,5],[3,8],[-8,6.8]],
+    path=function(d){x.beginPath();P.forEach(function(p,i){var q=P[(i+1)%8],u=(p[0]+q[0])/2,v=(p[1]+q[1])/2+d;i?x.quadraticCurveTo(p[0],p[1]+d,u,v):x.moveTo(u,v);});x.quadraticCurveTo(P[0][0],P[0][1]+d,(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2+d);x.closePath();};
+  path(3);x.fillStyle=c[2];x.fill();path(0);var g=x.createLinearGradient(-8,-8,8,8);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fill();
+  if(soft)x.globalAlpha=.9;drawNum(x,0,0,n,"#1c2b27",12.5);x.restore();}
+/* 建物が建った日の日付。区画の手前の角に付ける、金の縁の札。今日の分は、光の輪より手前に出すので show で重ねる */
+function plateY(o,hw){return o.cy+hw*HV-(o.label?-9:3)-(o.up||0);}
+/* 日付の札が、名所や「今日」の札と、雨雲の数字に隠れるときは、重ならない高さまで上げる */
+function placePlates(all,hw){
+  var ob=[];all.forEach(function(o){var y=lotTop(o,hw);if(o.tag)ob.push([o.cx,y-20,o.tag.length*6.6+10,14]);if(o.today)ob.push([o.cx,(o.v?y-3:o.cy-12)-14,20,13]);if(o.v&&o.v.bad)ob.push([o.cx,y+1.5,hw*.33,hw*.33]);});
+  /* 手前から順に決め、決めた札も避ける */
+  all.slice().reverse().forEach(function(o){o.up=0;if(o.mk||!o.v||o.label)return;var best=1e9;for(var u=0;u<=27;u+=3){var Y=o.cy+hw*HV-3-u,hit=0;ob.forEach(function(b){var p=b[2]+11-Math.abs(o.cx-b[0]),q=b[3]+8-Math.abs(Y-b[1]);if(p>0&&q>0)hit+=p*q;});if(hit<best){best=hit;o.up=u;}if(!hit)break;}ob.push([o.cx,o.cy+hw*HV-3-o.up,11,8]);});}
+function drawPlate(x,cx,y,n){var w=n>9?21:17;x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,y-7.5,w,15,7.5);else x.rect(cx-w/2,y-7.5,w,15);x.fillStyle="#17362f";x.fill();x.strokeStyle="#d3a64c";x.lineWidth=1.3;x.stroke();drawNum(x,cx,y,n,"#fbf5e4",12);}
 /* 区画を並べて描く。lots=[{n:日付,cx,cy,z:何区画ぶんの広さか,art:絵,future,today,sel,v:今の姿|null,mk:名所の番号,label}]。ph=電球の点滅 */
 const HV=.643; /* 見下ろす角度による、奥行きの縮み */
 function lotTop(o,hw){return o.cy-(o.v||o.mk?topOf(o.art):.3)*2*hw*o.z;}
 function drawLots(x,lots,hw,t,K,ph){
   lots.forEach(function(o){var w=2*hw*o.z+.9,h=hw*o.z;x.globalAlpha=o.future?.55:1;putTown(x,o.art,o.cx,o.cy,w,t,K,o.v&&o.v.bad,ph&&o.mk===8);x.globalAlpha=1;
-    if(o.today||o.sel){x.strokeStyle=o.sel?"#fff":"#d3a64c";x.lineWidth=2.4;x.lineJoin="round";x.beginPath();x.moveTo(o.cx-h+1.5,o.cy);x.lineTo(o.cx,o.cy+h*HV-1.5);x.lineTo(o.cx+h-1.5,o.cy);x.stroke();}});
+    if(o.today){x.save();x.shadowColor="#ffc94a";x.shadowBlur=5*K;x.strokeStyle="#ffd873";x.lineWidth=2.2;x.lineJoin="round";x.beginPath();x.moveTo(o.cx-h+1.5,o.cy);x.lineTo(o.cx,o.cy-h*HV+1.5);x.lineTo(o.cx+h-1.5,o.cy);x.lineTo(o.cx,o.cy+h*HV-1.5);x.closePath();x.stroke();x.restore();if(o.v)putTown(x,o.art,o.cx,o.cy,w,t,K,o.v.bad);}
+    if(o.sel){x.strokeStyle="#fff";x.lineWidth=2.4;x.lineJoin="round";x.beginPath();x.moveTo(o.cx-h+1.5,o.cy);x.lineTo(o.cx,o.cy+h*HV-1.5);x.lineTo(o.cx+h-1.5,o.cy);x.stroke();}});
   lots.forEach(function(o){var top=lotTop(o,hw);if(o.v&&o.v.bad)top=Math.min(top,drawStorm(x,o.art,o.cx,o.cy,2*hw,o.v.bad));
     if(o.flag){drawFlag(x,o.v?o.cx+(o.v.bad?hw*.5:0):o.cx+15,o.v?top+5:o.cy+8);if(o.v)top-=20;}
-    if(!o.mk){if(!o.v)drawSign(x,o.cx,o.cy+(o.future?0:6),o.n,o.future,o.rest);else if(o.label)drawSign(x,o.cx,o.cy+hw*HV+10,o.n,true);}
+    if(!o.mk&&!o.v){drawStone(x,o.cx,o.cy,o.n,o.future,o.rest);}
     if(o.sel){var ty=Math.max(12,(o.v||o.mk?top:o.cy-20)-3);x.fillStyle="#f4efe0";x.strokeStyle="#1c2b27";x.lineWidth=1.5;x.beginPath();x.moveTo(o.cx-8,ty-9);x.lineTo(o.cx+8,ty-9);x.lineTo(o.cx,ty+2);x.closePath();x.fill();x.stroke();}});
+  lots.forEach(function(o){if(!o.mk&&o.v&&!o.today)drawPlate(x,o.cx,plateY(o,hw),o.n);});
 }
 /* 灯台の光。X,Y=明かりの位置 a=向き */
 function drawBeam(x,X,Y,a){x.save();x.globalCompositeOperation="lighter";[0,Math.PI].forEach(function(s){var L=100,g=x.createLinearGradient(X,Y,X+Math.cos(a+s)*L,Y+Math.sin(a+s)*HV*L);g.addColorStop(0,"rgba(255,240,180,.7)");g.addColorStop(1,"rgba(255,240,180,0)");x.fillStyle=g;x.beginPath();x.moveTo(X,Y);[-.13,.13].forEach(function(e){x.lineTo(X+Math.cos(a+s+e)*L,Y+Math.sin(a+s+e)*L*HV);});x.fill();});x.restore();}
 /* 押した場所の区画。手前のものから順に調べる */
 function lotAt(lots,X,Y,hw){
   var a=lots.slice().reverse(),i,o;
-  /* 立て札は建物より手前に描くので、先に調べる */
-  for(i=0;i<a.length;i++){o=a[i];if(!o.v&&!o.mk&&!o.future&&Math.abs(X-o.cx)<=13&&Y>=o.cy-20&&Y<=o.cy+3)return o;}
+  /* 日付の石と札は建物より手前に描くので、先に調べる */
+  for(i=0;i<a.length;i++){o=a[i];if(!o.mk&&!o.future&&Math.abs(X-o.cx)<=13&&(o.v?Math.abs(Y-plateY(o,hw))<=9:Math.abs(Y-o.cy)<=11))return o;}
   for(i=0;i<a.length;i++){o=a[i];if(Math.abs(X-o.cx)/(hw*o.z)+Math.abs(Y-o.cy)/(hw*o.z*HV)<=1||((o.v||o.mk)&&Math.abs(X-o.cx)<hw*o.z*(o.mk===2||o.mk===7?.25:.6)&&Y<o.cy&&Y>lotTop(o,hw)))return o;}
   return null;}
 /* 花火。6秒で終わり、最後は止まった絵を残す。動きを減らす設定なら最初から止まった絵 */
@@ -3214,8 +3231,8 @@ function cityCard(done){
   function recOf(k){return (cityByU[currentUser]||{})[k];}
   function lotFor(k,n){var r=recOf(k),v=null;if(r&&r.b&&(r.ok||k===today)){v=townState(dayBlocks(r,by),r.l);v.ok=!!r.ok;}return {k:k,n:n,z:1,v:v,art:v?townArt(v):"lot",future:k>today,today:k===today,sel:k===sel,flag:flags.has(k),rest:rests.has(k)};}
   function show(H,t,label,fire,bg){
-    view.innerHTML="";var deco=decoList(),cv=mkCanvas(400*K,Math.round(H)*K),all=marks.concat(lots).sort(function(a,b){return a.cy-b.cy;}),has=function(n){return marks.filter(function(q){return q.mk===n;})[0];};cv.setAttribute("role","img");cv.setAttribute("aria-label",label);view.appendChild(cv);
-    Promise.all([loadBack(bg[0],t),loadTown(all.map(function(o){return o.art;}),t,lots.some(function(o){return o.v&&o.v.bad;}))]).then(function(){
+    view.innerHTML="";var deco=decoList(),cv=mkCanvas(400*K,Math.round(H)*K),all=marks.concat(lots).sort(function(a,b){return a.cy-b.cy;}),has=function(n){return marks.filter(function(q){return q.mk===n;})[0];};cv.setAttribute("role","img");cv.setAttribute("aria-label",label);view.appendChild(cv);placePlates(all,hw);
+    Promise.all([loadBack(bg[0],t),loadTown(all.map(function(o){return o.art;}),t,lots.some(function(o){return o.v&&o.v.bad;})),document.fonts?document.fonts.load("700 12px KnCelt","0123456789").catch(function(){}):0]).then(function(){
       if(!cv.isConnected&&view.firstChild!==cv)return;
       var paint=function(c,ph){var x=c.getContext("2d");x.setTransform(K,0,0,K,0,0);_snow=deco.indexOf("snow")>=0;drawBack.apply(null,[x,400,H,t,K].concat(bg));drawLots(x,all,hw,t,K,ph);_snow=false;return c;};paint(cv,0);if(deco.length)view.insertBefore(decoLayer(deco,t,H,spots),cv.nextSibling);lure(all,H,t);
       /* 夕方と夜は、遊技場の電球が交互に光り、夜は灯台の光が回る */
@@ -3226,6 +3243,10 @@ function cityCard(done){
         var now=performance.now(),p=Math.floor(now/420)%2;if(!lh&&p===last)return;last=p;x.setTransform(1,0,0,1,0,0);x.drawImage(p?f1:f0,0,0);x.setTransform(K,0,0,K,0,0);if(lh)drawBeam(x,lh.cx,lotTop(lh,hw)+13,now/1500);},90);
     });
     if(fire){var f=mkCanvas(600,Math.round(H*1.5));f.className="fire";view.appendChild(f);fireworks(f);}
+    /* 今日の区画。光の輪が広がり、「今日」の札が付く */
+    lots.forEach(function(o){if(!o.today)return;var g=el("i","citynow"),b=el("span","citynowtag","今日");g.setAttribute("aria-hidden","true");b.setAttribute("aria-hidden","true");g.innerHTML='<svg viewBox="-50 -32.15 100 64.3"><path d="M-48 0L0-31L48 0L0 31Z"/></svg>';
+      g.style.cssText="left:"+(o.cx-hw)/4+"%;top:"+(o.cy-hw*HV)/H*100+"%;width:"+hw/2+"%";b.style.cssText="left:"+o.cx/4+"%;top:"+((o.v?lotTop(o,hw)-(o.sel?14:3)-(o.flag?20:0):o.cy-(o.sel?31:12)))/H*100+"%";view.appendChild(g);view.appendChild(b);
+      if(o.v){var u=el("span","citynownum",String(o.n));u.setAttribute("aria-hidden","true");u.style.cssText="left:"+o.cx/4+"%;top:"+plateY(o,hw)/H*100+"%";view.appendChild(u);}});
     /* 今月入れる名所には、名前の札を付ける。札を押しても入れる */
     marks.forEach(function(o){if(!o.tag)return;var b=el("button","citytag",o.tag);b.type="button";b.style.left=o.cx/4+"%";b.style.top=(lotTop(o,hw)-5)/H*100+"%";b.onclick=function(){msel=msel===o.mk?0:o.mk;sel=0;draw();};view.appendChild(b);});
     cv.onclick=function(e){var b=cv.getBoundingClientRect(),X=(e.clientX-b.left)*400/b.width,Y=(e.clientY-b.top)*400/b.width,o=lotAt(all,X,Y,hw);
@@ -3264,7 +3285,7 @@ function cityCard(done){
     var whole=lots.concat(marks),top=Math.max(84,headroom(whole)),bot=Math.max.apply(null,whole.map(function(q){return q.end;}));whole.forEach(function(q){q.cy+=top;});
     var all=got===days;nav.style.display="";h2.textContent=(off?(y!==now.getFullYear()?y+"年":"")+mo+"月":"今月")+"の街";
     msg.textContent=all?mo+"月の街が完成しました。毎日達成のお祝いに、花火が上がります。":got?got+"棟が建ちました。建物や名所は押せます。":off?"この月に建った建物はありません。":"1日の目標を達成すると、ここに建物が残ります。";
-    notes.textContent=(left?"雨雲の数字は、間違えたままの問題の数です。":"")+(lots.some(function(o){return o.rest;})?"水色の札は、お休み券を使った日です。":"");notes.hidden=!notes.textContent;
+    notes.textContent=(left?"雨雲の数字は、間違えたままの問題の数です。":"")+(lots.some(function(o){return o.rest;})?"青い石は、お休み券を使った日です。":"");notes.hidden=!notes.textContent;
     nx.style.display=off<0?"":"none";pv.style.display=Object.keys(rec).some(function(k){return +k<base&&rec[k].ok;})?"":"none";
     /* 買った品の動きを出す所。桜は区画の外の草地、気球は気球のおかげで早く開いた名所、花火は遊技場（まだ開いていなければ、建つ所） */
     var gl=monthGoals(base),mk=function(n){return marks.filter(function(q){return q.mk===n;})[0];},A=mk(8),S8=spotOf(8,wk);
@@ -4327,7 +4348,7 @@ function openShop(){
 const SFX={
  im:{},load(ns){return Promise.all(ns.map(n=>this.im[n]||new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(this.im[n]=i);i.src="town/"+(SFX.file[n]||n)+".webp?v="+TOWN_VER;})));},
  need:{saku:['town_d','i_tree0','i_tree1','coin'],card:['town_d'],ball:['town_d','balloon'],fire:['town_n'],lens:['i_lens'],rest:['i_rest'],owl:['owl_blue','i_owl']},
- file:{coin:'coin2',town_d:'shd',town_n:'shn',i_tree0:'tree0',i_tree1:'tree1',owl_blue:'owlb',i_lens:'si_lens',i_rest:'si_rest',i_rest_f:'si_rest_f',i_owl:'si_owl'},
+ file:{coin:'coin2',town_d:'shd2',town_n:'shn2',i_tree0:'tree0',i_tree1:'tree1',owl_blue:'owlb',i_lens:'si_lens',i_rest:'si_rest',i_rest_f:'si_rest_f',i_owl:'si_owl'},
  len:{saku:8,card:8,ball:9,fire:9,lens:7,rest:8,owl:8}
 };
 function shopFx(id,cv,calm){
