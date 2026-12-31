@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-OHG4IVJ6Hn1xepbN1VCVEVd1eG1TyLbOdmhutzrORPM=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-VjejXWrSCozblJZ+/z69cB65C2xLOK/Z/YXM2S1vBpg=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -71,6 +71,9 @@ window.KN_GUEST="";
   }
   html:has(#boot:not(.bye)),html:not(:has(#main)){background:#1f4a42}
   body{margin:0}
+  /* iPhone（WebKit）は、読んだ文字が200字を超えるか、ある大きさの img が出るまで、途中の画面を描かない。
+     起動画面は背景の絵と短い文字だけなので、見えない文字 .pad を240字入れて、すぐに描かせる。消すと白い画面が戻る */
+  #boot .pad{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;color:transparent;font:1px/1 sans-serif}
   #boot,#boot *{box-sizing:border-box}
   #boot{font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
   @font-face{font-family:"KnUncial";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}
@@ -90,7 +93,8 @@ window.KN_GUEST="";
 </style>
 </head>
 <body>
-<div id="boot"><div class="em"></div><div class="nm"><b>Knowlet</b><i></i></div><div class="go"><span role="status">準備しています</span><button type="button">はじめる</button></div></div>
+<div id="boot"><p class="pad" aria-hidden="true">・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・</p><div class="em"></div><div class="nm"><b>Knowlet</b><i></i></div><div class="go"><span role="status">準備しています</span><button type="button">はじめる</button></div></div>
+<script>/* ここまでの配置を決める。次の重い <script> の前に、起動画面が描かれる */document.body.offsetHeight</script>
 <style>
   /* 「霧の丘」の色（2026-12-30 本人が選んだ案）。--soft 薄い区切り、--gold 飾りの古い金、--has 達成、--on 緑の帯の上の選択中 */
   :root{
@@ -831,7 +835,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=125; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=126; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"易",2:"標準",3:"難"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
