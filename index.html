@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-bb1klF0jUFqr1jiD939F5SEDQ2WHh5jgnGBTpnXdKYU=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-dZ03so7QgKk3YR9O+aiUWdMMTRTkzKjJNi4gGPnrGH4=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -435,7 +435,8 @@ window.KN_GUEST="";
   .grow .lh{display:flex;align-items:center;justify-content:space-between;gap:8px} .grow .lh .txtbtn{min-height:44px;padding:10px 0 10px 12px;margin:0;font-size:13px}
   .lv1{background:#b08a62}.lv2{background:#4f8a4b}.lv3{background:#7d5aa6}.lv4{background:#3f86b5}.lv5{background:#d3a017}
   .modal-box:has(.lvlist)>.row{position:sticky;bottom:-20px;margin:12px -20px -20px!important;padding:10px 20px 16px;background:var(--panel);border-top:1px solid var(--soft)}
-  .lvlist>div{padding:4px 6px} .lvlist .pick{background:var(--has);border-radius:10px} .rlist.lvlist canvas{width:58px;height:58px;flex:none} .lvlist b i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px} .rlist.lvlist em{font-size:15px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .modal-box:has(.lvlist)>.row .go{flex:1;white-space:nowrap;padding-inline:8px} .modal-box:has(.lvlist)>.row .go:disabled{opacity:.5}
+  .lvlist>button{display:flex;align-items:center;gap:10px;width:100%;margin:0;border:0;border-top:1px solid var(--soft);background:none;color:var(--txt);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:4px 6px} .lvlist>button:first-child{border-top-color:transparent} .lvlist .pick{background:var(--has);border-radius:10px} .rlist.lvlist canvas{width:58px;height:58px;flex:none} .lvlist b i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px} .rlist.lvlist em{font-size:15px;color:var(--txt);font-variant-numeric:tabular-nums}
   .grow p{margin:0 0 10px;line-height:1.6} .sky .grow p{margin:0;font-size:12px}
   /* 今日の1問 */
   .daily .headrow{margin-bottom:8px} .daily .qtext{margin:0 0 16px} .flat .daily .choice::before{content:none}
@@ -851,7 +852,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=131; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=132; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3256,11 +3257,12 @@ function openMarkRoad(){
 /* 建物があとどれだけ育つか。1問は5段階で、別の日に正解するたびに1段階よくなる。
    full=false なら短い版（青い帯の中）。もうない問題は、これ以上育たないので数えない */
 function growInfo(bs){
-  var today=dayNum(Date.now()),seen={},r={n:0,sum:0,lv:[0,0,0,0,0,0],up:[0,0,0,0,0,0],can:[]},by={};allQuestions().forEach(function(q){by[q.id]=q;});
+  var today=dayNum(Date.now()),seen={},r={n:0,sum:0,lv:[0,0,0,0,0,0],up:[0,0,0,0,0,0],qs:[[],[],[],[],[],[]],can:[]},by={};allQuestions().forEach(function(q){by[q.id]=q;});
   bs.forEach(function(b){var q=b.id!=null&&by[b.id];if(!q||!servable().ids.has(q.id)||seen[q.id])return;seen[q.id]=1;
     r.n++;r.sum+=b.l;r.lv[b.l]++;var p=progress[q.id]||{};
     /* 間違えて段階が下がっている問題は、建物に残っている段階に追いつくまで見た目が変わらない */
-    if(b.l<5&&p.gd!==today&&(p.g||0)>=b.l){r.can.push(q);r.up[b.l]++;}});
+    if(b.l<5&&p.gd!==today&&(p.g||0)>=b.l){r.can.push(q);r.up[b.l]++;}
+    r.qs[b.l].push(q);});
   r.left=r.n*5-r.sum;r.pct=r.n?Math.floor(r.sum/(r.n*5)*100):0;return r;
 }
 function growBox(bs,name,full,qs){
@@ -3269,24 +3271,30 @@ function growBox(bs,name,full,qs){
   box.appendChild(el("div","gh","<span>"+name+"の完成度 "+g.pct+"%</span><span>"+(g.left?"あと"+g.left+"段階":"全部が金")+"</span>"));
   box.appendChild(el("div","bar",'<i style="width:'+g.pct+'%"></i>'));
   if(!full){if(!g.left)box.appendChild(el("p",null,"これ以上ない建物です。"));return box;}
-  var lh=el("div","lh","<span>覚えた度合いごとの問題数</span>"),lb=el("button","txtbtn","色の説明を見る"),lad=el("div","lad");lb.type="button";lb.setAttribute("aria-haspopup","dialog");lb.onclick=function(){openLvGuide(g,name,0);};lh.appendChild(lb);box.appendChild(lh);
-  [1,2,3,4,5].forEach(function(l){var b=el("button",g.lv[l]?"has":"",'<i class="lv'+l+'"></i><b>'+g.lv[l]+"<small>問</small></b>"+LV_NAME[l]);b.type="button";b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-label",LV_NAME[l]+" "+g.lv[l]+"問。説明を見る");b.onclick=function(){openLvGuide(g,name,l);};lad.appendChild(b);});box.appendChild(lad);
+  var lh=el("div","lh","<span>覚えた度合いごとの問題数</span>"),lb=el("button","txtbtn","色を選んで解く"),lad=el("div","lad");lb.type="button";lb.setAttribute("aria-haspopup","dialog");lb.onclick=function(){openLvGuide(g,name,0);};lh.appendChild(lb);box.appendChild(lh);
+  [1,2,3,4,5].forEach(function(l){var b=el("button",g.lv[l]?"has":"",'<i class="lv'+l+'"></i><b>'+g.lv[l]+"<small>問</small></b>"+LV_NAME[l]);b.type="button";b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-label",LV_NAME[l]+" "+g.lv[l]+"問。説明を見る、問題を解く");b.onclick=function(){openLvGuide(g,name,l);};lad.appendChild(b);});box.appendChild(lad);
   if(!g.left)box.appendChild(el("p",null,"全部の問題が金になりました。これ以上ない建物です。"));
   else if(!g.can.length)box.appendChild(el("p",null,"今日育てられる分は終わりました。明日以降にまた正解すると、次の段階へ進みます。"));
   else{box.appendChild(el("p",null,"今日正解すると1つ上の色に上がる問題が、"+g.can.length+"問あります。"));
     if(qs)box.appendChild(growBtn(qs));}
   return box;
 }
-/* 標準から金までの説明。g=growInfo の結果 l=押した色（0なら、どれも選ばない）。数は、押した所と同じ g から出す */
+/* 標準から金までの説明と、選んだ色の問題を解くボタン。g=growInfo の結果 l=選んでおく色（0なら、問題のあるいちばん下の色）。
+   数も出題も、押した所と同じ g から出す。今日上がる問題を先に、その中では長く解いていない順に出す */
 function openLvGuide(g,name,l){
   var c=el("div","roadinfo"),list=el("div","rlist lvlist");c.appendChild(el("h2",null,"色と覚えた度合い"));
   c.appendChild(el("p",null,"数字は<b>問題の数</b>です。「"+name+"」の"+g.n+"問を、どれだけ覚えたかで5つの色に分けています。"));
-  if(l)c.appendChild(el("p","cnt","「"+LV_NAME[l]+"」は <b>"+g.lv[l]+"</b>問。"+(l>4?(g.lv[l]?"これ以上はない、いちばん上の色です。":"「水」の問題に、別の日に正解すると増えます。"):!g.lv[l]?(l>1?"「"+LV_NAME[l-1]+"」の問題に、別の日に正解すると増えます。":"新しい問題を解くと増えます。"):g.up[l]?"このうち"+g.up[l]+"問は、今日正解すると「"+LV_NAME[l+1]+"」に上がります。":"今日上がる問題はありません。別の日に正解すると「"+LV_NAME[l+1]+"」に上がります。")));
-  [1,2,3,4,5].forEach(function(i){var r=el("div",i===l?"pick":"");r.appendChild(townPic({key:"3b",l:i}));r.appendChild(el("span",null,'<b><i class="lv'+i+'"></i>'+LV_NAME[i]+"</b><small>"+LV_HOW[i]+"</small>"));r.appendChild(el("em",null,g.lv[i]+"問"));list.appendChild(r);});c.appendChild(list);
+  var cnt=el("p","cnt"),go=el("button","btn go"),rows=[],ov;c.appendChild(el("p",null,"色を選ぶと、その色の問題を解けます。"));c.appendChild(cnt);cnt.setAttribute("aria-live","polite");go.type="button";
+  function lvQs(){var n=function(q){return g.can.indexOf(q)<0?1:0;},t=function(q){return (progress[q.id]||{}).last||0;};return g.qs[l].slice().sort(function(a,b){return n(a)-n(b)||t(a)-t(b);});}
+  function pick(i){l=i;rows.forEach(function(r,j){r.classList.toggle("pick",j+1===l);r.setAttribute("aria-pressed",String(j+1===l));});
+    cnt.innerHTML="「"+LV_NAME[l]+"」は <b>"+g.lv[l]+"</b>問。"+(l>4?(g.lv[l]?"これ以上はない、いちばん上の色です。":"「水」の問題に、別の日に正解すると増えます。"):!g.lv[l]?(l>1?"「"+LV_NAME[l-1]+"」の問題に、別の日に正解すると増えます。":"新しい問題を解くと増えます。"):g.up[l]?"このうち"+g.up[l]+"問は、今日正解すると「"+LV_NAME[l+1]+"」に上がります。":"今日上がる問題はありません。別の日に正解すると「"+LV_NAME[l+1]+"」に上がります。");
+    go.disabled=!g.lv[l];go.textContent=g.lv[l]?"「"+LV_NAME[l]+"」の"+Math.min(g.lv[l],filter.count)+"問を解く":"「"+LV_NAME[l]+"」は0問です";}
+  [1,2,3,4,5].forEach(function(i){var r=el("button");r.type="button";r.appendChild(townPic({key:"3b",l:i}));r.appendChild(el("span",null,'<b><i class="lv'+i+'"></i>'+LV_NAME[i]+"</b><small>"+LV_HOW[i]+"</small>"));r.appendChild(el("em",null,g.lv[i]+"問"));r.onclick=function(){pick(i);};rows.push(r);list.appendChild(r);});c.appendChild(list);
   c.appendChild(el("h3",null,"色の上がり方"));c.appendChild(el("p",null,"前とは<b>別の日に正解</b>するたびに、1つ上の色に上がります。同じ日に何度正解しても、上がるのは1つまでです。間違えると、その問題は1つ下の色に戻ります。"));
   c.appendChild(el("h3",null,"建物の色"));c.appendChild(el("p",null,"建物は、その日に解いた問題の中で、いちばん多い色になります。目標を達成した日の建物は、一度上がった色から下がりません。"));
   c.appendChild(el("h3",null,"完成度"));c.appendChild(el("p",null,"全部の問題が金になると100%です。今は"+g.pct+"%"+(g.left?"で、「あと"+g.left+"段階」は、全部を金にするまでに色を上げる回数の合計です。":"です。")));
-  var ov=showModal(c);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove();});}
+  pick(l||[1,2,3,4,5].filter(function(i){return g.lv[i];})[0]);go.onclick=function(){ov.remove();startQuiz(lvQs(),true);};
+  ov=showModal(c);ov.querySelector(".modal-box>.row").prepend(go);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove();});}
 /* 建物で見せた順のまま出題する */
 function growBtn(qs){var b=el("button","btn sec","育てる"+Math.min(qs.length,filter.count)+"問を解く");b.onclick=function(){startQuiz(qs,true);};return b;}
 /* 間違えたままの問題か。雨雲、その数、解き直しのボタンは、どれもこれで決める */
@@ -7567,7 +7575,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>バックアップ</b>：設定の「同期・バックアップ」から、全データをファイルに保存・復元できます。PC の Chrome と Edge では、保存先のフォルダを一度決めると、次から同じ場所に入ります。</li>
      <li><b>今日の1問</b>：その日まだ解いていないときは、出題画面の街の下に1問が出ます。選択肢を押すとそのまま解答になり、続けて解くこともできます。</li>
      <li><b>建物の大きさと種類</b>：1問目から完成した家が建ち、解くほど大きな建物に建て替わります。1問の点数は、やさしい1点、ふつう1.5点、むずかしい2点で、4、9、15、24、40点で大きくなります。種類は、解いた問題の難しさで変わります。</li>
-     <li><b>建物の色</b>：その日の問題をどれだけ覚えたかで、標準、緑、紫、水、金の順に変わります。次の段階に上がるのは、別の日に正解したときです。出題画面の「街の成長」で色を押すと、くわしい説明が出ます。</li>
+     <li><b>建物の色</b>：その日の問題をどれだけ覚えたかで、標準、緑、紫、水、金の順に変わります。次の段階に上がるのは、別の日に正解したときです。出題画面の「街の成長」で色を押すと、くわしい説明が出て、その色の問題を解けます。</li>
      <li><b>雨雲</b>：間違えたままの問題があると、建物が灰色になって雨雲がかかります。数字は残りの問題数で、全部正解すると晴れます。</li>
      <li><b>お休み券</b>：7日続けて学習するごとに1枚もらえます（2枚まで。お店の「お休み券入れ」があれば4枚まで）。学習しなかった日に自動で使われ、連続日数が切れません。</li>
      <li><b>苦手への挑戦</b>：週に1回（日曜始まり）、よく間違える5問が出ます。全問正解すると、その日の建物に旗が立ちます。間違えたことのある問題が5問以上になると始められます。</li>
