@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-dZ03so7QgKk3YR9O+aiUWdMMTRTkzKjJNi4gGPnrGH4=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-sIphAWklZ3iZtMIosMzKekKIrz9wY5bYzv3AnACTom8=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -436,7 +436,8 @@ window.KN_GUEST="";
   .lv1{background:#b08a62}.lv2{background:#4f8a4b}.lv3{background:#7d5aa6}.lv4{background:#3f86b5}.lv5{background:#d3a017}
   .modal-box:has(.lvlist)>.row{position:sticky;bottom:-20px;margin:12px -20px -20px!important;padding:10px 20px 16px;background:var(--panel);border-top:1px solid var(--soft)}
   .modal-box:has(.lvlist)>.row .go{flex:1;white-space:nowrap;padding-inline:8px} .modal-box:has(.lvlist)>.row .go:disabled{opacity:.5}
-  .lvlist>button{display:flex;align-items:center;gap:10px;width:100%;margin:0;border:0;border-top:1px solid var(--soft);background:none;color:var(--txt);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:4px 6px} .lvlist>button:first-child{border-top-color:transparent} .lvlist .pick{background:var(--has);border-radius:10px} .rlist.lvlist canvas{width:58px;height:58px;flex:none} .lvlist b i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px} .rlist.lvlist em{font-size:15px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .bplist{margin-top:8px} .bpick h3{margin:16px 0 2px;font-weight:700} .bpick p{margin:0;font-size:14px;line-height:1.65} .bpick .rlist em{font-size:15px;color:var(--txt);white-space:nowrap;font-variant-numeric:tabular-nums} .bplist>button{min-height:52px} .bpick .go{width:100%;margin-top:12px;padding:13px} .bpick .go:disabled{opacity:.5} .bpick .txtbtn{min-height:44px;padding:10px 0;margin:4px 0 0}
+  :is(.lvlist,.bplist)>button{display:flex;align-items:center;gap:10px;width:100%;margin:0;border:0;border-top:1px solid var(--soft);background:none;color:var(--txt);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:4px 6px} :is(.lvlist,.bplist)>button:first-child{border-top-color:transparent} .rlist .pick{background:var(--has);border-radius:10px} .rlist.lvlist canvas{width:58px;height:58px;flex:none} .lvlist b i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px} .rlist.lvlist em{font-size:15px;color:var(--txt);font-variant-numeric:tabular-nums}
   .grow p{margin:0 0 10px;line-height:1.6} .sky .grow p{margin:0;font-size:12px}
   /* 今日の1問 */
   .daily .headrow{margin-bottom:8px} .daily .qtext{margin:0 0 16px} .flat .daily .choice::before{content:none}
@@ -852,7 +853,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=132; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=133; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3210,17 +3211,36 @@ function growPlan(list,lv){
 function todayPlan(list,lv){
   var s=townState(list,lv);return s.bad||s.t>5&&s.n||list.length>=CITY_MAX?growPlan(list,lv).steps:nextTowns(list,s);
 }
-/* ふつうの問題を1問ずつ足して、次に建て替わる建物を2つ先まで求める。s=今の姿 */
-function nextTowns(list,s){
+/* 難しさ c（省くと「ふつう」）の問題を1問ずつ足して、次に建て替わる建物を2つ先まで求める。s=今の姿 */
+function nextTowns(list,s,c){
   var cur=list.slice(),steps=[],was=s;if(s.t>5&&s.n)return steps;
-  for(var k=1;cur.length<CITY_MAX&&steps.length<2;k++){cur=cur.concat([{id:null,l:1,c:2,bad:false}]);var now=townState(cur,s.l);
-    if(now.key===was.key)continue;steps.push({n:k,st:Object.assign(now,{l:s.l}),text:list.length?"<b>ふつうの問題をあと"+k+"問解く</b>と、「"+TOWN_NAME[now.key]+"」に建て替わります":"<b>"+k+"問解く</b>と、「"+TOWN_NAME[now.key]+"」が建ちます"});was=now;}
+  for(var k=1;cur.length<CITY_MAX&&steps.length<2;k++){cur=cur.concat([{id:null,l:1,c:c||2,bad:false}]);var now=townState(cur,s.l);
+    if(now.key===was.key)continue;steps.push({n:k,st:Object.assign(now,{l:s.l}),text:list.length?"<b>あと"+k+"問ほど解く</b>と、「"+TOWN_NAME[now.key]+"」に建て替わります":"<b>"+k+"問解く</b>と、「"+TOWN_NAME[now.key]+"」が建ちます"});was=now;}
   return steps;
 }
 /* 今日の建物と、その次。{now:今の姿, next:次の建物(ないときは null), list, lv, pct:次の建物までの進み具合} */
 function todayNext(){
   var r=todayRec(),a=r&&r.b?dayBlocks(r,markMap()):[],lv=r?r.l:0,now=townState(a,lv),nx=nextTowns(a,now)[0]||null,from=TIER_AT[now.t-1]||0;
   return {now:now,next:nx,list:a,lv:lv,pct:nx?Math.max(0,Math.min(100,(now.p-from)/(now.p+nx.n*CUT_PT[2]-from)*100)):100};}
+/* 次の建物まで、難しさを自分で選んで解く所。難しさごとに、あと何問か、点数、コイン、建つ建物を並べる。
+   問題は、出題設定の難しさ以外の条件に合い、今日まだ解いていないもの（同じ日に2回解いても建物は育たない）。次の建物がないときは null。
+   close=説明の窓の中に出すとき、窓を閉じる動き  c0=選んでおく難しさ（0は混ぜる） */
+function buildPick(close,c0){
+  var T=todayNext();if(!T.next||close&&!document.getElementById("home_start"))return null;
+  var did={};T.list.forEach(function(b){if(b.id!=null)did[b.id]=1;});
+  var pool=poolFromFilter(true).filter(function(q){return !did[q.id];}),nx=[0,1,2,3].map(function(c){return c?nextTowns(T.list,T.now,c)[0]:null;}),lo=nx[3]||T.next,qs=[pool].concat([1,2,3].map(function(c){return pool.filter(function(q){return cutOf(q)===c;});}));
+  var same=[1,2,3].every(function(c){return !nx[c]||nx[c].st.key===T.next.st.key;}),box=el("div","bpick"),list=el("div","rlist bplist"),go=el("button","btn go"),st=el("button","txtbtn","出題設定を変える"),rows=[],sel=0;
+  var pt=TIER_AT[T.now.key?T.now.t:1]-T.now.p,name=["難しさを混ぜる","やさしい","ふつう","むずかしい"];
+  box.appendChild(el("h3",null,T.now.key?"次の建物に建て替える":"最初の建物を建てる"));
+  box.appendChild(el("p",null,T.now.key?"あと"+pt+"点で建て替わります。どの難しさでも育ちます。難しい問題は1問の点数"+(isGuest()?"":"とコイン")+"が多く、少ない問題数で届きます。":"どの難しさでも、1問解くと建ちます。"));
+  name.forEach(function(t,c){
+    var b=el("button"),n=c?nx[c]&&nx[c].n:lo.n,hi=nx[1]&&nx[1].n,need=c?(n?"あと"+n+"問":"今日は届きません"):hi===n?"あと"+n+"問":hi?"あと"+n+"〜"+hi+"問":"あと"+n+"問から";
+    var note=(c?"1問"+CUT_PT[c]+"点"+(isGuest()?"":"、正解で"+COIN_Q[c]+"枚"):"いろいろな難しさから出します")+(c&&n&&!same?"。「"+TOWN_NAME[nx[c].st.key]+"」が建つ":"")+(!qs[c].length?"。今日出せる問題はありません":c&&n&&qs[c].length<n?"。今日出せるのは"+qs[c].length+"問":"");
+    b.type="button";b.appendChild(el("span",null,"<b>"+t+"</b><small>"+note+"</small>"));b.appendChild(el("em",null,need));b.onclick=function(){pick(c);};rows.push(b);list.appendChild(b);});
+  function pick(c){sel=box._c=c;rows.forEach(function(b,i){b.classList.toggle("pick",i===c);b.setAttribute("aria-pressed",String(i===c));});var n=Math.min(qs[c].length,filter.count);go.disabled=!n;go.textContent=n?(c?"「"+name[c]+"」の":"")+n+"問を解く":"出せる問題がありません";}
+  go.type=st.type="button";go.onclick=function(){if(close)close();startQuiz(qs[sel]);};
+  st.onclick=function(){if(close)close();var e=document.getElementById("qset"),t=e&&e.querySelector("[aria-controls=cond_body][aria-expanded=false]");if(t)t.click();if(e)e.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});};
+  pick(c0||0);box.appendChild(list);box.appendChild(go);box.appendChild(st);return box;}
 /* 小さな建物の絵 */
 function townPic(st){var k=townArt(st),W=192,H=192,cv=mkCanvas(W,H),t=dayPart();cv.setAttribute("aria-hidden","true");
   loadTown([k],t).then(function(){var m=TOWN_META[k],w=Math.min(W*.98,H*.98/m[0]);putTown(cv.getContext("2d"),k,W/2,H*.99-m[0]*(1-m[1])*w,w,t,1,false);});return cv;}
@@ -3245,9 +3265,10 @@ function openTownRoad(){
   var c=el("div","roadinfo"),T=todayNext(),R=isGuest()?null:monthRoad(),ov;c.appendChild(el("h2",null,"建物の育て方"));
   c.appendChild(townBox(T.now,{plan:T.next?nextTowns(T.list,T.now):growPlan(T.list,T.lv).steps}));
   c.appendChild(el("h3",null,"大きくする"));c.appendChild(el("p",null,"今日まだ解いていない問題を解くたびに育ち、大きな建物に建て替わります。難しい問題ほど早く育ちます。"));
+  var bp=buildPick(function(){ov.remove();});if(bp)c.appendChild(bp);
   if(R){c.appendChild(el("h3",null,"街に残す"));c.appendChild(el("p",null,R.done?"今日の目標を達成したので、この建物は街に残ります。":"今日の目標まで、あと"+R.rest+"問です。達成した日の建物だけが、街に残ります。"));}
   c.appendChild(el("h3",null,"色を良くする"));c.appendChild(el("p",null,"別の日に同じ問題に正解すると、緑、紫、水、金の順に変わります。過ぎた日の建物も育ちます。"+(T.now.bad?"雨雲は、間違えた問題に正解すると晴れます。":"")));
-  roadGo(c,function(){ov.remove();});ov=showModal(c);}
+  if(!bp)roadGo(c,function(){ov.remove();});ov=showModal(c);}
 function openMarkRoad(){
   var c=el("div","roadinfo"),R=monthRoad(),l=el("div","rlist"),ov;c.appendChild(el("h2",null,"名所の開き方"));
   c.appendChild(el("p",null,"<b>1日の目標（"+goalN()+"問）を達成した日数</b>で、順に開きます。待っているだけでは開きません。毎月1日に閉まり、また数え直します。"));
@@ -5088,6 +5109,7 @@ function updateHomeCounts(){
   var pc=document.getElementById("home_poolcount");if(pc)pc.innerHTML=poolText(n);
   document.querySelectorAll("#home_start,.quick .go").forEach(function(b){b.disabled=n===0;});
   document.querySelectorAll(".duecount").forEach(function(x){x.textContent=Math.min(due,filter.count);});
+  document.querySelectorAll("#main .bpick").forEach(function(b){var x=buildPick(null,b._c);if(x)b.replaceWith(x);});
 }
 function renderHome(){
   settleToday();_drawnDay=dayNum(Date.now());
@@ -5125,7 +5147,7 @@ function renderHome(){
     /* まだ解いていない日は今日の1問、解き始めたら今日の建物 */
     const dq=dailyPick();if(dq)m.appendChild(dailyCard(dq));
     if(!isGuest()&&now.key){var tc=el("div","card"),tb=el("div","todayb"),ti=el("div","info");tb.appendChild(townBox(now,{plan:todayPlan(bs,lv),fix:badOf(bs)}));tb.appendChild(ti);tc.appendChild(fold("today","今日の建物",TOWN_NAME[now.key],function(h){h.appendChild(tb);}));m.appendChild(tc);
-      ti.appendChild(el("p","streak","「<b>"+TOWN_NAME[now.key]+"</b>」（大きさ "+now.t+" / 6）"+(G.done?"。街に残ります":"。目標に届くと、街に残ります")));ti.appendChild(growBox(bs,"今日の建物"));
+      ti.appendChild(el("p","streak","「<b>"+TOWN_NAME[now.key]+"</b>」（大きさ "+now.t+" / 6）"+(G.done?"。街に残ります":"。目標に届くと、街に残ります")));const bp=buildPick();if(bp)ti.appendChild(bp);ti.appendChild(growBox(bs,"今日の建物"));
       if(now.bad)ti.appendChild(el("p","small","雨雲の数字は、間違えたままの問題の数です。建物を押すと解き直せて、全部正解すると晴れます。"));}
     if(slip.length){var fr=el("div","row resume");const ot=servable().all.filter(isBad).length-slip.length;fr.appendChild(el("div","small","間違えたままの問題 "+slip.length+" 問"+(ot?"<br><span class=\"muted\">ほかのジャンルに "+ot+" 問</span>":"")));var fb=el("button","btn sec","解き直す");fb.style.marginLeft="auto";fb.onclick=function(){fixBlocks(slip);};fr.appendChild(fb);quickCard.appendChild(fr);}
     var cr=chRow();if(cr)quickCard.appendChild(cr);
@@ -5133,7 +5155,7 @@ function renderHome(){
   })();
   const cats=catsForGenre();
   const card=el("div","card");
-  var fh=el("div","row");fh.style.cssText="justify-content:space-between;align-items:center";var fh2=el("h2",null,"出題設定");fh2.style.margin="0";fh.appendChild(fh2);
+  var fh=el("div","row");fh.style.cssText="justify-content:space-between;align-items:center";var fh2=el("h2",null,"出題設定");fh2.style.margin="0";fh.appendChild(fh2);card.id="qset";card.style.scrollMarginTop="150px";
   var frb=el("button","txtbtn","条件をリセット");frb.onclick=function(){resetFilter();filter.order="random";filter.examMode=false;renderHome();};fh.appendChild(frb);card.appendChild(fh);
   /* ふだんは畳んで、今の条件だけを1行で見せる */
   const body=el("div");body.id="cond_body";body.hidden=!condOpen&&!catEditMode;
@@ -5329,10 +5351,10 @@ function cleanupDuplicates(){
   if(removeUser.length){var rs=new Set(removeUser);userQ=userQ.filter(function(q){return !rs.has(q.id);});removeUser.forEach(function(id){delQ.add(id);});saveDelQ();store.set(LS_USERQ,userQ);}
   toast(n+"件を整理しました（最新版のみ残しました）");renderManage();
 }
-function poolFromFilter(){
+function poolFromFilter(anyDiff){ /* anyDiff=難しさの条件だけ使わない */
   return serveQs().filter(q=>{
     if(filter.cats.size && !q.category.some(c=>filter.cats.has(c)))return false;
-    if(filter.diffs.size && !filter.diffs.has(q.difficulty))return false;
+    if(!anyDiff && filter.diffs.size && !filter.diffs.has(q.difficulty))return false;
     if(filter.types.size && !filter.types.has(q.type))return false;
     if(filter.weakOnly && !isWeak(progress[q.id]))return false;
     if(filter.unseenOnly && getProg(q.id).seen>0)return false;
