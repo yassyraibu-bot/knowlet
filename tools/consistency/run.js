@@ -31,7 +31,7 @@ function look() {
   const rest = (t) => (/今日の分は達成しました/.test(t) ? 0 : num(/今日の分は、?あと ?(\d+) ?問/, t));
   $a(".road .rm")[0].click(); const mr = tx(document.querySelector(".roadinfo")), rows = {}; $a(".rlist>div").forEach((d) => { rows[d.querySelector("b").textContent] = {c: d.className, t: tx(d.querySelector("em"))}; }); $a(".modal").forEach((x) => x.remove());
   $a(".road .rt")[0].click(); const tr = tx(document.querySelector(".roadinfo")); $a(".modal").forEach((x) => x.remove());
-  openCoinMenu(); const cm = {}, cmT = tx(document.querySelector("#cm")); $a("#cm .card").forEach((c) => { const e = c.querySelector(".n b"); cm[c.querySelector("strong").textContent] = c.classList.contains("on") ? "開いています" : e ? tx(e) : ""; });
+  openCoinMenu(); const cm = {}, cmT = tx(document.querySelector("#cm")); $a("#cm .card").forEach((c) => { const e = c.querySelector(".n b"); cm[c.querySelector("strong").textContent] = c.classList.contains("on") ? "まで入れます" : e ? tx(e) : ""; });
   const coin = {右上: tx(document.querySelector("#walNow b")).replace(/\D/g, ""), 一覧: tx(document.querySelector("#cm .tx b")).replace(/\D/g, "")}; $a("#cm").forEach((x) => x.remove());
   same("今日の目標まであと何問", {出題画面: done ? 0 : num(/あと ?(\d+) ?問で目標/, day) ?? num(/\/ ?(\d+)問/, day), 次の名所: rest(rm), 名所の開き方: rest(mr), 建物の育て方: /今日の目標を達成した/.test(tr) ? 0 : num(/今日の目標まで、あと(\d+)問/, tr), コインの一覧: rest(cmT)});
   same("目標の問題数", {出題画面: num(/\/ ?(\d+)問/, day), 入力欄: $a(".goals input")[0].value, 名所の開き方: num(/1日の目標（(\d+)問）/, mr)});
@@ -40,13 +40,17 @@ function look() {
   const list = {}; $a(".fold.sub").forEach((f) => { const b = f.querySelector(".foldh b").cloneNode(true), s = b.querySelector("small"); if (s) s.remove(); const n = b.textContent; if (list[n]) bad.push("名所が一覧に2回出ています: " + n); list[n] = {small: tx(f.querySelector(".foldh small")), hint: tx(f.querySelector(".foldh>span")), box: tx(f.querySelector(".arcbox")), go: $a(".arcbox .btn", f).length > 0}; });
   const names = PLACES.map((P) => P.name), tags = $a(".citytag").map((e) => e.textContent), lamp = $a(".mkrow button").reduce((o, b) => { o[tx(b)] = b.classList.contains("has"); return o; }, {});
   names.forEach((n) => {
-    const kind = (t) => (/開いています/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
+    const kind = (t) => (/まで入れます/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
     same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
     if (!list[n].small) bad.push("名所「" + n + "」の名前の下に、条件が書かれていません");
     if (n in lamp && tags.includes(n) && !lamp[n]) bad.push("名所「" + n + "」は街に出ているのに、名所の並びでは建っていない絵");
   });
   const op = num(/名所 (\d+) \//, tx($a(".foldh").find((b) => /街の成長/.test(b.textContent))));
-  same("入れる名所の数", {見出し: op, 街の札: tags.length, 一覧: Object.values(list).filter((x) => x.hint === "開いています").length});
+  same("入れる名所の数", {見出し: op, 街の札: tags.length, 一覧: Object.values(list).filter((x) => /まで入れます/.test(x.hint)).length});
+  // 期限とお知らせ
+  same("いつまで入れるか", Object.fromEntries(Object.entries(list).filter(([, x]) => /まで入れます/.test(x.hint)).map(([n, x]) => [n, x.hint])));
+  const inBox = $a("#main .news").map(tx).find((t) => /が開きました 1?\d月|が開きました 今日/.test(t)) || "", R0 = monthRoad(), told = openNews().seen;
+  PLACES.forEach((P) => { const on = placeState(P, R0).open; if (on && !told.includes(P.art) && !inBox.includes(P.name)) bad.push("名所「" + P.name + "」が開いたのに、お知らせがありません"); if (!on && inBox.split("が開きました")[0].includes(P.name)) bad.push("名所「" + P.name + "」は入れないのに、開いたお知らせが出ています"); });
   // 出題できる問題
   resetFilter(); renderHome(); open();
   const pt = tx(document.getElementById("home_poolcount")) || document.getElementById("home_poolcount").textContent, g = num(/(\d+)問$/, tx(document.querySelector(".gchip.on"))), wk = num(/苦手な問題 (\d+)問/, $a("#main h2").map(tx).join(" ")), sl = num(/間違えたままの問題 (\d+) 問/, tx(document.querySelector("#main"))) || 0;
