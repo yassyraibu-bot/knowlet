@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-sIphAWklZ3iZtMIosMzKekKIrz9wY5bYzv3AnACTom8=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-MC1epMwo2CxTQTiEbsuhpx00wM1ev/h9/oeHo2KUh2c=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -296,7 +296,7 @@ window.KN_GUEST="";
   #cm .off{height:104px} #cm .off>img{filter:grayscale(1) brightness(.5)} #cm .off::after{box-shadow:inset 0 0 0 1.5px #5c7f7466} #cm .off::before{background:linear-gradient(90deg,#0f2a25f2 0,#0f2a25b0 60%,#0f2a2570)}
   #cm .dn{display:flex;gap:2px;margin-top:auto;height:9px} #cm .dn i{flex:1;border-radius:2px;background:#ffffff2e} #cm .dn .y{background:#e6c277} #cm .n{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;color:#eef3ee;font-variant-numeric:tabular-nums} #cm .n b{color:#e6c277;font-size:14px}
   #cm .lock{position:absolute;z-index:3;right:12px;top:11px;width:34px;height:34px;border-radius:50%;background:#06120fc0;display:grid;place-items:center} #cm .lock svg{width:17px;height:17px;stroke:#e6c277;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round} #cm .try{position:absolute;z-index:4;right:52px;top:6px;min-height:44px;border:0;background:none;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-  #cm .zoom{position:absolute;z-index:20;overflow:hidden;border-radius:16px;background:#081a17} #cm .zoom img{width:100%;height:100%;object-fit:cover;object-position:78% 40%;display:block}
+  .cmveil{position:fixed;inset:0;z-index:9999;background:#081a17;pointer-events:none}
   @media(max-width:359px){#cm .pile{transform:scale(.74);transform-origin:100% 100%} #cm .c>img{display:none} #cm .c,#cm .c i{font-size:12px} #cm .c i{padding:1px 6px} #cm .in{padding:0 12px} #walDue:disabled{display:none}}
   html:has(#cm){overscroll-behavior:none} @media(prefers-reduced-motion:reduce){#cm *{animation:none!important;transition:none!important}}
   /* 中くらいの幅では、メニューの「設定」だけが次の行に落ちないよう、題名の下に1行で並べる */
@@ -3660,7 +3660,7 @@ function openCoinMenu(){
   PLACES.forEach(function(P){
     var S=placeState(P,R);if(!S.open){shut.push([S.need,P,S]);return;}
     var v=P.now?P.now():{t:""},c=shell(P,"button","on"),pay=/\d枚/.test(v.t);c.type="button";
-    c._d.appendChild(el("span","c",(pay?'<img src="town/coin2.webp?v='+TOWN_VER+'" alt="">':"")+v.t+(v.tag?'<i class="'+(v.tag[1]||"")+'">'+v.tag[0]+"</i>":"")));c.appendChild(el("span","in"+(v.weak?" s":""),v.go||"入る"));c.onclick=function(){enter(P,c);};(P.earn?earn:use).push(c);});
+    c._d.appendChild(el("span","c",(pay?'<img src="town/coin2.webp?v='+TOWN_VER+'" alt="">':"")+v.t+(v.tag?'<i class="'+(v.tag[1]||"")+'">'+v.tag[0]+"</i>":"")));c.appendChild(el("span","in"+(v.weak?" s":""),v.go||"入る"));c.onclick=function(){enter(P);};(P.earn?earn:use).push(c);});
   shut.sort(function(a,b){return a[0]-b[0];});shut=shut.map(function(a){
     var c=shell(a[1],"div","off"),dn=el("span","dn"),i;c.appendChild(el("span","lock",'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'));
     for(i=0;i<a[0];i++)dn.appendChild(el("i",i<n?"y":""));c._d.appendChild(dn);c._d.appendChild(el("span","n","<span>今月 "+n+" / "+a[0]+"日</span><b>"+(a[2].late?"来月また数え直し":a[2].hint)+"</b>"));if(a[2].late)c.classList.add("late");
@@ -3674,11 +3674,13 @@ function openCoinMenu(){
   var w0=innerWidth;function turn(){if(innerWidth!==w0)close();}
   function close(){if(busy)return;busy=true;gone();pill.focus({preventScroll:true});}
   function key(e){if(e.isComposing)return;if(e.key==="Escape"){e.stopPropagation();return close();}if(e.key!=="Tab")return;var f=root.querySelectorAll("button"),a=f[0],z=f[f.length-1];if(!root.contains(document.activeElement)){e.preventDefault();a.focus();}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
-  /* 選んだ絵が画面いっぱいに広がってから入る。まだ受け取っていない代金があれば、先に受け取る */
-  function enter(P,c){
+  /* 画面を一度暗くしてから入る。一覧の絵は横長なので、画面いっぱいに広げると一部だけが大きく映ってしまう。
+     まだ受け取っていない代金があれば、先に受け取る */
+  function enter(P){
     if(busy)return;busy=true;var go=function(){gone();openPay(function(){P.go(false);});};if(calm())return go();
-    var r=c.getBoundingClientRect(),z=el("div","zoom"),im=c.querySelector("img").cloneNode();z.appendChild(im);root.appendChild(z);
-    var a=z.animate([{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:"16px"},{left:0,top:0,width:"100%",height:"100%",borderRadius:0}],{duration:420,easing:"cubic-bezier(.5,0,.15,1)",fill:"forwards"});a.finished.catch(function(){}).then(go);}
+    var v=el("div","cmveil");document.body.appendChild(v);
+    v.animate([{opacity:0},{opacity:1}],{duration:170,easing:"ease-out",fill:"forwards"}).finished.catch(function(){}).then(function(){
+      try{go();}finally{requestAnimationFrame(function(){v.animate([{opacity:1},{opacity:0}],{duration:300,easing:"ease-in",fill:"forwards"}).finished.catch(function(){}).then(function(){v.remove();});});}});}
   x.onclick=close;root.onclick=function(e){if(e.target===root||e.target===dim)close();};root.addEventListener("wheel",function(e){if(!list.contains(e.target))e.preventDefault();},{passive:false});
   document.addEventListener("keydown",key,true);window.addEventListener("resize",turn);x.focus({preventScroll:true});}
 /* 遊技場に出す問題。今のジャンルの、図のない4択（3つ以上の選択肢）から。図書館の本の問題は長いので出さない */
