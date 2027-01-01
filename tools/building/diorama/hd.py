@@ -1,0 +1,213 @@
+"""名所8か所を、ドットの模様を貼った立体の箱庭で描く（ギルドの広間と同じ作り）。python hd.py 場所 [大きさ] [回数]
+住人は立てず、立つ位置(PT)だけ返す。外の素材は使わない"""
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+K=sys.argv[1]; Q=float(sys.argv[2]) if len(sys.argv)>2 else 1; N=int(sys.argv[3]) if len(sys.argv)>3 else 40
+import bg; from bg import *
+from PIL import ImageDraw
+import json; O='/home/user/bt/hd/'; os.makedirs(O,exist_ok=True)
+T=lambda a,n,sc=1.5,r=.9:tmat(a,n,sc,rough=r)
+def disc(m,c,r,h,n=32): return tube(m,[(c[0],c[1],c[2]),(c[0],c[1],c[2]+h)],[r,r] if not hasattr(r,'__len__') else r,n)
+def ring(m,c,r,t,ax='y',n=48,a0=0,a1=2*pi):
+    P=[a0+(a1-a0)*i/n for i in range(n+1)]; return tube(m,[(c[0]+r*cos(a),c[1],c[2]+r*sin(a)) if ax=='y' else (c[0]+r*cos(a),c[1]+r*sin(a),c[2]) for a in P],t,8)
+def tri(m,c,r,t=.05,y=0):
+    for k in range(3): a=pi/2+k*2*pi/3; tube(m,[(c[0]+.5*r*cos(a)+.42*r*(1-s*.9)*cos(a+pi+s*9),c[1],c[2]+.5*r*sin(a)+.42*r*(1-s*.9)*sin(a+pi+s*9)) for s in[i/40 for i in range(41)]],t,6)
+def pt(x,y,z,e,col=(1,.55,.24),s=.15): area((x,y,z),e,s,col=col,t='POINT')
+def blocks(f,mats,xr=(-16,17),yr=(-9,26)):
+    for x in range(*xr):
+        for y in range(*yr):
+            r=f(x,y)
+            if r: box(mats[r[1]],(x,y,r[0]-1),(1,1,2))
+def roof(c,w,d,h,m):
+    x,y,z=c; v=[(x-w/2,y-d/2,z),(x+w/2,y-d/2,z),(x+w/2,y+d/2,z),(x-w/2,y+d/2,z),(x-w/2,y,z+h),(x+w/2,y,z+h)]; add([Vector(q) for q in v],[(0,1,5,4),(2,3,4,5),(0,4,3),(1,2,5)],m,False)
+def cone(m,c,r,h,n=16): tube(m,[c,(c[0],c[1],c[2]+h)],[r,.02],n)
+def fire(x,y,z,s=1,e=14):
+    for i in range(7): q=random.uniform(-.16,.16)*s; h=random.uniform(.3,.75)*s; tube(mat(('ffb040','ff7a2a','ffe08a')[i%3],e),[(x+q,y,z),(x+q*1.2,y,z+h*.55),(x+q*.3,y,z+h)],[.1*s,.08*s,.01],6)
+def cards(pal,n,f,w=.8,h=.75,fl=(None,),name='t'):
+    M=[tmat(tuft(pal,fl=q),name+str(i),alpha=True,proj='UV') for i,q in enumerate(fl)]
+    for i in range(n):
+        p=f()
+        if p: card(M[i%len(M)],p,w,h,rng.uniform(-.5,.5))
+def trees(pals,L,w=6.4,h=8.6,name='tr'):
+    M=[tmat(tree(p),name+str(i),alpha=True,proj='UV') for i,p in enumerate(pals)]
+    for i,(x,y,z,s) in enumerate(L): card(M[i%len(M)],(x,y,z),w*s,h*s)
+def lamp(x,y,h=2.6,e=240,c='ffbe62',col=(1,.58,.24)):
+    ir=mat('2a2c34',0,.5,.5); tube(ir,[(x,y,0),(x,y,h)],.07,8); disc(ir,(x,y,0),.2,.2,10); box(ir,(x,y,h+.02),(.42,.42,.08)); ell(mat(c,15),(x,y,h+.27),.17); cone(ir,(x,y,h+.5),.32,.3,8); pt(x,y-.25,h+.3,e,col)
+def crate(m,x,y,s,z=0): box(m,(x,y,z+s/2),(s,s,s),Matrix.Rotation(.3*x,3,'Z'))
+def barrel(wd,x,y,z=0): ir=mat('2c2a28',0,.5,.5); tube(wd,[(x,y,z),(x,y,z+.6),(x,y,z+1.2)],[.4,.5,.4],14); [tube(ir,[(x,y,z+q),(x,y,z+q+.1)],.49,14) for q in(.2,.9)]
+def water(pal,c,s,r=.12,name='wt',sc=1.2):
+    m=T(noisy(pal,64,64,cl=4),name,sc,r); return box(m,c,s)
+def sky(cols,cloud=None,star=0,y=82,cy=.55,seed=3,em=1,moon=None):
+    """ドットの空。cols=下から上の色、cloud=雲の色(明,中,暗)"""
+    W,H=300,200; g=np.random.default_rng(seed); C=hx(*cols); t=np.linspace(0,1,H)[:,None]+g.normal(size=(H,W))*.004; B=np.tile(np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16-.5,(H//4+1,W//4+1))[:H,:W]; q=np.clip(np.floor(t*22+B*.9)/22,0,1)*(len(C)-1); i=np.clip(q.astype(int),0,len(C)-2); f=(q-i)[...,None]; a=C[i]*(1-f)+C[i+1]*f
+    if star:
+        for _ in range(star): x,yy=g.integers(W),int(H*(.25+.75*g.random())); a[yy,x]=a[yy,x]*.3+np.array([.9,.95,1])*(.4+.8*g.random())
+    if cloud:
+        P=hx(*cloud)
+        for _ in range(15):
+            cx,cz=g.uniform(0,W),H*(cy+g.normal()*.16); w=g.uniform(14,40); L=[(cx+g.normal()*w*.5,cz+abs(g.normal())*w*.1,g.uniform(.16,.34)*w) for _ in range(11)]; L.sort(key=lambda b:-b[1])
+            for bx,bz,br in L:
+                for zz in range(int(max(cz-2,bz-br)),int(bz+br)+1):
+                    for xx in range(int(bx-br),int(bx+br)+1):
+                        if 0<=zz<H and 0<=xx<W and math.hypot(xx-bx,(zz-bz)*1.15)<br: l=((zz-bz)+(xx-bx)*.35)/br+g.normal()*.12; a[zz,xx]=P[0 if l>.35 else 1 if l>-.25 else 2]
+    if moon:
+        mx,mz,mr,mc=moon
+        for zz in range(H):
+            for xx in range(W):
+                d=math.hypot(xx-mx*W,zz-mz*H); k=max(0,1-d/(mr*5))**2*.5; a[zz,xx]=a[zz,xx]*(1-k)+hx(mc)[0]*k
+                if d<mr: a[zz,xx]=hx(mc)[0]*(1.0 if (xx*3+zz*5)%11 else .93)
+    m=tmat(np.dstack([a[::-1],np.ones((H,W))]),'sky',proj='UV'); b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); tx=next(n for n in m.node_tree.nodes if n.type=='TEX_IMAGE'); b.inputs['Base Color'].default_value=(0,0,0,1); [m.node_tree.links.remove(l) for l in list(b.inputs['Base Color'].links)]; m.node_tree.links.new(tx.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=em; b.inputs['Roughness'].default_value=1
+    o=card(m,(0,y,-16),100,66.7); o.visible_diffuse=False; return o
+def near(pal,L,name='nr'):
+    """手前のぼけた枝葉"""
+    M=tmat(tree(pal),name,alpha=True,proj='UV')
+    for x,y,z,s in L: card(M,(x,y,z),6*s,8*s)
+PTS={}
+def done(at=(0,3.2,2.1),loc=(0,-15.5,6.3),lens=41,f=.075,exp=0,foc=(0,1.4,1)):
+    W,H=int(900*Q),int(1200*Q); w=cam(loc,at,lens,foc,f,'x',W,H,N); s=bpy.context.scene; s.view_settings.exposure=exp; s.render.filepath=f'{O}{K}raw.png'
+    pp=lambda p:[round(w(p)[0],4),round(1-w(p)[1],4)]
+    R={k:pp(p) for k,p in PTS.items()}; x,y,z=ME; R['me']=pp(ME); R['u']=round(abs(w((x+.5,y,z))[0]-w((x-.5,y,z))[0]),4); json.dump(R,open(f'{O}{K}.json','w')); print('PT',R); go()
+STONE=['857f7a','96908a','746e6c']; gold=lambda:mat('d0a040',.12,.35,.7)
+reset(); ME=(1.9,.4,0)
+if K=='fountain': # 朝の中庭。三段の石の噴水
+    cob=T(bricks(['a59c88','b5ab95','93897a','a89f8d'],'5f6a44',64,64,16,16,46),'c',1.3); st=T(bricks(['9a968c','aaa59a','8a867e'],'55564c',64,64,16,8,22),'s'); gr=T(noisy(['5f8a3c','6f9c46','507a34','7aa850'],64,64),'g'); wl=T(bricks(STONE,'45423c',64,64,16,8,26),'w')
+    blocks(lambda x,y:(0,1) if math.hypot(x*.85,y-3)<6.3 or abs(x)<1.6 else (.12,0),[gr,cob])
+    c=(-.4,4.6); disc(st,(*c,0),3.1,.25,40); disc(st,(*c,.2),2.85,.75,40); disc(T(noisy(['3f9fb8','56b4c6','3488a6','7fd0d8'],64,64,cl=3),'w0',1.6,.08),(*c,.9),2.6,.08,40); ring(st,(*c,.98),2.72,.2,'z',40)
+    tube(st,[(*c,.9),(*c,1.2),(*c,2.3)],[.7,.4,.35],16); tube(st,[(*c,2.1),(*c,2.55),(*c,2.75)],[.4,1.5,1.62],28); disc(mat('7fd0e0',.5,.1),(*c,2.72),1.45,.05,28); tube(st,[(*c,2.7),(*c,3.7)],[.3,.22],14); tube(st,[(*c,3.55),(*c,3.9),(*c,4.05)],[.25,.8,.88],22); disc(mat('9fe0ea',.7,.1),(*c,4.03),.78,.04,22); tube(gold(),[(*c,4.0),(*c,4.55)],[.2,.07],10)
+    wt=mat('bfe6ee',.55,.2)
+    for i in range(16): # 皿のふちから落ちる水
+        a=i*2*pi/16+.1; 
+        for r0,z0,z1 in((.86,4.02,2.75),(1.6,2.72,.98)): tube(wt,[(c[0]+(r0+.28*s**.5)*cos(a),c[1]+(r0+.28*s**.5)*sin(a),z0+(z1-z0)*s*s) for s in(0,.3,.6,.85,1)],[.03,.026,.022,.02,.04],5)
+    tube(mat('e4f8fc',1.3,.2),[(*c,4.5),(*c,5.6),(*c,6.4)],[.09,.13,.03],8); PTS['jet']=(*c,6.4); PTS['pool']=(c[0],c[1]-2.4,1)
+    for x in(-6.1,-3.1,3.3,6.3): # 奥の列柱とアーチ
+        box(wl,(x,10.5,2.6),(1,1,5.2)); box(st,(x,10.5,5.3),(1.3,1.3,.3)); 
+    for a,b in((-6.1,-3.1),(-3.1,3.3),(3.3,6.3)): m=(a+b)/2; r=(b-a)/2; [box(wl,(m+r*cos(t),10.5,5.4+min(r,2)*sin(t)),(.75,1,.75),Matrix.Rotation(-t,3,'Y')) for t in[i*pi/12 for i in range(13)]]
+    for x in(-4.7,4.9): rock(st,(x,7.2,1.3),(1.5,.5,2.8),int(x*9),(0,0,0),.06,4); tri(mat('dbe8c8',.35),(x,6.85,1.7),.85,.06)
+    trees((['a8c85a','7fa848','5c8a3e','41693a','2f5034'],['8fc07a','649a5e','47784e','335a44','274438'],['c8d070','9aae50','6c8a3e','4a6a38','345234']),[(rng.uniform(-13,13),rng.uniform(13,20),0,rng.uniform(.9,1.2)) for _ in range(22)]+[(-7.6,7.6,0,.9),(7.8,7.4,0,.95),(-7.4,1,0,.75)])
+    cards(['6fa548','86bd55','548a3c','a0cc62'],420,lambda:(lambda x,y:None if math.hypot(x*.85,y-3)<6.4 or abs(x)<1.9 else (x,y,.1))(rng.uniform(-10,10),rng.uniform(-7,12)),fl=(None,None,['f4f0e0','ffd86a'],['d0a0e8','f0d0f0'])); cards(['548a3c','6fa548'],70,lambda:(lambda a:(c[0]+3.35*cos(a),c[1]+3.3*sin(a),0))(rng.uniform(pi*.95,pi*2.05)),.7,.6,fl=(['d878b0','f4b0d8'],['f4f0e0','c090e0']),name='ff')
+    sky(('dfe9dc','b8dcea','7cb8e0','4a8fd0','3a78c0'),('fffaf0','e6eef4','b8cfe2')); near(['8fb04a','6a903e','4a7034','345a30','244428'],[(-3.35,-7,4.5,.5),(3.5,-7,4.9,.42)])
+    ME=(2.5,.2,0); world((.42,.55,.82),.6); sun((-.62,.35,-.55),8.5,(1,.84,.58),.015); mist((0,15,7),(50,16,20),.01,(1,.95,.82)); done(exp=-.1)
+if K=='clock': # 時計塔の中。文字盤の裏から差す光と歯車
+    wl=T(bricks(['5c6460','6a726c','4e5652','646a66'],'262c2a',64,64,16,8,8),'w'); wd=T(planks(['6a4830','7a5638','5a3c28'],pw=16),'wd'); fl=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'fl',1.2,.5); gd=gold(); ir=mat('3a342c',0,.4,.7); br=mat('a8702c',0,.35,.8)
+    box(fl,(0,2,-.5),(24,24,1)); box(wl,(0,9.5,7),(24,1,20)); [box(wl,(s*6.2,3,7),(1,16,20)) for s in(-1,1)]; [box(wd,(x,8.8,7),(.6,.6,20)) for x in(-5.2,5.2)]; [box(wd,(0,8.7,z),(12,.6,.6)) for z in(.9,10.3)]
+    im=Image.new('RGBA',(168,168),(0,0,0,0)); d=ImageDraw.Draw(im); d.ellipse((1,1,166,166),fill='#f2e6c4',outline='#2a2420',width=3); d.ellipse((24,24,143,143),outline='#5a4a34',width=2)
+    from PIL import ImageFont; ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',15) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf') else ImageFont.load_default()
+    for i,t in enumerate('XII I II III IV V VI VII VIII IX X XI'.split()): a=i*pi/6; d.text((83.5+70*sin(a),83.5-70*cos(a)),t,fill='#2a2018',font=ft,anchor='mm')
+    for i in range(60): a=i*pi/30; r=57 if i%5 else 54; d.line((83.5+r*sin(a),83.5-r*cos(a),83.5+59*sin(a),83.5-59*cos(a)),fill='#4a3a28')
+    c=(-.2,8.55,5.9); card(tmat(np.asarray(im)/255.,'dial',alpha=True,proj='UV',em=1.5),(c[0],c[1],c[2]-3.1),6.2,6.2); ring(gd,c,3.15,.2); ring(br,(c[0],c[1]-.1,c[2]),3.45,.14); tri(mat('8a6a34',.1),(c[0],c[1]-.08,c[2]),1.5,.05)
+    for a,l,w in((.0,2.5,.09),(2.2,1.7,.13)): tube(mat('1c1814',0,.4),[(c[0]-.4*sin(a),c[1]-.2,c[2]-.4*cos(a)),(c[0]+l*.7*sin(a),c[1]-.2,c[2]+l*.7*cos(a)),(c[0]+l*sin(a),c[1]-.2,c[2]+l*cos(a))],[w*.6,w,.01],6)
+    ell(gd,(c[0],c[1]-.25,c[2]),.2); PTS['dial']=c
+    def gear(x,y,z,r,m,n=14,ph=0):
+        ring(m,(x,y,z),r,.17); ring(m,(x,y,z),r*.35,.12); ell(m,(x,y,z),.2)
+        for i in range(n): a=ph+i*2*pi/n; box(m,(x+(r+.2)*cos(a),y,z+(r+.2)*sin(a)),(.3,.3,.3),Matrix.Rotation(-a,3,'Y'))
+        for i in range(5): a=ph+i*2*pi/5; tube(m,[(x,y,z),(x+r*cos(a),y,z+r*sin(a))],.08,6)
+    gear(-4.6,7.9,2.2,1.5,br); gear(-2.7,7.6,1.2,.85,gd,10,.2); gear(4.5,7.8,3.0,1.7,br,16,.1); gear(3.2,7.5,1.1,.8,ir,10); gear(-4.9,7.8,9.2,1.3,ir); gear(4.6,7.9,9.0,1.5,br,14)
+    gear(-5.0,-3.2,1.2,1.3,ir,12); tube(ir,[(5.3,6.5,0),(5.3,6.5,13)],.06); [tube(br,[(x,6.5,z),(x,6.5,z+1.3)],.28,14) for x,z in((5.3,3.5),(4.6,5.0))]; tube(ir,[(4.6,6.5,6),(4.6,6.5,13)],.04)
+    box(wd,(-4.3,3.6,.55),(2.4,1.1,1.1)); [ring(gd,(-4.9+i*.55,3.3,1.33),.18,.05) for i in range(3)]; tube(mat('e8dcc0'),[(-3.5,3.5,1.1),(-3.5,3.5,1.4)],.07); ell(mat('ffc062',13),(-3.5,3.5,1.5),.08); pt(-3.5,3.2,1.8,90); barrel(wd,5.0,3.9); crate(wd,4.9,2.2,.8); lamp(-5.2,.6,2.2,140); lamp(5.2,-.6,2.2,140)
+    box(mat('284a44'),(0,.8,.012),(3.1,7,.03)); box(gd,(0,.8,.006),(3.4,7.3,.02))
+    area((-.2,6.6,6.2),900,5,(0,-.8,-.6),(1,.84,.55)); area((0,-7,8),260,5,(0,.8,-.6),(.55,.7,1)); world((.14,.2,.28),.55); ME=(1.7,1,.03); done(exp=.1)
+if K=='bridge': # 夕焼けの海と、石の塔のつり橋
+    st=T(bricks(['9a8f86','aaa095','877d76'],'4c4642',64,64,16,8,14),'s'); pv=T(bricks(['8f8678','9f9686','7d7468'],'514c40',64,64,16,16,24),'p',1.3); wd=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'wd'); gr=T(noisy(['6b7a34','7d8a3c','5a6a2e'],64,64),'g'); ir=mat('4a3a30',0,.6); rf=T(bricks(['4a5a78','566888','3e4c68'],'262c3e',64,64,8,8),'rf')
+    m=T(noisy(['3a5c78','466a84','2f4e6a','5a7e92'],64,64,cl=4),'sea',.8,.16); box(m,(0,30,-2.2),(90,80,1))
+    blocks(lambda x,y:(0,1) if y<3.4+.6*sin(x*1.7) and abs(x)<5 else ((.2+.2*((x*7+y*3)%2),0) if y<3.6+.8*sin(x*1.3+1) else None),[gr,pv],(-12,13),(-9,6))
+    for x in range(-11,12): rock(st,(x,4.6+.6*sin(x*1.7),-1.2),(1.3,1.1,2.1),x+40,(0,0,x),.15,3)
+    for x,s in((-4.1,1),(4.9,1)): # 塔は奥へ二つ
+        for y in(8.5,11): box(st,(x,y,2.4),(1.5,1.3,9.6)); box(st,(x,y,7.3),(1.8,1.6,.35)); cone(rf,(x,y,7.5),1.15,2.5,4); [box(mat('ffc870',7),(x,y-.68,z),(.25,.08,.7)) for z in(2.6,5.4)]
+        box(st,(x,9.75,5.6),(1.1,2,.9)); rock(st,(x,9.6,-1.9),(3.4,4,1.8),int(x*5),(0,0,0),.12,4)
+    for x in np.arange(-9,10,.55): box(wd,(x,9.75,1.9+.25*cos(x*.33)),(.5,2,.16))
+    for y in(8.7,10.8):
+        for a,b,z0,sg in((-4.1,4.9,7,4.3),(-12,-4.1,7,3),(4.9,13,7,3)): P=[(a+(b-a)*i/24,y,(z0 if a>-10 or i>12 else z0)-sg*4*(i/24)*(1-i/24)) for i in range(25)]; tube(ir,P,.07,6); [tube(ir,[p,(p[0],y,2)],.025,4) for p in P[1:-1:2] if p[2]>2.1]
+        tube(wd,[(-10,y,2.7),(10,y,2.7)],.05,5)
+    for i in range(7): x=-16+i*5.4; rock(mat('6a5a78',0,1),(x,44,-.5),(9,4,4+2.5*abs(sin(i*2.1))),i,(0,0,0),.2,4)
+    PTS['sun']=(1.2,80,3); sky(('ffd08a','ffa866','f07e5e','b0587a','5f4a86','3c3c72'),('ffd9a0','e88a6a','9a5a7e'),cy=.5,moon=(.512,.335,8,'fff0c4'),em=1.25); near(['d89a4a','a86a34','7a4a2c','4a3026','301f20'],[(3.35,-7,4.5,.5)])
+    lamp(-4.2,1.6,2.5,260); barrel(wd,4.5,2.5); crate(wd,3.5,3.0,.9); crate(wd,4.3,1.3,.7); [tube(wd,[(x,3.1,0),(x,3.1,.9)],.13,8) for x in(-2.6,-.6,1.4)]; tube(mat('c8a878'),[(-2.6+4*i/16,3.1,.8-.3*abs(sin(i*pi/8))) for i in range(17)],.05,6)
+    cards(['a8a04c','c8b85a','848a3c','dcc870'],210,lambda:(lambda x,y:(x,y,.2) if abs(x)>4.6 or y>2.8 else None)(rng.uniform(-8.5,8.5),rng.uniform(-7,3.6)),fl=(None,None,['f4e0c0','ffb86a']))
+    world((.5,.36,.56),.7); sun((-.1,-.9,-.3),9,(1,.55,.26),.02); area((0,-6,7),420,6,(0,.7,-.6),(.7,.7,1)); mist((0,34,6),(90,36,20),.006,(1,.8,.66)); ME=(1.5,.5,0); done(at=(0,3.2,2.5),exp=0)
+if K=='library': # 高い窓から光が差す、二階建ての書庫
+    wd=T(planks(['6a4028','7a4c30','5a3420'],pw=16),'wd'); fl=T(bricks(['7e5632','8c623a','6e4a2c'],'3e2818',64,64,32,8),'fl',1.3,.45); wl=T(noisy(['d8c8a4','e2d4b2','ccba94'],64,64),'pl'); gd=gold(); rd_=mat('7a1e28')
+    box(fl,(0,2,-.5),(24,24,1)); box(wl,(0,10,7),(24,1,20)); [box(wl,(s*6.6,3,7),(1,16,20)) for s in(-1,1)]
+    def shelf(x,y,z,w,h,yaw=0):
+        M=Matrix.Rotation(yaw,3,'Z'); P=lambda a,b,c_:Vector((x,y,z))+M@Vector((a,b,c_)); box(mat('2a1810'),P(0,.2,h/2),(w,.3,h),M); [box(wd,P(s*w/2,0,h/2),(.18,.75,h),M) for s in(-1,1)]; n=max(2,int(h/.95))
+        for i in range(n+1): box(wd,P(0,0,i*h/n),(w+.1,.75,.12),M)
+        for i in range(n):
+            a=-w/2+.14
+            while a<w/2-.2: t=rng.uniform(.09,.19); q=rng.uniform(.55,.8)*h/n; box(mat(('8a2a30','2a4a6a','3a6a4a','a87a34','5a3a6a','c8b48a','7a4a2a','24506a')[rng.integers(8)],.02),P(a+t/2,-.12,i*h/n+.06+q/2),(t*.9,.42,q),M); a+=t
+    for s in(-1,1):
+        for z in(0,5.0): shelf(s*3.95,9.1,z,3.3,3.9); shelf(s*5.85,5.4,z,4.6,3.9,-s*pi/2)
+        box(wd,(s*3.9,8.3,4.35),(3.7,2.1,.25)); box(wd,(s*5.4,5.2,4.35),(1.9,8,.25)); [tube(gd,[(s*4.55,y,4.5),(s*4.55,y,5.3)],.04,6) for y in np.arange(1.6,7.3,.5)]; tube(wd,[(s*4.55,1.4,5.35),(s*4.55,7.3,5.35)],.08,6); [tube(gd,[(s*x,7.3,4.5),(s*x,7.3,5.3)],.04,6) for x in np.arange(2.3,4.5,.45)]; tube(wd,[(s*2.1,7.3,5.35),(s*4.55,7.3,5.35)],.08,6); [box(wd,(s*4.6,y,2.15),(.35,.35,4.3)) for y in(1.4,7.2)]
+    gl=mat('dff0ff',3.4,.3); box(gl,(0,9.45,5.2),(2.6,.1,6.2)); ell(gl,(0,9.45,8.3),(1.3,.06,1.3)); [box(wd,(x,9.35,5.2),(.1,.12,6.4)) for x in(-1.3,-.43,.43,1.3)]; [box(wd,(0,9.35,z),(2.7,.12,.1)) for z in(2.1,3.6,5.1,6.6,8.2)]; ring(wd,(0,9.35,8.25),1.35,.1,a0=0,a1=pi); tri(gd,(0,9.2,8.7),.8,.05)
+    box(rd_,(0,.9,.02),(3.0,9,.03)); box(gd,(0,.9,.01),(3.4,9.4,.02)); box(mat('1f3a5a'),(0,.9,.028),(2.3,8.4,.03)); box(rd_,(0,.9,.036),(1.9,8,.03))
+    box(wd,(-3.4,2.8,1.0),(2.6,1.3,.15)); [box(wd,(-3.4+a*1.1,2.8+b*.5,.5),(.16,.16,1)) for a in(-1,1) for b in(-1,1)]; box(mat('f2e8cc',.1),(-3.5,2.6,1.12),(.7,.5,.06)); [box(mat(k),(-4.2,2.9,1.14+i*.13),(.6,.42,.12),Matrix.Rotation(i*.3,3,'Z')) for i,k in enumerate(('8a2a30','2a4a6a','a87a34'))]; tube(gd,[(-2.6,2.9,1.08),(-2.6,2.9,1.55)],.05); ell(mat('ffd890',9),(-2.6,2.9,1.7),(.24,.24,.15)); pt(-2.6,2.5,2,110)
+    ell(mat('4a8a9a',.05,.3),(4.0,3.3,1.35),.6); ring(gd,(4.0,3.3,1.35),.7,.05); tube(wd,[(4.0,3.3,0),(4.0,3.3,.7)],[.4,.1],10); [lamp(s*4.9,-.7,2.1,130) for s in(-1,1)]
+    for s in(-1,1): ell(mat('ffd890',10),(s*2.3,8.6,4.0),.16); pt(s*2.3,8.1,3.9,90)
+    area((0,7.6,5.8),1700,3,(0,-.75,-.66),(.86,.94,1)); area((0,-7,8),260,6,(0,.8,-.6),(1,.8,.6)); world((.24,.2,.24),.5); ME=(1.5,.7,.05); done(exp=0)
+if K=='wheel': # 夜の広場。灯りのともった大きな観覧車
+    cob=T(bricks(['6e727c','7f838c','5d626e','888a90'],'33363e',64,64,8,8,6),'c',1.3,.4); wd=T(planks(['5a3e2e','6a4a36','4c3426'],pw=16),'wd'); wl=T(noisy(['b8ab94','c8bca2','a89c86'],64,64),'pl'); rf=T(bricks(['4a5470','56607c','3e4862'],'262c3e',64,64,8,8),'rf'); gr=T(noisy(['34503a','3e5c42','2c4634'],64,64),'g'); ir=mat('6a4a30',0,.5,.3); gd=gold()
+    blocks(lambda x,y:(0,1) if math.hypot(x*.8,y-2)<7.6 or y<0 else (.15,0),[gr,cob],(-14,15),(-9,22))
+    c=(-.3,10.2,5.9); R=4.7
+    for y in(9.7,10.7):
+        ring(ir,(c[0],y,c[2]),R,.13,n=64); ring(ir,(c[0],y,c[2]),R*.88,.07,n=64); ring(ir,(c[0],y,c[2]),R*.45,.07)
+        for i in range(16): a=i*pi/8; tube(ir,[(c[0],y,c[2]),(c[0]+R*cos(a),y,c[2]+R*sin(a))],.05,5)
+        for s in(-1,1): tube(wd,[(c[0],y-.2*(10.2-y),c[2]),(c[0]+s*2.6,y+(y-10.2)*.8,0)],[.16,.24],8)
+    for i in range(48): a=i*2*pi/48; ell(mat('ffd070' if i%2 else 'ffe8b0',12),(c[0]+(R+.16)*cos(a),9.55,c[2]+(R+.16)*sin(a)),.085)
+    tube(gd,[(c[0],9.3,c[2]),(c[0],11,c[2])],.45,14); tri(mat('ffe0a0',4),(c[0],9.22,c[2]),.5,.04)
+    for i in range(8): a=i*pi/4+.2; x,z=c[0]+R*cos(a),c[2]+R*sin(a); box(mat(('3a8a8a','a83a3a','c8923a','4a5aa0')[i%4]),(x,10.2,z-.75),(.95,.9,.42)); ell(mat('ffc060',11),(x,10.1,z-.35),(.26,.2,.2)); cone(mat('2f6a6a'),(x,10.2,z-.12),.66,.42,8); tube(ir,[(x,10.2,z),(x,10.2,z-.2)],.05)
+    PTS['hub']=c; disc(T(bricks(STONE,'45423c',64,64,16,8),'pl2'),(c[0],10.2,0),3.6,.35,36)
+    for x,y,w,h in((-6.6,8.5,3.4,2.7),(6.7,8.2,3.4,2.9),(-7.6,14,4.2,3.6),(7.8,14.5,4.4,3.8)):
+        box(wl,(x,y,h/2),(w,3,h)); roof((x,y,h),w+.7,3.8,2.1,rf); [box(mat('ffb04a',6),(x+u,y-1.54,1.5),(.6,.08,.8)) for u in(-.8,.8)]; [box(wd,(x+u,y-1.55,h/2),(.18,.1,h)) for u in(-w/2+.1,0,w/2-.1)]; box(wd,(x,y-1.55,h-.1),(w,.12,.2)); pt(x,y-2.2,1.6,90)
+    for x,cs in((-4.6,('b83a3a','f0e6d0')),(4.9,('2f6a8a','f0e6d0'))): # 屋台
+        box(wd,(x,4.6,.5),(2.2,.9,1)); [tube(wd,[(x+s*1.05,4.2,0),(x+s*1.05,4.2,2.5)],.06) for s in(-1,1)]; [box(mat(cs[i%2]),(x-1.1+i*.37,4.3,2.55),(.36,1.6,.1),Matrix.Rotation(.35,3,'X')) for i in range(7)]; [ell(mat(('e0574a','e8c050','57a060')[i%3],.15),(x-.8+i*.32,4.4,1.12),.13) for i in range(6)]; ell(mat('ffc062',14),(x,4.1,2.1),.13); pt(x,3.7,2.0,150)
+    for y,z in((3.2,6.0),(6.4,6.6)): # 灯りの飾り
+        P=[(-7+14*i/28,y,z-1.1*(1-(2*((i%14)/14)-1)**2)) for i in range(29)]; tube(mat('1a1a20'),P,.02,4); [ell(mat(('ffd070','ff9a5a','9fe0d0')[i%3],11),(p[0],p[1],p[2]-.13),.09) for i,p in enumerate(P)]
+    lamp(-4.8,.0,2.5,230); lamp(5.1,-.6,2.5,230)
+    trees((['4a6a5a','3a5a50','2c4a44','223a38','1a2c2c'],),[(rng.uniform(-14,14),rng.uniform(18,23),0,1) for _ in range(12)],name='nt')
+    sky(('2a3c6a','20305e','16224a','0e1638','0a1030'),('3c4a7a','2c3a68','202c56'),240,cy=.35); near(['3a5a48','2a463c','1e3430','162626','0e1a1c'],[(-3.35,-7,4.5,.5)])
+    world((.06,.09,.26),.6); sun((.4,.6,-.7),1.5,(.45,.6,1),.02); area((-.3,8.8,6),420,6,(0,-.9,-.4),(1,.7,.36)); mist((0,16,8),(60,16,24),.007,(.7,.78,1)); ME=(1.9,1.0,0); done(at=(0,3.2,2.9),exp=.35)
+if K=='castle': # 夕闇の城門。かがり火と旗
+    st=T(bricks(['8a8478','9a9486','78726a','858074'],'403c38',64,64,16,8,10),'s'); pv=T(bricks(['7c766c','8c867a','6c665e'],'3c3a34',64,64,16,16,18),'p',1.3,.6); rf=T(bricks(['38508a','44609a','2e4478'],'1e2848',64,64,8,8),'rf'); wd=T(planks(['5a3a26','6a4630','4a2e1e'],pw=16),'wd'); gr=T(noisy(['4f6a3a','5d7a44','435c32'],64,64),'g'); gd=gold(); ir=mat('2a2a2e',0,.45,.6)
+    blocks(lambda x,y:(0,1) if abs(x)<4 or y>3 else (.12,0),[gr,pv],(-13,14),(-9,9))
+    for i in range(3): box(pv,(0,6.6+i*.8,.12+i*.25-.4),(5.6-i*.4,1.6,1))
+    for s in(-1,1): box(st,(s*6.6,10.5,2.7),(7.2,1.8,5.4)); [box(st,(s*(3.4+i*1.1),9.9,5.8),(.62,.6,.8)) for i in range(7)]; box(st,(s*6.6,9.5,5.2),(7.2,.25,.3)); tube(st,[(s*3.0,9.6,0),(s*3.0,9.6,8.6)],[1.35,1.25],18); tube(st,[(s*3,9.6,8.4),(s*3,9.6,8.9),(s*3,9.6,9.3)],[1.25,1.6,1.6],18); cone(rf,(s*3,9.6,9.3),1.75,3.5,18); ell(gd,(s*3,9.6,12.9),.14); [box(mat('ffc060',9),(s*3,8.32-.02*z,z),(.24,.12,.8)) for z in(4.4,7.2)]
+    box(st,(0,9.9,6.3),(4,1.7,3.2)); [box(st,(x,9.2,8.2),(.55,.5,.7)) for x in(-1.35,-.45,.45,1.35)]; [box(st,(1.75*cos(a),9.1,3.3+1.75*sin(a)),(.55,.7,.6),Matrix.Rotation(-a,3,'Y')) for a in[i*pi/10 for i in range(11)]]; [box(st,(s*1.75,9.1,1.9),(.55,.7,2.8)) for s in(-1,1)]
+    box(wd,(0,9.5,2.1),(3.1,.25,3.4)); ell(wd,(0,9.5,3.6),(1.55,.12,1.45)); [box(ir,(0,9.33,z),(3,.08,.16)) for z in(1.3,2.7,4.0)]; box(ir,(0,9.3,2.7),(.06,.08,4.4)); [ring(gd,(s*.35,9.2,2.35),.17,.04) for s in(-1,1)]; tri(gd,(0,8.95,6.6),1.0,.07)
+    for x in(-1.5,0,1.5): tube(st,[(x*1.6,17,0),(x*1.6,17,13+(x==0)*4)],[1.5,1.3],14); cone(rf,(x*1.6,17,13+(x==0)*4),1.8,4,14); box(mat('ffc870',6),(x*1.6,15.6,11.5+(x==0)*3),(.4,.1,.9))
+    for s in(-1,1): # 旗とかがり火
+        box(mat('1f6a5a'),(s*5.3,9.45,3.4),(1.2,.06,2.6)); box(gd,(s*5.3,9.4,4.7),(1.4,.1,.12)); tri(gd,(s*5.3,9.38,3.6),.6,.045)
+        for x,y in((s*2.9,5.9),(s*3.9,.8)): [tube(ir,[(x+.35*cos(a),y+.3*sin(a),0),(x+.1*cos(a),y+.1*sin(a),1.3),(x+.35*cos(a),y+.3*sin(a),1.8)],.045,5) for a in(0,2.1,4.2)]; tube(ir,[(x,y,1.45),(x,y,1.8)],[.22,.42],10); fire(x,y,1.75,1.25,13); pt(x,y-.3,2.4,330,(1,.48,.18)); PTS[f'f{s}{int(y)}']=(x,y,2.1)
+    cards(['6a8a48','86a055','4c6c3a'],210,lambda:(lambda x,y:(x,y,.1) if abs(x)>3.8 and y<3 else None)(rng.uniform(-8.5,8.5),rng.uniform(-7,3)),fl=(None,None,['c090d8','e0c0f0']))
+    sky(('e89a7a','b06a8a','6a5296','3e3c7e','242a60'),('f0b0a0','a8689a','5a4a88'),90,cy=.45); near(['4a5a3a','3a4a34','2c3a2c','1e2a24','141c1c'],[(-3.35,-7,4.5,.5),(3.5,-7,4.9,.42)])
+    world((.22,.25,.52),.7); sun((.75,.35,-.42),2.4,(1,.55,.45),.02); mist((0,18,9),(60,14,26),.014,(.7,.74,1)); ME=(1.5,1.6,0); done(at=(0,3.2,3.0),exp=.2)
+if K=='light': # 月夜の岬。石の灯台と霧の海
+    st=T(bricks(['c0bcae','ccc8ba','b0ac9e'],'6a6860',64,64,16,8,6),'s'); rk=T(bricks(['5c6068','6a6e76','50545c'],'30343c',64,64,16,8,20),'r'); pv=T(bricks(['767a80','868a8e','686c74'],'3a4a3c',64,64,16,16,30),'p',1.3,.5); gr=T(noisy(['3c6048','486e50','32543e'],64,64),'g'); wd=T(planks(['5a4232','6a4e3a','4c3628'],pw=16),'wd'); rf=T(bricks(['8a3a34','9a443c','7a302c'],'3e1c1c',64,64,8,8),'rf'); ir=mat('2a2c34',0,.5,.5)
+    box(T(noisy(['1e3a58','28486a','18304c','3a5c7c'],64,64,cl=4),'sea',.8,.14),(0,34,-3.2),(100,90,1))
+    L=lambda x,y:3.6+.9*sin(x*.9)+(2.6 if x<-1 else 0)
+    blocks(lambda x,y:((0,1) if abs(x-.2*y)<1.5 and y<3 else (round(max(0,-x-2.4)*.3*2)/4,0)) if y<L(x,y) else None,[gr,pv],(-12,11),(-9,10))
+    for x in range(-11,11): [rock(rk,(x,L(x,0)+.3+k*.5,-1.3-k*.9),(1.5,1.3,2.1),x*3+k,(0,0,x),.16,3) for k in(0,1)]
+    c=(-3.2,5.0); tube(st,[(*c,.2),(*c,.8),(*c,6.6)],[1.55,1.3,.95],20); ring(mat('8a3a34'),(*c,3.2),1.16,.12,'z'); ring(mat('8a3a34'),(*c,5.3),1.04,.1,'z'); disc(ir,(*c,6.6),1.4,.16,20); [tube(ir,[(c[0]+1.3*cos(a),c[1]+1.3*sin(a),6.7),(c[0]+1.3*cos(a),c[1]+1.3*sin(a),7.3)],.03,4) for a in[i*pi/8 for i in range(16)]]; ring(ir,(*c,7.3),1.3,.04,'z'); disc(st,(*c,6.7),.7,.25,16); ell(mat('fff0c0',26),(*c,7.5),(.42,.42,.5)); [tube(ir,[(c[0]+.68*cos(a),c[1]+.68*sin(a),6.9),(c[0]+.68*cos(a),c[1]+.68*sin(a),8.2)],.035,4) for a in[i*pi/4 for i in range(8)]]; cone(rf,(*c,8.2),.95,1.1,16); ell(gold(),(*c,9.35),.12); PTS['lamp']=(*c,7.5)
+    box(wd,(c[0]+.1,c[1]-1.33,1.0),(.75,.15,1.5)); [box(mat('ffc870',8),(c[0]+.1,c[1]-1.2+.06*(z>4),z),(.28,.1,.5)) for z in(2.5,4.3)]
+    box(st,(-5.6,3.9,1.5),(2.2,2,2)); roof((-5.6,3.9,2.5),2.8,2.7,1.5,rf); box(mat('ffb860',7),(-5.6,2.87,1.6),(.55,.08,.6)); pt(-5.6,2.4,1.6,60); pt(*c,7.5,900,(1,.85,.55),.4)
+    for i in range(6): a=-3.2+i*1.55; tube(wd,[(a+1.5,3.3+.9*sin((a+1.5)*.9)-.4,0),(a+1.5,3.3+.9*sin((a+1.5)*.9)-.4,.95)],.09,6)
+    for i in range(5): a=-1.7+i*1.55; f=lambda q:(q,2.9+.9*sin(q*.9),.75); tube(wd,[f(a),f(a+1.55)],.05,5)
+    for x,y,s in((3,16,1),(7,20,1.5),(-1,26,1.3),(11,30,2)): [rock(rk,(x+d*1.1*s,y,-2.4),(1.1*s,1,2.6*s*(1-.3*abs(d))),int(x*3+d),(0,.1*d,d),.2,3) for d in(-1,0,1)]
+    for i in range(9): rock(mat('1c2c44',0,1),(-32+i*8,62,-2),(12,4,5+3*abs(sin(i*1.7))),i,(0,0,0),.2,4)
+    sky(('5a7ea8','34588a','203e70','142a56','0c1a40'),('5c7aa4','3c5a86','2a4470'),260,cy=.36,moon=(.56,.6,9,'f4f6ff'),em=.62,seed=5); near(['34583e','284634','1c342c','142624','0c1a1c'],[(3.4,-7,4.6,.5)]); PTS['moon']=(3.6,70,15); PTS['sea']=(3.2,24,-2.7); lamp(4.3,.6,2.3,200); crate(wd,4.6,2.0,.8); barrel(wd,3.7,2.7); ring(mat('d8d0c0'),(4.55,1.5,.85),.3,.08)
+    cards(['4c7a58','5e8c64','3c6448','78a078'],330,lambda:(lambda x,y:None if y>L(x,y)-.3 or abs(x-.2*y)<1.6 else (x,y,round(max(0,-round(x)-2.4)*.3*2)/4))(rng.uniform(-8.5,8.5),rng.uniform(-7,8)),fl=(None,None,['d8e4f4','a8b8e0']))
+    world((.06,.11,.3),.65); sun((-.1,-.8,-.42),1.5,(.6,.76,1),.02); area((1.5,-4,7),240,5,(0,.5,-1),(.55,.7,1)); mist((0,40,3),(100,60,10),.008,(.7,.82,1)); ME=(1.7,.7,0); done(at=(0,3.2,3.0),exp=.3)
+if K=='shop': # 梟の店。帳場と品物の棚
+    wd=T(planks(['6a4630','7a5238','5a3a28'],pw=16),'wd'); wl=T(planks(['5a3c2a','684632','4c3224'],pw=16),'wl'); fl=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'fl',1.2,.5); gd=gold(); ir=mat('2a2826',0,.5,.5); rd_=mat('7a2428')
+    box(fl,(0,2,-.5),(24,24,1)); box(wl,(0,9,7),(24,1,20)); [box(wl,(s*6.2,3,7),(1,16,20)) for s in(-1,1)]; [box(wd,(x,8.4,6),(.5,.5,14)) for x in(-5.2,-2.4,2.4,5.2)]; [box(wd,(0,y,8.6),(12,.5,.5)) for y in(8.3,5,1.7)]
+    for s in(-1,1):
+        for z in(1.3,2.6,3.9,5.2,6.5):
+            box(wd,(s*3.8,8.1,z),(2.4,.8,.12)); x=-1.0
+            while x<1.05:
+                k=rng.integers(4); X=s*3.8+x
+                if k==0: r=rng.uniform(.12,.18); ell(mat(('57c07a','e0574a','5aa0e0','e8c050','b070d8')[rng.integers(5)],1.1,.3),(X,7.95,z+.07+r),r); tube(mat('cfe0e0',.2),[(X,7.95,z+2*r),(X,7.95,z+2*r+.17)],.05,6); x+=.4
+                elif k==3: ell(mat(('c8923a','a8a49a','7a9a8a')[rng.integers(3)],.05,.35,.5),(X,7.9,z+.26),(.17,.17,.2)); x+=.45
+                else:
+                    for _ in range(rng.integers(2,5)): t=rng.uniform(.1,.17); h=rng.uniform(.55,.9); box(mat(('8a2a30','2a4a6a','3a6a4a','a87a34','5a3a6a')[rng.integers(5)]),(s*3.8+x,7.95,z+.06+h/2),(t*.9,.45,h)); x+=t
+                    x+=.08
+    ell(mat('7a9ad0',1.6),(0,8.5,6.3),(1.35,.06,1.35)); ring(wd,(0,8.4,6.3),1.4,.16); box(wd,(0,8.38,6.3),(.1,.1,2.7)); box(wd,(0,8.38,6.3),(2.7,.1,.1))
+    box(wd,(0,4.3,.75),(6.6,1.3,1.5)); box(rd_,(0,4.3,1.54),(6.8,1.5,.1)); box(gd,(0,3.56,1.45),(6.8,.06,.1)); [box(mat('4a2e1e'),(x,3.62,.7),(1.3,.06,.9)) for x in(-2.4,-.8,.8,2.4)]; tri(gd,(0,3.55,.75),.38,.03)
+    [box(mat(k),(-2.6,4.3,1.66+i*.15),(.8,.55,.14),Matrix.Rotation(i*.25,3,'Z')) for i,k in enumerate(('2a4a6a','8a2a30','c8b48a'))]; [tube(gd,[(1.9+i*.28,4.1+.1*(i%2),1.6),(1.9+i*.28,4.1+.1*(i%2),1.6+.07*(i+1))],.14,12) for i in range(4)]; tube(gd,[(2.9,4.5,1.6),(2.9,4.5,2.1)],.06); ell(mat('ffd070',10),(2.9,4.5,2.25),.14); pt(2.9,4.1,2.5,100)
+    for x in(-3.1,0,3.1): tube(ir,[(x,4.4,8.5),(x,4.4,7.0)],.03,5); tube(ir,[(x,4.4,6.8),(x,4.4,7.05)],[.3,.08],10); ell(mat('ffc870',14),(x,4.4,6.68),.17); pt(x,4.0,6.4,280)
+    box(rd_,(0,.2,.02),(3.6,5.6,.03)); box(gd,(0,.2,.01),(3.9,5.9,.02)); barrel(wd,-4.9,2.6); crate(wd,4.7,2.4,1.0); crate(wd,4.9,1.0,.75); barrel(wd,5.0,4.0); tube(wd,[(-4.7,-.6,0),(-4.7,-.6,.9)],.14); tube(wd,[(-4.7,-.6,.9),(-4.7,-.6,1.02)],.85,18); ell(mat('ffc062',12),(-4.7,-.6,1.4),.1); pt(-4.7,-.9,1.7,90)
+    area((0,-7,8),420,6,(0,.8,-.6),(1,.8,.6)); area((0,8,6.3),260,2,(0,-.8,-.6),(.6,.75,1)); world((.2,.17,.2),.8); ME=(0,5.3,1.2); PTS['cut']=(0,3.55,1.6); done(exp=.1)

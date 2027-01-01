@@ -7,3 +7,4 @@ pip の `bpy` 5.3.1、numpy、pillow だけで描く。写真の素材は使っ�
 - 置き場所は `/home/user/guild/` を前提にした所がある。動かすときは直す
 - `town/gd2.woff2` は Shippori Mincho ExtraBold（OFL、github.com/google/fonts の ofl/shipporimincho）から、ギルドの決まった文に出る字だけを抜き出したもの。文を変えたら `pyftsubset` で作り直す。問題やカテゴリーの名前には使わない
 - 絵を差し替えるときは、`TOWN_VER` を上げるか、ファイル名を変える
+- v140 から: `kemo.py`=獣人の主人公（deer、squirrel、wolf。武器4段ぶん）と店の人、`pack5.py`=姿ごとの4枚（`gd_spr_*.webp`。並びは同じ）、`go5.py`=入口の絵（`go_gd_*.webp`）。人の姿の主人公は、古い `gd_spr.webp` の絵をそのまま使う

@@ -15,6 +15,8 @@ const RULES = [
   ["間違えたままの問題", /\|\|\{\}\)\.bad/, ["isBad"], "isBad()"],
   ["復習の時期", /(\bp|progress\[[^\]]+\]\)?)\.due\b/, ["srsSetDay", "updateSRS", "isDue", "dueQuestions", "srsPull", "srsFix", "srsFixBox"], "isDue()、dueQuestions()"],
   ["出題できる問題", /questionsActive\(/, ["questionsActive", "similarGroups", "cleanupDuplicates", "dedupeNew", "renderGen", "questionFormCard"], "serveQs()、servable()"],
+  ["名所の答えの記録", /recordResult\(/, ["placeRec", "recordResult", "quickAnswer", "renderMC", "renderFill", "renderReason", "afterAnswer"], "placeRec()（正解した分のコインを街の建築代金に残さない）"],
+  ["言葉のずれ", /難易度|未挑戦|未出題|出題者|セッションごと|お気に入り登録|カテゴリ(?!ー)|"4択"/, ["expertOf", "buildPrompt", "genPrompt"], "難しさ、まだ解いていない、作成者、1回のクイズごと、コレクション、カテゴリー、選択式"],
   ["品の値段", /\.p\s*[<>]=?\s*(b|bal)\b/, [], "shopPrice()、shopLeft()"],
 ];
 
