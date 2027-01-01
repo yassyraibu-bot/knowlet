@@ -67,6 +67,18 @@ def mara(W,hp,F,p):
     c=W((-.26,-.34,.94));d=V3(1,-.1,.42).normalized()
     if p.get('scope'):c=hp((.08,-.2,-.01));d=(F@V3(0,-1,.12)).normalized()                                 # 望遠鏡をのぞく
     tube(mat('c8923a',.1),[c,c+d*.2],.05,10);tube(mat('5a2c1c'),[c+d*.2,c+d*.38],.06,10);tube(mat('c8923a',.1),[c+d*.38,c+d*.56],.072,10)
+def nev(W,hp,F,p):
+    R=random.Random(5);bl=mat('1b1c2a',.0,.4,.2);b2=mat('34406a',0,.35,.3)
+    fringe('1b1c2a',W,hp,F,z=.1,r=.07);locks('1b1c2a',hp,.34,.07)
+    for s in(-1,1):                                                                                      # 耳の上にはねた黒い羽
+        for k in range(4):q=V3(s*(.17+.01*k),.0+.045*k,.1+.03*k);e=q+V3(s*(.2+.02*k),.12+.02*k,.17+.05*k);tube(b2 if k==1 else bl,[hp(q),hp(q.lerp(e,.55)+V3(0,0,-.02)),hp(e)],[.05,.045,.004],8,.45)
+        ringz(G(),hp((s*.205,-.07,-.13)),.03,.011)
+    cape('1b1c2a',W,ed='d9b04a',z1=.34,r1=.47,gap=1.25)                                                       # 羽の外套
+    for i in range(16):a=-pi/2+1.0+(2*pi-2.0)*i/15;tube(b2 if i%3==1 else bl,[W((.2*cos(a),.03+.17*sin(a),1.38)),W((.36*cos(a),.03+.3*sin(a),1.2)),W((.42*cos(a),.03+.36*sin(a),1.02))],[.06,.065,.006],8,.4)
+    tube(mat('6a1418'),[W((0,0,.66)),W((0,0,.98)),W((0,0,1.25)),W((0,0,1.38))],[.245,.19,.22,.12],16,.8);[ell(G(),W((0,-.2+.01*k,1.22-.1*k)),.02) for k in range(4)];box(mat('f0e6d0'),W((0,-.15,1.36)),(.12,.07,.07),F)
+    c=W(V3(0,-.36,1.02)+V3(*p.get('pp',(0,0,0))))
+    if p.get('rag'):ell(mat('d8ccb4'),W(p['hl'])+V3(0,-.03,0),(.1,.05,.08));return
+    if p.get('coin',0) is not None:z=p.get('coin',0);e=p.get('edge',0);tube(mat('e8b83a',.5,.3,.6),[c+V3(0,-.0,z)+V3(0,-.018,0),c+V3(0,.018,z)],[.085,.085],16,(.3 if e else 1));
 two=dict(hr=(-.14,-.28,1.0),hl=(.14,-.28,1.0));up=dict(hr=(-.14,-.28,1.0),hl=(.42,-.12,1.6));low=dict(fr=(-.13,0,0),fl=(.13,0,0),face=8)
 Q=dict(
  lin=(dict(sp='frog',style='res',skin='f2cfae',hair='6b4a2e',tun='e6dcb4',tund='cfc08c',eye='4a8a34',extra=lin_),two,up),
@@ -75,6 +87,7 @@ Q=dict(
  fin=(dict(sp='cat',style='res',skin='f6dcc8',hair='f4f0e8',fur='f4f0e8',tun='1f5a44',tund='1f5a44',eye=('58b0d8','e0a82a'),extra=fin),two,up),
  rua=(dict(sp='fox',style='res',skin='f2c8a2',hair='d2601c',fur='d2601c',lt='f6ead4',dk='2a1712',tx=-.38,tun='e8dcc0',tund='5a3a28',eye='d88a18',extra=rua),dict(hr=(-.16,-.27,.95),hl=(.36,-.28,1.2)),dict(hr=(-.16,-.27,.95),hl=(.4,-.24,1.62))),
  ku=(dict(sp='hound',style='res',skin='d6a680',hair='8f8b86',fur='3e3937',tail=0,tun='6f7a86',tund='1f6a68',eye='a86a24',extra=ku),dict(hr=(-.32,-.26,1.0),hl=(.28,-.22,.98)),dict(hr=(-.42,-.14,1.58),hl=(.28,-.22,.98))),
+ nev=(dict(sp='raven',style='res',skin='ecc8ac',hair='1b1c2a',tun='6a1418',tund='241a22',eye='e0a020',extra=nev),two,up),
  mara=(dict(sp='puffin',style='res',skin='eec39c',hair='20222a',tun='26386a',tund='26386a',eye='6a4a30',extra=mara),two,up))
 if __name__=='__main__':
     spr.OUT='/home/user/bt/out4';w=sys.argv[1];o,a,b=Q[w];L=[]
