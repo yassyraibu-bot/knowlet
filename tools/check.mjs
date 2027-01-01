@@ -15,6 +15,7 @@ const RULES = [
   ["名所が街に残るか", /(myMarks\(\)|mine)\.m\b/, ["placeState", "markInfo", "stKept", "fogStart"], "placeState().kept"],
   ["名所の状態の文", /開いています|間に合いません|閉まっています|まで入れます/, ["placeState", "untilText"], "placeState().hint"],
   ["見つけた名所か", /bought\("fd/, ["placeKnown", "foundPut", "fogStart", "canPeek"], "placeKnown()、knownArt()"],
+  ["時計の話で会った住人か", /bought\("wq/, ["wqMet"], "wqMet()、wqNext()"],
   ["間違えたままの問題", /\|\|\{\}\)\.bad/, ["isBad"], "isBad()"],
   ["復習の時期", /(\bp|progress\[[^\]]+\]\)?)\.due\b/, ["srsSetDay", "updateSRS", "isDue", "dueQuestions", "srsPull", "srsFix", "srsFixBox"], "isDue()、dueQuestions()"],
   ["出題できる問題", /questionsActive\(/, ["questionsActive", "similarGroups", "cleanupDuplicates", "dedupeNew", "renderGen", "questionFormCard"], "serveQs()、servable()"],

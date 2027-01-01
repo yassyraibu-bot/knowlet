@@ -4,7 +4,7 @@ Knowlet で使っている素材と部品の利用条件
 MathJax 3.2.2（The MathJax Consortium）… Apache License 2.0 → MathJax-Apache-2.0.txt
 
 ■ 書体（使う文字だけを抜き出している）
-Kaisei Decol … SIL Open Font License 1.1 → OFL-KaiseiDecol.txt（物語の場面の town/st_kn2.woff2 も）
+Kaisei Decol … SIL Open Font License 1.1 → OFL-KaiseiDecol.txt（物語の場面の town/st_kn3.woff2 も）
 Uncial Antiqua（変更版。アプリの中では KnUncial という名前）… SIL Open Font License 1.1 → OFL-UncialAntiqua.txt
 Shippori Mincho … SIL Open Font License 1.1 → OFL-ShipporiMincho.txt（冒険者ギルド。town/gd4.woff2。gd2.woff2 は v141 まで、gd3.woff2 は v145 までの版のために残してある）
 Shippori Mincho B1 … SIL Open Font License 1.1 → ../town/OFL-ShipporiMinchoB1.txt、../arcade/OFL-ShipporiMinchoB1.txt
