@@ -9,3 +9,10 @@ pip の `bpy`、numpy、scipy、pillow だけで描く。写真や外の素材�
 - 動く光、粒、水面、影は `index.html` の `hdScene`。住人の名前とせりふは `RS`
 - パスは作ったときの場所のまま。動かすときは直す
 - `town/` の `sh_room`、`sh_ct`、`sh_n` などと `gd_spr`、`go_gd` は v139 までの絵。古い版を開いている端末のために残してある
+
+## 遊んでいる最中の動く絵（v141 から）
+- `play.py 組 名前 [大きさ] [回数]`: 噴水 fo、観覧車 wh、灯台 lt、橋 bs、城 cs、時計塔 ck、図書館 lb。形と画角は `../spots/`、`../inner/`、`../clock.py`、`../library.py` のまま使い、描く直前に材質をドットの模様へ張り替える。だから絵の位置合わせ（index.html の数字）は変わらない。例: `python3 play.py fo nea 1 32`
+- `playpost.py 元 出力 名前...`: 光のにじみ、色の対比、ドットの空と海。出力は `p_名前.webp`。`cs_sky` は城の空。
+- 名前: fo（fo far nea）wh（bg wh legB legF g0 g1 top）lt（bgn bgd tow rk1-3 sha shb）bs（bg clfL clfR towB towF girB girF barge cart w1 w1r w2 w2r）cs（k p g1-3 d1-10 l0 l1）ck（1 2 3 b r）lb（p w s0-3 c0-4）
+- 必要なのは pip の bpy、numpy、Pillow だけ。外の写真や3Dの素材は使わない。図書館の置物は箱と回転体で作る（`lmodel`）。4コアで、全部で約20分。
+- 前の絵（wh_*、lt_*、fo_*、bs_*、cs_*、ck*、lb_*）は、v140 までの版のために残してある。
