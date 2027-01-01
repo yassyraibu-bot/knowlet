@@ -17,3 +17,8 @@ pip の `bpy`、numpy、scipy、pillow だけで描く。写真や外の素材�
 - 名前: fo（fo far nea）wh（bg wh legB legF g0 g1 top）lt（bgn bgd tow rk1-3 sha shb）bs（bg clfL clfR towB towF girB girF barge cart w1 w1r w2 w2r）cs（k p g1-3 d1-10 l0 l1）ck（1 2 3 b r）lb（p w s0-3 c0-4）
 - 必要なのは pip の bpy、numpy、Pillow だけ。外の写真や3Dの素材は使わない。図書館の置物は箱と回転体で作る（`lmodel`）。4コアで、全部で約20分。
 - 前の絵（wh_*、lt_*、fo_*、bs_*、cs_*、ck*、lb_*）は、v140 までの版のために残してある。
+
+## 遊技場の広間（v144 から）
+- `pixmach.py 台の画面 machpix.png`: 遊技場の台の画面を、箱庭に貼るドットの絵にする。`hd.py arcade 1 36` と `hdpost.py arcade` で `town/hd_arcade.webp` ができる
+- 台守りのネヴは `res.py`、`npc.py` の `nev`。`town/rs_act2.webp` の8段目。`rs_act.webp`（7段）は v143 の版のために残してある
+- お店の箱庭（`hd_shop`）は v140 のまま。主人公の立ち寄る所は `index.html` の `HD_WALK`
