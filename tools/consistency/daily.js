@@ -62,6 +62,26 @@ const ok = (n, c, x) => { console.log((c ? "ok  " : "NG  ") + n, x === undefined
   ok("復習ボタンの数", order.text === "5", order.text); // 間違えたまま2問＋復習3問
   await p.context().close();
 
+  // ---- 延びすぎた復習を早める ----
+  p = await dev(day(10, "09:00"));
+  const fx = await p.evaluate(() => {
+    const D = 864e5, now = Date.now(), mk = (id, o, last) => { progress[id] = Object.assign({seen: 5, wrong: 0, correct: 5, last: last, g: 1, gd: 1, gs: 5, bad: 0, reps: 5, interval: 65.8, ease: 3, due: last + 65.8 * D}, o); };
+    mk("t0", {}, now - 3 * D); mk("t1", {g: 2, wrong: 1}, now); mk("t2", {g: 5}, now); mk("t3", {ck: now}, now); mk("t4", {g: 3, reps: 3, interval: 8.1, due: now + 8.1 * D}, now);
+    saveProgress(); cityByU.u1 = {}; const raw = JSON.stringify(progress), rest = () => JSON.stringify([coinByU, cityByU, history, Object.values(progress).map((x) => [x.seen, x.wrong, x.correct, x.g, x.last, isWeak(x)])]), r0 = rest();
+    _setSec = "general"; setNav("settings"); render("settings"); const box = () => document.querySelector("#srsfix"), b = (t) => [...box().querySelectorAll("button")].find((x) => x.textContent.includes(t)), text = box().textContent, untouched = JSON.stringify(progress) === raw;
+    const old = JSON.parse(raw); b("早める").click(); const after = JSON.parse(JSON.stringify(progress)), same = rest() === r0, t2 = box().textContent;
+    const m = [mergeProg(JSON.parse(JSON.stringify(old.t0)), JSON.parse(JSON.stringify(after.t0))).reps, mergeProg(JSON.parse(JSON.stringify(after.t0)), JSON.parse(JSON.stringify(old.t0))).reps];
+    const q = allQuestions().find((x) => x.id === "t1"); session = {qs: [], idx: 0, correct: 0, results: [], keep: true}; recordResult(q, false); const t1 = JSON.stringify(progress.t1);
+    render("settings"); b("元に戻す").click(); const un = progress.t0;
+    return {text, untouched, after, same, t2, m, t1same: JSON.stringify(progress.t1) === t1, un: [un.reps, un.interval, un.due === old.t0.due], back: mergeProg(JSON.parse(JSON.stringify(after.t0)), JSON.parse(JSON.stringify(un))).reps, keep: ["t2", "t3", "t4"].every((i) => JSON.stringify(after[i]) === JSON.stringify(old[i])), again: box().textContent};
+  });
+  ok("開いただけでは変えない、2問だけ見つける", fx.untouched && /、2問あります/.test(fx.text) && /1問が今日の復習/.test(fx.text), fx.text.slice(0, 90));
+  ok("続けて正解した日数ぶんの間隔に直す", fx.after.t0.reps === 1 && fx.after.t0.interval === 1 && fx.after.t1.reps === 2 && fx.after.t1.interval === 3, [fx.after.t0, fx.after.t1]);
+  ok("金、スキップ、正しい問題は変えない", fx.keep); ok("コイン、街、成績、苦手は変わらない", fx.same); ok("直した後の表示", /見つかりませんでした/.test(fx.t2) && /2問は、1\/16まで/.test(fx.t2), fx.t2.slice(0, 120));
+  ok("同期しても直した方が残る", fx.m.join() === "1,1", fx.m); ok("元に戻す（答えた問題はそのまま）", fx.t1same && fx.un.join() === "5,65.8,true" && /1問の復習日を元に/.test(fx.again), fx.un); ok("戻した方が同期でも残る", fx.back === 5);
+  if (SHOT) { await p.evaluate(() => { progress.t1 = Object.assign({}, progress.t0, {g: 2}); render("settings"); document.querySelector("#srsfix details").open = true; document.querySelector("#boot")?.remove(); }); await p.waitForTimeout(200); await p.locator("#srsfix").screenshot({path: path.join(SHOT, "延びすぎた復習.png")}); }
+  await p.context().close();
+
   // ---- バックアップ（フォルダがある端末） ----
   const files = () => p.evaluate(async () => { const h = await (await navigator.storage.getDirectory()).getDirectoryHandle("バックアップ", {create: true}), a = []; for await (const [n, f] of h.entries()) a.push([n, await (await f.getFile()).text()]); return a; });
   const ask = () => p.evaluate(() => { const c = document.querySelector("#bkask"); return c ? c.querySelector("p").textContent : ""; });
