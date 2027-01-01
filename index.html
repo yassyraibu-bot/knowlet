@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-T4kk7bETBwAHXIFC92BqY2URQElsWksxlRDGQ5etjKM=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-iQszjSxXs0rmKZYWlT2SaMO1LcC9pT403uOWju9OtIw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4146,7 +4146,7 @@ function openSpot(kind,trial){
        買った品 "gi"＋GD_BUY の目印、鍛えた "gf"＋剣の番号＋段
    - ギルドで正解した分のコインは、街の建築代金にしない。答えたその場で受け取り済みにし（gdTake）、戦いのあとに受付で渡す（pay）。演出の途中で閉じても、もう残高に入っている。1日の目標のごほうびだけは街で受け取る
    - 装備の選択と、戦いの途中の控え（閉じたら退いた扱いにする）だけは、この端末に置く（dq_guild_v1）
-   - 絵は town/gd_*.webp と go_gd.webp、書体は gd.woff2、曲は sound/bgm_guild.mp3 と bgm_saidan.mp3。作り方は tools/building/guild/、tools/sound/hall.py、battle.py */
+   - 絵は town/gd_*.webp と go_gd.webp、書体は gd2.woff2、曲は sound/bgm_guild.mp3 と bgm_saidan.mp3。作り方は tools/building/guild/、tools/sound/hall.py、battle.py */
 const GD_DAY=3,GD_MIN=8,GD_SP={"b0":[0,0,115,136,-65,-147],"b1":[116,0,115,134,-65,-145],"b2":[232,0,105,137,-47,-148],"b3":[338,0,122,143,-73,-144],"b4":[461,0,126,138,-59,-149],"b5":[588,0,106,130,-65,-138],"h00":[695,0,43,71,-22,-74],"h01":[739,0,44,69,-23,-72],"h02":[784,0,57,84,-39,-87],"h03":[842,0,81,65,-30,-67],"h04":[924,0,51,67,-33,-67],"h05":[976,0,43,104,-23,-107],"h10":[1020,0,44,71,-22,-74],"h11":[0,144,45,69,-23,-72],"h12":[46,144,59,87,-41,-90],"h13":[106,144,83,65,-30,-67],"h14":[190,144,51,67,-33,-67],"h15":[242,144,43,107,-23,-110],"h20":[286,144,45,71,-22,-74],"h21":[332,144,46,69,-23,-72],"h22":[379,144,59,88,-41,-91],"h23":[439,144,84,65,-30,-67],"h24":[524,144,51,67,-33,-67],"h25":[576,144,43,109,-23,-112],"h30":[620,144,49,71,-22,-74],"h31":[670,144,50,69,-23,-72],"h32":[721,144,63,94,-45,-97],"h33":[785,144,88,66,-30,-67],"h34":[874,144,51,67,-33,-67],"h35":[926,144,43,109,-23,-112],"g00":[970,144,54,72,-33,-74],"g01":[1025,144,54,70,-33,-72],"g10":[0,254,56,72,-35,-74],"g11":[57,254,56,70,-35,-72],"g20":[114,254,57,72,-36,-74],"g21":[172,254,57,70,-36,-72],"g30":[230,254,60,72,-39,-74],"g31":[291,254,60,70,-39,-72],"guide0":[352,254,24,68,-12,-71],"guide1":[377,254,24,67,-12,-70],"herb0":[402,254,24,72,-12,-75],"herb1":[427,254,24,71,-12,-74],"smith0":[452,254,33,68,-16,-71],"smith1":[486,254,33,67,-16,-70],"i_armor0":[520,254,34,26,-17,-29],"i_armor1":[555,254,34,26,-17,-29],"i_coin":[590,254,30,29,-15,-32],"i_hipotion":[621,254,26,33,-13,-35],"i_potion":[648,254,22,31,-11,-35],"i_shard":[671,254,31,27,-15,-29],"i_shield2":[703,254,32,32,-16,-34],"i_sword0":[736,254,26,27,-17,-27],"i_sword1":[763,254,26,27,-17,-27],"i_sword2":[790,254,27,28,-17,-28],"i_sword3":[818,254,30,29,-18,-29]};
 const GD_IT={
   sword0:{n:"旅立ちの剣",k:"w",atk:0,s:0,d:"使い慣れた最初の剣"},
@@ -4194,7 +4194,7 @@ function gdQs(){
 function gdWeak(M){const cs=[...M.keys()],key=gdWeek(Date.now())+"\n"+currentGenre+"\n";return cs.sort((a,b)=>{const x=qMark(key+a),y=qMark(key+b);return x<y?-1:x>y?1:a<b?-1:1;}).slice(0,cs.length>3?2:cs.length>1?1:0);}
 function gdNow(){var S=gdState();return S.left?{t:"無料",tag:["今日あと"+S.left+"戦","g"]}:{t:"稽古は無料",tag:["今日のほうびは終わり"],go:"入る",weak:true};}
 let _gdFont=null;
-function gdFont(){return _gdFont||(_gdFont=fetch("town/gd.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Guild",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_gdFont=null;}));}
+function gdFont(){return _gdFont||(_gdFont=fetch("town/gd2.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Guild",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_gdFont=null;}));}
 /* 出題画面に置く、ギルドの入口 */
 function gdDoor(){
   var v=gdNow(),i=new Image();i.src="town/go_gd.webp?v="+TOWN_VER;i.alt="";

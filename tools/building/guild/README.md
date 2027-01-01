@@ -5,5 +5,5 @@ pip の `bpy` 5.3.1、numpy、pillow だけで描く。写真の素材は使っ�
 - `spr.py`=ドット絵の部品、`people3.py`=主人公と店の人、`boss.py`=番人、`icons.py`=品、`bg.py` `bg3.py`=広間と祭壇の背景、`post3.py`=背景の仕上げ、`pack3.py`=ドット絵を1枚にまとめる、`go.py`=コインの一覧の絵、`bag.py`=報酬の袋（`town/gd_bag.webp`）
 - できるファイル: `town/gd_spr.webp`（劣化なし。中の位置は `index.html` の `GD_SP`）、`gd_hall.webp`、`gd_field.webp`、`go_gd.webp`
 - 置き場所は `/home/user/guild/` を前提にした所がある。動かすときは直す
-- `town/gd.woff2` は Shippori Mincho ExtraBold（OFL、github.com/google/fonts の ofl/shipporimincho）から、ギルドの決まった文に出る字だけを抜き出したもの。文を変えたら `pyftsubset` で作り直す。問題やカテゴリーの名前には使わない
+- `town/gd2.woff2` は Shippori Mincho ExtraBold（OFL、github.com/google/fonts の ofl/shipporimincho）から、ギルドの決まった文に出る字だけを抜き出したもの。文を変えたら `pyftsubset` で作り直す。問題やカテゴリーの名前には使わない
 - 絵を差し替えるときは、`TOWN_VER` を上げるか、ファイル名を変える
