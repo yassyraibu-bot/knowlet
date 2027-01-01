@@ -20,29 +20,28 @@ def arch(x,w_,h,y,st,cs,brk=0):
     q=[(x-w_/2+w_*(1-cos(t)),h+w_*sin(t)) for t in[pi/3*i/n for i in range(n+1)]]; q2=[(2*x-a,b) for a,b in q[::-1]]; hole=[(x+w_/2,-.2),]+q2[:0]+[(x-w_/2,-.2)]+q+q2[1:]; return hole
 def scene():
     st=stone('wall','a39c8c',.95,.45); cs=carved('trim','aba594',.35); pav=stone('pav','a29d8f',.62,.2,str_=.7)
-    f=lambda x,y:max(0,min(1,(y-34)/60))*(hillf(x,y,.5,2.5)+4)+max(0,min(1,(y-150)/500))*max(0,noise.fractal(Vector((x*.0025,y*.0017,8)),1,2,7)*.6+.55)*190-.12
-    ground(grassm('gd','6f7f3a','3f5222','8a5e86',.5),-900,900,-56,1500,f,260,240); lath(pav,[(0,.02),(24,.02),(24.3,-.3)],0,0,0,128); box(pav,-3.4,3.4,-60,-20,-.3,.03,.03)
+    f=lambda x,y:-.12
+    ground(grassm('gd','6f7f3a','3f5222','8a5e86',.5),-200,200,-56,47,f,60,40); lath(pav,[(0,.02),(24,.02),(24.3,-.3)],0,0,0,128); box(pav,-3.4,3.4,-60,-20,-.3,.03,.03)
     for a,b in((10.2,9.7),(17.5,17.1)): lath(carved('ring','8b8678',.2),[(b,.0),(b,.06),(a,.06),(a,.0)])
     for k in range(9): t=pi*.08+pi*.84*k/8; x,y=20.5*cos(t),20.5*sin(t); spst(x,y,4.6 if k%2 else 5.6,t-pi/2)
-    # 奥の廃墟。とがったアーチの並ぶ壁
-    y0=44; pts=[(-26,-1),(26,-1),(26,9),(23,12),(20,11),(17,15),(13,16),(10,21),(7,24),(0,31),(-7,24),(-11,19),(-15,17),(-18,13),(-21,13.5),(-24,8),(-26,7)]
-    H=[]
-    for x,w_,h in((-19,5,6),(-11.5,5,8.5),(11.5,5,8.5),(19,5,6)): H.append(arch(x,w_,h,0,st,cs))
-    H.append(arch(0,9,11,0,st,cs)); prism(st,pts,H,y0,y0+2,.06)
-    for q in H:
-        o=tube(cs,[(a,y0-.05,max(b,-.2)) for a,b in q[1:]],.3)
-    for x in(-1.5,1.5): prism(cs,[(x-.16,0),(x+.16,0),(x+.16,16.6),(x-.16,16.6)],[],y0+.6,y0+1.1,.03)
-    prism(cs,circ(2.2,48,0,15.2),[circ(1.85,48,0,15.2)[::-1]],y0+.6,y0+1.1,.04); spiral3(cs,0,y0+.7,15.2,1.75,.13)
-    for s in(-1,1): box(st,s*27.5-1.6,s*27.5+1.6,y0-1.5,y0+3.5,-1,12+s*3,.1); lath(st,[(3.6,-2),(3.4,0),(3.1,19+s*5),(3.3,19+s*5),(3.3,20+s*5)],s*33,y0+3,0); lath(slate,[(3.7,19.9+s*5),(1.7,24+s*5),(0,29+s*5)],s*33,y0+3,0,48)
-    RR=random.Random(9)
-    for i,(x,y,a) in enumerate(((-47,40,.5),(-58,54,.3),(47,42,-.5),(60,58,-.3),(-42,72,.2),(44,78,-.2),(-74,48,.6),(76,46,-.6))): house(x,y,f(x,y)-.3,8,11,4.6,a,.0,i,thatch if i%2 else None)
-    for i,(x,y,h) in enumerate(((-29,22,13),(30,24,14),(-38,32,12),(39,30,11),(-22,62,14),(20,66,13),(-64,40,14),(66,38,13),(-90,60,15),(92,64,15),(-52,90,14),(52,96,14))): tree(x,y,f(x,y),h,i,('5a6a28','6f7f3a','47561f'),420)
+    # 奥の堤と水門。その向こうは海（入口の箱庭 hd.py の fountain と同じ景色）
+    y0=44; ir=mat('iron','2a2c34',.5,1); wd=mat('gatew','7a4f2c',.7); gx=12.4
+    for x0,x1 in((-170,gx-3.4),(gx+3.4,170)): box(st,x0,x1,y0,y0+5,-1,4.1,.05); box(cs,x0,x1,y0-.4,y0+1.2,4.1,4.7,.05)
+    for s in(-1,1): box(st,gx+s*4.6-1.5,gx+s*4.6+1.5,y0-1.5,y0+4,-1,11.5,.08); box(cs,gx+s*4.6-1.9,gx+s*4.6+1.9,y0-1.9,y0+4.4,11.5,12.3,.08)
+    box(wd,gx-3.1,gx+3.1,y0+1,y0+1.6,-.5,6.2,.03); [box(ir,gx-3.1,gx+3.1,y0+.8,y0+1,z,z+.45,.02) for z in(1.2,4.6)]; box(cs,gx-3.1,gx+3.1,y0-.5,y0+2,10.2,11.3,.05); tube(ir,[(gx,y0+.9,6),(gx,y0+.9,10.4)],.2)
+    tube(ir,[(gx+2.6*cos(2*pi*i/40),y0-2.2,11.6+2.6*sin(2*pi*i/40)) for i in range(41)],.26); [tube(ir,[(gx,y0-2.2,11.6),(gx+2.6*cos(i*pi/3),y0-2.2,11.6+2.6*sin(i*pi/3))],.15) for i in range(6)]; lath(mat('hubg','c79a45',.42,1),[(0,-.5),(.6,-.3),(.6,.3),(0,.5)],gx,y0-2.3,11.6)
+    sea=mat('sea','2f7f9c',.25); obj('sea',[(-1600,y0+5,2.9),(1600,y0+5,2.9),(1600,2600,2.9),(-1600,2600,2.9)],[(0,1,2,3)],sea)
+    RR=random.Random(9); wv=mat('wave','cfeaea',.6)
+    for k in range(260): y=y0+8+900*RR.random()**2.2; q=(y+58)/100; x=RR.uniform(-95,95)*q; w_=RR.uniform(.8,3.4)*q; box(wv,x,x+w_,y,y+.5*q*q,2.9,2.96+.06*q,0)
+    rk=mat('searock','6a7478',.95); [prism(rk,[(x-.5*h,0),(x+.45*h,0),(x+.34*h,.42*h),(x+.12*h,.8*h),(x-.1*h,.74*h),(x-.3*h,.45*h)],[],y,y+.5*h,.04*h) for x,y,h in((-105,230,24),(-122,250,15),(-90,260,11))]
+    for i,(x,y,a) in enumerate(((-47,34,.5),(-62,30,.3),(50,35,-.5),(66,31,-.3),(-82,35,.6),(84,35,-.6))): house(x,y,-.1,8,11,4.6,a,.0,i,thatch if i%2 else None)
+    for i,(x,y,h) in enumerate(((-36,33,9),(38,31,10),(-72,37,9),(74,38,10),(-94,30,10),(96,31,10))): tree(x,y,-.1,h,i,('5a6a28','6f7f3a','47561f'),420)
     hea=[mat('hea'+c_,c_,.9) for c_ in('8a5e86','7a4f7c','6f7f3a')]
     for k in range(70):
         t=RR.uniform(0,pi); q=RR.uniform(25,31); x,y=q*cos(t)*1.15,q*sin(t)*.9; V=[];F=[]
         for j in range(260): a=RR.random()*6.28; d=RR.random()**.5*1.3; p=Vector((x+d*cos(a),y+d*sin(a),RR.random()*(1.1-d*.45))); e=Vector((RR.gauss(0,1),RR.gauss(0,1),RR.gauss(0,1))).normalized()*.12; g=e.orthogonal()*1.0; i=len(V); V+=[tuple(p-e),tuple(p+g),tuple(p+e),tuple(p-g)]; F.append((i,i+1,i+2,i+3))
         obj('hb',V,F,hea[k%3])
-    [fog(y,-5,h,a,'dfe6e4',1500,y,.012,.95) for y,h,a in((40,5,.35),(70,13,.45),(130,30,.55),(300,80,.6),(650,190,.7))]
+    [fog(y,-5,h,a,'dfe6e4',1500,y,.012,.95) for y,h,a in((300,12,.3),(900,34,.45))]
 if K_=='fo': fountain(); o=obj('sc',[(-60,-30,0),(60,-30,0),(60,40,0),(-60,40,0)],[(0,1,2,3)],mat('scm','a29d8f',.9)); o.is_shadow_catcher=True; frame(-11,11,-2.6,8.4,72,CZ,CD)
 if K_=='far': scene(); frame(-75,75,-9,84,13,CZ,CD,False)
 if K_=='nea': scene(); frame(-24,24,-7,20,40,CZ,CD,False)

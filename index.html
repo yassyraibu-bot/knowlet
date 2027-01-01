@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-cO3C5k32R3nwnciS/JzH8X3p/IvKqwycZDHTTSPxd1s=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-ID+zIW/d5BPjzO3OtcCipnxc8Targ3qTh5ATb5PMQiY=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -941,7 +941,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=152; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=153; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3280,9 +3280,11 @@ function todayTown(hide){var r=todayRec(),a=r&&r.b?dayBlocks(r,markMap()):[];
 const PART={d:["#fff",.3],e:["#ffc9a0",.75],n:["#6575bb",1],x:["#6575bb",0],y:["#6575bb",1]}; /* x と y は鍵を渡す場面の、明かりがつく前と後 */
 const _art={},_artP={},_spr=new Map();
 function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
+/* 描き直した絵は、名前を変えて置く（届いた絵は端末に残るため）。v153 から、街の背景と空は海辺の絵（末尾 s） */
+function artFile(k){return /^(bg[456w]L?|sky[den])$/.test(k)?k+"s":k;}
 function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0,ver=TOWN_VER;i.onload=function(){_art[k]=i;ok(true);};
   /* 読めなかったら1回だけやり直す。それでも読めないとき（圏外など）は、次に使うときにもう一度読む */
-  i.onerror=function(){if(n++){delete _artP[k];return ok(false);}setTimeout(function(){i.src="town/"+k+".webp?v="+ver;},700);};i.src="town/"+k+".webp?v="+ver;}));}
+  i.onerror=function(){if(n++){delete _artP[k];return ok(false);}setTimeout(function(){i.src="town/"+artFile(k)+".webp?v="+ver;},700);};i.src="town/"+artFile(k)+".webp?v="+ver;}));}
 /* 使う絵を読む。1枚は昼の絵と明かりだけの絵(末尾L)の組。読めないときは、同じ建物で読み込み済みの色を代わりに使う */
 function loadTown(names,t,storm){var a=[];new Set(names).forEach(function(n){a.push(n,n+"L");if(n==="m8"&&t!=="d")a.push("m8M");});if(storm)a.push("cloud");return Promise.all(a.map(getArt));}
 function artFor(n){if(_art[n])return n;var k=n.split("_")[0];return [1,2,3,4,5].map(function(l){return k+"_"+l;}).filter(function(m){return _art[m];})[0]||"";}
@@ -3892,7 +3894,7 @@ function placeState(P,R,st){
    ・見つける場面では、街が消えることと、住人の最後の夜には触れない（第一章と第三章で初めて分かる）。c=手がかり near=近づいたとき say=住人のせりふ me=主人公の気づき does=できること col=霧の奥の色。第一章より前に開く所（7日目まで）のせりふには、予兆を入れない */
 const GD_PLACE={art:"gd",need:2,name:"冒険者ギルド"};
 const FOG={
- 1:{id:"fountain",c:"霧の奥から、水の音が聞こえる",near:"水の音が、すぐそばで聞こえる。",say:["見て。泉の水が、きれいにわいてきたよ。今日できたばかりの街の、最初の名所だね。","あっちの屋根の下には、梟のお店もあるよ。"],me:"すくった水は、冷たくて、少し甘かった。",does:"問題に正解するたびに、泉の水が高く上がります。",col:"150,214,232"},
+ 1:{id:"fountain",c:"霧の奥から、水の音が聞こえる",near:"水の音が、すぐそばで聞こえる。",say:["見て。石の皿を重ねたら、泉の水が、こんなに高く上がったよ。今日できたばかりの街の、最初の名所だね。","あっちの屋根の下には、梟のお店もあるよ。"],me:"すくった水は、冷たくて、少し甘かった。",does:"問題に正解するたびに、泉の水が高く上がります。",col:"150,214,232"},
  9:{id:"shop",who:"店主の梟",c:"だれかに、じっと見られている",near:"屋根の上に、丸い目が2つ光っている。",say:["いらっしゃい。霧の中に街ができたと聞いて、飛んできたよ。"],me:"丸い目が、うれしそうに細くなった。",does:"コインで、街や勉強に役立つ品を買えます。",col:"255,214,140"},
  gd:{id:"gd",who:"受付",c:"足の下から、話し声が聞こえる",near:"草の下に、地下へ続く石段があった。",say:["冒険者ギルドへ、ようこそ。街ができたと聞いて、外からまいりました。"],me:"地下の広間は、暖炉の火で明るかった。",does:"依頼を受けて、問題に正解して敵と戦います。",col:"255,170,90"},
  2:{id:"clock",c:"霧の向こうで、何かが規則正しく鳴っている",near:"音は、高い所から聞こえる。",say:["やあ、ここが新しい街かい。時計師がいないと聞いてね。"],me:"鐘が鳴って、街に時刻ができた。",does:"60秒で、2択に何問正解できるかを競います。",col:"255,214,140"},
@@ -4210,8 +4212,10 @@ const RS={
 /* 箱庭の絵の中の位置（絵の幅と高さに対する割合。hdpost.py が書き出す）。me は住人の足もと */
 const HD_POS={"fountain":{"jet":[0.469,0.272],"me":[0.727,0.7829]},"bridge":{"me":[0.635,0.8011]},"library":{"me":[0.633,0.7646]},"clock":{"me":[0.648,0.7577]},"wheel":{"me":[0.666,0.8149]},"castle":{"f0":[0.298,0.5966],"f1":[0.147,0.672],"f2":[0.702,0.5966],"f3":[0.853,0.672],"me":[0.627,0.8057]},"light":{"lamp":[0.257,0.2629],"me":[0.651,0.8297]},"shop":{"cut":[0.5,0.5989],"me":[0.5,0.76]},"arcade":{"f0":[0.067,0.6103],"f1":[0.933,0.6103],"face":[0.5,0.448],"me":[0.651,0.7657]}};
 /* 場面ごとの光。lights 灯り[x,y,大きさ,色,強さ]、rays 差す光[x0,幅,傾き,色,強さ]、mote 粒[色,数,動き]、tint 人にかかる色、water 水面のきらめき[x,y,幅,高さ] */
+/* 絵のファイル名。届いた絵は名前ごとに端末へ残るので、描き直したら名前も変える */
+const HD_IMG={fountain:"hd_fountain2"},hdImg=id=>HD_IMG[id]||"hd_"+id;
 const HD_FX={
- fountain:{rays:[-.15,.55,.62,"255,240,196",.3],mote:["255,214,232",26,"petal"],tint:"#fff3dc",water:[.47,.66,.2,.035],mist:1},
+ fountain:{rays:[-.15,.55,.62,"255,240,196",.14],mote:["236,250,255",22,"dust"],tint:"#fff3dc",water:[.47,.66,.2,.035],mist:1},
  clock:{lights:[[.487,.3,.5,"255,214,140",.16],[.03,.57,.14,"255,180,90",.5]],rays:[.3,.42,.25,"255,226,160",.3],mote:["255,232,180",34,"dust"],tint:"#ffdcae"},
  bridge:{lights:[[.52,.35,.42,"255,190,120",.34],[.135,.575,.17,"255,190,100",.6]],mote:["255,214,150",20,"dust"],tint:"#ffcdb0",water:[.52,.62,.16,.1]},
  library:{lights:[[.14,.66,.12,"255,214,140",.4]],rays:[.42,.2,.18,"236,244,255",.34],mote:["255,244,214",34,"dust"],tint:"#ffe4c4"},
@@ -4291,7 +4295,7 @@ function hdScene(id){
   const W=780,H=910,cv=document.createElement("canvas"),x=cv.getContext("2d"),e=HD_FX[id],P=HD_POS[id],still=calm(),shop=id==="shop",IM={},src=n=>"town/"+n+".webp?v="+TOWN_VER;cv.width=W;cv.height=H;
   let on=false,raf=0,t=0,last=0,hop=9,nod=9,face="n",wink=3;
   const im=n=>IM[n]||(IM[n]=new Promise((y,z)=>{const i=new Image();i.onload=()=>{IM[n].i=i;y();};i.onerror=z;i.src=src(n);})),got=n=>IM[n]&&IM[n].i;
-  const names=["hd_"+id,shop?"rs_owl":"rs_act2","wk_"+heroLook()],ready=Promise.all(names.map(im)),mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;},R=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v);};
+  const names=[hdImg(id),shop?"rs_owl":"rs_act2","wk_"+heroLook()],ready=Promise.all(names.map(im)),mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;},R=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v);};
   const G={},glow=(X,Y,r,c,a)=>{let g=G[c];if(!g){g=G[c]=mk(128,128);const q=g.getContext("2d"),d=q.createRadialGradient(64,64,0,64,64,64);[[0,1],[.2,.5],[.5,.14],[1,0]].forEach(([s,v])=>d.addColorStop(s,`rgba(${c},${v})`));q.fillStyle=d;q.fillRect(0,0,128,128);}x.globalAlpha=Math.max(0,Math.min(1,a));x.drawImage(g,X-r,Y-r,r*2,r*2);x.globalAlpha=1;};
   /* まとめた絵から1人を切り出し、場面の光の色をかける */
   const C={},cut=(n,sx,sy,w,h)=>{const k=n+sx+"_"+sy;if(!C[k]){const o=C[k]=mk(w,h),q=o.getContext("2d"),d=()=>q.drawImage(got(n),sx,sy,w,h,0,0,w,h);d();q.globalCompositeOperation="multiply";q.fillStyle=e.tint;q.fillRect(0,0,w,h);q.globalCompositeOperation="destination-in";d();}return C[k];};
@@ -4302,7 +4306,7 @@ function hdScene(id){
   const arrive=()=>{if(!hero)return;if(came||still)hero.put(talk[0],talk[1],talk[2]);else hero.put(.43*W,1.06*H,4);came=true;hero.go(...talk);};
   function draw(){
     const z=1.035,ox=-(z-1)*W/2+Math.sin(t*.22)*W*.013,oy=-(z-1)*H/2+Math.sin(t*.17+1)*H*.008,wx=v=>ox+v*W*z,wy=v=>oy+v*H*z,fl=i=>.82+.1*Math.sin(t*9+i*2)+.08*Math.sin(t*23+i);
-    x.globalCompositeOperation="source-over";x.drawImage(got("hd_"+id),ox,oy,W*z,H*z);
+    x.globalCompositeOperation="source-over";x.drawImage(got(hdImg(id)),ox,oy,W*z,H*z);
     if(e.water){const [X,Y,w,h]=e.water;x.fillStyle="#fff";for(let i=0;i<34;i++){const a=Math.sin(t*(1.2+R(i)*2)+i*2.3),u=(R(i+9)-.5)*2,v=(R(i+50)-.5)*2;if(a<.35||u*u+v*v>1)continue;x.globalAlpha=(a-.35)*.75;x.fillRect(Math.round(wx(X+u*w)/4)*4,Math.round(wy(Y+v*h)/4)*4,6+R(i)*12,4);}x.globalAlpha=1;}
     const up=hop<.45?Math.sin(hop/.45*Math.PI)*26:0,f=face==="n"&&wink<.13?"b":face;
     if(shop){const Y=wy(P.cut[1]);x.save();x.beginPath();x.rect(0,0,W,Y);x.clip();put(cut("rs_owl","nbhqt".indexOf(f)*115,0,115,99),wx(.5)-172+(nod<.6?Math.sin(nod/.6*Math.PI*4)*12:0),Y-277-up*.5+6,345,297);x.restore();const k=at(hero.y)*z,hx=wx(hero.x/W),hy=wy(hero.y/H);shade(hx,hy,26*k);wkDraw(x,cut(wk,0,0,WK_W*11,WK_H*8),hero.frame(),hx,hy,k);}
@@ -4323,7 +4327,7 @@ function hdScene(id){
 /* 場面の枠 host に、箱庭と、住人の顔とせりふの帯を足す。home() 入口、play() 遊び始めた、react(正解か) 答えた、end(よい結果か) 結果 */
 function resident(id,host){
   const A=RS[id],D=hdScene(id),E=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},w=E("div","hdw"),b=E("div","rsl"),i=E("i"),p=E("p"),n=E("b"),s=E("span");let tm=0,k=0;
-  n.textContent=A.n;w.style.setProperty("--im","url(town/hd_"+id+".webp?v="+TOWN_VER+")");w.append(D.cv);p.append(n,s);b.append(i,p);host.append(w,b);D.ready.then(()=>{w.classList.add("ok");}).catch(()=>{});
+  n.textContent=A.n;w.style.setProperty("--im","url(town/"+hdImg(id)+".webp?v="+TOWN_VER+")");w.append(D.cv);p.append(n,s);b.append(i,p);host.append(w,b);D.ready.then(()=>{w.classList.add("ok");}).catch(()=>{});
   const face=f=>{i.style.backgroundPosition=-A.c*48+"px "+-48*"nhs".indexOf(f)+"px";D.face(f,f==="h");},say=(t,f,ms)=>{clearTimeout(tm);s.textContent=t;face(f);b.className="rsl on"+(ms?" up":"");if(ms)tm=setTimeout(()=>{b.className="rsl";},ms);},scene=v=>{w.classList.toggle("on",v);D.show(v);};
   return {D,home(){scene(true);say(A.hi[Math.random()*A.hi.length|0],"n");},play(){scene(false);clearTimeout(tm);b.className="rsl";},
     react(ok,ms){const L=ok?A.ok:A.ng;say(L[k++%L.length],ok?"h":"s",ms||2200);},
@@ -5010,7 +5014,7 @@ function founScene(k){
   const curtain=(b,a,back)=>{if(a<=.01)return;const [r,z0,z1]=B[b],n=b===2?0:b?120:72;x.lineCap='round';for(let i=0;i<n;i++){const t=TAU*i/n+Math.sin(i*7.1)*.02,yy=r*Math.sin(t);if((yy>0)!==back)continue;const vis=.5+.5*Math.sin(i*2.399+k.t*3.1),r2=r+.75+.18*Math.sin(i*1.7),A=P(r*Math.cos(t),yy,z0),M=P((r+.55)*Math.cos(t),(r+.55)*Math.sin(t),z0-.25),E=P(r2*Math.cos(t),r2*Math.sin(t),z1);x.globalAlpha=a*(.16+.3*vis)*(back?.6:1);x.strokeStyle=i%3?'#eef8fb':'#c4e2ec';x.lineWidth=Math.max(.6,K*(.05+.05*vis));x.beginPath();x.moveTo(A[0],A[1]);x.quadraticCurveTo(M[0],M[1],E[0],E[1]);x.stroke();if(!back&&i%4===0){const q=(k.t*1.7+i*.37)%1;x.globalAlpha=a*.7*(1-q);x.drawImage(drop,E[0]-K*.2,E[1]-K*(.15+q*.4),K*.4,K*.4);}}x.globalAlpha=1;};
   const water=(b,a)=>{const [r,z]=B[b],c=P(0,0,z-.12),A=P(r*.93,0,z),e=(P(0,-r*.93,z-.12)[1]-P(0,r*.93,z-.12)[1])/2;x.save();x.beginPath();x.ellipse(c[0],c[1],A[0]-c[0],Math.max(.5,e),0,0,TAU);x.clip();x.globalAlpha=a*.55;x.fillStyle='#5fa3b2';x.fillRect(c[0]-r*K*1.2,c[1]-r*K,r*2.4*K,r*2*K);x.globalCompositeOperation='lighter';for(let j=0;j<12;j++){const q=(k.t*.45+j/12)%1;x.globalAlpha=a*.35*(1-q);x.strokeStyle='#e8f7fb';x.lineWidth=1;x.beginPath();x.ellipse(c[0]+Math.sin(j*2.4)*r*K*.4*(b/2),c[1],q*r*K,q*e,0,0,TAU);x.stroke();}x.restore();x.globalAlpha=1;};
   let em=0;
-  return {S,names:['p_fo_fo','p_fo_nea','p_fo_far','coin2'],
+  return {S,names:['p_fo_fo','p_fo_nea2','p_fo_far2','coin2'],
     reset(){Object.assign(S,{h:0,to:0,fillTo:[0,0,0],fill:[0,0,0],gold:[0,0,0],coin:null,rb:0,rbTo:0,burst:0,view:0});ps.length=0;},
     toss(f){S.coin={t:0,f};},
     fall(){S.to=0;S.drop=1;},
@@ -5021,7 +5025,7 @@ function founScene(k){
       const h=S.h,rate=h>.2?Math.min(420,120+h*11):0,sz=.075+h*.0062;em+=rate*dt;while(em>1){em--;if(ps.length>1100)continue;const v0=Math.sqrt(2*g*h)*(1-Math.pow(Math.random(),2.2)*.5),a=Math.random()*TAU,sp=(.25+Math.random()*.75)*Math.min(3.2,.5+h*.05);ps.push({x:0,y:0,z:NZ,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,vz:v0,s:sz*(.6+Math.random()*1.1),a:.3+Math.random()*.45});}
       for(let i=ps.length;i--;){const p=ps[i];p.vz-=g*dt;p.x+=(p.vx+.35)*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const r=Math.hypot(p.x,p.y),fl=r<2.1?6.1:r<3.9?3.8:r<7?1.4:.1;if(p.vz<0&&p.z<fl)ps.splice(i,1);}},
     draw(){const {W,H,IM,t}=k;K=H/S.view;lo=-2.6;if(S.view*W/H>150){K=W/150;}const put=(n,x0,x1,z0,z1,a)=>{const i=IM[n];if(!i||a<=.01)return;x.globalAlpha=a;x.drawImage(i,W/2+x0*K,H-(z1-lo)*K,(x1-x0)*K,(z1-z0)*K);x.globalAlpha=1;};
-      x.fillStyle='#7f96bb';x.fillRect(0,0,W,H);put('p_fo_far',-75,75,-9,84,1);put('p_fo_nea',-24,24,-7,20,Math.min(cl((47-W/K)/8),cl((21-H/K)/4+.0)));
+      x.fillStyle='#7f96bb';x.fillRect(0,0,W,H);put('p_fo_far2',-75,75,-9,84,1);put('p_fo_nea2',-24,24,-7,20,Math.min(cl((47-W/K)/8),cl((21-H/K)/4+.0)));
       const Y=z=>H-(z-lo)*K;k.fog(Y(9),9*K,.32,8,'#eef2ee');
       /* 虹 */if(S.rb>.01){x.save();x.globalCompositeOperation='screen';const c=W/2,R=30*K;[['255,90,80',0],['255,170,80',1],['250,230,110',2],['120,210,130',3],['100,170,235',4],['150,120,220',5]].forEach(([q,i])=>{x.strokeStyle=`rgba(${q},${.2*S.rb})`;x.lineWidth=K*.75;x.beginPath();x.arc(c,Y(3),R-i*K*.62,Math.PI*1.02,Math.PI*1.98);x.stroke();});x.restore();}
       put('p_fo_fo',-11,11,-2.6,8.4,1);
@@ -6153,13 +6157,13 @@ function storyTown(base,until){
     /* 建物1つの絵と、置く場所 */
     one:(o,t)=>{const key=up.indexOf(o)+t;if(pic[key])return pic[key];const w=2*hw*o.z+.9,m=TOWN_META[artFor(o.art)||o.art],h=w*m[0],c=mkCanvas(Math.ceil(w*2),Math.ceil(h*2)),x=c.getContext("2d");x.setTransform(2,0,0,2,0,0);_snow=decoList().includes("snow");putTown(x,o.art,w/2,h*m[1],w,t,2,false);_snow=false;return pic[key]={c:c,x:o.cx-w/2,y:o.cy-h*m[1],w:c.width/2,h:c.height/2};}};
   return T;}
-/* 場面の書体（town/st_kn4.woff2）。場面に出る字だけ。届かなければ、ふだんの書体で出す */
+/* 場面の書体（town/st_kn5.woff2）。場面に出る字だけ。届かなければ、ふだんの書体で出す */
 let _stFont=null;
-function stFont(){return _stFont||(_stFont=fetch("town/st_kn4.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Story",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_stFont=null;}));}
+function stFont(){return _stFont||(_stFont=fetch("town/st_kn5.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Story",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_stFont=null;}));}
 /* 場面を開く。again=「これまでの場面」から見ているので、何も残さない */
 async function openStory(j,again){
   if(_stOn)return;_stOn=true;const me=currentUser,k=j.k,still=calm(),saved=store.get(LS_STORY,{})||{},cut=!again&&saved[me]&&saved[me].k===k&&saved[me].base===j.base,A=storyTown(j.base,j.until),nb=dayNum(stEnd(j.base))-1,turn=["first","second","short","end","after"].includes(k),N=turn?storyTown(nb,nb):null,
-    need=["hd_fountain","rs_act2","wk_"+heroLook(),"st_tsugo","gd_tsugo"].concat(k==="day"?j.ds.includes(3)?"hd_clock":[]:k==="mem"?"hd_"+ST_PL[j.n]:k==="sword"?["gd_hall","gd_npc","gd_more"]:k==="end"?"hd_wheel":k==="card"?"hd_arcade":[]),got=await Promise.all([Promise.all(need.map(getArt)),A.load("e"),A.load("n"),(N||A).load("d"),stFont()]).catch(()=>[[false]]);
+    need=["hd_fountain2","hd_spring","rs_act2","wk_"+heroLook(),"st_tsugo","gd_tsugo"].concat(k==="day"?j.ds.includes(3)?"hd_clock":[]:k==="mem"?hdImg(ST_PL[j.n]):k==="sword"?["gd_hall","gd_npc","gd_more"]:k==="end"?"hd_wheel":k==="card"?"hd_arcade":[]),got=await Promise.all([Promise.all(need.map(getArt)),A.load("e"),A.load("n"),(N||A).load("d"),stFont()]).catch(()=>[[false]]);
   /* 絵が届かないとき（圏外など）は、始めずに次の機会を待つ */
   if(got[0].includes(false)||!again&&(_view!=="home"||quizActive||me!==currentUser||document.hidden||document.querySelector(".modal,#cm,#pay,#arc,.pl9"))){_stOn=false;if(again)toast("絵を読み込めませんでした。電波のよい所で、もう一度試してください。");else if(!got[0].includes(false))storyTick();return;}
   const root=el("div","pl9"),box=el("div","stg"),cv=mkCanvas(800,1280),x=cv.getContext("2d"),dt=el("div","dt"),cap=el("div","cap"),bag=el("div","bag"),fin=el("div","fin"),bar=el("div","bar"),skip=el("button",null,"とばす");
@@ -6188,9 +6192,13 @@ async function openStory(j,again){
   /* 名所の箱庭の中の、住人と主人公。hx=主人公が歩いてきた割合 */
   const people=(id,X,w,s,hx,t,sad,from,to,ra=1,fr=-1,ha=1)=>{const P=HD_POS[id].me,[nw,nh,ax,ay]=NPC_BOX.rs_act2,rx=X+P[0]*w,ry=P[1]*VH,sh=(a,b)=>{x.fillStyle="#0a081059";x.beginPath();x.ellipse(a,b,26*s/2,7*s/2,0,0,7);x.fill();},f=Math.floor(t*1.3)%2;x.imageSmoothingEnabled=false;x.globalAlpha=ra;sh(rx,ry);x.globalAlpha=ra;x.drawImage(I("rs_act2"),(fr>=0?fr:t%4.3>4.15?2:f)*nw,RS[id].c*nh,nw,nh,rx-ax*s,ry-ay*s,nw*s,nh*s);x.globalAlpha=1;
     const mv=hx<1&&!still,h=still?1:hx,px=X+w*(from[0]+(to[0]-from[0])*h),py=VH*(from[1]+(to[1]-from[1])*h),i=mv?18+Math.floor(t*9)%6:48+(sad?8:4)+f,u=s*(1+1.7*(py/VH-P[1]));if(ha<=0){x.imageSmoothingEnabled=true;return;}x.globalAlpha=ha;sh(px,py);x.globalAlpha=ha;x.drawImage(I("wk_"+heroLook()),i%11*WK_W,Math.floor(i/11)*WK_H,WK_W,WK_H,px-WK_W/2*u,py-WK_H*WK_FOOT*u,WK_W*u,WK_H*u);x.imageSmoothingEnabled=true;x.globalAlpha=1;},
-    fountain=(t,hx,ra,fr,ha)=>{const w=VH*6/7,X=200-w*.6;x.drawImage(I("hd_fountain"),X,0,w,VH);people("fountain",X,w,w/260,hx,t,false,[.36,.9],[.5,.77],ra,fr,ha);},
+    fountain=(t,hx,ra,fr,ha,im="hd_fountain2")=>{const w=VH*6/7,X=200-w*.6;x.drawImage(I(im),X,0,w,VH);people("fountain",X,w,w/260,hx,t,false,[.36,.9],[.5,.77],ra,fr,ha);},
+    /* 噴水が建つ前の、同じ泉。morning=街が始まる朝の泉（街に残した噴水があれば、噴水のまま） */
+    spring=(t,hx,ra,fr,ha)=>fountain(t,hx,ra,fr,ha,"hd_spring"),morning=(t,hx,ra,fr,ha)=>(N||A).up.some(o=>o.mk===1&&o.kept)?fountain(t,hx,ra,fr,ha):spring(t,hx,ra,fr,ha),
+    /* だれもいない泉。mv=主人公が手前から歩いてくる割合（なしなら出さない） z=足あとへの寄り hop=喜んではねる割合 d=1 でこちらを向く */
+    well=(t,mv,z=0,hop=0,d=4)=>{const w=VH*6/7,X=200-w*.6;x.save();if(z){const a=X+w*.63,b=VH*.79,k=1+1.1*z;x.translate(200*z+a*(1-z),VH*.46*z+b*(1-z));x.scale(k,k);x.translate(-a,-b);}x.drawImage(I("hd_spring"),X,0,w,VH);x.restore();if(hop)lamp(X+w*.47,VH*.66,VH*.3,.35*Math.sin(hop*Math.PI)+.12);if(mv!=null)kid(X+w*.44,VH*(.95-.1*mv)-(still?0:Math.abs(Math.sin(hop*Math.PI*2))*16),w/260*1.75,d===1?0:4,mv<1,t);},
     /* どの名所でも使う形。住人と主人公が、まん中に並ぶ */
-    place=(id,t,hx,sad,ra)=>{const w=VH*6/7,P=HD_POS[id].me,X=Math.min(0,Math.max(400-w,255-P[0]*w));x.drawImage(I("hd_"+id),X,0,w,VH);people(id,X,w,w/260,hx,t,sad,[P[0]-.3,.94],[P[0]-.2,P[1]+.01],ra);},
+    place=(id,t,hx,sad,ra)=>{const w=VH*6/7,P=HD_POS[id].me,X=Math.min(0,Math.max(400-w,255-P[0]*w));x.drawImage(I(hdImg(id)),X,0,w,VH);people(id,X,w,w/260,hx,t,sad,[P[0]-.3,.94],[P[0]-.2,P[1]+.01],ra);},
     /* 霧。横に長いかたまりが、ゆっくり流れる */
     fog=(a,t)=>{if(a<=0)return;for(let i=0;i<9;i++){const u=still?i*.31:t*(.012+i%3*.006)+i*.31,X=((u%1+1)%1)*760-180,Y=VH*(.25+(i*.37)%1*.7),q=x.createRadialGradient(0,0,0,0,0,170);q.addColorStop(0,`rgba(206,214,232,${.34*a})`);q.addColorStop(1,"rgba(206,214,232,0)");x.save();x.translate(X,Y);x.scale(1.5,.5);x.fillStyle=q;x.fillRect(-170,-170,340,340);x.restore();}fill("#aab4cc",.16*a);},
     lamp=(X,Y,R,a)=>{const q=x.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,`rgba(255,196,110,${a})`);q.addColorStop(1,"rgba(255,170,80,0)");x.fillStyle=q;x.fillRect(X-R,Y-R,2*R,2*R);},
@@ -6229,15 +6237,15 @@ async function openStory(j,again){
     wall=(X,Y,w,h,n,sl=0)=>{for(let r=0;r*5<h;r++){const a=X-sl*r*5,b=w+2*sl*r*5;px(n?"#2b3040":"#5d5a55",a,Y+r*5,b,5);for(let c=-1;c*9<b;c++){const k=rnd(r*31+c*7+X),q=a+c*9+(r%2)*4,l=Math.max(a,q+1),e=Math.min(a+b,q+8);if(e>l){px((n?["#4a5166","#434a5e","#535b72"]:["#a39c8c","#948d7e","#b0a998"])[Math.floor(k*3)],l,Y+r*5+1,e-l,4);px(n?"#616a84":"#c9c2b0",l,Y+r*5+1,e-l,1);if(k>.8)px(n?"#3c5148":"#7d9a5a",l,Y+r*5+1,Math.min(4,e-l),2);}}}},
     /* 堤と海を横から見た絵。tide=外の海の高さ（0 引いた 1 満ちた 1.5 あふれる） wet=中にたまった水 gate=水門（0 開 1 閉） n=夜 boat=小舟の左右の位置 me、rin=人のいる所 z、cx、cy=寄り */
     sea=(o,t)=>{const H=clear(),n=o.n?1:0,hi=Math.round(H*.47),Gd=Math.round(H*.6),lv=Gd-2+(hi-Gd+2)*o.tide,top=hi-9,in_=Gd+1-(Gd-hi)*o.wet,tt=still?0:t,bob=Math.sin(tt*1.3)*1.2;
-      grad(n?"#070b1e":"#8fb0c4",n?"#1a2340":"#e8ead8",0,Gd);grad(n?"#0d1830":"#9db7b8",n?"#16233f":"#7ea3aa",hi-16,Gd);
-      for(let i=0;i<16;i++)px(n?"#24304f":"#c3d3d0",(rnd(i)*240+tt*(2+rnd(i+9)*3))%240-30,hi-15+rnd(i+40)*26,14+rnd(i+70)*26,1);
+      grad(n?"#070b1e":"#5fb0e4",n?"#1a2340":"#e6f6f0",0,Gd);grad(n?"#0d1830":"#9adfe2",n?"#16233f":"#4fb6cc",hi-16,Gd);
+      for(let i=0;i<16;i++)px(n?"#24304f":"#d6f4f0",(rnd(i)*240+tt*(2+rnd(i+9)*3))%240-30,hi-15+rnd(i+40)*26,14+rnd(i+70)*26,1);
       wall(56,top+3,92,Gd-top-3,n);px(n?"#00000066":"#2b3a3a44",56,top+3,92,Gd-top-3);
       px(n?"#28402f":"#6f9448",56,Gd-4,92,5);for(let i=0;i<30;i++)px(n?"#345238":"#8db55c",57+rnd(i)*90,Gd-4+rnd(i+33)*4,2,1);
       px(n?"#1c1720":"#6d5138",0,Gd+1,200,H);for(let i=0;i<70;i++)px(n?["#251e29","#2c2430"][i%2]:["#7c5e42","#5d452f"][i%2],rnd(i+5)*200,Gd+4+rnd(i+90)*H*.4,3+rnd(i)*6,2);px(n?"#131019":"#4a3626",0,Gd+Math.round(H*.1),200,2);
       /* 泉と灯り */
       px(n?"#4a5166":"#8f897b",94,Gd-7,18,4);px(n?"#616a84":"#c9c2b0",94,Gd-7,18,1);px(n?"#2f6f98":"#7fd0e6",96,Gd-7,14,2);px("#eaffff",98+((tt*3)%8|0),Gd-7,3,1);px("#3a2a1c",120,Gd-17,1,14);px("#3a2a1c",118,Gd-22,5,6);px("#ffdf8e",119,Gd-21,3,4);
-      for(const [X,w] of [[0,44],[160,40]]){const W=(a,y,h)=>{g.fillStyle=a;for(let i=0;i<w;i+=2)g.fillRect(X+i,Math.round(y+Math.sin(i*.35+tt*(n?4:2)+X)*(n?1.6:.7)),2,h);};px(n?"#10203f":"#3f7f96",X,lv+1,w,Gd+9-lv);W(n?"#5d7fb0":"#bfe6e6",lv,1);for(let i=0;i<7;i++)px(n?"#1c3158":"#5b9cae",X+rnd(i+X)*w,lv+5+rnd(i+21)*(Gd-lv),6,1);}
-      if(o.wet>0){px(n?"#1a3a66cc":"#4f92a6cc",56,in_,92,Gd+1-in_);px(n?"#6d8fc0":"#cdeeee",56,in_,92,1);}
+      for(const [X,w] of [[0,44],[160,40]]){const W=(a,y,h)=>{g.fillStyle=a;for(let i=0;i<w;i+=2)g.fillRect(X+i,Math.round(y+Math.sin(i*.35+tt*(n?4:2)+X)*(n?1.6:.7)),2,h);};px(n?"#10203f":"#2f97b8",X,lv+1,w,Gd+9-lv);W(n?"#5d7fb0":"#bfe6e6",lv,1);for(let i=0;i<7;i++)px(n?"#1c3158":"#5cc0d2",X+rnd(i+X)*w,lv+5+rnd(i+21)*(Gd-lv),6,1);}
+      if(o.wet>0){px(n?"#1a3a66cc":"#45aec6cc",56,in_,92,Gd+1-in_);px(n?"#6d8fc0":"#cdeeee",56,in_,92,1);}
       wall(40,top,16,Gd+10-top,n,.18);wall(148,top,16,Gd+10-top,n,.18);
       /* 水門。左の堤の下のほうにあいた口と、上から下りる板 */
       px(n?"#0b1226":"#2c2a28",40,Gd-16,17,13);if(o.gate<1)px(n?"#1f4474":"#4f92a6",37,Math.max(Gd-15,Math.min(Gd-4,Math.max(lv,Gd-7))),22,Math.max(2,Gd-3-Math.max(Gd-15,Math.min(Gd-4,Math.max(lv,Gd-7)))));
@@ -6288,12 +6296,14 @@ async function openStory(j,again){
       {d:3,in:rev,f:p=>{town(A,"n",keep);fill("#060718",.4*(1-p));hands(p);fill(DAWN,ez((p-.72)/.28));}}];
   const at=(d,who,c,f,o)=>({d:d,dt:morn,who:who,c:c,f:f,...o}),talk=(c,d,o)=>at(d||6,LN,c,(p,t)=>fountain(t,1),o),dusk=f=>(p,t)=>{f(p,t);x.save();x.globalCompositeOperation="multiply";fill("#f0a872",1);x.restore();fill("#3a1a10",.1);},black=(f,a)=>(p,t)=>{fill(NIGHT,1);if(a!==0)sky(.5,t);f(p,t);},
     /* 何もない土地に、最初と同じことばを出す */
-    title=(d,o)=>({d:d,big:1,c:"霧の中に、街をつくろう。",f:(p,t)=>{dawn(p*1.5,()=>0);fog(.5*(1-p),t);},...o}),
+    title=(d,o)=>({d:d,big:1,c:"海辺に、きれいな街をつくろう。",f:(p,t)=>{dawn(p*1.5,()=>0);fog(.5*(1-p),t);},...o}),
     dawnA=p=>{town(A,"d",all);fill(DAWN,1-ez(p*2));},Lt=()=>A.n>31?31:A.n;
   const PART={
     1:()=>[{d:4.6,c:"最初の家が建った。窓に、灯りがともる。",in:()=>bgm(1,.5),f:(p,t)=>{town(A,"e",first(1));fade(p,4);}},
-      at(6,"灯りを見つけた子",ST_HI,(p,t)=>{fountain(t,ez(p*2.4));fade(p,5);}),at(3.6,"","いいよ、と答えた。",(p,t)=>fountain(t,1)),talk("……やった。きみが作る人で、ぼくが住む人。2人いれば、もう街だね。",7),
-      talk("ぼくは、リン。ねえ、門の係、ぼくにやらせて。潮が引いたら開けて、満ちる前に閉めるの。",8),talk("じゃあ、またあしたね。",4.5)],
+      at(6,"灯りを見つけた子",ST_HI,(p,t)=>{morning(t,ez(p*2.4));fade(p,5);}),at(3.6,"","いいよ、と答えた。",(p,t)=>morning(t,1)),at(7,"灯りを見つけた子","……やった。きみが作る人で、ぼくが住む人。2人いれば、もう街だね。",(p,t)=>morning(t,1)),
+      /* 名前と役目は、リンが自分で言ってから出す */
+      at(7.5,"リン","ぼくは、リン。海の水がまじらないように、ぼくが、この泉を見ててあげる。",(p,t)=>morning(t,1)),at(4.5,"リン","……泉守り、だね。",(p,t)=>morning(t,1)),
+      at(8.5,LN,"だから、門の係もやらせて。潮が引いたら開けて、あふれた水を海へ流すの。満ちる前に、また閉める。",(p,t)=>morning(t,1)),at(4.5,LN,"じゃあ、またあしたね。",(p,t)=>morning(t,1))],
     2:()=>[talk("2つ目の家だ。だれの家にする？　ぼくは、きみの家がいいな。泉から、いちばん近いもの。",7.5,{in:()=>bgm(1,.5),f:(p,t)=>{fountain(t,ez(p*2.4));fade(p,5);}}),{d:6.5,who:LN,c:"きみが来た日に、石に線を引いてるんだ。ほら、2本。",f:(p,t)=>{stone(p>.3?2:1,t);}},talk("ふえていくの、うれしいね。またあしたね。",5)],
     3:()=>{const G=(d,s,hx,o)=>at(d,GR,s,(p,t)=>{tower(t,0,0,hx?ez(p*2):1);if(hx)fade(p,5);},o);return [G(5,"やあ、いいところに。ちょうど、ねじを巻いたところさ。",true,{in:()=>bgm(1,.5,"clock")}),
       {d:3.4,tick:5,in:slow,f:(p,t)=>{const q=Math.min(5,Math.floor(p*7)),s=Math.PI/6;tower(t,q*s+(q<5?(still?0:ez((p*7-q)*3)*s):0),.5*Math.sin(cl(p*1.4)*Math.PI/2),1);}},
@@ -6305,26 +6315,32 @@ async function openStory(j,again){
   const B={
     open:()=>[{d:6,c:"住める場所を、探していた。",in:()=>bgm(.5,2),f:(p,t)=>{sea({tide:1,wet:1,gate:0,boat:4+20*ez(p*.8),fog:1.3},t);fade(p,3);}},
       {d:6.5,c:"潮が引くと、古い石の堤に囲まれた土地が、顔を出した。",f:(p,t)=>{const q=1-ez(p*1.25);sea({tide:q,wet:q*.97+.03,gate:0,boat:24,fog:.9-.5*p},t);}},
-      {d:6.5,c:"真ん中に、真水の泉。<br>だれかが置いた灯りが、1つ。",f:(p,t)=>sea({tide:0,wet:.03,gate:0,me:84,z:1+1.1*ez(p*1.2),cx:200+12*ez(p*1.2),cy:G=>VH/2+(G-36-VH/2)*ez(p*1.2),fog:.4},t)},
-      {d:6,c:"昔、だれかが街を作りかけて、いなくなったらしい。<br>運がよかった。",f:(p,t)=>sea({tide:0,wet:.03,gate:0,me:84,fog:.4},t)},
-      {d:6,c:"堤の水門は、開いたままだった。<br>ここを閉めれば、海は入ってこない。",f:(p,t)=>sea({tide:0,wet:.03,gate:0,me:64,back:1,z:1+1.1*ez(p*1.2),cx:200-96*ez(p*1.2),cy:G=>VH/2+(G-40-VH/2)*ez(p*1.2),fog:.4},t)},
+      {d:6.5,c:"真ん中に、泉があった。<br>だれかが置いた灯りが、1つ。",f:(p,t)=>sea({tide:0,wet:.03,gate:0,me:84,z:1+1.1*ez(p*1.2),cx:200+12*ez(p*1.2),cy:G=>VH/2+(G-36-VH/2)*ez(p*1.2),fog:.4},t)},
+      {d:6,c:"そばに、ぬれた小さな足あと。<br>だれかが、水を飲みに来たのかな。",f:(p,t)=>{well(t,null,ez(p*1.5));fill("#e8ead8",1-ez(p*4));}},
+      {d:5.5,c:"自分も、すくって飲んでみた。",f:(p,t)=>well(t,ez(p*1.6))},
+      /* ここから明るく。街づくりが始まる、と思わせる */
+      {d:6.5,c:"……しょっぱくない。海の真ん中なのに、真水だ！",in:()=>{fx("goal");bgm(1,.6);},f:(p,t)=>well(t,1,0,cl(p*3))},
+      {d:6,c:"飲める。畑も作れる。人が、住める。",f:(p,t)=>well(t,1,0,0)},
+      {d:5.5,big:1,c:"よし。ここに、街をつくろう！",in:()=>fx("finish"),f:(p,t)=>well(t,1,0,cl(p*2.5),1)},
+      {d:6.5,c:"石の堤も、残っている。昔、だれかが街を作りかけたらしい。<br>運がいい。",f:(p,t)=>sea({tide:0,wet:.03,gate:0,me:84,fog:.3},t)},
+      {d:6,c:"あとは、海を止めるだけ。<br>開いたままの水門を、閉めよう。",f:(p,t)=>sea({tide:0,wet:.03,gate:0,me:64,back:1,z:1+1.1*ez(p*1.2),cx:200-96*ez(p*1.2),cy:G=>VH/2+(G-40-VH/2)*ez(p*1.2),fog:.4},t)},
       wheel("輪を指で回して、水門を閉める。",11),
       {d:3.2,c:"門が、閉まった。",in:()=>{tone(70,1.1,.6,"triangle",45);},f:()=>gate(11,1,0)},
-      {d:6.5,c:"潮が満ちても、中は乾いたまま。<br>土地が、できた。",in:()=>fx("goal"),f:(p,t)=>sea({tide:ez(p*1.4),wet:0,gate:1,me:84,fog:.3},t)},
+      {d:6.5,c:"潮が満ちても、中は乾いたまま。<br>土地が、できた。",in:()=>{fx("goal");bgm(1,1);},f:(p,t)=>sea({tide:ez(p*1.4),wet:0,gate:1,me:84,fog:.3},t)},
       title(6,{in:()=>bgm(1,.3)}),{d:7,c:"1日の目標を達成するたびに、土地が1つ乾いて、建物が1つ建ちます。<br>住人も、1人ふえます。",f:(p,t)=>dawn(1,()=>0)}],
     day:()=>j.ds.flatMap(n=>PART[n]().map(b=>({...b,dt:n+"日目　住人 "+n+"人"}))),
     week:()=>[{d:5,dt:eve+"　夕方",c:"お祝いの日。街じゅうに、飾りが付いた。",in:()=>bgm(1,.5),f:p=>{town(A,"e",all);flags(ez(p*3));fade(p,5);}},{d:5.5,dt:eve+"　夜",c:"リンは泉で、菓子の皿を並べて、待っている。",f:(p,t)=>{fountain(t,1,1,0,0);night(.75);flags(1);}},...turnBack]
-      .concat(loss(still?4.2:Math.min(6,2.6+M*.18)),{...title(5),dt:"住人 0人",f:p=>dawn(p,keep)},at(6.5,LN,ST_HI,(p,t)=>fountain(t,ez(p*2.4))),{d:5,c:"石の線は、1本もなかった。",f:(p,t)=>stone(0,t)},
+      .concat(loss(still?4.2:Math.min(6,2.6+M*.18)),{...title(5),dt:"住人 0人",f:p=>dawn(p,keep)},at(6.5,LN,ST_HI,(p,t)=>morning(t,ez(p*2.4))),{d:5,c:"石の線は、1本もなかった。",f:(p,t)=>stone(0,t)},
       {d:7.5,c:"一日ずつ、思い出す。<br>覚えていた分だけ、街が戻ってくる。",in:()=>{fx("goal");bgm(.7,2);},f:p=>dawn(1,ret(cl(p*1.25)))},
       {d:14,bag:sum("覚えたことは、消えなかった","街の建物も、元のとおりです。"),in:()=>fx("finish"),f:()=>dawn(1,all)},{d:6,c:"だれも、街が消えたことを知らない。<br>リンも、お祝いの約束を、覚えていない。",f:()=>dawn(1,all)}),
     first:()=>[{d:5,dt:eve+"　夕方",c:mo+"月は、"+A.n+"棟。いい街になりました。",in:()=>bgm(1,.5),f:p=>{town(A,"e",all);fade(p,5);}},{d:4.5,dt:eve+"　夜",c:"月のない夜だった。",f:(p,t)=>{const n=ez(p*2.2);town(A,"n",all);town(A,"e",all,1-n);sky(n,t);moon(1-ez(p*1.3),n);}},...turnBack]
-      .concat(loss(still?4.2:Math.min(7,2.6+M*.18)),{...title(5),dt:"住人 0人",f:p=>dawn(p,all)},at(6.5,LN,ST_HI,(p,t)=>fountain(t,ez(p*2.4))),{d:5,c:"石の線は、1本もなかった。",f:(p,t)=>stone(0,t)},
-      {d:14,bag:sum("覚えたことは、消えなかった",PREV),in:()=>{fx("finish");bgm(.7,2);},f:(p,t)=>fountain(t,1)},{d:6,c:"だれも、街が消えたことを知らない。<br>覚えているのは、自分だけだ。",f:(p,t)=>fountain(t,1)}),
+      .concat(loss(still?4.2:Math.min(7,2.6+M*.18)),{...title(5),dt:"住人 0人",f:p=>dawn(p,all)},at(6.5,LN,ST_HI,(p,t)=>morning(t,ez(p*2.4))),{d:5,c:"石の線は、1本もなかった。",f:(p,t)=>stone(0,t)},
+      {d:14,bag:sum("覚えたことは、消えなかった",PREV),in:()=>{fx("finish");bgm(.7,2);},f:(p,t)=>morning(t,1)},{d:6,c:"だれも、街が消えたことを知らない。<br>覚えているのは、自分だけだ。",f:(p,t)=>morning(t,1)}),
     second:()=>[{d:5,dt:eve+"　夕方",c:mo+"月は、"+A.n+"棟。<br>石の線も、"+Lt()+"本になった。",in:()=>bgm(1,.5),f:(p,t)=>{stone(Lt(),t);fill("#3a1a10",.2);fade(p,5);}},{d:4.5,dt:eve+"　夜",c:"月が、欠けていく。",in:slow,f:(p,t)=>{town(A,"n",all);sky(1-p*.5,t);moon(1-ez(p*1.1),1);}},...turnBack.slice(0,1),turnBack[2]]
-      .concat(loss(still?4.2:Math.min(7.5,2.6+M*.18)),{...title(4.6),dt:"住人 0人",f:p=>dawn(p,all)},at(5,LN,"はじめまして。灯りが……",(p,t)=>fountain(t,ez(p*2.4))),{d:6,c:"リンが、線のない石を、指でなぞった。",f:(p,t)=>stone(0,t)},
-      {d:5,who:LN,c:"……数えていたのは、ぼくだ。",in:()=>bgm(.5,2,"fountain"),f:(p,t)=>stone(0,t)},talk("ぼくは、きみを知ってる。",6),at(5.5,"","リンは、それだけ言って、少し笑った。",(p,t)=>fountain(t,1)),
-      {d:6.5,c:"泉のそばに、札が1枚、落ちていた。<br>赤い目の梟が、描いてある。",f:(p,t)=>{fountain(t,1,0);fill("#0a0c22",.55);tag(ez(p*3),VH*.38,2);}},
-      {d:14,bag:sum("覚えたことは、消えていない",PREV),in:()=>fx("finish"),f:(p,t)=>fountain(t,1)},talk("またあしたね。",5)),
+      .concat(loss(still?4.2:Math.min(7.5,2.6+M*.18)),{...title(4.6),dt:"住人 0人",f:p=>dawn(p,all)},at(5,LN,"はじめまして。灯りが……",(p,t)=>morning(t,ez(p*2.4))),{d:6,c:"リンが、線のない石を、指でなぞった。",f:(p,t)=>stone(0,t)},
+      {d:5,who:LN,c:"……数えていたのは、ぼくだ。",in:()=>bgm(.5,2,"fountain"),f:(p,t)=>stone(0,t)},at(6,LN,"ぼくは、きみを知ってる。",(p,t)=>morning(t,1)),at(5.5,"","リンは、それだけ言って、少し笑った。",(p,t)=>morning(t,1)),
+      {d:6.5,c:"泉のそばに、札が1枚、落ちていた。<br>赤い目の梟が、描いてある。",f:(p,t)=>{morning(t,1,0);fill("#0a0c22",.55);tag(ez(p*3),VH*.38,2);}},
+      {d:14,bag:sum("覚えたことは、消えていない",PREV),in:()=>fx("finish"),f:(p,t)=>morning(t,1)},at(5,LN,"またあしたね。",(p,t)=>morning(t,1))),
     mem:()=>{const id=ST_PL[j.n],Q=ST_MEM[id],W=RS[id].n,ds=.22,say=(c,d,o)=>({d:d,who:W,c:c,f:(p,t)=>{place(id,t,1,true);fill("#1a1440",ds);},...o});return [
       say(Q[0],6,{in:()=>bgm(.7,1,id),f:(p,t)=>{place(id,t,ez(p*2),true);fill("#1a1440",ds);fade(p,4);}}),
       ...(j.first?[{d:7,c:"街が戻るたび、住人は忘れてしまう。<br>けれど、街に残った名所には、最後の夜も残っていた。",in:low,f:(p,t)=>{place(id,t,1,true);night(ez(p*2));fog(.5*ez(p*1.6),t);}}]:[]),
@@ -6347,7 +6363,7 @@ async function openStory(j,again){
       {d:6,c:"月のない夜に、自分の顔があった。",in:()=>bgm(.5,2,"clock"),f:(p,t)=>{/* 子どもの姿は透けさせず、頭巾のほうを薄くする */face(1,1-ez(p*1.6),t);}},
       ...(met?[self("時計は、持っていて。わたしも、そうやって受け取ったから。",6.5,{f:(p,t)=>{face(1,0,t);fill(NIGHT,.5);const a=ez(p*3);x.globalAlpha=a;x.imageSmoothingEnabled=false;x.drawImage(WP,135,VH*.3-75,130,150);x.imageSmoothingEnabled=true;x.globalAlpha=1;}})]:[self("泉の底に、時計を落としてしまった。見つけたら、持っていて。",6.5)]),
       {d:6.5,c:"手が、触れた。<br>消えた月の街が、いくつも流れ込んでくる。",tick:6,in:rev,f:(p,t)=>{town(A,"n",o=>.25+.75*Math.abs(Math.cos((still?0:p*9)+A.ord.indexOf(o)*.2)));fill(DAWN,.18*ez(p*2));}},
-      {d:6.5,c:"「はじめまして」と言うリンが、何人も。",in:()=>bgm(.5,2,"fountain"),f:(p,t)=>{fountain(t,1,1,0,0);fill(DAWN,.25+.2*Math.sin(t*3)*(still?0:1));}},
+      {d:6.5,c:"「はじめまして」と言うリンが、何人も。",in:()=>bgm(.5,2,"fountain"),f:(p,t)=>{spring(t,1,1,0,0);fill(DAWN,.25+.2*Math.sin(t*3)*(still?0:1));}},
       {d:6.5,c:"リンを、無理に連れ出した月。街を作らなかった月。<br>どの月も、リンは、助からなかった。",f:(p,t)=>{town(A,"n",()=>0);fill("#060718",.35);rain(1);flood(.3,t);}},
       {d:8,c:"街を消していたのは、怪物ではなかった。<br>リンが死ぬ前の朝へ、何度でも戻していた、自分だった。",in:low,f:(p,t)=>face(1,0,t)},
       self("思い出を、だいぶなくしてしまった。リンのことを忘れる前に、きみに渡したかった。",8,{in:()=>bgm(.6,2,"fountain")}),self("リンに、よろしく。",5),
@@ -6369,22 +6385,23 @@ async function openStory(j,again){
       {d:5,c:"石で、何度も見た。<br>リンの、線だった。",f:(p,t)=>lid(1,1,t)},
       {d:5.5,c:"紙の奥の、最後の折り目を開く。",f:(p,t)=>note(ez(p*1.4),t)},{d:8,who:"リンの字",c:"こんどは、きみに、あしたが来ますように。",f:(p,t)=>note(1,t)},
       {d:8,c:"最初の世界で、門を閉めたのは、自分だった。<br>リンは、それを変えるために、先に時を戻っていた。",in:()=>bgm(.5,2,"fountain"),f:(p,t)=>{sea({n:1,tide:1.1,wet:.35,gate:1,fog:.3},t);}},
+      {d:8,c:"最初の日、泉のそばにあった、ぬれた小さな足あと。<br>あれは、先に来て待っていた、リンのものだった。",f:(p,t)=>{well(t,null,ez(p*1.3));fade(p,4);}},
       {d:8,c:"だれかが閉めなければ、街は沈む。<br>だから、何も言わずに、自分で下りた。……泳げないのに。",f:(p,t)=>{fountain(t,1,1-ez(p*1.1),0,0);fill("#060718",.35);}},
       {d:5.5,c:"それでも、針を逆に回した。",in:rev,f:(p,t)=>{fill(NIGHT,1);lamp(200,VH*.46,150,.35);kid(200,VH*.6,2.1,4,false,t);hands(p);fill(DAWN,ez((p-.75)/.25));}},
-      {d:7,dt:"最初の朝",c:"灯りのそばに、リンがいる。<br>声をかければ、この朝も消える。",in:()=>bgm(.5,3,"fountain"),f:(p,t)=>{fountain(t,1,1,0,0);fog(.8,t);fill(DAWN,1-ez(p*2));}},
-      {d:7,dt:"最初の朝",who:LN,c:ST_HI,f:(p,t)=>{fountain(t,1,1,0,0);fog(.8,t);}},
-      {d:7,dt:"最初の朝",c:"いいよ、と答えたのは、自分ではなかった。",f:(p,t)=>{fountain(t,ez(p*1.6),1,0,1);fog(.8,t);}},
+      {d:7,dt:"最初の朝",c:"灯りのそばに、リンがいる。<br>声をかければ、この朝も消える。",in:()=>bgm(.5,3,"fountain"),f:(p,t)=>{spring(t,1,1,0,0);fog(.8,t);fill(DAWN,1-ez(p*2));}},
+      {d:7,dt:"最初の朝",who:LN,c:ST_HI,f:(p,t)=>{spring(t,1,1,0,0);fog(.8,t);}},
+      {d:7,dt:"最初の朝",c:"いいよ、と答えたのは、自分ではなかった。",f:(p,t)=>{spring(t,ez(p*1.6),1,0,1);fog(.8,t);}},
       {d:8,dt:"最初の朝",c:"頭巾をかぶる。灯りと、覚えたことを書いた帳面を残して、<br>霧の中へ、歩いていく。",f:(p,t)=>{fill("#8fa3b4",1);lamp(200,VH*.3,230,.5);dorka(200,VH*(.66-.08*p),1.5-.5*p,1-.75*p);fog(1+p,t);}},
       {d:16,bag:sum("覚えたことは、すべて残っている","それを持って、次の自分が、また街を建てます。<br>1日の目標を達成した日は、リンに「あした」が来た日です。これまでに、"+rinDays().toLocaleString("ja-JP")+"日ありました。"),in:()=>fx("finish"),f:(p,t)=>{fountain(t,1);fog(.3,t);}}];},
     after:()=>{const p=coinsOf(me).p,e=bought("sv6"),c=Object.keys(p).filter(q=>/^svm/.test(p[q].a||"")&&p[q].t>e).length,m=again&&j.m>=0?j.m:c;return [
       {d:3.6,dt:eve+"　夜",c:mo+"月は、"+A.n+"棟。",in:()=>bgm(1,.5),f:(p,t)=>{town(A,"n",all);sky(1,t);moon(1-ez(p),1);fade(p,4);}},
       {d:6.5,who:DK,c:ST_SAY2[m%ST_SAY2.length].replace("N",A.n),f:(p,t)=>{fill("#26324a",1);lamp(200,VH*.34,230,.35);dorka(200,VH*.62,1.5,ez(p*2));fog(1,t);}},
       {d:3.6,tick:Math.min(M,12),in:low,f:(p,t)=>{town(A,"n",gone(p));fill("#060718",.25);sky(.4,t);fill(DAWN,ez((p-.85)/.15));}},
-      at(6,LN,ST_HI,(p,t)=>{fountain(t,ez(p*2.4));fill(DAWN,1-ez(p*3));},{in:()=>bgm(.7,1)})];},
+      at(6,LN,ST_HI,(p,t)=>{morning(t,ez(p*2.4));fill(DAWN,1-ez(p*3));},{in:()=>bgm(.7,1)})];},
     short:()=>{const p=coinsOf(me).p,c=again&&j.m>=0?j.m:Object.keys(p).filter(q=>/^svm/.test(p[q].a||"")).length;return [
       {d:2.8,dt:eve+"　夜",c:mo+"月は、"+A.n+"棟。",in:()=>bgm(1,.5),f:(p,t)=>{town(A,"n",all);sky(1,t);moon(1-ez(p),1);fade(p,4);}},
       {d:3.6,tick:Math.min(M,12),in:low,f:(p,t)=>{town(A,"n",gone(p));fill("#060718",.25);sky(.4,t);moon(0,1-ez(p*4));boss(ez(p*4)*(1-ez(p*4-3)),1,0);fill(DAWN,ez((p-.85)/.15));}},
-      at(5.5,LN,ST_SAY[Math.max(0,c-1)%ST_SAY.length],(p,t)=>fountain(t,ez(p*3)),{in:()=>bgm(.7,1)})];},
+      at(5.5,LN,ST_SAY[Math.max(0,c-1)%ST_SAY.length],(p,t)=>morning(t,ez(p*3)),{in:()=>bgm(.7,1)})];},
     card:()=>{const Ar=(p,t)=>{place("arcade",t,1,false);fill("#0a0c22",.3);};return [
       {d:6,who:NV,c:j.n===1?"お預かりしていた札が、1枚、開きました。灯りの方が、置いていかれたものです。":"お預かりの札が、もう1枚、開きました。",f:(p,t)=>{Ar(p,t);fade(p,4);}},
       {d:4,c:j.n+"枚目の札",f:(p,t)=>{Ar(p,t);fill("#0a0c22",.45);tag(ez(p*3),VH*.38,2.4);}},{d:8,who:j.n+"枚目の札",c:ST_CARD[j.n],f:(p,t)=>{Ar(p,t);fill("#0a0c22",.45);tag(1,VH*.38,2.4);}},
