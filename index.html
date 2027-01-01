@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-P7K9FzrscqLFwiGweoiannOtILPRFU4m9Gnn3HPRN0I=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-wZ3yG2menr7MiNG0SJnu6oI6vUUlQVol630FjhxS2II=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -105,7 +105,8 @@ window.KN_GUEST="";
   }
   *{box-sizing:border-box}
   /* 指で広げる操作とダブルタップでは拡大しない（スクロールはできる）。大きな図は figEl の「図を大きくする」で見る */
-  html{touch-action:pan-x pan-y}
+  /* iPhone が幅の広い段落の文字だけを自動で大きくするのを止める */
+  html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--txt);
     font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
   header{background:var(--bg);border-bottom:1px solid var(--line);
@@ -275,6 +276,7 @@ window.KN_GUEST="";
   /* 梟の金貨。20枚の連番で半回転する（裏も同じ柄） */
   .kcoin{display:block;background:url(town/coin2s.webp?v=1) 0 0/2000% 100% no-repeat} .coinpill .kcoin{position:absolute;left:-9px;top:-4px;width:42px;height:42px;filter:drop-shadow(0 2px 3px #0008)}
   #walDue{height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--go);color:var(--txt);font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums} #walDue:disabled{background:rgba(255,255,255,.18);color:#fff;cursor:default}
+  @media(max-width:430px){body:not(:has(main.look-home)) #walDue span{display:none}} /* せまい画面では、左のジャンル名の場所を空ける */
   @media(max-width:359px){#wallet{gap:9px} #walDue{padding:0 8px;font-size:12px} .coinpill{font-size:14px;padding:0 8px 0 33px}}
   .coinfly{position:fixed;left:0;top:0;width:30px;height:30px;z-index:940;pointer-events:none}
   /* コインを押すと開く、使う場所の一覧(#cm)。スマホは下から、PCは右上のコインの下に開く */
@@ -282,7 +284,7 @@ window.KN_GUEST="";
   #cm .dim{position:absolute;inset:var(--t) 0 0;background:#06120f;opacity:.62}
   #cm .sheet{position:absolute;left:0;right:0;top:var(--t);bottom:0;display:flex;flex-direction:column;overflow:hidden;background:#0d221e;border-radius:22px 22px 0 0} #cm .sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #c79a45;pointer-events:none;z-index:10}
   @media(min-width:641px){#cm .dim{opacity:.4} #cm .sheet{left:auto;right:var(--r);bottom:auto;width:440px;max-height:min(760px,calc(100% - var(--t) - 16px));border-radius:20px;box-shadow:0 24px 60px #04100e99}}
-  #cm .top{position:relative;flex:none;height:132px;background:radial-gradient(120% 130% at 82% 100%,#2f5c66 0,#17362f 45%,#0d221e 78%)} #cm .tx{position:absolute;left:18px;top:15px;display:grid} #cm .tx p{margin:0;font-size:14px;font-weight:700;color:#cfe0d8} #cm .tx b{font:900 38px/1.15 "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;font-variant-numeric:tabular-nums} #cm .tx small{font-size:17px;margin-left:3px} #cm .tx .nx{font-size:13px;color:#e6c277;margin-top:3px}
+  #cm .top{position:relative;flex:none;height:132px;background:radial-gradient(120% 130% at 82% 100%,#2f5c66 0,#17362f 45%,#0d221e 78%)} #cm .tx{position:absolute;left:18px;top:15px;display:grid} #cm .tx p{margin:0;font-size:14px;font-weight:700;color:#cfe0d8} #cm .tx b{font:900 38px/1.15 "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;font-variant-numeric:tabular-nums} #cm .tx small{font-size:17px;margin-left:3px} #cm .tx .nx{max-width:calc(100vw - 34px - var(--pw,190px));font-size:13px;color:#e6c277;margin-top:3px}
   #cm .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;z-index:9;display:grid;place-items:center;padding:0} #cm .x .ic{width:30px;height:30px;padding:7px;border-radius:50%;background:#06120fa8;stroke-width:3}
   #cm .pile{position:absolute;right:14px;bottom:10px;width:190px;height:110px} #cm .pile img{position:absolute;display:block;animation:cmdrop .34s backwards cubic-bezier(.3,0,.6,1)} @keyframes cmdrop{from{transform:translateY(-110px);opacity:0}80%{transform:none}90%{transform:translateY(-3px)}}
   #cm .list{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;scrollbar-width:thin;scrollbar-color:#3f665c transparent} #cm h2{font-size:15px;margin:8px 4px 0;color:#cfe0d8}
@@ -297,7 +299,7 @@ window.KN_GUEST="";
   #cm .dn{display:flex;gap:2px;margin-top:auto;height:9px} #cm .dn i{flex:1;border-radius:2px;background:#ffffff2e} #cm .dn .y{background:#e6c277} #cm .n{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;color:#eef3ee;font-variant-numeric:tabular-nums} #cm .n b{color:#e6c277;font-size:14px}
   #cm .lock{position:absolute;z-index:3;right:12px;top:11px;width:34px;height:34px;border-radius:50%;background:#06120fc0;display:grid;place-items:center} #cm .lock svg{width:17px;height:17px;stroke:#e6c277;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round} #cm .try{position:absolute;z-index:4;right:52px;top:6px;min-height:44px;border:0;background:none;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}
   .cmveil{position:fixed;inset:0;z-index:9999;background:#081a17;pointer-events:none}
-  @media(max-width:359px){#cm .pile{transform:scale(.74);transform-origin:100% 100%} #cm .c>img{display:none} #cm .c,#cm .c i{font-size:12px} #cm .c i{padding:1px 6px} #cm .in{padding:0 12px} #walDue:disabled{display:none}}
+  @media(max-width:359px){#cm .pile{transform:scale(.74);transform-origin:100% 100%} #cm .tx .nx{max-width:calc(100vw - 34px - var(--pw,190px)*.74);font-size:12px} #cm .c>img{display:none} #cm .c,#cm .c i{font-size:12px} #cm .c i{padding:1px 6px} #cm .in{padding:0 12px} #walDue:disabled{display:none}}
   html:has(#cm){overscroll-behavior:none} @media(prefers-reduced-motion:reduce){#cm *{animation:none!important;transition:none!important}}
   /* 中くらいの幅では、メニューの「設定」だけが次の行に落ちないよう、題名の下に1行で並べる */
   @media(min-width:641px) and (max-width:1240px){
@@ -318,7 +320,7 @@ window.KN_GUEST="";
   .btn:disabled{opacity:1;background:var(--soft);color:var(--muted);box-shadow:none;border-color:var(--soft)}
   .btn .ic,.togg .ic{vertical-align:-.22em} .togg.on .ic{fill:currentColor} .togg.on{color:var(--accent)}
   .card{border:2px solid var(--line);border-radius:16px} .card .card,.genitem{background:var(--panel2);border:0;border-radius:12px}
-  .genitem{padding:12px 14px} select,input[type=text],input[type=password],input[type=number],textarea{background:var(--panel);border:2px solid var(--line);border-radius:10px;accent-color:var(--fill)}
+  .genitem{padding:12px 14px;overflow-wrap:break-word} select,input[type=text],input[type=password],input[type=number],textarea{background:var(--panel);border:2px solid var(--line);border-radius:10px;accent-color:var(--fill)}
   ::placeholder{color:var(--muted);opacity:1} input:focus,select:focus,textarea:focus{outline:0;border-color:var(--fill)}
   .chip{background:var(--panel);border:2px solid var(--line);border-radius:10px;font-size:14px;padding:6px 12px}
   .chip.on{background:var(--fill);color:#fff;border-color:var(--fill)} .chip .xb{display:grid;place-items:center} .chip .xb .ic{width:12px;height:12px;stroke-width:3}
@@ -467,7 +469,7 @@ window.KN_GUEST="";
   @media(max-width:640px){.skyin.top{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 22px} .top .side{display:contents} .top .side>.today{order:-2} .top .side>.start{order:-1;margin:0 0 10px} .top .side>:is(.streak,.goals){margin-top:4px} .gbar{padding-bottom:6px} .top .today .n{font-size:34px} .todayb{grid-template-columns:minmax(0,1fr);gap:12px} .todayb .towerbox{max-width:240px;margin:0 auto;width:100%} .todayb .planwrap{max-width:320px;margin:0 auto;width:100%}}
   @media(prefers-reduced-motion:reduce){.citytag,.citynowtag{animation:none} .citynow{display:none}}
   /* 次の目標（次の建物と次の名所）。押すと説明が出る */
-  .road{display:grid;gap:8px;margin:14px 0 4px} .rd{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 12px 8px 8px;border:1.5px solid var(--gold);border-radius:14px;background:var(--panel);color:var(--txt);font:inherit;text-align:left;cursor:pointer;text-shadow:none} .rd:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+  .road{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0 4px} .rd{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 12px 8px 8px;border:1.5px solid var(--gold);border-radius:14px;background:var(--panel);color:var(--txt);font:inherit;text-align:left;cursor:pointer;text-shadow:none} .rd:focus-visible{outline:3px solid var(--go);outline-offset:2px}
   .rd .pc{flex:0 0 116px;display:flex;align-items:center;justify-content:center} .rd canvas{display:block;width:60px;height:auto;max-height:64px;object-fit:contain} .rt canvas:first-child:not(:last-child){width:42px;opacity:.75} .rd .ar{flex:none;width:0;height:0;margin:0 3px;border:5px solid transparent;border-left:7px solid var(--go2);border-right:0}
   .rt canvas:last-child{animation:rdnext 2.2s ease-in-out infinite;transform-origin:50% 100%} .rt.near canvas:last-child{animation-duration:1.2s} @keyframes rdnext{50%{transform:scale(1.12);filter:drop-shadow(0 0 6px #e9b93f)}}
   .rd .tx{flex:1 1 0;min-width:0;display:grid;gap:5px} .rd .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 8px} .rd strong{font-size:16px;line-height:1.35} .rd strong small{display:block;font-size:12px;font-weight:400;color:var(--muted)} .rd em{font-style:normal;font-size:13px;font-weight:700;line-height:1.4;color:var(--go2);font-variant-numeric:tabular-nums} .rd em b{font-size:20px;margin:0 1px}
@@ -492,7 +494,7 @@ window.KN_GUEST="";
 #arc .top #out{margin-right:auto}
 #arc .top b{margin-right:auto;padding-left:4px;font:800 16px "Shippori Mincho B1",serif;color:#c9a062}
 #arc #stage canvas,#arc #fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#arc #panel{flex:1;overflow-y:auto;position:relative;z-index:2;padding:8px 14px 12px;overscroll-behavior:contain;display:grid;align-content:start;gap:10px}
+#arc #panel{flex:1;overflow-wrap:break-word;overflow-y:auto;position:relative;z-index:2;padding:8px 14px 12px;overscroll-behavior:contain;display:grid;align-content:start;gap:10px}
 #arc .lv{font:700 14px "Shippori Mincho B1",serif;color:#c9a062}
 #arc .q{font-weight:700;font-size:17px;line-height:1.5;color:#f4eadb}
 #arc .ch{display:grid;gap:9px}
@@ -631,6 +633,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 .pl9 .b{border:0;border-radius:10px;background:#ffcf33;box-shadow:0 4px 0 #d49f00;font-weight:800;min-height:48px;padding:8px 20px;color:#10203f} .pl9 .b:active{transform:translateY(3px);box-shadow:none} .pl9 .b:disabled{background:#e4e8f0;box-shadow:none;color:#5d687e;cursor:default;transform:none}
 .pl9 .l{border:0;background:none;color:#1f57e0;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
 #lib{background:#1b100a;color:#2a1c10;color-scheme:light;overflow:hidden;user-select:none;-webkit-user-select:none} #lib>header{position:absolute;left:0;right:0;z-index:10;padding:calc(6px + env(safe-area-inset-top)) 12px 0;background:none;pointer-events:none} #lib>header>div{max-width:none} #lib>header>div>*{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:#24140bdd;color:#fff1d6;font-weight:700;font-size:15px;box-shadow:0 0 0 1px #c99a4a,0 3px 10px #0007} #lib>header span:empty{display:none}
+@media(max-width:359px){#lib>header>div>*{padding:0 10px;font-size:13px;white-space:nowrap}}
 #lib>header .bk0:before{content:"";width:9px;height:9px;border:solid #ffd88a;border-width:0 0 3px 3px;transform:rotate(45deg);margin-left:3px} #lib h1,#lib h2,#lib .mi{font-family:"Knowlet Lib","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;line-height:1.4;color:inherit} #lib button{border:0;background:none;touch-action:manipulation} #lib>div{position:absolute;inset:0}
 #lib .lv{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}#lib .lv.on{opacity:1;visibility:visible;transition:opacity .45s}
 /* 絵の箱。いつも画面をおおい、中の位置は絵に対する割合で決める */
@@ -680,7 +683,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
   /* お店(#shop)。.pl9 の枠に、店主の場面(.sc)と、RPG風の窓(.wn)を並べる。--u は場面の高さ */
 #shop{background:#16201f radial-gradient(#ffffff0a 1px,#0000 1.5px) 0 0/7px 7px;color:#f5ead2;color-scheme:dark;line-height:1.6;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)} #shop>div{flex:1;min-height:0;display:flex;flex-direction:column} #shop>header{position:absolute;left:0;right:0;top:env(safe-area-inset-top);padding:0 14px;background:none} #shop>header button{font-size:14px;color:#f5ead2;text-shadow:0 1px 4px #000,0 0 8px #000} #shop>header .bk0{display:flex;align-items:center;gap:8px;padding:0 14px 0 11px;font-size:15px;color:#1e1206;text-shadow:none;background:linear-gradient(#f0c465,#b97d24);border:2px solid #ffe9b6;border-radius:7px;box-shadow:0 0 0 2px #2a1608,0 4px 12px #000a}
 #shop>header .bk0:before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%231e1206' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3h8v16h-8M13 11H3M7 6.5 2.5 11 7 15.5'/%3E%3C/svg%3E")} #shop button{border:0;background:none;text-align:left}
-#shop .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} #shop .lk{display:block;font-size:14px;color:#c9b894} #shop .ex{margin-top:12px;font-size:15px;color:#d5d2cc;word-break:auto-phrase} #shop p.q{margin-bottom:12px} #shop .fx.fx{margin:5px 0 3px}
+#shop .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} #shop .lk{display:block;font-size:14px;color:#c9b894} #shop .ex{margin-top:12px;font-size:15px;color:#d5d2cc;word-break:auto-phrase} #shop p.q{margin-bottom:12px;overflow-wrap:break-word} #shop .fx.fx{margin:5px 0 3px}
 #shop .sc{--u:clamp(250px,40dvh,520px);flex:none;position:relative;height:var(--u);overflow:hidden;user-select:none;-webkit-user-select:none} #shop .sc>*{position:absolute;left:50%}
 #shop .gd{height:calc(var(--u)*.4);bottom:calc(var(--u)*.155);margin-left:calc(var(--u)*.2);filter:drop-shadow(0 calc(var(--u)*.012) calc(var(--u)*.014) #000b);z-index:1} #shop .gd.go{animation:shop-gd .35s cubic-bezier(.2,1.4,.5,1)} @keyframes shop-gd{0%{opacity:0;transform:translateY(-14%)}} #shop .gd.lit{filter:drop-shadow(0 0 calc(var(--u)*.05) #2f8fff)}
 #shop .wn{position:relative;background:linear-gradient(#21352f,#172724);border-radius:5px;box-shadow:inset 0 0 0 1px #7d6433,inset 0 1px 0 1px #ffffff14,inset 0 0 0 5px #16201f40,inset 0 0 0 6px #7d643340,0 2px 6px #0006} #shop .cn{position:absolute;right:12px;top:calc(50px + env(safe-area-inset-top));z-index:3;padding:5px 12px;font-size:15px;font-weight:700;display:flex;gap:9px;align-items:baseline;font-variant-numeric:tabular-nums} #shop .cn small{font-size:12px;color:#d9c69a;font-weight:400} #shop main{max-width:1000px;margin:0 auto;position:relative;z-index:2;padding:10px 12px calc(12px + env(safe-area-inset-bottom));width:100%;flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
@@ -847,7 +850,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 @media(max-height:640px){#gd .hm canvas{height:66px} #gd .gds{min-height:124px} #gd .menu .b{min-height:44px}}
 @media(max-height:480px) and (min-width:560px){#gd .vw{grid-area:1/1/4/3} #gd .ggr{grid-template-columns:repeat(9,1fr)} #gd .ggr.mo{grid-template-columns:repeat(4,1fr)} #gd .hm{display:none} #gd .gds{min-height:0}}
 @media(prefers-reduced-motion:reduce){#gd :is(.gpp,.sm){animation:none}}
-  .rg .pc img{width:92px;height:60px;object-fit:cover;object-position:78% 30%;border-radius:8px;display:block}
+  .rd .pc img{width:92px;height:60px;object-fit:cover;object-position:78% 30%;border-radius:8px;display:block}
   /* 物語の場面(#story)。.pl9 の枠に、縦長の場面を1枚だけ置く。大きさは openStory の size で決める */
 .stdk{position:fixed;inset:0;z-index:949;background:#0a0c22} #story{z-index:950;display:grid;place-items:center;overflow:hidden;background:#0a0c22;color:#fff;animation:st-in .9s} @keyframes st-in{from{opacity:0}} #story :is(.cap p,.dt,h2,.fin p){font-family:"Knowlet Story","KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700} #story .stg{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation} #story canvas{display:block;width:100%;height:100%}
 #story .dt{position:absolute;left:16px;top:calc(12px + env(safe-area-inset-top));font-size:19px;line-height:1.6;text-shadow:0 1px 6px #000a} #story .bar{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:6px} #story .bar button{min-height:44px;padding:4px 14px;border:1px solid #ffffff66;border-radius:8px;background:#0a0c22b3;color:#fff;font-size:13px}
@@ -936,7 +939,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=148; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=149; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -2091,7 +2094,7 @@ setInterval(function(){if(!document.hidden&&!quizActive&&$("#main").classList.co
 function syncWallet(look){
   const w=$("#wallet");if(!w||document.querySelector("#pay,#arc,.pl9"))return;w.hidden=isGuest();if(w.hidden)return;$("#walNow").disabled=quizActive;
   const same=walUser===currentUser,now=coinBalance(),from=walNow,d=$("#walDue"),gain=walGain&&same&&now>from&&!calm();walUser=currentUser;walGain=false;
-  if(!(quizActive&&session&&session.exam)){const n=payDue().sum;d.hidden=!n&&!quizActive;d.disabled=quizActive;d.innerHTML=quizActive?"未受け取り "+coinN(n):coinN(n)+"を受け取る";}
+  if(!(quizActive&&session&&session.exam)){const n=payDue().sum;d.hidden=!n&&!quizActive;d.disabled=quizActive;d.innerHTML=quizActive?"未受け取り "+coinN(n):'<span>'+coinN(n)+"を</span>受け取る";}
   else{d.disabled=true;d.textContent=d.textContent.replace(/^(.*枚)を受け取る$/,"未受け取り $1");}
   clearInterval(walTick);if(!same||now===from||calm())return walSet(now);
   const count=()=>{const t0=performance.now();clearInterval(walTick);walTick=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/600);walSet(Math.round(from+(now-from)*p));if(p>=1)clearInterval(walTick);},40);};
@@ -4045,6 +4048,8 @@ function placeBox(P){
   return b;}
 /* ---- 右上のコインを押すと開く、使う場所の一覧 ----
    開いている名所を先に、まだ開いていない名所は、開くのが近い順に並べる。積まれた金貨は1枚が100枚分で、10枚ごとに1列（10列まで） */
+/* 積んだ金貨の幅。左の文が金貨の下に隠れないように使う */
+function pileWide(n){var c=Math.ceil(Math.min(100,Math.max(1,Math.floor(n/100)))/10),r=c>4?Math.ceil(c/2):c;return n<1?0:(r-1)*(c<5?42:33)+(c<5?50:38)+16;}
 function coinPile(n){
   var box=el("div","pile"),k=0,all=Math.min(100,Math.max(1,Math.floor(n/100))),cols=Math.ceil(all/10),w=cols<5?50:38,dx=cols<5?42:33;box.setAttribute("aria-hidden","true");if(n<1)return box;
   (cols>4?[Math.floor(cols/2),Math.ceil(cols/2)]:[0,cols]).forEach(function(c,r){for(var j=0;j<c;j++)for(var i=0,m=Math.min(10,all-k);i<m;i++,k++){
@@ -4057,7 +4062,7 @@ function openCoinMenu(){
   root.style.setProperty("--t",Math.max(12,Math.min(innerHeight*.4,pb.bottom+8))+"px");root.style.setProperty("--r",Math.max(12,document.documentElement.clientWidth-pb.right)+"px");
   var left=shopLeft().filter(function(p){return p>bal;}),open1=placeState(PLACES[0],R).open,hint=!placeKnown(PLACES[0])?"1日の目標を達成すると、使える場所が見つかります":!open1?"目標を1日達成すると、お店が開きます":left.length?"次の品まで、あと"+coinN(Math.min.apply(null,left)-bal):shopLeft().length?"どの品でも買えます":goodsText();
   tx.appendChild(el("p",null,"持っているコイン"));tx.appendChild(el("b",null,bal.toLocaleString("ja-JP")+"<small>枚</small>"));tx.appendChild(el("p","nx",hint));
-  x.type="button";x.setAttribute("aria-label","閉じる");top.appendChild(tx);top.appendChild(coinPile(bal));top.appendChild(x);
+  x.type="button";x.setAttribute("aria-label","閉じる");top.appendChild(tx);top.appendChild(coinPile(bal));top.style.setProperty("--pw",pileWide(bal)+"px");top.appendChild(x);
   function shell(P,tagName,cls){var c=el(tagName,"card "+cls),im=new Image(),d=el("span","d");im.alt="";im.onerror=function(){im.onerror=null;im.className="alt";im.src="town/m"+P.art+".webp?v="+TOWN_VER;};im.src="town/go_"+(P.pic==="gd"?"gd_"+heroLook():P.pic||"m"+P.art)+".webp?v="+TOWN_VER;c.dataset.art=P.art;c.appendChild(im);c.appendChild(d);d.appendChild(el("strong",null,P.name));d.appendChild(el("span","h",P.lead||""));c._d=d;return c;}
   PLACES.forEach(function(P){
     var S=placeState(P,R);if(!S.known)return;if(!S.open){shut.push([S.need,P,S]);return;}

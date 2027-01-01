@@ -22,3 +22,5 @@
 名所の名前、手がかり、見つかる場面、管理者の下見を変えたら、`node tools/consistency/fog.js` を実行する（約30秒。`SHOT=フォルダ` を付けると場面の絵も残す）。名所の名前や絵を画面に出すときは、必ず `placeKnown()` を確かめる。見つけていない名所の名前は、管理者の下見の中にしか書かない
 
 名所へ行く理由（四時で止まった時計の話。index.html の `WQ`）、「会いに行く」、第五章で時計を返す場面を変えたら、`node tools/consistency/watch.js` を実行する（約20秒。`SHOT=フォルダ` も使える）。せりふの字を足したら `tools/building/story/font.py` で書体を作り直し、ファイル名も変える。
+
+画面の見た目（CSS、絵、出題画面の行、窓、名所の中）を変えたら、`node tools/consistency/phone.js 390` と `node tools/consistency/phone.js 320` を実行する（それぞれ約90秒）。スマホの幅で全部の画面を開き、はみ出し、大きすぎる絵、つぶれた絵、切れた文字を探す。ページの横幅だけを測る検査では、`body` の `overflow-x:clip` のためにはみ出しに気づけない。
