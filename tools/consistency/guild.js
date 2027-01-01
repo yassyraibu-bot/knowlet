@@ -14,7 +14,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     await c.addInitScript((s) => { if (localStorage.getItem("seeded")) return; for (const k in s) localStorage.setItem(k, typeof s[k] === "string" ? s[k] : JSON.stringify(s[k])); localStorage.setItem("seeded", "1"); }, {dq_userq_v1: qs, dq_genres_v1: ["架空の科目A", "架空の科目B"], dq_curgenre_v1: "架空の科目A", dq_users_v1: [{id: "u1", name: "検査用", pin: "", leader: true}], dq_curuser_v1: "u1", dq_settings_v1: {dailyGoal: 10}});
     const p = await c.newPage(); p.on("pageerror", (e) => { ng++; console.log("NG エラー: " + e.message); });
     const load = async () => { await p.goto(url); await p.waitForFunction(() => document.querySelector("#main").children.length > 0, null, {timeout: 8000}); await p.evaluate(() => { const e = document.getElementById("boot"); if (e) e.remove(); }); };
-    await load(); return {p, load};
+    await load(); await p.evaluate(() => { foundPut("gd", Date.now()); renderHome(); }); return {p, load}; // ギルドは見つけた後とする
   };
   // 数え方と同期
   const count = async () => {

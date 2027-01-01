@@ -63,7 +63,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     eq("名所でもらったお休み券", r.rest.concat(r.card), [true, true, true]); eq("リセットの前の連続日数", r.run, 7); eq("成績だけリセットしても連続日数とお休み券は残る", r.after, [7, 1, 0]); eq("同期しても残る", [r.sync, r.sync2, r.ok], [7, 7, 0]); eq("全部を最初から", [r.all, r.undo], [0, 7]);
     eq("間隔0は保存しない", [r.srs, r.srs2], [1, 2]); eq("音量0のBGM", r.bgm, ["BGMを流す", "BGMを止める", 60, "BGMを流す"]); eq("図書館の正解の分", r.book, [0, true]);
     for (const [f, t] of [["openCastle()", "数式や図のない選択式の問題が12問以上あると入れます（今は0問）"], ['openSpot("light")', "選択肢が4つの問題が6問以上"], ["openBridge()", "8問以上"], ["openGuild()", "（今は0問）"]]) eq("足りないとき " + f, await p.evaluate(([f, t]) => { document.querySelectorAll(".toast,#toast").forEach((e) => (e.textContent = "")); (0, eval)(f); return document.body.textContent.includes(t); }, [f, t]), true);
-    await p.evaluate(() => { render("settings"); }); const memo = await p.evaluate(() => document.querySelector("#main").textContent); eq("使い方メモに全部の名所がある", await p.evaluate(() => PLACES.filter((P) => ![...document.querySelectorAll("#main li b")].some((b) => b.textContent === P.name)).map((P) => P.name)), []); eq("メモの式の書き忘れ", /\$\{|undefined|NaN/.test(memo), false);
+    await p.evaluate(() => { fogPlaces().forEach((P) => foundPut(P.art, Date.now())); render("settings"); }); const memo = await p.evaluate(() => document.querySelector("#main").textContent); eq("使い方メモに全部の名所がある", await p.evaluate(() => PLACES.filter((P) => ![...document.querySelectorAll("#main li b")].some((b) => b.textContent === P.name)).map((P) => P.name)), []); eq("メモの式の書き忘れ", /\$\{|undefined|NaN/.test(memo), false);
     await p.context().close();
   };
   const shop = async () => {

@@ -15,7 +15,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     await p.clock.setSystemTime(new Date(J(day))); await p.goto(url); await p.waitForFunction(() => document.querySelector("#main").children.length > 0 && !document.getElementById("boot")); return p;
   };
   /* days（20300105 の形）に、建物が建った記録を足して、出題画面を描き直す */
-  const build = (p, days) => p.evaluate((days) => { const gl = cityByU[currentUser] || (cityByU[currentUser] = {}); days.forEach((d, j) => { let s = ""; for (let i = 0; i < 10 + j % 4 * 5; i++) s += qMark("t" + ((d * 7 + i) % 60)) + String.fromCharCode(97 + (j % 5) * 3 + i % 3); gl[d] = {b: s, ok: 1, l: 1 + j % 5}; }); saveCity(); render("home"); }, days);
+  const build = (p, days) => p.evaluate((days) => { const gl = cityByU[currentUser] || (cityByU[currentUser] = {}); days.forEach((d, j) => { let s = ""; for (let i = 0; i < 10 + j % 4 * 5; i++) s += qMark("t" + ((d * 7 + i) % 60)) + String.fromCharCode(97 + (j % 5) * 3 + i % 3); gl[d] = {b: s, ok: 1, l: 1 + j % 5}; }); fogPlaces().forEach((P) => foundPut(P.art, Date.now())); saveCity(); render("home"); }, days); // 名所はどれも見つけた後とする（見つかる場面は fog.js で調べる）
   const at = async (p, day, h) => { await p.clock.setSystemTime(new Date(J(day, h))); await p.evaluate(() => render("home")); };
   const kind = (p) => p.evaluate(() => { const j = storyNext(); return j && [j.k, j.base, j.until]; });
   const shown = async (p, want = true) => { if (want) { await p.waitForSelector("#story", {timeout: 8000}); return true; } await p.waitForTimeout(1600); return !!(await p.$("#story")); };
