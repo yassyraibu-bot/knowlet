@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-Zig+aDi7XT0NJ2+Wt0uVN0xFnFlQlYKu9bC2UfIgWCk=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-ExkTUNqbfZJKWIBuxbe0EWygk0RZCh718Oz2bQC8NXw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -819,6 +819,25 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 @media(max-width:360px){#gd .nm{font-size:14px} #gd .nm b{font-size:15px} #gd .b.go{font-size:16px} #gd .cap{font-size:26px}}
 @media(max-height:480px) and (min-width:560px){#gd>header>div,#gd .app{max-width:900px} #gd .app{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr auto} #gd .scene{grid-area:1/1/4/2;min-height:0} #gd .boss{grid-area:1/2} #gd .panel,#gd .boss:not([hidden])~.panel{grid-area:2/2;max-height:none} #gd .me{grid-area:3/2}}
 @media(prefers-reduced-motion:reduce){#gd .br i,#gd .cap{transition:none}}
+  /* ギルドの依頼板(.gbd)、依頼書(.gpp)、持ち物と図鑑(.ggr のますと .gds の説明)。字の大きさは板と紙の幅に合わせる */
+#gd .vw{flex:1;min-height:0;position:relative;display:flex;flex-direction:column} #gd .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} #gd .vw canvas{image-rendering:pixelated} #gd .vw button{border:0;border-radius:0;background:none;padding:0;box-shadow:none}
+#gd .gbd{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#15100c} #gd .bi{position:relative;width:100%;max-width:520px;margin:auto;aspect-ratio:9/17;background:url(town/gd_board.webp?v=2) 0/100% 100%;container-type:inline-size;overflow:hidden} #gd .bi h2{position:absolute;left:0;right:0;top:5.7%;text-align:center;font-size:8cqw;line-height:1;letter-spacing:.18em;text-indent:.18em;color:#ffe3a4;text-shadow:0 .5cqw 0 #3a1e0c,0 0 2cqw #0008}
+#gd .vw .po{position:absolute;width:37%;height:21.6%;color:#3b2716;padding:4.9cqw 1.2cqw 1cqw;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%) rotate(var(--r));transition:transform .16s} #gd .po:active{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.04)} #gd .vw .po.nt{color:#e6f0ff} #gd .vw .po.fr{padding-bottom:4.6cqw}
+#gd .vw .rk{display:flex;align-items:center;justify-content:center;gap:1.4cqw;font-size:4.5cqw;line-height:1.1} #gd .po .rk canvas{width:8cqw;height:8cqw} #gd .po>canvas{flex:1;min-height:0;height:0;max-width:31cqw;object-fit:contain;object-position:50% 100%} #gd .po b{font-size:4.1cqw;line-height:1.25;margin-top:1cqw;white-space:nowrap} #gd .po small{font-size:max(12px,3.3cqw);line-height:1.35;white-space:nowrap}
+#gd .lk>canvas,#gd .lk .mc,#gd .gpp .no canvas{filter:brightness(0) opacity(.5)} #gd .nt.lk>canvas,#gd .nt.lk .mc,#gd .gpp.nt .no canvas{filter:brightness(0) invert(.75) opacity(.55)} #gd .sl{position:absolute;right:-1.4cqw;bottom:13cqw;width:12.5cqw;height:12.5cqw;border:.7cqw solid;color:#b5281f;border-radius:50%;display:grid;place-items:center;font-size:3.7cqw;line-height:1.1;transform:rotate(-14deg);mix-blend-mode:multiply} #gd .nt .sl{mix-blend-mode:normal;color:#ffb0a0}
+#gd .gov{position:absolute;inset:0;z-index:3;background:#000000c9;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:8px;overflow-y:auto} #gd .gpp{flex:none;width:max(270px,min(94%,calc((100dvh - 176px)/1.553)));aspect-ratio:506/786;background:url(town/gd_paper_a.webp?v=2) 0/100% 100%;container-type:inline-size;position:relative;color:#3b2716;animation:gd-take .32s cubic-bezier(.2,.9,.3,1.15)} #gd .pb{background-image:url(town/gd_paper_b.webp?v=2)} #gd .pc{background-image:url(town/gd_paper_c.webp?v=2);color:#e6f0ff} @keyframes gd-take{from{transform:scale(.45) rotate(-7deg);opacity:.2}}
+#gd .pi{position:absolute;inset:10.5% 13% 6%;display:flex;flex-direction:column} #gd .gpp .rk{gap:2cqw;font-size:5.6cqw} #gd .gpp .rk canvas{width:10cqw;height:10cqw} #gd .gpp h2{text-align:center;font-size:7.4cqw;line-height:1.3;white-space:nowrap} #gd .mc{flex:0 1 32cqw;min-height:40px;max-width:60cqw;margin:1cqw auto 1.5cqw;object-fit:contain;object-position:50% 100%} #gd .tx{font-size:max(12.5px,3.9cqw);line-height:1.5;text-align:center;text-wrap:balance;word-break:auto-phrase}
+#gd .gpp dl{margin:1.6cqw 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 4cqw;font-size:max(12.5px,3.9cqw);line-height:1.5;border:solid #3b271655;border-width:1px 0;padding:1.4cqw 0} #gd .gpp.nt dl{border-color:#c8d8f455} #gd .gpp dt{font-weight:700} #gd .gpp dd{margin:0;text-align:right;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #gd .gpp .wk{color:inherit} #gd .dr{display:flex;justify-content:space-around;margin-top:1.4cqw} #gd .dr button{min-height:44px;min-width:40px;font-size:max(12.5px,3.7cqw);font-weight:700;line-height:1.2} #gd .dr canvas{display:block;width:10.5cqw;height:10.5cqw;margin:0 auto}
+#gd .sm{position:absolute;right:9cqw;top:27cqw;width:25cqw;height:25cqw;border:1.3cqw solid;color:#b5281f;border-radius:50%;display:grid;place-items:center;font-size:8cqw;transform:rotate(-14deg);animation:gd-st .26s cubic-bezier(.3,0,.5,1)} #gd .nt .sm{color:#ff9a88} @keyframes gd-st{from{transform:rotate(-14deg) scale(2.6);opacity:0}} #gd .gov .row{width:min(94%,420px)} #gd .vw .row .b{border:1px solid var(--ln);background:#0a1512} #gd .vw .row .go{flex:2;background:#7ad6bd;border-color:#7ad6bd} #gd .vw .row .go:disabled{background:#0a1512;color:#f0eadc;opacity:.6} #gd .nx{font-size:13.5px;margin-top:6px;color:#d8e2dc}
+#gd .vw>.hd{margin:2px 16px 4px} #gd .vw .hd b{font-size:20px;color:#f2c766} #gd .gtb{flex:none;display:flex;padding:0 12px;border-bottom:1px solid #2c5148} #gd .vw .gtb button{flex:1;min-height:46px;font-weight:700;color:#a9b8b0;border-bottom:3px solid #0000} #gd .vw .gtb [aria-selected=true]{color:#fff;border-color:#7ad6bd}
+#gd .hm{flex:none;display:flex;gap:16px;align-items:center;margin:12px 16px 0;padding:8px 14px;background:#0d1f1a} #gd .hm canvas{height:88px} #gd .hm dl{margin:0;flex:1;display:grid;grid-template-columns:auto 1fr;gap:0 14px;font-size:15px;line-height:1.6} #gd .hm dt{color:#a9b8b0} #gd .hm dd{margin:0;font-weight:700}
+#gd .ggr{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-content:start;scrollbar-width:thin;scrollbar-color:#2c5148 transparent} #gd .ggr.mo{grid-template-columns:repeat(2,1fr)} #gd .vw .gce{position:relative;aspect-ratio:1;background:#0d1f1a;border:1px solid #2c5148;display:grid;place-items:center} #gd .gce>:is(canvas,img){width:74%;height:74%;object-fit:contain} #gd .vw .gce.g1{border-color:#b58d33;background:#241d0c} #gd .vw .gce.g2{border-color:#4f9bd0;background:#0b1e30} #gd .gce[aria-pressed=true]{outline:3px solid #fff;outline-offset:-1px}
+#gd .gce em{position:absolute;right:4px;bottom:1px;font:700 13px/1.3 system-ui,sans-serif;text-shadow:0 0 3px #000,0 0 3px #000} #gd .gce u{position:absolute;left:-1px;top:-1px;background:#7ad6bd;color:#04211a;font-size:12px;line-height:1.35;font-weight:700;padding:0 4px;text-decoration:none} #gd .gce.no>canvas,#gd .gds .no{filter:brightness(0) invert(.3)}
+#gd .vw .mo .gce{aspect-ratio:1/.86;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:30px 4px 7px;font-weight:700;line-height:1.3;font-size:15px} #gd .mo .gce>canvas{flex:1;width:100%;height:0;min-height:0;object-position:50% 100%;margin-bottom:5px} #gd .vw .mo .rk{position:absolute;left:7px;top:5px;gap:5px;font-size:14px} #gd .mo .rk canvas{width:22px;height:22px}
+#gd .gds{flex:none;min-height:150px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:#060d0b;display:flex;gap:14px} #gd .gds>:is(canvas,img){flex:none;width:72px;height:72px;object-fit:contain} #gd .gds h3{margin:0;font-size:19px;line-height:1.35} #gd .gds p{font-size:15px;line-height:1.5} #gd .gds .sub{font-size:14px} #gd .vw .gds .b{margin-top:8px;padding:4px 22px;border:1px solid var(--ln);background:#0a1512} #gd .gds .g1{color:#f2c766} #gd .gds .g2{color:#8fd0ff} #gd .nn{color:#a9b8b0} #gd .boss .nm b{flex:none} #gd .row .b.s{padding:4px;white-space:nowrap} #gd .ch .ct{opacity:.35;text-decoration:line-through}
+@media(max-height:640px){#gd .hm canvas{height:66px} #gd .gds{min-height:124px} #gd .menu .b{min-height:44px}}
+@media(max-height:480px) and (min-width:560px){#gd .vw{grid-area:1/1/4/3} #gd .ggr{grid-template-columns:repeat(9,1fr)} #gd .ggr.mo{grid-template-columns:repeat(4,1fr)} #gd .hm{display:none} #gd .gds{min-height:0}}
+@media(prefers-reduced-motion:reduce){#gd :is(.gpp,.sm){animation:none}}
   .rg .pc img{width:92px;height:60px;object-fit:cover;object-position:78% 30%;border-radius:8px;display:block}
   /* ===== 霧の丘の飾り。名所の中(.pl9、#arc)には効かせない ===== */
   body>header .brand h1{font-family:"KnUncial",serif;font-weight:400;font-size:23px;letter-spacing:.01em}
@@ -892,7 +911,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=141; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=142; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3851,7 +3870,7 @@ function openCoinMenu(){
     for(i=0;i<a[0];i++)dn.appendChild(el("i",i<n?"y":""));c._d.appendChild(dn);c._d.appendChild(el("span","n","<span>今月 "+n+" / "+a[0]+"日</span><b>"+(a[2].late?"来月また数え直し":a[2].hint)+"</b>"));if(a[2].late)c.classList.add("late");
     if(isLeader()&&a[1].art!==9){var t=el("button","try","試しに入る");t.type="button";t.setAttribute("aria-label","管理者として"+a[1].name+"に試しに入る");t.onclick=function(){close();a[1].go(true);};c.appendChild(t);}
     return c;}).filter(function(c){return !c.classList.contains("late")||!late.push(c);});
-  var gv=gdNow(),gc=shell({art:"gd",pic:"gd",name:"冒険者ギルド",lead:"番人を倒して、珍しい品をねらう"},"button","on");gc.type="button";gc._d.appendChild(el("span","c",gv.t+'<i class="'+(gv.tag[1]||"")+'">'+gv.tag[0]+"</i>"));gc.appendChild(el("span","in"+(gv.weak?" s":""),"入る"));gc.onclick=function(){enter({go:openGuild,free:true});};
+  var gv=gdNow(),gc=shell({art:"gd",pic:"gd",name:"冒険者ギルド",lead:"依頼を受けて、珍しい品をねらう"},"button","on");gc.type="button";gc._d.appendChild(el("span","c",gv.t+'<i class="'+(gv.tag[1]||"")+'">'+gv.tag[0]+"</i>"));gc.appendChild(el("span","in"+(gv.weak?" s":""),"入る"));gc.onclick=function(){enter({go:openGuild,free:true});};
   [["いつでも入れる",[gc]],["コインを使う",use],["コインをもらう",earn],["これから開ける名所",shut,"1日の目標を達成した日数で開きます。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")],["今月は入れない名所",late]].forEach(function(g){if(!g[1].length)return;list.appendChild(el("h2",null,g[0]));if(g[2])list.appendChild(el("p","ex",g[2]));g[1].forEach(function(c){list.appendChild(c);});});
   list.querySelectorAll(".card").forEach(function(c,i){c.style.animationDelay=60+i*45+"ms";});
   sh.appendChild(top);sh.appendChild(list);root.appendChild(dim);root.appendChild(sh);document.body.appendChild(root);holdTouch(root);pill.setAttribute("aria-expanded","true");coinSpin(pill.querySelector(".kcoin"),3,1000);
@@ -4222,34 +4241,68 @@ function openSpot(kind,trial){
   K.load(s.names).then(miss=>{if(gone)return;if(miss){ld.textContent="絵を読み込めませんでした。電波のよい所で、もう一度入ってください。";return;}ld.remove();s.reset();K.use(s);home();});
 }
 /* ====================== 冒険者ギルド ======================
-   4択に正解して石の番人と戦う、RPG風の遊び場。名所とちがい、いつでも入れる（月が変わっても閉まらない）。
-   - 敵が落とすコインはごく少額。売りは、番人だけが落とす品。率は品ごとに決まっていて、何回倒しても変えない（GD_DROP）
+   依頼板から依頼を選び、4択に正解して敵と戦う、RPG風の遊び場。名所とちがい、いつでも入れる（月が変わっても閉まらない）。
+   - 依頼は月の満ち欠けの6ランク（GD_RANK）に1体ずつ（GD_MON）。上のランクほど敵が強く、むずかしい問題が先に出る。下の3つは最初から、その上は1つ前に勝つと受けられる（gdOpen）
+   - 敵が落とすコインはごく少額。売りは、その敵だけが落とす品。率は品ごとに決まっていて、何回倒しても変えない（GD_MON の drop）
    - ほうびが出る戦いは1日 GD_DAY 回まで。そのあとは稽古（コイン、品、経験なし）。どちらも、答えはふだんの成績に残る（recordResult）
    - 弱点は、今のジャンルのカテゴリーから週ごとに2つ（gdWeak）。日曜に替わる。同じ週なら、どの端末でも、だれが見ても計算だけで同じになる
    - 記録は保存先を増やさず、コインの記録 coinByU[ユーザー].p に1件ずつ足す。一度書いた記録は書き替えないので、同期、控え、最初からにする、取り消しは、コインの仕組みがそのまま効く。
      経験、持ち物、苔石、鍛えた数は、どれもこの記録から数える（gdState）。a の書き方:
-       戦い "gb0"＋結果(w 勝ち l 負け q 退いた)＋経験(36進2桁)＋落とした品(GD_DROP の順の2進を36進1桁)＋使った霧露の薬＋使った紅玉の薬＋見つけた弱点(0〜3)＋ジャンルの目印2文字。w は落としたコイン
-       買った品 "gi"＋GD_BUY の目印、鍛えた "gf"＋剣の番号＋段
+       戦い "gb"＋敵の目印(GD_MON の c。0は番人)＋結果(w 勝ち l 負け q 退いた)＋経験(36進2桁)＋落とした品(その敵の drop の順の2進を36進1桁)＋使った霧露の薬＋使った紅玉の薬＋見つけた弱点(0〜3)＋ジャンルの目印2文字。w は落としたコイン
+       買った品 "gi"＋GD_BUY の目印、鍛えた武器 "gf"＋GD_FW の目印＋段、鍛えた防具 "ga"＋GD_FA の目印＋段、胞子を薬に替えた "gx1"
+     v141 までの版は "gb0" "gi" "gf" の最初の品だけを読む。ほかの記録は読み飛ばすだけで、同期しても消えない
    - ギルドで正解した分のコインは、街の建築代金にしない。答えたその場で受け取り済みにし（placeRec）、戦いのあとに受付で渡す（pay）。演出の途中で閉じても、もう残高に入っている。1日の目標のごほうびだけは街で受け取る
    - 装備の選択と、戦いの途中の控え（閉じたら退いた扱いにする）だけは、この端末に置く（dq_guild_v1）
-   - 絵は town/gd_*.webp と go_gd_*.webp（主人公の姿ごと。gd_spr_* は並びが同じなので、位置は GD_SP の1つ）、書体は gd2.woff2、曲は sound/bgm_guild.mp3 と bgm_saidan.mp3。作り方は tools/building/guild/、tools/sound/hall.py、battle.py */
+   - 絵は town/gd_*.webp と go_gd_*.webp（主人公の姿ごと。gd_spr_* は並びが同じなので、位置は GD_SP の1つ）、v142 の敵と品は gd_more.webp（位置は GD_MO）、依頼板は gd_board.webp、依頼書は gd_paper_*.webp、書体は gd3.woff2、曲は sound/bgm_guild.mp3 と bgm_saidan.mp3。作り方は tools/building/guild/、tools/sound/hall.py、battle.py */
 const GD_DAY=3,GD_MIN=8,GD_SP={"b0":[356,0,115,136,-65,-147],"b1":[472,0,115,134,-65,-145],"b2":[250,0,105,137,-47,-148],"b3":[0,0,122,143,-73,-144],"b4":[123,0,126,138,-59,-149],"b5":[588,0,106,130,-65,-138],"h00":[59,144,45,80,-24,-83],"h01":[483,144,45,79,-24,-82],"h02":[0,144,58,85,-39,-88],"h03":[262,230,81,72,-30,-74],"h04":[907,144,61,78,-42,-78],"h05":[827,0,43,104,-23,-107],"h10":[105,144,46,80,-24,-83],"h11":[529,144,46,79,-24,-82],"h12":[997,0,60,87,-41,-90],"h13":[344,230,83,72,-30,-74],"h14":[969,144,61,78,-42,-78],"h15":[783,0,43,107,-23,-110],"h20":[152,144,47,80,-24,-83],"h21":[576,144,47,79,-24,-82],"h22":[936,0,60,88,-41,-91],"h23":[428,230,84,72,-30,-74],"h24":[1031,144,61,78,-42,-78],"h25":[739,0,43,109,-23,-112],"h30":[200,144,51,80,-24,-83],"h31":[624,144,51,79,-24,-82],"h32":[871,0,64,94,-45,-97],"h33":[172,230,89,73,-30,-74],"h34":[0,230,61,78,-42,-78],"h35":[695,0,43,115,-23,-118],"g00":[252,144,54,80,-33,-82],"g01":[676,144,54,79,-33,-81],"g10":[307,144,56,80,-35,-82],"g11":[731,144,56,79,-35,-81],"g20":[364,144,57,80,-36,-82],"g21":[788,144,57,79,-36,-81],"g30":[422,144,60,80,-39,-82],"g31":[846,144,60,79,-39,-81],"guide0":[62,230,24,78,-12,-81],"guide1":[87,230,24,77,-12,-80],"herb0":[112,230,29,77,-14,-80],"herb1":[142,230,29,76,-14,-79],"smith0":[513,230,33,69,-16,-72],"smith1":[547,230,33,68,-16,-71],"i_armor0":[840,230,34,26,-17,-29],"i_armor1":[875,230,34,26,-17,-29],"i_coin":[664,230,30,29,-15,-32],"i_hipotion":[581,230,26,33,-13,-35],"i_potion":[641,230,22,31,-11,-35],"i_shard":[754,230,31,27,-15,-29],"i_shield2":[608,230,32,32,-16,-34],"i_sword0":[786,230,26,27,-17,-27],"i_sword1":[813,230,26,27,-17,-27],"i_sword2":[726,230,27,28,-17,-28],"i_sword3":[695,230,30,29,-18,-29]};
+const GD_MO={"i_armor5":[426,393,34,26,-17,-29],"i_cloak":[81,393,30,35,-15,-36],"i_clover":[112,393,32,32,-16,-35],"i_crown":[488,393,30,18,-15,-28],"i_lampc":[145,393,20,32,-10,-35],"i_moss":[461,393,26,24,-13,-27],"i_resin":[348,393,20,29,-10,-33],"i_scale":[397,393,28,26,-14,-30],"i_shield3":[166,393,32,32,-16,-34],"i_spore":[289,393,28,29,-15,-30],"i_staff":[369,393,27,27,-13,-31],"i_sword4":[318,393,29,29,-17,-29],"i_sword5":[257,393,31,30,-18,-30],"i_tear":[230,393,26,30,-13,-35],"i_thorn":[199,393,30,31,-12,-33],"k0":[373,166,116,123,-72,-134],"k1":[490,166,116,121,-72,-132],"k2":[219,0,85,157,-40,-167],"k3":[220,166,152,124,-111,-126],"k4":[120,166,99,130,-48,-139],"k5":[892,166,169,92,-124,-96],"m0":[482,307,65,70,-32,-81],"m1":[635,307,67,66,-33,-77],"m2":[866,307,74,55,-34,-65],"m3":[0,307,59,85,-39,-94],"m4":[703,307,67,66,-27,-75],"m5":[0,393,80,45,-37,-54],"o0":[305,0,115,151,-61,-162],"o1":[421,0,116,149,-62,-160],"o2":[0,0,109,165,-52,-175],"o3":[737,166,154,110,-102,-119],"o4":[110,0,108,161,-49,-168],"o5":[142,307,162,76,-103,-83],"s0":[305,307,85,73,-44,-84],"s1":[548,307,86,70,-45,-81],"s2":[771,307,94,61,-45,-71],"s3":[60,307,81,83,-58,-90],"s4":[391,307,90,72,-39,-81],"s5":[941,307,95,55,-43,-63],"t0":[803,0,129,143,-66,-154],"t1":[933,0,129,141,-66,-152],"t2":[538,0,128,147,-56,-156],"t3":[0,166,119,140,-77,-147],"t4":[667,0,135,144,-59,-152],"t5":[607,166,129,111,-72,-121]};
+/* 品。k w 武器 a 防具 c お守り u 薬 m 素材、s 主人公が持つ剣の絵、get 手に入れ方（敵が落とさない品だけ） */
 const GD_IT={
-  sword0:{n:"旅立ちの剣",k:"w",atk:0,s:0,d:"使い慣れた最初の剣"},
-  sword1:{n:"鋼の剣",k:"w",atk:8,s:1,cost:180,d:"攻撃 +8"},
-  sword2:{n:"石守りの剣",k:"w",atk:12,s:2,d:"攻撃 +12。番人だけが落とす"},
+  sword0:{n:"旅立ちの剣",k:"w",atk:0,s:0,d:"使い慣れた最初の剣",get:"はじめから持っている"},
+  sword1:{n:"鋼の剣",k:"w",atk:8,s:1,cost:180,d:"攻撃 +8",get:"武器屋で買える"},
+  staff:{n:"茸の灯杖",k:"w",atk:10,s:0,d:"攻撃 +10。霧露の薬で回復する体力が、10増える"},
+  sword2:{n:"石守りの剣",k:"w",atk:12,s:2,d:"攻撃 +12"},
+  sword4:{n:"黒茨の長剣",k:"w",atk:16,s:1,d:"攻撃 +16"},
   sword3:{n:"月渦の大剣",k:"w",atk:20,s:3,d:"攻撃 +20。戦いの最初の一撃が、必ず弱点に当たる"},
-  armor0:{n:"革の胸当て",k:"a",def:4,cost:90,d:"受ける傷 -4"},
-  armor1:{n:"鎖かたびら",k:"a",def:8,cost:240,d:"受ける傷 -8"},
-  shield2:{n:"祭壇の盾",k:"a",def:10,d:"受ける傷 -10。番人だけが落とす"},
+  sword5:{n:"蒼月の牙",k:"w",atk:26,s:3,d:"攻撃 +26。3問続けて正解するたびに、一撃が1.5倍になる"},
+  armor0:{n:"革の胸当て",k:"a",def:4,cost:90,d:"受ける傷 -4",get:"武器屋で買える"},
+  cloak:{n:"苔編みの外套",k:"a",def:5,d:"受ける傷 -5"},
+  armor1:{n:"鎖かたびら",k:"a",def:8,cost:240,d:"受ける傷 -8",get:"武器屋で買える"},
+  shield2:{n:"祭壇の盾",k:"a",def:10,d:"受ける傷 -10"},
+  shield3:{n:"年輪の盾",k:"a",def:13,d:"受ける傷 -13"},
+  armor5:{n:"蒼鱗の鎧",k:"a",def:16,d:"受ける傷 -16"},
+  clover:{n:"四つ葉のお守り",k:"c",d:"1戦に1度、まちがいの選択肢を1つ消せる。使って正解した問題は、コインが出ず、建物も育たない"},
+  lampc:{n:"灯し茸のランプ",k:"c",d:"今週の弱点が、1つ最初から見える"},
+  crown:{n:"茨の冠",k:"c",d:"受けた傷の半分を、敵にも返す"},
+  tear:{n:"古木の涙",k:"c",d:"倒れる一撃を、1戦に1度だけこらえる"},
   potion:{n:"霧露の薬",k:"u",heal:25,cost:15,d:"体力を25回復"},
-  hipotion:{n:"紅玉の薬",k:"u",heal:999,cost:40,d:"体力をすべて回復"},
-  shard:{n:"祭壇の苔石",k:"m",d:"武器を鍛える素材"}};
+  hipotion:{n:"紅玉の薬",k:"u",heal:999,cost:40,d:"体力をすべて回復",get:"薬屋で買える"},
+  shard:{n:"祭壇の苔石",k:"m",d:"武器屋で、武器を鍛える素材になる"},
+  thorn:{n:"黒茨の棘",k:"m",d:"武器屋で、武器を鍛える素材になる。苔石2個分"},
+  moss:{n:"苔玉",k:"m",d:"武器屋で、防具を鍛える素材になる"},
+  resin:{n:"古木の樹脂",k:"m",d:"武器屋で、防具を鍛える素材になる。苔玉2個分"},
+  scale:{n:"蒼い鱗",k:"m",d:"武器も防具も鍛えられる素材。苔石や苔玉の3個分"},
+  spore:{n:"光る胞子",k:"m",d:"薬屋で、3個を霧露の薬1個に替えられる"}};
+const GD_KIND={w:"武器",a:"防具",c:"お守り",u:"薬",m:"素材"};
 const GD_BUY={s1:"sword1",a0:"armor0",a1:"armor1",p0:"potion",p1:"hipotion"};
-/* [品, 率(%), 珍しさ 0〜2]。並びを変えると前の記録が読めなくなるので、足すときは後ろに */
-const GD_DROP=[["shard",50,0],["potion",50,0],["sword2",15,1],["shield2",15,1],["sword3",2,2]],GD_DUP={sword2:3,shield2:3,sword3:10};
-const GD_FORGE=[[2,10],[4,20],[6,30]]; /* 苔石、コイン */
-const GD_BOSS={n:"苔むす祭壇の番人",hp:115,atk:26,coin:[3,6]};
+/* 依頼のランク。ランク順に GD_MON の敵が1体ずつ並ぶ。c は記録の目印なので変えない。
+   drop=[品, 率(%), 珍しさ 0〜2]。並びを変えると前の記録が読めなくなるので、足すときは後ろに（5つまで）
+   df=先に出す難しさ sp=絵の頭文字 hy=攻撃が当たる高さ sh=影の幅 pc=飛び散る色 pp=依頼書の紙 */
+const GD_RANK=["新月","三日月","半月","十三夜","満月","蒼月"];
+const GD_MON=[
+  {c:"1",n:"苔まり",s:"苔まり",hp:60,atk:12,coin:[1,3],lv:1,df:[1],q:DIFF[1]+"問題から",sp:"m",hy:105,sh:110,pp:"a",pc:["#83c04e","#4f8834","#9ad060"],d:"森の奥で増えすぎた、丸い苔の生きもの。転がって体当たりしてくる。",go:"草むらから、苔まりが転がり出てきた。",drop:[["moss",50,0],["cloak",15,1],["clover",3,2]]},
+  {c:"2",n:"灯し茸",s:"灯し茸",hp:85,atk:18,coin:[2,4],lv:1,df:[1],q:DIFF[1]+"問題から",sp:"s",hy:125,sh:130,pp:"a",pc:["#e0603a","#ffe7a0","#e8d8b6"],d:"夜道で旅人を迷わせる、歩くきのこ。かさの粉は、暗がりで光る。",go:"灯りをゆらして、灯し茸が現れた。",drop:[["spore",50,0],["staff",15,1],["lampc",3,2]]},
+  {c:"0",n:"苔むす祭壇の番人",s:"番人",hp:115,atk:26,coin:[3,6],lv:2,df:[],q:"どの難しさも",sp:"b",hy:235,sh:215,pp:"a",pc:["#8b9098","#6c727b","#6f9a3c"],d:"地下の祭壇を守る、石の巨人。胸の渦が、灯りのように光る。",go:"祭壇の前に、番人が立ちふさがった。",drop:[["shard",50,0],["potion",50,0],["sword2",15,1],["shield2",15,1],["sword3",2,2]]},
+  {c:"3",n:"茨の騎士",s:"茨の騎士",hp:170,atk:34,coin:[4,7],lv:4,df:[2,3],q:DIFF[2]+"、"+DIFF[3]+"から",sp:"k",hy:205,sh:165,pp:"a",pc:["#4a5064","#53702f","#c8283c"],d:"主をなくした鎧に、茨が住みついた。折れない黒い剣をふるう。",go:"鎧をきしませて、茨の騎士が剣を構えた。",drop:[["thorn",50,0],["sword4",12,1],["crown",3,2]]},
+  {c:"4",n:"嘆きの古木",s:"古木",hp:230,atk:40,coin:[5,8],lv:7,df:[3,2],q:DIFF[3]+"問題から",sp:"t",hy:235,sh:210,pp:"b",pc:["#6a8a34","#86a640","#5c4230"],d:"千年のあいだ泣きつづける大木。根で道をふさいでいる。",go:"根をひきずって、嘆きの古木が動き出した。",drop:[["resin",50,0],["shield3",12,1],["tear",3,2]]},
+  {c:"5",n:"月喰いの蒼竜",s:"蒼竜",hp:300,atk:48,coin:[6,10],lv:10,df:[3],q:DIFF[3]+"問題から",sp:"o",hy:245,sh:205,pp:"c",pc:["#3f78c8","#9fe6ff","#1c2f66"],d:"月の欠ける夜に目を覚ます。角は、喰らった月のかけらだという。",go:"月が翳り、蒼竜がとぐろをほどいた。",drop:[["scale",50,0],["armor5",10,1],["sword5",2,2]]}];
+const gdMon=c=>GD_MON.find(m=>m.c===c),gdOpen=(S,i)=>i<3||S.wins[GD_MON[i-1].c]>0,gdRare=i=>Math.max(0,...GD_MON.map(m=>(m.drop.find(d=>d[0]===i)||[])[2]||0));
+/* 2つ目の武器、防具、お守りは、素材に変わる */
+const GD_DUP={sword2:["shard",3],shield2:["shard",3],sword3:["shard",10],cloak:["moss",3],clover:["moss",10],staff:["spore",3],lampc:["spore",10],sword4:["thorn",2],crown:["thorn",5],shield3:["resin",2],tear:["resin",5],armor5:["scale",1],sword5:["scale",4]};
+const GD_FORGE=[[2,10],[4,20],[6,30]]; /* 素材、コイン */
+/* 鍛えた記録の目印（変えない）と、素材1個が何個分か。並びの順に使う */
+const GD_FW={0:"sword0",1:"sword1",2:"sword2",3:"sword3",4:"staff",5:"sword4",6:"sword5"},GD_FA={0:"armor0",1:"armor1",2:"cloak",3:"shield2",4:"shield3",5:"armor5"},GD_MAT={w:[["shard",1],["thorn",2],["scale",3]],a:[["moss",1],["resin",2],["scale",3]]};
+const gdMat=(S,k)=>GD_MAT[k].reduce((n,[i,v])=>n+(S.inv[i]||0)*v,0),gdFKey=i=>{const T=GD_IT[i].k==="w"?GD_FW:GD_FA;return (T===GD_FW?"gf":"ga")+Object.keys(T).find(k=>T[k]===i);};
 function gdPut(a,c,w,t){t=t||Date.now();coinsOf(currentUser).p[t.toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,"0")]={t:t,c:c,w:w,a:a};saveCoins();}
 /* 名所で答えた1問の記録。m はその名所の session。正解した分のコインは街の建築代金に残さず、その場で受け取り済みにする（右上の財布へ流れるのは、街へ戻ったとき）。
    m.earn=受け取った枚数 m.goal=1日の目標のお祝い（これだけは街で受け取る）。回ごとに数えるときは placeNew で0に戻す。戻り値は受け取った枚数 */
@@ -4264,24 +4317,33 @@ const PLACE_REC="答えは、ふだんの成績と街の建物にも残ります
 function placeLack(what,n,have){toast(what+"が"+n+"問以上あると入れます（今は"+have+"問）");}
 const PLAIN_Q="数式や図のない選択式の問題";
 /* 今答えた問題のコインを受け取り済みにする。戻り値は枚数 */
-function stepTake(q){var n=(session.step||{}).coin||0,g=coinsOf(currentUser).g,d=dayNum(progress[q.id].last);if(n){g[d]=gotPack(gotMarks((g[d]||"")+qMark(q.id)));saveCoins();}return n;}
+function stepTake(q){var n=(session.step||{}).coin||0,g,d;if(n){g=coinsOf(currentUser).g;d=dayNum(progress[q.id].last);g[d]=gotPack(gotMarks((g[d]||"")+qMark(q.id)));saveCoins();}return n;}
 function gdWeek(t){var d=new Date(t);d.setDate(d.getDate()-d.getDay());return dayNum(d);}
 function gdGenre(){return qMark(currentGenre).slice(0,2);}
 function gdLocal(f){var o=store.get("dq_guild_v1",{});if(!o||typeof o!=="object"||Array.isArray(o))o={};var r=o[currentUser];if(!r||typeof r!=="object")r=o[currentUser]={};if(f){f(r);store.set("dq_guild_v1",o);}return r;}
 /* 今の強さと持ち物。記録を時刻の順に読んで数える */
 function gdState(){
-  var p=coinsOf(currentUser).p,S={xp:0,inv:{sword0:1,potion:2,hipotion:0,shard:0},up:{},got:{},win:0,n:0,today:0,know:0},day=dayNum(Date.now()),wk=gdWeek(Date.now()),gm=gdGenre(),one={},add=function(i,n){S.inv[i]=Math.max(0,(S.inv[i]||0)+n);};
-  Object.keys(p).filter(function(k){return /^g[bif]/.test(p[k].a||"");}).sort(function(a,b){return p[a].t-p[b].t||(a<b?-1:1);}).forEach(function(k){
-    var v=p[k],m=/^gb0([wlq])([0-9a-z]{2})([0-9a-v])([0-9a-z])([0-9a-z])([0-3])([0-9a-z]{2})$/.exec(v.a);
-    if(m){S.n++;if(dayNum(v.t)===day)S.today++;S.xp+=parseInt(m[2],36);add("potion",-parseInt(m[4],36));add("hipotion",-parseInt(m[5],36));if(m[7]===gm&&gdWeek(v.t)===wk)S.know|=+m[6];if(m[1]!=="w")return;S.win++;
-      var b=parseInt(m[3],36);GD_DROP.forEach(function(d,i){if(!(b>>i&1))return;S.got[d[0]]=(S.got[d[0]]||0)+1;if(GD_DUP[d[0]]&&S.inv[d[0]])add("shard",GD_DUP[d[0]]);else add(d[0],1);});return;}
+  var p=coinsOf(currentUser).p,S={xp:0,inv:{sword0:1,potion:2,hipotion:0,shard:0},up:{},got:{},seen:{sword0:1,potion:1},wins:{},win:0,n:0,today:0,know:0},day=dayNum(Date.now()),wk=gdWeek(Date.now()),gm=gdGenre(),one={},add=function(i,n){S.inv[i]=Math.max(0,(S.inv[i]||0)+n);if(n>0)S.seen[i]=1;},
+    use=function(k,n){GD_MAT[k].forEach(function(m){while(n>0&&S.inv[m[0]]>0){S.inv[m[0]]--;n-=m[1];}});};
+  Object.keys(p).filter(function(k){return /^g[abfix]/.test(p[k].a||"");}).sort(function(a,b){return p[a].t-p[b].t||(a<b?-1:1);}).forEach(function(k){
+    var v=p[k],m=/^gb([0-5])([wlq])([0-9a-z]{2})([0-9a-v])([0-9a-z])([0-9a-z])([0-3])([0-9a-z]{2})$/.exec(v.a);
+    if(m){S.n++;if(dayNum(v.t)===day)S.today++;S.xp+=parseInt(m[3],36);add("potion",-parseInt(m[5],36));add("hipotion",-parseInt(m[6],36));if(m[8]===gm&&gdWeek(v.t)===wk)S.know|=+m[7];if(m[2]!=="w")return;S.win++;S.wins[m[1]]=(S.wins[m[1]]||0)+1;
+      var b=parseInt(m[4],36);gdMon(m[1]).drop.forEach(function(d,i){if(!(b>>i&1))return;var q=GD_DUP[d[0]];S.got[d[0]]=(S.got[d[0]]||0)+1;if(q&&S.inv[d[0]])add(q[0],q[1]);else add(d[0],1);});return;}
     if(m=/^gi([a-z]\d)$/.exec(v.a)){var i=GD_BUY[m[1]];if(i&&(GD_IT[i].k==="u"||!S.inv[i]))add(i,1);return;}
-    if((m=/^gf([0-3])([1-3])$/.exec(v.a))&&!one[v.a]){one[v.a]=1;S.up["sword"+m[1]]=(S.up["sword"+m[1]]||0)+1;add("shard",-GD_FORGE[m[2]-1][0]);}});
+    if(v.a==="gx1"){if(S.inv.spore>=3){add("spore",-3);add("potion",1);}return;}
+    if((m=/^g([fa])([0-6])([1-3])$/.exec(v.a))&&!one[v.a]){var w=m[1]==="f",q=(w?GD_FW:GD_FA)[m[2]];if(!q)return;one[v.a]=1;S.up[q]=(S.up[q]||0)+1;use(w?"w":"a",GD_FORGE[m[3]-1][0]);}});
   S.lv=1;S.exp=S.xp;while(S.exp>=40*S.lv){S.exp-=40*S.lv;S.lv++;}
-  S.need=40*S.lv-S.exp;S.hp=50+6*(S.lv-1);S.pow=function(i){return GD_IT[i].k==="w"?GD_IT[i].atk+3*(S.up[i]||0):GD_IT[i].def;};
+  S.need=40*S.lv-S.exp;S.hp=50+6*(S.lv-1);S.pow=function(i){var t=GD_IT[i],u=S.up[i]||0;return t.k==="w"?t.atk+3*u:t.k==="a"?t.def+2*u:0;};
   var eq=gdLocal(),best=function(k){return Object.keys(GD_IT).filter(function(i){return GD_IT[i].k===k&&S.inv[i];}).sort(function(a,b){return S.pow(b)-S.pow(a);})[0]||"";};
-  ["w","a"].forEach(function(k){var i=eq[k];S[k]=GD_IT[i]&&GD_IT[i].k===k&&S.inv[i]?i:best(k);});
-  S.atk=26+2*(S.lv-1)+S.pow(S.w);S.def=S.a?S.pow(S.a):0;S.left=Math.max(0,GD_DAY-S.today);return S;}
+  ["w","a","c"].forEach(function(k){var i=eq[k];S[k]=GD_IT[i]&&GD_IT[i].k===k&&S.inv[i]?i:best(k);});if(S.c==="lampc")S.know|=1;
+  S.atk=26+2*(S.lv-1)+S.pow(S.w);S.def=S.a?S.pow(S.a):0;S.heal=function(i){return GD_IT[i].heal+(i==="potion"&&S.w==="staff"?10:0);};S.left=Math.max(0,GD_DAY-S.today);return S;}
+/* 品の手に入れ方 */
+function gdFrom(i,S){var k=GD_MON.findIndex(function(m){return m.drop.some(function(d){return d[0]===i;});}),m=GD_MON[k];if(!m)return GD_IT[i].get;return (S.wins[m.c]?m.n:"「"+GD_RANK[k]+"」の依頼の敵")+"が落とす（"+m.drop.find(function(d){return d[0]===i;})[1]+"%）";}
+/* ランクの月。22×22のドットで描く。night は暗い紙の上 */
+function gdMoon(c,k,night){
+  var N=22,g=c.getContext("2d"),R=9.6,o=N/2-.5,f=[0,.24,.5,.8,1,1][k],b=k===5,hi=b?"#7fd0ff":"#ffd45e",lo=b?"#4f9be8":"#eaa92e";c.width=c.height=N;
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){var X=x-o,Y=y-o,d=Math.hypot(X,Y);if(d>R)continue;g.fillStyle=d>R-1.1?(night?"#c8d8f4":"#3b2716"):f>0&&X>Math.sqrt(R*R-Y*Y)*(1-2*f)?(X+Y>3?lo:hi):night?"#101a3a":"#4a3a52";g.fillRect(x,y,1,1);}
+  if(f>.45){g.fillStyle=lo;[[3,-3],[4,3],[1,1]].forEach(function(p){g.fillRect(Math.round(o+p[0]),Math.round(o+p[1]),1,1);});}}
 /* 戦いに出せる問題を、カテゴリーごとに分ける。今のジャンルで足りなければ、ほかのジャンルも使う。
    復習の時期が来た問題と苦手を先に、今日もう解いた問題を最後に出す */
 function gdQs(){
@@ -4292,31 +4354,31 @@ function gdQs(){
 function gdWeak(M){const cs=[...M.keys()],key=gdWeek(Date.now())+"\n"+currentGenre+"\n";return cs.sort((a,b)=>{const x=qMark(key+a),y=qMark(key+b);return x<y?-1:x>y?1:a<b?-1:1;}).slice(0,cs.length>3?2:cs.length>1?1:0);}
 function gdNow(){var S=gdState();return S.left?{t:"無料",tag:["今日あと"+S.left+"回","g"]}:{t:"稽古は無料",tag:["今日のほうびは終わり"],go:"入る",weak:true};}
 let _gdFont=null;
-function gdFont(){return _gdFont||(_gdFont=fetch("town/gd2.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Guild",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_gdFont=null;}));}
+function gdFont(){return _gdFont||(_gdFont=fetch("town/gd3.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Guild",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_gdFont=null;}));}
 /* 出題画面に置く、ギルドの入口 */
 function gdDoor(){
   var v=gdNow(),i=new Image();i.src="town/go_gd_"+heroLook()+".webp?v="+TOWN_VER;i.alt="";
-  return roadRow([i],"いつでも入れます","冒険者ギルド",v.weak?"":"あと<b>"+gdState().left+"</b>回",null,v.weak?"今日のほうびは終わり。稽古は無料":"番人を倒して、珍しい品をねらう",openGuild,"rg");}
+  return roadRow([i],"いつでも入れます","冒険者ギルド",v.weak?"":"あと<b>"+gdState().left+"</b>回",null,v.weak?"今日のほうびは終わり。稽古は無料":"依頼を受けて、珍しい品をねらう",openGuild,"rg");}
 function openGuild(){
   if(quizActive||isGuest()||document.getElementById("gd"))return;
   {const n=gdQs().n;if(n<GD_MIN){placeLack("数式や図のない、短い選択式の問題",GD_MIN,n);return;}}
   gdFont();
   const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},still=calm(),esc=escapeHtml,KEY="dq_guildsnd_v1";
-  let S=gdState(),B=null,where="",gone=false,ac=null,A=null,skip=()=>{},snd=placeSnd(KEY,.9),quiet=store.get(KEY,1)===0;
-  const ui=placeShell("gd","冒険者ギルド",()=>{if(where==="battle")return quit();if(where==="pay")return skip();if(where==="hall"||!where)return leave();hall(where==="result");}),root=ui.root;
-  const E=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},app=E("div","app"),sc=E("div","scene"),cv=E("canvas"),hud=E("div","hud"),cap=E("div","cap"),pn=E("div","panel"),bb=E("div","boss"),me=E("div","me");
-  cv.setAttribute("role","img");cv.setAttribute("aria-label","地下の祭壇にある、冒険者ギルド");cap.setAttribute("aria-live","polite");bb.hidden=me.hidden=true;sc.append(cv,hud,cap);app.append(bb,sc,pn,me);ui.show(app);
-  bb.innerHTML='<div class="nm"><b class="f">'+GD_BOSS.n+'</b><span class="wk"></span></div><div class="br"><i></i></div>';me.innerHTML='<div class="nm f"><b></b><span></span></div><div class="br hp"><i></i></div>';
+  let S=gdState(),B=null,MO=GD_MON[2],ov=null,where="",gone=false,ac=null,A=null,skip=()=>{},snd=placeSnd(KEY,.9),quiet=store.get(KEY,1)===0;
+  const ui=placeShell("gd","冒険者ギルド",()=>{if(ov)return ov();if(where==="battle")return quit();if(where==="pay")return skip();if(where==="hall"||!where)return leave();hall(where==="result");}),root=ui.root;
+  const E=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},app=E("div","app"),sc=E("div","scene"),cv=E("canvas"),hud=E("div","hud"),cap=E("div","cap"),pn=E("div","panel"),vw=E("div","vw"),bb=E("div","boss"),me=E("div","me");
+  cv.setAttribute("role","img");cv.setAttribute("aria-label","地下の祭壇にある、冒険者ギルド");cap.setAttribute("aria-live","polite");bb.hidden=me.hidden=vw.hidden=true;sc.append(cv,hud,cap);app.append(bb,sc,pn,me,vw);ui.show(app);
+  bb.innerHTML='<div class="nm"><b class="f"></b><span class="wk"></span></div><div class="br"><i></i></div>';me.innerHTML='<div class="nm f"><b></b><span></span></div><div class="br hp"><i></i></div>';
   const song=id=>{root.dataset.song=quiet?"":id;root._song=id;Snd.sync();};
   ui.back.nextSibling.replaceWith(snd.btn(()=>{quiet=!snd.on;if(A)aVol(A.out,snd.gain());song(root._song);}));
   const audio=()=>{try{if(!ac){ac=newAC();A=gdSound(ac);A.out.gain.value=snd.gain();}ac.resume();}catch(e){A=null;}},P=(k,...a)=>{if(A&&snd.on)A[k](...a);},H=k=>{if(snd.on)sfx(k);};
   const vis=()=>{if(ac)document.hidden?ac.suspend():ac.resume();};document.addEventListener("visibilitychange",vis);
   const K=gdScene(cv,still),V=K.V,P0=K.P0,tween=(o,k,to,ms)=>K.tween(o,k,to,still?Math.min(ms,60):ms),ms=n=>new Promise(r=>setTimeout(r,n));
   const leave=()=>{gone=true;B=null;session=before;K.stop();if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);placeOut(mine);walSet(coinBalance());ui.close();};
-  const show=h=>{pn.innerHTML=h;pn.querySelectorAll("canvas[data-i]").forEach(c=>K.icon(c,c.dataset.i));},on=(s,f)=>pn.querySelectorAll(s).forEach(b=>{b.onclick=()=>{audio();H("tap");f(b);};});
+  const icons=e=>{e.querySelectorAll("canvas[data-i]").forEach(c=>K.icon(c,c.dataset.i));e.querySelectorAll("canvas[data-s]").forEach(c=>K.pic(c,c.dataset.s));e.querySelectorAll("canvas[data-m]").forEach(c=>gdMoon(c,+c.dataset.m,c.dataset.n==="1"));},show=h=>{ov=null;vw.hidden=true;vw.textContent="";sc.hidden=pn.hidden=false;pn.innerHTML=h;icons(pn);},full=h=>{ov=null;sc.hidden=pn.hidden=true;pn.textContent="";vw.hidden=false;vw.innerHTML=h;icons(vw);},on=(s,f)=>app.querySelectorAll(s).forEach(b=>{b.onclick=()=>{audio();H("tap");f(b);};});
   const key=e=>{if(where!=="battle"||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||!/^[1-5]$/.test(e.key))return;const b=pn.querySelectorAll("[data-c]")[e.key-1];if(b&&!b.disabled)b.click();};document.addEventListener("keydown",key);
   const have=i=>S.inv[i]||0,wn=i=>GD_IT[i].n+(S.up[i]?" +"+S.up[i]:""),fresh=()=>{S=gdState();V.hero.kind=GD_IT[S.w].s;hud.innerHTML=where==="battle"?"":'<span class="cn">'+coinN(coinBalance())+"</span>";},desk={x:450,b:905,z:2.15};
-  const CAM={hall:{x:450,b:1085,z:1},board:{x:560,b:960,z:1.6},smith:{x:190,b:1010,z:1.7},herb:{x:710,b:1010,z:1.7},me:{x:372,b:1083,z:1.9},field:{x:450,b:1100,z:1},hero:{x:300,b:1085,z:1.5},dash:{x:520,b:1100,z:1.14}},cam=(n,now)=>{V.to={...CAM[n]};if(now)V.cam={...CAM[n]};};
+  const CAM={hall:{x:450,b:1085,z:1},smith:{x:190,b:1010,z:1.7},herb:{x:710,b:1010,z:1.7},me:{x:372,b:1083,z:1.9},field:{x:450,b:1100,z:1},hero:{x:300,b:1085,z:1.5},dash:{x:520,b:1100,z:1.14}},cam=(n,now)=>{V.to={...CAM[n]};if(now)V.cam={...CAM[n]};};
   const caption=async(t,n)=>{cap.textContent=t;cap.classList.add("on");await ms(n);cap.classList.remove("on");};
   /* 弱点。見つけたものだけ名前を出す */
   const W=()=>gdWeak(gdQs().M),weakTxt=(w,k)=>w.length?w.map((c,i)=>k>>i&1?esc(c):"？").join("、"):"なし";
@@ -4324,63 +4386,89 @@ function openGuild(){
   const menu=(w,c)=>{where=w;cam(c||w);ui.back.textContent=w==="hall"?"← 街へ戻る":"← ギルドの広間";fresh();};
   function hall(now){
     V.bg="hall";V.bag=null;V.hero.win=0;V.loot=[];V.darkTo=V.dark=0;if(now){cam("hall",true);}menu("hall");bb.hidden=me.hidden=true;song("guild");
-    show('<p class="say">'+(!S.n?"ようこそ、冒険者ギルドへ。祭壇の番人の討伐依頼が届いています。":S.left?"おかえりなさい。今日のほうびが出る戦いは、あと"+S.left+"回です。":"今日のほうびは出しきりました。稽古なら、何度でもできます。")+'</p><div class="menu"><button class="b go f" data-g="board">依頼板を見る</button><button class="b" data-g="smith">武器屋</button><button class="b" data-g="herb">薬屋</button><button class="b" data-g="gear">支度</button><button class="b" data-g="how">あそび方</button></div>');on("[data-g]",b=>GO[b.dataset.g]());}
+    show('<p class="say">'+(!S.n?"ようこそ、冒険者ギルドへ。依頼板に、討伐の依頼が貼られています。":S.left?"おかえりなさい。今日のほうびが出る戦いは、あと"+S.left+"回です。":"今日のほうびは出しきりました。稽古なら、何度でもできます。")+'</p><div class="menu"><button class="b go f" data-g="board">依頼板を見る</button><button class="b" data-g="bag">持ち物</button><button class="b" data-g="dex">図鑑</button><button class="b" data-g="smith">武器屋</button><button class="b" data-g="herb">薬屋</button><button class="b" data-g="gear">支度</button><button class="b" data-g="how">あそび方</button></div>');on("[data-g]",b=>GO[b.dataset.g]());}
   const rate=["よく出る","たまに出る","めったに出ない"];
   const GO={
-    board(){menu("board");const w=W();
-      show(head("討伐依頼 "+GD_BOSS.n)+'<div class="sb"><p>今週の弱点　<b>'+weakTxt(w,S.know)+"</b><br>ほうび　コイン"+GD_BOSS.coin.join("〜")+"枚と、下の戦利品</p>"+GD_DROP.map(([i,p,r])=>{const k=S.got[i];return row(i,k?GD_IT[i].n:"まだ見ぬ品",k?GD_IT[i].d:rate[r],'<span class="rate f">'+p+"%<small>"+(k?k+"回入手":"未入手")+"</small></span>","r"+r+(k?"":" no"));}).join("")+'<p class="sub end">率は何回倒しても変わりません。品ごとに別々に決まります。倒した回数 '+S.win+'</p></div><div class="row"><button class="b go f" data-go>'+(S.left?"戦いに行く（今日あと"+S.left+"回）":"稽古をする（ほうびなし）")+"</button></div>");on("[data-go]",()=>battle());},
-    smith(m){menu("smith");const u=S.up[S.w]||0,f=GD_FORGE[u],bal=coinBalance();
-      show(head("武器屋")+'<div class="sb"><p class="say">'+(m||"頑丈なのがそろってるぜ。番人の苔石があれば、剣も鍛えてやる。")+"</p>"+row(S.w,wn(S.w)+" を鍛える",f?"攻撃 +3。苔石"+f[0]+"個（手持ち"+have("shard")+"）とコイン"+f[1]+"枚":"これ以上は鍛えられない",f?'<button class="b s" data-f '+(have("shard")>=f[0]&&bal>=f[1]?"":"disabled")+">鍛える</button>":"")+["s1","a0","a1"].map(k=>{const i=GD_BUY[k],t=GD_IT[i];return row(i,t.n,t.d,have(i)?'<span class="sub">購入済み</span>':'<button class="b s" data-b="'+k+'" '+(bal>=t.cost?"":"disabled")+">"+t.cost+"枚</button>");}).join("")+'<p class="sub end">街のコインで買えます。</p></div>');
-      on("[data-f]",()=>{const w=S.w;gdPut("gf"+GD_IT[w].s+(u+1),f[1],0);P("hit",1);V.flash=.5;V.flashC="#ffd58a";fresh();GO.smith("できたぞ。"+wn(w)+"だ。");});
+    board(){menu("board","hall");const top=at.board||0;
+      full('<div class="gbd" tabindex="0" aria-label="依頼板"><div class="bi"><h2 class="f">依頼板</h2>'+GD_MON.map((m,i)=>{const o=gdOpen(S,i),n=m.pp==="c";return '<button class="po f'+(n?" nt":"")+(i>3?" fr":"")+(o?"":" lk")+'" data-q="'+i+'" style="left:'+SLOT[i][0]+"%;top:"+SLOT[i][1]+"%;--r:"+SLOT[i][2]+'deg"><span class="rk">'+moon(i,n)+'</span><canvas data-s="'+m.sp+'0" aria-hidden="true"></canvas><b>'+(o?m.n:"？？？")+"</b>"+(o?"<small>コイン"+m.coin.join("〜")+"枚</small>":'<span class="vh">まだ受けられません</span>')+(S.wins[m.c]?'<span class="sl">達成</span>':"")+"</button>";}).join("")+"</div></div>");
+      const b=vw.querySelector(".gbd");b.scrollTop=top;b.onscroll=()=>{at.board=b.scrollTop;};on("[data-q]",b=>paper(+b.dataset.q));},
+    bag(){at.bag=at.bag||{t:"eq",s:{}};list("bag");},
+    dex(){at.dex=at.dex||{t:"mo",s:{}};list("dex");},
+    smith(m){menu("smith");const bal=coinBalance(),fr=k=>{const i=S[k];if(!i)return "";const f=GD_FORGE[S.up[i]||0],n=gdMat(S,k);return row(i,wn(i)+" を鍛える",f?(k==="w"?"攻撃 +3。苔石":"受ける傷 -2。苔玉")+f[0]+"個分（手持ち"+n+"個分）とコイン"+f[1]+"枚":"これ以上は鍛えられない",f?'<button class="b s" data-f="'+k+'" '+(n>=f[0]&&bal>=f[1]?"":"disabled")+">鍛える</button>":"");};
+      show(head("武器屋")+'<div class="sb"><p class="say">'+(m||"頑丈なのがそろってるぜ。素材があれば、剣も防具も鍛えてやる。")+"</p>"+fr("w")+fr("a")+["s1","a0","a1"].map(k=>{const i=GD_BUY[k],t=GD_IT[i];return row(i,t.n,t.d,have(i)?'<span class="sub">購入済み</span>':'<button class="b s" data-b="'+k+'" '+(bal>=t.cost?"":"disabled")+">"+t.cost+"枚</button>");}).join("")+'<p class="sub end">街のコインで買えます。</p></div>');
+      on("[data-f]",b=>{const i=S[b.dataset.f],u=S.up[i]||0,f=GD_FORGE[u];if(!f)return;gdPut(gdFKey(i)+(u+1),f[1],0);P("hit",1);V.flash=.5;V.flashC="#ffd58a";fresh();GO.smith("できたぞ。"+wn(i)+"だ。");});
       on("[data-b]",b=>{const i=GD_BUY[b.dataset.b],t=GD_IT[i],better=!S[t.k]||S.pow(i)>S.pow(S[t.k]);gdPut("gi"+b.dataset.b,t.cost,0);if(better)gdLocal(o=>{o[t.k]=i;});H("coin");fresh();GO.smith("まいど。"+t.n+"、"+(better?"さっそく身につけていけ。":"大事に使えよ。"));});},
     herb(m){menu("herb");const bal=coinBalance();
-      show(head("薬屋")+'<div class="sb"><p class="say">'+(m||"戦いの途中でも飲めますよ。答える番なら、いつでもどうぞ。")+"</p>"+["p0","p1"].map(k=>{const i=GD_BUY[k],t=GD_IT[i];return row(i,t.n,t.d+"。手持ち"+have(i)+"個",'<button class="b s" data-b="'+k+'" '+(bal>=t.cost?"":"disabled")+">"+t.cost+"枚</button>");}).join("")+'<p class="sub end">街のコインで買えます。</p></div>');
+      show(head("薬屋")+'<div class="sb"><p class="say">'+(m||"戦いの途中でも飲めますよ。答える番なら、いつでもどうぞ。")+"</p>"+["p0","p1"].map(k=>{const i=GD_BUY[k],t=GD_IT[i];return row(i,t.n,t.d+"。手持ち"+have(i)+"個",'<button class="b s" data-b="'+k+'" '+(bal>=t.cost?"":"disabled")+">"+t.cost+"枚</button>");}).join("")+(S.seen.spore?row("spore","光る胞子を薬に替える","胞子3個（手持ち"+have("spore")+"個）で、霧露の薬1個",'<button class="b s" data-x '+(have("spore")>=3?"":"disabled")+">替える</button>"):"")+'<p class="sub end">薬は、街のコインで買えます。</p></div>');on("[data-x]",()=>{gdPut("gx1",0,0);H("goal");fresh();GO.herb("いい胞子ですね。霧露の薬にしておきました。");});
       on("[data-b]",b=>{const i=GD_BUY[b.dataset.b];gdPut("gi"+b.dataset.b,GD_IT[i].cost,0);H("coin");fresh();GO.herb(GD_IT[i].n+"ですね。お気をつけて。");});},
-    gear(){menu("gear","me");const me_=heroLook(),L=Object.keys(GD_IT).filter(i=>have(i)&&"wa".includes(GD_IT[i].k));
-      show(head("支度　レベル"+S.lv)+'<div class="sb"><p>体力 <b>'+S.hp+"</b>　攻撃 <b>"+S.atk+"</b>　受ける傷 <b>"+(S.def?"-"+S.def:"そのまま")+'</b><br><span class="sub">次のレベルまで、あと'+S.need+"の経験。正解1問で10、勝つと20</span></p>"+'<p><b>主人公の姿</b><br><span class="sub">無料で、何度でも変えられます。強さは同じです。名所でも、この姿で立ちます。</span></p><div class="hr" role="group" aria-label="主人公の姿">'+HEROS.map(([i,n],k)=>'<button data-l="'+i+'" aria-pressed="'+(i===me_)+'"><i style="background-position:'+-k*66+'px 0"></i>'+n+"</button>").join("")+"</div>"+L.map(i=>{const e=S.w===i||S.a===i;return row(i,wn(i),GD_IT[i].d,'<button class="b s '+(e?"go":"")+'" data-e="'+i+'" '+(e?"disabled":"")+">"+(e?"装備中":"装備")+"</button>",i==="sword3"?"r2":/2$/.test(i)?"r1":"");}).join("")+["potion","hipotion","shard"].filter(have).map(i=>row(i,GD_IT[i].n,GD_IT[i].d,'<span class="rate f">'+have(i)+"個</span>")).join("")+"</div>");
-      on("[data-e]",b=>{const i=b.dataset.e;gdLocal(o=>{o[GD_IT[i].k]=i;});GO.gear();});on("[data-l]",b=>{const i=b.dataset.l,old=heroLook();if(i===old)return;gdLocal(o=>{o.h=i;});K.look(n=>"town/"+n+".webp?v="+TOWN_VER).then(()=>{if(!gone&&where==="gear"){GO.gear();pn.querySelector('[data-l="'+heroLook()+'"]').focus({preventScroll:true});}}).catch(()=>{gdLocal(o=>{o.h=old;});if(!gone)toast("絵を読み込めませんでした。電波のよい所で、もう一度選んでください。");});});},
-    how(){menu("how","hall");show(head("あそび方")+'<div class="sb"><ul><li>問題に正解すると、番人を攻撃します。間違えると、番人の一撃を受けます。体力がなくなると負けですが、失うものはありません。</li><li>番人には、週ごとに変わる弱点のカテゴリーがあります。その問題に正解すると、1.6倍の傷を与えます。問題は4問ごとに、弱点とほかのカテゴリーが混ざります。</li><li>勝つと、コインを少しと、運がよければ品を落とします。月渦の大剣が出るのは2%です。率はいつも同じです。</li><li>ほうびが出る戦いは1日'+GD_DAY+"回までです。そのあとは稽古になり、討伐の報酬、品、経験はもらえません。1問でも答えると、途中で退いても1回に数えます。</li><li>正解すると経験がたまり、レベルが上がります。負けても経験は残ります。</li><li>答えは、ふだんの出題と同じように成績に残り、街の建物も育ちます。</li><li>正解した分のコインは、戦いのあとに受付で受け取ります。同じ問題でもらえるのは1日1回です。1日の目標を達成したお祝いだけは、街で受け取ります。</li></ul></div>");}};
+    gear(){menu("gear","me");const me_=heroLook();
+      show(head("支度　レベル"+S.lv)+'<div class="sb"><p>体力 <b>'+S.hp+"</b>　攻撃 <b>"+S.atk+"</b>　受ける傷 <b>"+(S.def?"-"+S.def:"そのまま")+'</b><br><span class="sub">次のレベルまで、あと'+S.need+"の経験。正解1問で10、勝つと20</span></p>"+'<p><b>主人公の姿</b><br><span class="sub">無料で、何度でも変えられます。強さは同じです。名所でも、この姿で立ちます。</span></p><div class="hr" role="group" aria-label="主人公の姿">'+HEROS.map(([i,n],k)=>'<button data-l="'+i+'" aria-pressed="'+(i===me_)+'"><i style="background-position:'+-k*66+'px 0"></i>'+n+"</button>").join("")+"</div>"+["w","a","c"].map(k=>S[k]?row(S[k],wn(S[k]),GD_KIND[k]+"。"+GD_IT[S[k]].d):"").join("")+'</div><div class="row"><button class="b" data-g="bag">持ち物で装備を替える</button></div>');on("[data-g]",()=>GO.bag());
+      on("[data-l]",b=>{const i=b.dataset.l,old=heroLook();if(i===old)return;gdLocal(o=>{o.h=i;});K.look(n=>"town/"+n+".webp?v="+TOWN_VER).then(()=>{if(!gone&&where==="gear"){GO.gear();pn.querySelector('[data-l="'+heroLook()+'"]').focus({preventScroll:true});}}).catch(()=>{gdLocal(o=>{o.h=old;});if(!gone)toast("絵を読み込めませんでした。電波のよい所で、もう一度選んでください。");});});},
+    how(){menu("how","hall");show(head("あそび方")+'<div class="sb"><ul><li>依頼板から依頼を選びます。ランクは、新月、三日月、半月、十三夜、満月、蒼月の順に難しくなり、敵が強く、問題もむずかしくなります。半月までは最初から受けられます。その上は、1つ前のランクに勝つと受けられます。</li><li>問題に正解すると、敵を攻撃します。間違えると、敵の一撃を受けます。体力がなくなると負けですが、失うものはありません。</li><li>敵には、週ごとに変わる弱点のカテゴリーがあります（どの敵も同じです）。その問題に正解すると、1.6倍の傷を与えます。</li><li>勝つと、コインを少しと、運がよければ品を落とします。敵ごとに落とす品がちがい、率はいつも同じです。見つけた品と倒した敵は、図鑑に残ります。</li><li>武器、防具、お守りは、持ち物で1つずつ装備できます。2つ目の同じ品は、素材に変わります。</li><li>ほうびが出る戦いは、どのランクも合わせて1日'+GD_DAY+"回までです。そのあとは稽古になり、討伐の報酬、品、経験はもらえず、次のランクも開きません。1問でも答えると、途中で退いても1回に数えます。</li><li>正解すると経験がたまり、レベルが上がります。負けても経験は残ります。</li><li>答えは、ふだんの出題と同じように成績に残り、街の建物も育ちます。</li><li>正解した分のコインは、戦いのあとに受付で受け取ります。同じ問題でもらえるのは1日1回です。1日の目標を達成したお祝いだけは、街で受け取ります。</li></ul></div>");}};
+  /* 依頼板の紙の位置（横%、縦%、傾き）。絵（tools/building/guild/board.py の SL）と同じ */
+  const SLOT=[[28.67,28.12,-2.4],[72,29.18,1.8],[29.33,53.65,1.6],[71.56,54.47,-2.2],[28.22,79.18,-1.2],[71.11,80,2]],at={},moon=(i,n)=>'<canvas data-m="'+i+'" data-n="'+(n?1:0)+'" aria-hidden="true"></canvas>'+GD_RANK[i];
+  /* 依頼書を手に取る */
+  function paper(i){
+    const m=GD_MON[i],o=gdOpen(S,i),n=m.pp==="c",w=W(),d=E("div","gov");d.setAttribute("role","dialog");d.setAttribute("aria-label","依頼書");
+    d.innerHTML='<div class="gpp p'+m.pp+(n?" nt":"")+(o?"":" lk")+'"><div class="pi"><p class="rk f">'+moon(i,n)+'</p><h2 class="f">'+(o?m.n:"？？？")+'</h2><canvas class="mc" data-s="'+m.sp+'0" aria-hidden="true"></canvas><p class="tx">'+(o?m.d:"「"+GD_RANK[i-1]+"」の依頼を達成すると、受けられます。")+"</p><dl><dt>出る問題</dt><dd>"+m.q+'</dd><dt>今週の弱点</dt><dd class="wk">'+weakTxt(w,S.know)+"</dd><dt>敵の強さ</dt><dd>体力"+m.hp+"　攻撃"+m.atk+"</dd><dt>目安</dt><dd>レベル"+m.lv+"から</dd><dt>報酬</dt><dd>コイン"+m.coin.join("〜")+"枚と品</dd></dl><div class=\"dr\">"+m.drop.map(([k,p,r])=>'<button data-d="'+k+'" class="'+(S.seen[k]?"":"no")+'" aria-label="'+(S.seen[k]?GD_IT[k].n:"まだ見ぬ品")+" "+p+'%">'+ico(k)+p+"%</button>").join("")+'</div></div></div><div class="row"><button class="b" data-z>板に戻す</button><button class="b go f" data-go '+(o?"":"disabled")+">"+(!o?"まだ受けられません":S.left?"この依頼を受ける":"稽古として受ける")+'</button></div><p class="nx">'+(S.left?"ほうびが出る戦いは、今日あと"+S.left+"回":"今日のほうびは終わりました（稽古はほうびなし）")+"</p>";
+    vw.append(d);icons(d);const back=vw.querySelector('[data-q="'+i+'"]'),close=()=>{ov=null;d.remove();back.focus({preventScroll:true});};ov=close;d.onclick=e=>{if(e.target===d)close();};on("[data-z]",close);on("[data-d]",b=>{const k=b.dataset.d;toast(S.seen[k]?GD_IT[k].n+"。"+GD_IT[k].d:"まだ見ぬ品（"+GD_KIND[GD_IT[k].k]+"）。"+rate[gdRare(k)]);});
+    const go=d.querySelector("[data-go]");go.focus({preventScroll:true});on("[data-go]",async b=>{if(b.disabled)return;b.disabled=true;P("drop");d.querySelector(".gpp").insertAdjacentHTML("beforeend",'<span class="sm f">受注</span>');await ms(still?60:620);if(!gone&&where==="board"&&d.isConnected)battle(i);});}
+  /* 持ち物(bag)と図鑑(dex)。上にますを並べ、選んだものの説明を下に出す */
+  function list(w){
+    menu(w,"hall");const bag=w==="bag",L=at[w],t=L.t,all=Object.keys(GD_IT),T=bag?[["eq","装備"],["ma","薬と素材"],["tw","街の品"]]:[["mo","モンスター"],["it","品"]],town=SHOP.filter(x=>hasItem(x.id));
+    const ids=t==="mo"?GD_MON.map(m=>m.c):t==="it"?all:t==="tw"?town.map(x=>x.id):all.filter(i=>have(i)&&(t==="eq"?"wac":"um").includes(GD_IT[i].k)),s=ids.includes(L.s[t])?L.s[t]:ids[0],nS=(a,n)=>'<span>発見 <b class="f">'+a+"</b> / "+n+"</span>";
+    const pick=(i,c,h,l)=>'<button class="gce '+c+'" data-p="'+i+'" aria-pressed="'+(s===i)+'" aria-label="'+l+'">'+h+"</button>",cell=i=>{if(t==="mo"){const k=ids.indexOf(i),m=GD_MON[k],o=S.wins[i],n=o?m.n:"？？？";return pick(i,o?"":"no",'<span class="rk f">'+moon(k,1)+'</span><canvas data-s="'+m.sp+'0"></canvas><span>'+n+"</span>",GD_RANK[k]+" "+(o?n:"まだ倒していない"));}
+      if(t==="tw")return pick(i,"",'<img src="town/si_'+i+".webp?v="+TOWN_VER+'" alt="">',SHOP.find(x=>x.id===i).n);const x=GD_IT[i],o=S.seen[i];return pick(i,"g"+gdRare(i)+(o?"":" no"),ico(i)+(bag&&t==="ma"?"<em>"+have(i)+"</em>":"")+(bag&&S[x.k]===i?"<u>装備</u>":""),(o?x.n:"まだ見ぬ品")+(bag&&t==="ma"?" "+have(i)+"個":""));};
+    let d="";if(!s)d='<p class="nn">'+(t==="tw"?"街のお店で買った品が、ここに並びます。":"まだ何も持っていません。")+"</p>";
+    else if(t==="mo"){const k=ids.indexOf(s),m=GD_MON[k],o=S.wins[s];d='<canvas class="'+(o?"":"no")+'" data-s="'+m.sp+'0"></canvas><div><h3 class="f">'+(o?m.n:"？？？")+"</h3><p>"+(o?m.d:"まだ倒していません。")+'</p><p class="sub">'+(o?"倒した回数 "+o+"　落とす品 "+m.drop.filter(q=>S.seen[q[0]]).length+"/"+m.drop.length+" 発見":gdOpen(S,k)?"依頼板の「"+GD_RANK[k]+"」の依頼に勝つと、記録されます":"「"+GD_RANK[k-1]+"」の依頼を達成すると、受けられます")+"</p></div>";}
+    else if(t==="tw"){const x=SHOP.find(x=>x.id===s);d='<img src="town/si_'+s+".webp?v="+TOWN_VER+'" alt=""><div><h3 class="f">'+x.n+"</h3><p>"+x.fx+'</p><p class="sub">街のお店で買った品。ギルドの戦いでは使いません</p></div>';}
+    else{const x=GD_IT[s],o=S.seen[s],e=S[x.k]===s;d='<canvas class="'+(o?"":"no")+'" data-i="'+s+'"></canvas><div><h3 class="f g'+gdRare(s)+'">'+(o?wn(s):"まだ見ぬ品")+"</h3><p>"+GD_KIND[x.k]+"。"+(o?x.d:rate[gdRare(s)])+"</p>"+(t==="eq"?(S.up[s]?'<p class="sub">鍛えて'+(x.k==="w"?"攻撃 +":"受ける傷 -")+S.pow(s)+"</p>":"")+'<button class="b s '+(e?"go":"")+'" data-e '+(e?"disabled":"")+">"+(e?"装備中":"装備する")+"</button>":'<p class="sub">'+gdFrom(s,S)+(S.got[s]?"。"+S.got[s]+"回入手":"")+"</p>")+"</div>";}
+    const old=vw.querySelector(".ggr"),y=old&&L.o===t?old.scrollTop:0;L.o=t;
+    full('<div class="hd"><h2 class="f">'+(bag?"持ち物":"図鑑")+"</h2>"+(bag?"":t==="mo"?nS(GD_MON.filter(m=>S.wins[m.c]).length,GD_MON.length):nS(all.filter(i=>S.seen[i]).length,all.length))+'</div><div class="gtb" role="tablist">'+T.map(([k,n])=>'<button role="tab" aria-selected="'+(k===t)+'" data-t="'+k+'">'+n+"</button>").join("")+"</div>"+(t==="eq"?'<div class="hm"><canvas data-s="g'+GD_IT[S.w].s+'0"></canvas><dl>'+["w","a","c"].map(k=>"<dt>"+GD_KIND[k]+"</dt><dd>"+(S[k]?wn(S[k]):"なし")+"</dd>").join("")+"</dl></div>":"")+'<div class="ggr '+t+'">'+ids.map(cell).join("")+'</div><div class="gds" aria-live="polite">'+d+"</div>");vw.querySelector(".ggr").scrollTop=y;
+    on("[data-t]",b=>{L.t=b.dataset.t;list(w);vw.querySelector('[data-t="'+L.t+'"]').focus({preventScroll:true});});on("[data-p]",b=>{L.s[t]=b.dataset.p;list(w);vw.querySelector('[data-p="'+b.dataset.p+'"]').focus({preventScroll:true});});on("[data-e]",()=>{gdLocal(o=>{o[GD_IT[s].k]=s;});list(w);});}
   cv.addEventListener("click",e=>{if(where!=="hall")return;const [x,y]=K.at(e),k=x<330&&y>560?"smith":x>680&&y>560?"herb":x>550&&y>640&&y<900?"board":Math.abs(x-372)<80&&y>860?"gear":Math.abs(x-450)<110&&y>640?"board":"";if(k){audio();H("tap");GO[k]();}});
   /* ---- 戦い。途中の控え（cur）は、閉じたときに次に入った所で「退いた」として書く ---- */
-  const b36=n=>Math.min(35,n).toString(36),code=(r,x,d,k)=>"gb0"+r+Math.min(1295,x.xp).toString(36).padStart(2,"0")+b36(d)+b36(x.p)+b36(x.h)+(k!=null?k:x.k)+x.g,keepCur=()=>{if(B&&B.real)gdLocal(o=>{o.cur={t:B.t,xp:B.xp,p:B.p,h:B.h,k:B.k,g:B.g};});},done=(r,coin,bits)=>{if(!B.real)return;gdPut(code(r,B,bits),0,coin,B.t);gdLocal(o=>{delete o.cur;});};
-  function settle(){const c=gdLocal().cur;if(!c)return false;gdLocal(o=>{delete o.cur;});const n=v=>Math.max(0,Math.floor(Number(v))||0);if(!(c.t>lwv("r|"+currentUser))||!(c.t<=Date.now())||!/^[0-9a-z]{2}$/.test(c.g))return false;gdPut(code("q",{xp:n(c.xp),p:n(c.p),h:n(c.h),g:c.g},0,n(c.k)&3),0,0,c.t);return true;}
+  const b36=n=>Math.min(35,n).toString(36),code=(r,x,d,k)=>"gb"+x.m+r+Math.min(1295,x.xp).toString(36).padStart(2,"0")+b36(d)+b36(x.p)+b36(x.h)+(k!=null?k:x.k)+x.g,keepCur=()=>{if(B&&B.real)gdLocal(o=>{o.cur={t:B.t,m:B.m,xp:B.xp,p:B.p,h:B.h,k:B.k,g:B.g};});},done=(r,coin,bits)=>{if(!B.real)return;gdPut(code(r,B,bits),0,coin,B.t);gdLocal(o=>{delete o.cur;});};
+  function settle(){const c=gdLocal().cur;if(!c)return false;gdLocal(o=>{delete o.cur;});const n=v=>Math.max(0,Math.floor(Number(v))||0);if(!(c.t>lwv("r|"+currentUser))||!(c.t<=Date.now())||!/^[0-9a-z]{2}$/.test(c.g))return false;gdPut(code("q",{m:gdMon(c.m)?c.m:"0",xp:n(c.xp),p:n(c.p),h:n(c.h),g:c.g},0,n(c.k)&3),0,0,c.t);return true;}
+  /* 敵のランクに合う難しさの問題。足りなければ、ほかの難しさも出る */
+  const fits=q=>!MO.df.length||MO.df.includes(+q.difficulty);
   /* 4問ごとに、弱点とほかのカテゴリーが必ず混ざる。低い画面では、送らずに読める短い問題を先に出す */
-  function pick(){if(!B.order.length){const o=shuffle([...B.M.keys()].filter(c=>!B.weak.includes(c))).slice(0,4-B.weak.length);B.order=shuffle(B.weak.concat(o));}
+  function pick(){if(!B.order.length){const a=[...B.M.keys()].filter(c=>!B.weak.includes(c)),h=a.filter(c=>B.M.get(c).some(fits)),o=shuffle(h.length>1?h:a).slice(0,4-B.weak.length);B.order=shuffle(B.weak.concat(o));}
     const c=B.order.shift(),short=q=>innerHeight>640||q.question.length<=50&&q.choices.length<5&&q.choices.every(x=>String(x).length<=18),free=l=>{const f=l.filter(q=>!B.used.has(q.id));return f.find(short)||f[0];};let q=free(B.M.get(c)),k=c;if(!q)for(const [n,l] of shuffle([...B.M])){if(q=free(l)){k=n;break;}}if(!q){B.used.clear();q=B.M.get(c)[0];}B.used.add(q.id);return {q,c:k};}
-  const bars=()=>{bb.querySelector("i").style.width=100*B.bhp/GD_BOSS.hp+"%";me.querySelector("i").style.width=100*B.hp/S.hp+"%";me.querySelector("b").textContent="レベル"+S.lv+(B.real?"":"　稽古");me.querySelector("span").textContent=B.hp+" / "+S.hp;bb.querySelector(".wk").innerHTML="弱点 "+weakTxt(B.weak,B.k);};
-  async function battle(){
-    fresh();where="battle";fresh();const Q=gdQs();delete mine.ht;
-    const m=B={real:S.left>0,t:Date.now(),hp:S.hp,bhp:GD_BOSS.hp,log:[],order:[],M:Q.M,weak:gdWeak(Q.M),used:new Set(),xp:0,p:0,h:0,k:S.know,g:gdGenre(),earn:0,paid:0,goal:0,busy:true};
-    ui.back.textContent="← 退く";Object.assign(V.boss,{f:0,x:260,y:0,show:true,cr:0});Object.assign(V.hero,{f:0,x:-260,y:0,win:0});V.loot=[];V.bg="field";V.darkTo=V.dark=0;V.flash=1;V.flashC="#000";cam("field",true);V.cam.z=1.3;song("saidan");bb.hidden=me.hidden=false;bars();
-    show('<p class="q">祭壇の前に、番人が立ちふさがった。</p>');tween(V.hero,"x",0,600);await tween(V.boss,"x",0,700);if(B!==m)return;P("slam");V.shake=14;await caption(GD_BOSS.n,S.n?450:900);if(B===m)ask();}
-  function ask(){B.busy=false;const x=pick();B.q=x.q;B.c=x.c;B.ch=shuffle(x.q.choices.map((t,i)=>[String(t),i===+x.q.answer]));drawQ();}
+  const bars=()=>{bb.querySelector("i").style.width=100*B.bhp/MO.hp+"%";me.querySelector("i").style.width=100*B.hp/S.hp+"%";me.querySelector("b").textContent="レベル"+S.lv+(B.real?"":"　稽古");me.querySelector("span").textContent=B.hp+" / "+S.hp;bb.querySelector(".wk").innerHTML="弱点 "+weakTxt(B.weak,B.k);};
+  async function battle(i){
+    fresh();if(!gdOpen(S,i))return;where="battle";MO=GD_MON[i];V.boss.m=MO;fresh();const Q=gdQs();delete mine.ht;if(MO.df.length)Q.M.forEach(l=>l.sort((a,b)=>fits(b)-fits(a)));
+    const m=B={m:MO.c,i,real:S.left>0,t:Date.now(),hp:S.hp,bhp:MO.hp,st:0,log:[],order:[],M:Q.M,weak:gdWeak(Q.M),used:new Set(),xp:0,p:0,h:0,k:S.know,g:gdGenre(),earn:0,paid:0,goal:0,busy:true};
+    ui.back.textContent="← 退く";Object.assign(V.boss,{f:0,x:260,y:0,show:true,cr:0});Object.assign(V.hero,{f:0,x:-260,y:0,win:0});V.loot=[];V.bg="field";V.darkTo=V.dark=0;V.flash=1;V.flashC="#000";cam("field",true);V.cam.z=1.3;song("saidan");bb.hidden=me.hidden=false;bb.querySelector("b").textContent=MO.n;bars();
+    show('<p class="q">'+MO.go+"</p>");tween(V.hero,"x",0,600);await tween(V.boss,"x",0,700);if(B!==m)return;P("slam");V.shake=14;await caption(MO.n,S.n?450:900);if(B===m)ask();}
+  function ask(){B.busy=false;const x=pick();B.q=x.q;B.c=x.c;B.cut=-1;B.ch=shuffle(x.q.choices.map((t,i)=>[String(t),i===+x.q.answer]));drawQ();}
   const wide=()=>Math.max(...B.ch.map(c=>c[0].length))>18;
-  function drawQ(){const q=B.q,i=B.weak.indexOf(B.c),w=i>=0&&B.k>>i&1;
-    show('<div class="sb"><p class="cat'+(w?" w":"")+'">'+esc(B.c)+(w?"　弱点":"")+'</p><p class="q'+(q.question.length>40?" lg":"")+'">'+esc(q.question)+'</p><div class="ch'+(wide()?" one":"")+'">'+B.ch.map((c,n)=>'<button data-c="'+n+'">'+esc(c[0])+"</button>").join("")+"</div></div>"+(B.real?'<div class="row">'+["potion","hipotion"].map(i=>[i,left(i)]).filter(([i,n])=>i==="potion"||n).map(([i,n])=>'<button class="b s" data-u="'+i+'" '+(n&&B.hp<S.hp?"":"disabled")+">"+GD_IT[i].n+" "+n+"個</button>").join("")+"</div>":""));
+  function drawQ(){const q=B.q,i=B.weak.indexOf(B.c),w=i>=0&&B.k>>i&1,leaf=S.c==="clover"&&!B.cl?'<button class="b s" data-k>四つ葉を使う</button>':"";
+    show('<div class="sb"><p class="cat'+(w?" w":"")+'">'+esc(B.c)+(w?"　弱点":"")+'</p><p class="q'+(q.question.length>40?" lg":"")+'">'+esc(q.question)+'</p><div class="ch'+(wide()?" one":"")+'">'+B.ch.map((c,n)=>'<button data-c="'+n+'"'+(n===B.cut?' class="ct" disabled':"")+">"+esc(c[0])+"</button>").join("")+"</div></div>"+(B.real||leaf?'<div class="row">'+leaf+(B.real?["potion","hipotion"].map(i=>[i,left(i)]).filter(([i,n])=>i==="potion"||n).map(([i,n])=>'<button class="b s" data-u="'+i+'" '+(n&&B.hp<S.hp?"":"disabled")+">"+GD_IT[i].n+" "+n+"個</button>").join(""):"")+"</div>":""));on("[data-k]",()=>{if(B.busy||B.cl)return;const a=B.ch.map((c,n)=>n).filter(n=>!B.ch[n][1]);B.cut=a[Math.random()*a.length|0];B.cl=1;mine.lens=B.q.id;H("goal");drawQ();});
     pn.querySelectorAll("[data-c]").forEach(b=>{b.onclick=()=>{audio();answer(+b.dataset.c);};});on("[data-u]",b=>drink(b.dataset.u));
     const e=pn.querySelector(".sb"),more=()=>e.classList.toggle("more",e.scrollHeight-e.clientHeight-e.scrollTop>6);e.onscroll=more;more();}
   const left=i=>have(i)-(i==="potion"?B.p:B.h);
-  function drink(i){if(!B||B.busy||left(i)<1)return;B[i==="potion"?"p":"h"]++;const h=Math.min(GD_IT[i].heal,S.hp-B.hp);B.hp+=h;keepCur();K.pop(P0.hero[0],P0.hero[1]-190,"+"+h,"#b6f09a");K.heal();H("goal");bars();drawQ();}
+  function drink(i){if(!B||B.busy||left(i)<1)return;B[i==="potion"?"p":"h"]++;const h=Math.min(S.heal(i),S.hp-B.hp);B.hp+=h;keepCur();K.pop(P0.hero[0],P0.hero[1]-190,"+"+h,"#b6f09a");K.heal();H("goal");bars();drawQ();}
   async function answer(n){
-    if(!B||B.busy)return;B.busy=true;const m=B,q=B.q,ok=B.ch[n][1],h=V.hero,b=V.boss,dead=()=>B!==m;B.log.push({q,ok,my:B.ch[n][0]});{const n=placeRec(mine,q,ok);if(n){B.earn+=n;B.paid++;}B.goal+=session.step.coinGoal||0;}if(ok)B.xp+=10;
-    pn.querySelectorAll("[data-c]").forEach((x,k)=>{x.disabled=true;x.className=B.ch[k][1]?"ok":k===n?"ng":"dim";});pn.querySelectorAll("[data-u]").forEach(x=>{x.disabled=true;});
+    if(!B||B.busy)return;B.busy=true;const m=B,q=B.q,ok=B.ch[n][1],h=V.hero,b=V.boss,dead=()=>B!==m;B.log.push({q,ok,my:B.ch[n][0]});{const n=placeRec(mine,q,ok);mine.lens=null;if(n){B.earn+=n;B.paid++;}B.goal+=session.step.coinGoal||0;}if(ok)B.xp+=10;
+    pn.querySelectorAll("[data-c]").forEach((x,k)=>{x.disabled=true;x.className=B.ch[k][1]?"ok":k===n?"ng":k===B.cut?"ct":"dim";});pn.querySelectorAll("[data-u]").forEach(x=>{x.disabled=true;});
     if(ok){
-      const wi=B.weak.indexOf(B.c),moon=S.w==="sword3"&&!B.hitOnce,w=wi>=0||moon,blue=h.kind===3;B.hitOnce=1;if(wi>=0)B.k|=1<<wi;const d=Math.round(S.atk*(w?1.6:1)*(.96+Math.random()*.08)),kill=d>=B.bhp;keepCur();H("ok");h.f=2;
+      const wi=B.weak.indexOf(B.c),moon=S.w==="sword3"&&!B.hitOnce,w=wi>=0||moon,blue=h.kind===3;B.hitOnce=1;if(wi>=0)B.k|=1<<wi;const tri=++B.st%3===0&&S.w==="sword5",d=Math.round(S.atk*(w?1.6:1)*(tri?1.5:1)*(.96+Math.random()*.08)),kill=d>=B.bhp;keepCur();H("ok");h.f=2;
       if(kill){V.darkTo=.6;cam("hero");await ms(520);if(dead())return;cam("dash");}else await ms(130);if(dead())return;P("swing");h.f=3;await tween(h,"x",215,kill?110:150);if(dead())return;
-      const X=P0.boss[0]-50,Y=P0.boss[1]-235;if(kill){for(const [a,r] of [[-.5,15],[.62,11]])V.fx.push({k:"line",x:X+10,y:Y-5,r,a,c:blue?"#8dd0ff":"#8dffe0",t:0,l:.7});V.flash=.9;V.flashC="#fff";}
+      const X=P0.boss[0]-50,Y=P0.boss[1]-MO.hy;if(kill){for(const [a,r] of [[-.5,15],[.62,11]])V.fx.push({k:"line",x:X+10,y:Y-5,r,a,c:blue?"#8dd0ff":"#8dffe0",t:0,l:.7});V.flash=.9;V.flashC="#fff";}
       V.fx.push({k:"slash",x:X,y:Y,r:w?230:170,a:-.5,c:blue?"#5ab4ff":w?"#ffb53a":"#8dffe0",t:0,l:.34});if(w)V.fx.push({k:"star",x:X,y:Y,r:300,c:"#ffcf6a",t:0,l:.4});b.fl=.09;b.f=4;b.x=w?34:16;V.shake=kill?26:w?20:9;if(w&&!kill){V.flash=.45;V.flashC="#fff3cf";}
-      K.burst(X,Y,kill?60:w?34:16,["#8b9098","#6c727b","#6f9a3c"].concat(w?["#ffc24a","#fff"]:[]),w?1.4:1);P("hit",w);if(w)K.pop(X,Y-110,wi>=0?"弱点！":"月渦！","#ffd76a",.8);K.pop(X+20,Y-20,d,w?"#ffe9a8":"#fff",kill?2:w?1.5:1.1);
+      K.burst(X,Y,kill?60:w?34:16,MO.pc.concat(w?["#ffc24a","#fff"]:[]),w?1.4:1);P("hit",w);if(w)K.pop(X,Y-110,wi>=0?"弱点！":"月渦！","#ffd76a",.8);if(tri)K.pop(X-10,Y-(w?170:110),"三連！","#9fe6ff",.8);K.pop(X+20,Y-20,d,w?"#ffe9a8":"#fff",kill?2:w?1.5:1.1);
       B.bhp=Math.max(0,B.bhp-d);bars();await ms(kill?650:w?260:170);if(dead())return;if(kill){V.darkTo=0;cam("field");}tween(h,"x",0,220).then(()=>{if(!h.win)h.f=0;});await ms(200);if(dead())return;b.x=0;if(B.bhp<=0)return win();b.f=0;await ms(180);
     }else{
-      keepCur();H("ng");await ms(420);if(dead())return;b.f=2;await ms(260);if(dead())return;b.f=3;await tween(b,"x",-150,130);if(dead())return;const d=Math.max(5,GD_BOSS.atk-S.def);P("slam");V.shake=24;h.f=4;h.fl=.09;V.fx.push({k:"ring",x:P0.hero[0]+40,y:P0.hero[1]-10,r:260,c:"#ffd28a",t:0,l:.5});K.burst(P0.hero[0]+40,P0.hero[1]-20,24,["#8d8a80","#6b6a5f","#5c7a3a"],1.1);
-      B.hp=Math.max(0,B.hp-d);K.pop(P0.hero[0],P0.hero[1]-190,d,"#ff8a78",1.15);bars();tween(h,"x",-40,160);await ms(460);if(dead())return;tween(b,"x",0,260);b.f=0;if(B.hp<=0)return lose();await tween(h,"x",0,160);if(dead())return;h.f=0;await ms(280);}
+      B.st=0;keepCur();H("ng");await ms(420);if(dead())return;b.f=2;await ms(260);if(dead())return;b.f=3;await tween(b,"x",-150,130);if(dead())return;const d=Math.max(5,MO.atk-S.def),hold=S.c==="tear"&&!B.tr&&B.hp>1&&d>=B.hp;P("slam");V.shake=24;h.f=4;h.fl=.09;V.fx.push({k:"ring",x:P0.hero[0]+40,y:P0.hero[1]-10,r:260,c:"#ffd28a",t:0,l:.5});K.burst(P0.hero[0]+40,P0.hero[1]-20,24,["#8d8a80","#6b6a5f","#5c7a3a"],1.1);
+      B.hp=hold?1:Math.max(0,B.hp-d);K.pop(P0.hero[0],P0.hero[1]-190,d,"#ff8a78",1.15);if(hold){B.tr=1;K.pop(P0.hero[0]+30,P0.hero[1]-270,"こらえた！","#9ff5e0",.8);}if(S.c==="crown"&&B.bhp>1){const t=Math.min(B.bhp-1,Math.floor(d/2));B.bhp-=t;b.fl=.09;K.pop(P0.boss[0]-60,P0.boss[1]-MO.hy-20,t,"#ff9ab0",.9);}bars();tween(h,"x",-40,160);await ms(460);if(dead())return;tween(b,"x",0,260);b.f=0;if(B.hp<=0)return lose();await tween(h,"x",0,160);if(dead())return;h.f=0;await ms(280);}
     if(!dead())ask();}
   async function win(){
-    const m=B,b=V.boss,h=V.hero,inv=S.inv,lv=S.lv;h.win=1;B.busy=true;let bits=0,coin=0;if(B.real){B.xp+=20;coin=GD_BOSS.coin[0]+Math.floor(Math.random()*(GD_BOSS.coin[1]-GD_BOSS.coin[0]+1));GD_DROP.forEach((d,i)=>{if(Math.random()*100<d[1])bits|=1<<i;});}
-    const D=GD_DROP.filter((d,i)=>bits>>i&1),conv={};D.forEach(d=>{if(GD_DUP[d[0]]&&inv[d[0]])conv[d[0]]=1;});done("w",coin,bits); /* ここで書くので、演出の途中で閉じてもほうびは残る */
+    const m=B,b=V.boss,h=V.hero,inv=S.inv,lv=S.lv;h.win=1;B.busy=true;let bits=0,coin=0;if(B.real){B.xp+=20;coin=MO.coin[0]+Math.floor(Math.random()*(MO.coin[1]-MO.coin[0]+1));MO.drop.forEach((d,i)=>{if(Math.random()*100<d[1])bits|=1<<i;});}
+    const next=B.real&&!gdOpen(S,B.i+1)&&B.i<5?GD_RANK[B.i+1]:"",D=MO.drop.filter((d,i)=>bits>>i&1),conv={};D.forEach(d=>{if(GD_DUP[d[0]]&&inv[d[0]])conv[d[0]]=1;});done("w",coin,bits); /* ここで書くので、演出の途中で閉じてもほうびは残る */
     b.f=5;P("crumble");V.shake=18;await ms(260);await tween(b,"cr",1,1000);b.show=false;if(B!==m)return;h.f=5;H("finish");
-    const rare=D.some(d=>d[2]===2);cam("field");if(D.length){const n=D.length;D.forEach((d,k)=>V.loot.push({id:d[0],r:d[2],x:d[2]===2?560:540+(k-(n-1)/2)*(n>3?84:104),y:d[2]===2?810:935,t:d[2]===2?-.7:-k*.16}));if(rare){V.darkTo=.5;await ms(500);P("rare");V.shake=10;V.flash=.7;V.flashC="#9fd4ff";await caption("月渦の大剣",1500);}else await ms(500+n*160);}else await ms(300);
-    if(B===m)pay("番人を倒した",{coin,D,conv,lv,win:1});}
+    const rare=D.some(d=>d[2]===2);cam("field");if(D.length){const n=D.length;D.forEach((d,k)=>V.loot.push({id:d[0],r:d[2],x:d[2]===2?560:540+(k-(n-1)/2)*(n>3?84:104),y:d[2]===2?810:935,t:d[2]===2?-.7:-k*.16}));if(rare){V.darkTo=.5;await ms(500);P("rare");V.shake=10;V.flash=.7;V.flashC="#9fd4ff";await caption(GD_IT[D.find(d=>d[2]===2)[0]].n,1500);}else await ms(500+n*160);}else await ms(300);
+    if(B===m)pay(MO.s+"を倒した",{coin,D,conv,lv,next,win:1});}
   async function lose(){const m=B,lv=S.lv;B.busy=true;done("l",0,0);V.hero.f=4;V.darkTo=.6;await caption("力尽きた",900);if(B===m)pay("街へ運ばれた",{lv});}
   function quit(){if(!B||B.bhp<=0||B.hp<=0)return;const lv=S.lv;if(!B.log.length){B=null;gdLocal(o=>{delete o.cur;});return hall(true);}done("q",0,0);pay("戦いから退いた",{lv});}
   /* 受付で報酬を受け取る。コインはもう残高に入っているので、ここでは見せるだけ。渡す分がなければ、そのまま結果へ */
@@ -4388,27 +4476,27 @@ function openGuild(){
     const m=B,coin=r.coin||0,sum=coin+B.earn;if(!sum)return result(t,r);where="pay";V.bg="hall";V.loot=[];V.darkTo=V.dark=0;V.hero.win=0;V.bag={t:still?9:-.35,open:0};V.cam={...desk,z:1.9};V.to={...desk};V.flash=1;V.flashC="#000";song("guild");bb.hidden=me.hidden=true;ui.back.textContent="← 結果を見る";
     const now=coinBalance(),pill=n=>{hud.innerHTML='<span class="cn">'+coinN(n)+"</span>";};pill(now-sum);let over=false,tm=0;const on1=()=>!gone&&where==="pay"&&B===m;
     skip=()=>{if(over||!on1())return;over=true;clearInterval(tm);result(t,r);};setTimeout(()=>{if(on1())P("drop");},still?0:520);
-    show('<p class="say">'+(!B.real?"稽古、お疲れさまでした。正解した分の報酬です。":r.win?"番人の討伐、確かに見届けました。こちらが報酬です。":"ご無事でなによりです。正解した分の報酬をお渡しします。")+'</p><div class="sum">'+(coin?"<p><span>討伐の報酬</span><b>"+coinN(coin)+"</b></p>":"")+(B.earn?"<p><span>正解の報酬（"+B.paid+"問）</span><b>"+coinN(B.earn)+"</b></p>":"")+'</div><div class="row"><button class="b go f" data-take>報酬を受け取る</button></div>');
+    show('<p class="say">'+(!B.real?"稽古、お疲れさまでした。正解した分の報酬です。":r.win?MO.s+"の討伐、確かに見届けました。こちらが報酬です。":"ご無事でなによりです。正解した分の報酬をお渡しします。")+'</p><div class="sum">'+(coin?"<p><span>討伐の報酬</span><b>"+coinN(coin)+"</b></p>":"")+(B.earn?"<p><span>正解の報酬（"+B.paid+"問）</span><b>"+coinN(B.earn)+"</b></p>":"")+'</div><div class="row"><button class="b go f" data-take>報酬を受け取る</button></div>');
     pn.querySelector("[data-take]").onclick=async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;audio();V.bag.t=Math.max(V.bag.t,.6);V.bag.open=1;V.bag.o=0;P("purse");if(!still)K.spill(Math.max(8,Math.min(26,Math.round(sum/4))));const c=K.px(524,790);K.pop(480,690,"+"+coinN(sum),"#ffd76a",1);
       await ms(still?0:260);if(!on1())return;const go=()=>{if(!on1())return;const t0=performance.now();H("coin");clearInterval(tm);tm=setInterval(()=>{const p=still?1:Math.min(1,(performance.now()-t0)/600);if(!on1())return clearInterval(tm);pill(Math.round(now-sum+sum*p));if(p>=1)clearInterval(tm);},40);};coinFly(c,hud.firstChild,Math.round(sum/6),go);await ms(still?700:2100);skip();};}
   function result(t,r){
-    const L=B.log,xp=B.xp,real=B.real,miss=L.filter(x=>!x.ok).length,sum=(r.coin||0)+B.earn,goal=B.goal;B=null;where="result";V.cam.z=Math.min(V.cam.z,2.15);song("guild");ui.back.textContent="← ギルドの広間";bb.hidden=me.hidden=true;fresh();const up=S.lv>r.lv;if(up)H("goal");
-    show('<div class="hd"><h2 class="f">'+t+"</h2><span>"+L.length+"問中 "+(L.length-miss)+'問正解</span></div><div class="sb"><p class="gain">'+(real?(sum?"<span>報酬 +"+coinN(sum)+"</span>":"")+"<span>経験 +"+xp+"</span>"+(up?'<span class="up">レベル'+S.lv+"になった。体力と攻撃が上がった</span>":""):(sum?"<span>報酬 +"+coinN(sum)+"</span>":"")+"<span>稽古なので、戦利品と経験はありません</span>")+(goal?'<span class="sub">1日の目標を達成しました。お祝いの'+coinN(goal)+"は、街で受け取れます</span>":"")+"</p>"+(r.D||[]).map(([i,p,q])=>row(i,GD_IT[i].n,r.conv[i]?"2つ目なので、苔石"+GD_DUP[i]+"個になった":GD_IT[i].d,"wa".includes(GD_IT[i].k)&&!r.conv[i]&&S[GD_IT[i].k]!==i?'<button class="b s" data-e="'+i+'">装備</button>':'<span class="rate f">'+p+"%</span>","r"+q)).join("")+(r.win&&real&&!r.D.length?'<p class="sub">今回は戦利品がなかった。</p>':"")+'<h3 class="f">ふりかえり</h3>'+(miss?'<p class="sub">間違えた問題は、復習に入ります。</p>':"")+[...L].sort((a,b)=>a.ok-b.ok).map(x=>"<details "+(x.ok?"":"open")+'><summary><i class="'+(x.ok?"":"x")+'">'+(x.ok?"正解":"不正解")+"</i><span>"+esc(x.q.question)+"</span></summary><div><b>"+esc(x.q.choices[x.q.answer])+"</b>"+(x.ok?"":'<p class="sub">選んだ答え　'+esc(x.my)+"</p>")+'<p class="ex">'+esc(x.q.explanation||"")+"</p></div></details>").join("")+'</div><div class="row"><button class="b" data-h>広間へ戻る</button><button class="b go f" data-go>'+(S.left?"もう1戦":"稽古をする")+"</button></div>");
-    typeset(pn);on("[data-h]",()=>hall(true));on("[data-go]",()=>battle());on("[data-e]",b=>{const i=b.dataset.e;gdLocal(o=>{o[GD_IT[i].k]=i;});fresh();b.disabled=true;b.textContent="装備中";b.classList.add("go");});}
+    const L=B.log,xp=B.xp,real=B.real,miss=L.filter(x=>!x.ok).length,sum=(r.coin||0)+B.earn,goal=B.goal,bi=B.i;B=null;where="result";V.cam.z=Math.min(V.cam.z,2.15);song("guild");ui.back.textContent="← ギルドの広間";bb.hidden=me.hidden=true;fresh();const up=S.lv>r.lv;if(up)H("goal");
+    show('<div class="hd"><h2 class="f">'+t+"</h2><span>"+L.length+"問中 "+(L.length-miss)+'問正解</span></div><div class="sb"><p class="gain">'+(real?(sum?"<span>報酬 +"+coinN(sum)+"</span>":"")+"<span>経験 +"+xp+"</span>"+(up?'<span class="up">レベル'+S.lv+"になった。体力と攻撃が上がった</span>":""):(sum?"<span>報酬 +"+coinN(sum)+"</span>":"")+"<span>稽古なので、戦利品と経験はありません</span>")+(r.next?'<span class="up">「'+r.next+"」の依頼を受けられるようになった</span>":"")+(goal?'<span class="sub">1日の目標を達成しました。お祝いの'+coinN(goal)+"は、街で受け取れます</span>":"")+"</p>"+(r.D||[]).map(([i,p,q])=>row(i,GD_IT[i].n,r.conv[i]?"2つ目なので、"+GD_IT[GD_DUP[i][0]].n+GD_DUP[i][1]+"個になった":GD_IT[i].d,"wac".includes(GD_IT[i].k)&&!r.conv[i]&&S[GD_IT[i].k]!==i?'<button class="b s" data-e="'+i+'">装備</button>':'<span class="rate f">'+p+"%</span>","r"+q)).join("")+(r.win&&real&&!r.D.length?'<p class="sub">今回は戦利品がなかった。</p>':"")+'<h3 class="f">ふりかえり</h3>'+(miss?'<p class="sub">間違えた問題は、復習に入ります。</p>':"")+[...L].sort((a,b)=>a.ok-b.ok).map(x=>"<details "+(x.ok?"":"open")+'><summary><i class="'+(x.ok?"":"x")+'">'+(x.ok?"正解":"不正解")+"</i><span>"+esc(x.q.question)+"</span></summary><div><b>"+esc(x.q.choices[x.q.answer])+"</b>"+(x.ok?"":'<p class="sub">選んだ答え　'+esc(x.my)+"</p>")+'<p class="ex">'+esc(x.q.explanation||"")+"</p></div></details>").join("")+'</div><div class="row"><button class="b" data-h>広間へ戻る</button><button class="b go f" data-go>'+(S.left?"もう1戦":"稽古をする")+"</button></div>");
+    typeset(pn);on("[data-h]",()=>hall(true));on("[data-go]",()=>battle(bi));on("[data-e]",b=>{const i=b.dataset.e;gdLocal(o=>{o[GD_IT[i].k]=i;});fresh();b.disabled=true;b.textContent="装備中";b.classList.add("go");});}
   show('<p class="say">絵を読み込んでいます。</p>');ui.back.textContent="← 街へ戻る";song("guild");
-  K.load(n=>"town/"+n+".webp?v="+TOWN_VER).then(()=>{if(gone)return;if(settle())toast("前の戦いは途中で終わったので、退いた扱いにしました");fresh();cam("hall",true);V.cam.z=1.35;hall();caption("冒険者ギルド",1100);}).catch(()=>{if(!gone)show('<p class="say">絵を読み込めませんでした。電波のよい所で、もう一度入ってください。</p>');});
+  K.load(n=>"town/"+n+".webp?v="+TOWN_VER).then(()=>{if(gone)return;["board","paper_a","paper_b","paper_c"].forEach(n=>{new Image().src="town/gd_"+n+".webp?v="+TOWN_VER;});if(settle())toast("前の戦いは途中で終わったので、退いた扱いにしました");fresh();cam("hall",true);V.cam.z=1.35;hall();caption("冒険者ギルド",1100);}).catch(()=>{if(!gone)show('<p class="say">絵を読み込めませんでした。電波のよい所で、もう一度入ってください。</p>');});
 }
 /* ギルドの画面の上半分。背景の絵に、ドット絵と光の粒を重ねる。still は動きを減らす設定 */
 function gdScene(cv,still){
-  const IW=900,IH=1500,g=cv.getContext("2d");let sheet=new Image(),BAG=new Image(),BG={field:new Image(),hall:new Image()},ready=false,stopped=false,raf=0,dpr=1,W=0,H=0;
-  const V={bg:"hall",cam:{x:450,b:1085,z:1},to:{x:450,b:1085,z:1},t:0,shake:0,flash:0,flashC:"#fff",dark:0,darkTo:0,parts:[],txt:[],fx:[],hero:{f:0,x:0,y:0,a:1,kind:0,tw:null},boss:{f:0,x:0,y:0,a:1,show:true,cr:0},loot:[]};
+  const IW=900,IH=1500,g=cv.getContext("2d");let sheet=new Image(),MORE=new Image(),BAG=new Image(),BG={field:new Image(),hall:new Image()},ready=false,stopped=false,raf=0,dpr=1,W=0,H=0;
+  const V={bg:"hall",cam:{x:450,b:1085,z:1},to:{x:450,b:1085,z:1},t:0,shake:0,flash:0,flashC:"#fff",dark:0,darkTo:0,parts:[],txt:[],fx:[],hero:{f:0,x:0,y:0,a:1,kind:0,tw:null},boss:{f:0,x:0,y:0,a:1,show:true,cr:0,m:GD_MON[2]},loot:[]};
   const P0={hero:[211,1044],boss:[555,927],gh:[372,1046]};
   function size(){const r=cv.parentNode.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w!==W||h!==H){W=w;H=h;cv.width=W;cv.height=H}}
   const ro=new ResizeObserver(()=>{size();draw(0);});ro.observe(cv.parentNode);
   // 画面に収める範囲。z が大きいほど寄る
   function view(){const c=V.cam,s=Math.max(W/(V.bg==="field"?810:880)*c.z,W/IW,H/IH),vw=W/s,vh=H/s;const x=Math.min(IW-vw/2,Math.max(vw/2,c.x)),b=Math.min(IH,Math.max(vh,c.b));return{s,ox:W/2-x*s,oy:H-b*s}}
   function shadowless(n,x,y,cut,k,v){g.save();g.beginPath();g.rect(0,0,W,cut*v.s+v.oy);g.clip();spr(n,x,y,k,v,{dy:4});g.restore()}
-  function spr(n,x,y,k,v,o={}){const q=GD_SP[n];if(!q)return;const s=Math.max(1,Math.round(k*v.s*2)/2);g.globalAlpha=o.a??1;if(o.f)g.filter=o.f;g.imageSmoothingEnabled=false;g.drawImage(sheet,q[0],q[1],q[2],q[3],Math.round(x*v.s+v.ox+q[4]*s),Math.round(y*v.s+v.oy+(q[5]+(o.dy||0))*s),q[2]*s,q[3]*s);g.filter="none";g.globalAlpha=1}
+  function spr(n,x,y,k,v,o={}){const q=GD_SP[n]||GD_MO[n];if(!q)return;const s=Math.max(1,Math.round(k*v.s*2)/2);g.globalAlpha=o.a??1;if(o.f)g.filter=o.f;g.imageSmoothingEnabled=false;g.drawImage(GD_SP[n]?sheet:MORE,q[0],q[1],q[2],q[3],Math.round(x*v.s+v.ox+q[4]*s),Math.round(y*v.s+v.oy+(q[5]+(o.dy||0))*s),q[2]*s,q[3]*s);g.filter="none";g.globalAlpha=1}
   function shadow(x,y,rx,v,a=.45){const X=x*v.s+v.ox,Y=y*v.s+v.oy,r=rx*v.s;g.save();g.translate(X,Y);g.scale(1,.3);const d=g.createRadialGradient(0,0,0,0,0,r);d.addColorStop(0,`rgba(8,12,18,${a})`);d.addColorStop(.6,`rgba(8,12,18,${a*.7})`);d.addColorStop(1,"rgba(8,12,18,0)");g.fillStyle=d;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore()}
   function glow(x,y,r,c,a,v){const X=x*v.s+v.ox,Y=y*v.s+v.oy,R=r*v.s;g.globalCompositeOperation="lighter";g.globalAlpha=Math.max(0,Math.min(1,a));const d=g.createRadialGradient(X,Y,0,X,Y,R);d.addColorStop(0,c);d.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=d;g.fillRect(X-R,Y-R,2*R,2*R);g.globalAlpha=1;g.globalCompositeOperation="source-over"}
   const motes=[...Array(34)].map((_,i)=>({x:(i*397)%1280,y:200+(i*211)%800,p:i*1.7,s:.4+(i%5)*.16}));
@@ -4432,9 +4520,9 @@ function gdScene(cv,still){
     const bx=P0.boss[0]+b.x,by=P0.boss[1]+b.y,ff=.45+.13*Math.sin(t*11)+.08*Math.sin(t*23);glow(440,500,230,"rgba(90,230,200,.45)",.3+.15*Math.sin(t*1.2),v);
     for(const[x,y]of[[140,817],[868,855]])glow(x,y,190,"rgba(255,130,45,.6)",ff,v);
     if(V.dark>.01){g.fillStyle=`rgba(3,5,10,${V.dark})`;g.fillRect(0,0,W,H)}
-    if(b.show&&b.a>0){shadow(bx,by-14,215,v,.62);const n="b"+(b.f===0?br:b.f),K=3.17;
-     if(b.cr>0){const q=GD_SP[n],s=Math.max(1,Math.round(K*v.s*2)/2);g.imageSmoothingEnabled=false;const N=12;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const r=((i*7+j*13)%17)/17,k=Math.max(0,b.cr*1.7-r*.7-(1-j/N)*.05);if(k>=1)continue;const sw=q[2]/N,sh=q[3]/N;g.globalAlpha=1-k;g.drawImage(sheet,q[0]+i*sw,q[1]+j*sh,sw,sh,bx*v.s+v.ox+(q[4]+i*sw)*s+(i-N/2)*k*16*v.s,by*v.s+v.oy+(q[5]+13+j*sh)*s+k*k*150*v.s*(1-j/N),sw*s+1,sh*s+1)}g.globalAlpha=1}
-     else{spr(n,bx,by,K,v,{dy:13,f:b.fl>0?"brightness(2.6)":""});glow(bx-48,by-254,130,"rgba(255,180,60,.5)",.3+.15*Math.sin(t*2.4),v)}}
+    if(b.show&&b.a>0){shadow(bx,by-14,b.m.sh,v,.62);const n=b.m.sp+(b.f===0?br:b.f),K=3.17;
+     if(b.cr>0){const q=GD_SP[n]||GD_MO[n],im=GD_SP[n]?sheet:MORE,s=Math.max(1,Math.round(K*v.s*2)/2);g.imageSmoothingEnabled=false;const N=12;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const r=((i*7+j*13)%17)/17,k=Math.max(0,b.cr*1.7-r*.7-(1-j/N)*.05);if(k>=1)continue;const sw=q[2]/N,sh=q[3]/N;g.globalAlpha=1-k;g.drawImage(im,q[0]+i*sw,q[1]+j*sh,sw,sh,bx*v.s+v.ox+(q[4]+i*sw)*s+(i-N/2)*k*16*v.s,by*v.s+v.oy+(q[5]+13+j*sh)*s+k*k*150*v.s*(1-j/N),sw*s+1,sh*s+1)}g.globalAlpha=1}
+     else{spr(n,bx,by,K,v,{dy:13,f:b.fl>0?"brightness(2.6)":""});if(b.m.sp==="b")glow(bx-48,by-254,130,"rgba(255,180,60,.5)",.3+.15*Math.sin(t*2.4),v)}}
     b.fl=Math.max(0,(b.fl||0)-dt);h.fl=Math.max(0,(h.fl||0)-dt);
     const hxp=P0.hero[0]+h.x,hy=P0.hero[1]+h.y;shadow(hxp,hy,62,v,.6);spr(`h${h.kind}${h.f===0?Math.floor(t*1.8)%2:h.f}`,hxp,hy,2.83,v,{dy:4,f:h.fl>0?"brightness(2.2)":""});
     for(const m of motes){const e=m.p%2<1;if(e){const X=(m.x<640?140:868)+50*Math.sin(t*1.7+m.p),k=((t*.12*(.5+m.s)+m.y/800)%1);glow(X,830-k*420,5*m.s+3,"rgba(255,140,50,1)",1-k,v)}else glow(330+m.x*.34+20*Math.sin(t*.4+m.p),250+(m.y+t*9)%760,7*m.s+3,"rgba(200,255,240,.9)",.3+.3*Math.sin(t+m.p),v)}
@@ -4455,12 +4543,13 @@ function gdScene(cv,still){
   }
   let last=0;function loop(n){if(stopped)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(!document.hidden)draw(dt);raf=requestAnimationFrame(loop);}
   function tween(o,k,to,ms){const a=o[k],s=performance.now();return new Promise(r=>{const f=()=>{const q=Math.min(1,(performance.now()-s)/ms),e=1-(1-q)**3;o[k]=a+(to-a)*e;q<1&&!stopped?requestAnimationFrame(f):r()};f()})}
-  function icon(c,id){const q=GD_SP["i_"+id];c.width=c.height=36;const x=c.getContext("2d");x.imageSmoothingEnabled=false;if(q)x.drawImage(sheet,q[0],q[1],q[2],q[3],18-(q[2]>>1),18-(q[3]>>1),q[2],q[3])}
-  const load=src=>Promise.all([[sheet,"gd_spr_"+heroLook()],[BG.hall,"gd_hall"],[BG.field,"gd_field"],[BAG,"gd_bag"]].map(([i,n])=>new Promise((y,x)=>{i.onload=y;i.onerror=x;i.src=src(n);}))).then(()=>{ready=true;size();raf=requestAnimationFrame(loop);});
+  function icon(c,id){const q=GD_SP["i_"+id]||GD_MO["i_"+id];c.width=c.height=36;const x=c.getContext("2d");x.imageSmoothingEnabled=false;if(q)x.drawImage(GD_SP["i_"+id]?sheet:MORE,q[0],q[1],q[2],q[3],18-(q[2]>>1),18-(q[3]>>1),q[2],q[3])}
+  const pic=(c,n)=>{const q=GD_SP[n]||GD_MO[n];if(!q)return;c.width=q[2];c.height=q[3];c.getContext("2d").drawImage(GD_SP[n]?sheet:MORE,q[0],q[1],q[2],q[3],0,0,q[2],q[3]);};
+  const load=src=>Promise.all([[sheet,"gd_spr_"+heroLook()],[MORE,"gd_more"],[BG.hall,"gd_hall"],[BG.field,"gd_field"],[BAG,"gd_bag"]].map(([i,n])=>new Promise((y,x)=>{i.onload=y;i.onerror=x;i.src=src(n);}))).then(()=>{ready=true;size();raf=requestAnimationFrame(loop);});
   const at=e=>{const r=cv.getBoundingClientRect(),v=view();return [((e.clientX-r.left)*dpr-v.ox)/v.s,((e.clientY-r.top)*dpr-v.oy)/v.s];},heal=()=>{for(let k=0;k<14;k++)V.parts.push({x:P0.hero[0]-50+Math.random()*100,y:P0.hero[1]-Math.random()*40,vx:0,vy:-120-Math.random()*120,c:"#b6f09a",t:0,l:.9,s:7,g:0});};
   /* 主人公の姿を替える。絵の並びはどの姿も同じ */
   const look=src=>new Promise((y,n)=>{const i=new Image();i.onload=()=>{sheet=i;y();};i.onerror=n;i.src=src("gd_spr_"+heroLook());});
-  return {V,P0,load,look,tween,icon,burst,pop,at,heal,spill,px,stop(){stopped=true;cancelAnimationFrame(raf);ro.disconnect();}};
+  return {V,P0,load,look,tween,icon,pic,burst,pop,at,heal,spill,px,stop(){stopped=true;cancelAnimationFrame(raf);ro.disconnect();}};
 }
 /* ギルドの打撃音。雑音と波形から作る */
 function gdSound(ac){
@@ -8141,7 +8230,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>苦手への挑戦</b>：週に1回（日曜始まり）、よく間違える5問が出ます。全問正解すると、その日の建物に旗が立ちます。間違えたことのある問題が5問以上になると始められます。</li>
      <li><b>街の名所</b>：今月入れる名所は、街に建って見えます。月末に閉まりますが、続けた日数や克服した苦手の数などの条件を満たした名所（7つまで）は、月が変わっても街に残ります。条件は、出題画面の「街の成長」の一覧を押すと見られます。</li>
      <li><b>名所に入る</b>：1日の目標を達成した日数で、順に開きます。日がたつだけでは開きません。開いた名所は月末まで入れます。毎月1日に閉まり、数え直します。出題画面の「次の名所」を押すと、あと何日の達成が要るか、今月まだ間に合うかを見られます。</li>
-     <li><b>冒険者ギルド</b>：問題に正解して石の番人と戦う遊び場です。名所とちがい、いつでも入れます。出題画面の「冒険者ギルド」か、右上のコインの一覧から入ります。コイン、戦利品、経験がもらえる戦いは1日3回までで、そのあとは稽古になります。番人の弱点のカテゴリーは、毎週日曜日に替わります。戦利品の出る率は、何回倒しても変わりません。武器屋と薬屋では、街のコインを使います。</li>
+     <li><b>冒険者ギルド</b>：依頼板の依頼を受け、問題に正解して敵と戦う遊び場です。依頼は、新月から蒼月までの6つのランクがあります。名所とちがい、いつでも入れます。出題画面の「冒険者ギルド」か、右上のコインの一覧から入ります。コイン、戦利品、経験がもらえる戦いは1日3回までで、そのあとは稽古になります。敵の弱点のカテゴリーは、毎週日曜日に替わります。戦利品の出る率は、何回倒しても変わりません。武器屋と薬屋では、街のコインを使います。集めた品は「持ち物」と「図鑑」で見られます。</li>
     <li><b>コイン</b>：問題に正解したときと、1日の目標を達成したときにたまり、街の名所で遊ぶときに使います。このアプリの中だけのもので、現実のお金とは関係ありません。</li>
      <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、右上の「受け取る」を押すと、コインになります。名所とギルドの中で正解した分は、街へ戻るときに、そのままコインに入ります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
      <li><b>お店</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===9))}日達成すると入れます。店主の梟から品を買うと、効果がずっと続きます。1日に1回、値段の交渉もできます。応じてもらえたら、難しい問題3問に全問正解すると、その日だけ1割引きになります。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
