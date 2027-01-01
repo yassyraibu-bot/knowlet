@@ -20,7 +20,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
   const shot = async (p, n) => { if (SHOT) await p.screenshot({path: path.join(SHOT, n + ".png")}); };
   const shown = async (p, want = true) => { if (want) { await p.waitForSelector("#find"); return true; } await p.waitForTimeout(1600); return !!(await p.$("#find")); };
   const known = (p) => p.evaluate(() => FOG_ORDER.filter(knownArt)), label = (p) => p.evaluate(() => { const f = findNext(); return f && f.art; });
-  const end = async (p) => { await p.keyboard.press("Escape"); await p.waitForSelector("#find .fin .b"); const t = await p.evaluate(() => document.querySelector("#find .fin").innerText); await p.click("#find .fin .b"); await p.waitForTimeout(50); return t; };
+  const end = async (p) => { await p.keyboard.press("Escape"); await p.waitForSelector("#find .fin .b"); const t = await p.evaluate(() => document.querySelector("#find .fin").innerText); await p.click("#find .fin .b:last-child"); await p.waitForTimeout(50); return t; };
   /* 画面の文をすべて集める。ok に書いた番号のほかの名所の名前が出ていたら返す。下見の折りたたみは別に調べる */
   const leaks = (p, ok) => p.evaluate((ok) => {
     const W = {1: /噴水|泉守り/, 9: /お店|店主/, gd: /ギルド|依頼板/, 2: /時計塔/, 3: /石工|(?<!石)橋/, 4: /図書館|司書/, 5: /観覧車/, 6: /城/, 7: /灯台/, 8: /遊技場|梟ノ刻|花火/}, out = [], T = [], un = () => { for (let i = 0; i < 4; i++) document.querySelectorAll("#main .foldh[aria-expanded=false]").forEach((x) => x.click()); document.querySelectorAll("#main details").forEach((x) => { x.open = true; }); };
@@ -67,7 +67,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     const p = await open("2030-01-26", {w, h, move: true}); await p.evaluate(() => { clearTimeout(_stTm); window.storyTick = () => {}; }); await build(p, D(1, Array.from({length: 25}, (_, i) => i + 1)));
     for (const a of arts) { await p.evaluate((a) => { openFind(fogPlaces().find((P) => String(P.art) === a)); }, a); await shown(p); let n = 0;
       for (; n < 12 && !(await p.$("#find .fin .b")); n++) { await p.waitForTimeout(SHOT ? 1700 : 520); await shot(p, `f${a}_${w}_${n}`); eq("場面" + a + "のはみ出し", await p.evaluate(() => { const e = document.querySelector("#find"); return e.scrollWidth <= innerWidth && [...e.querySelectorAll(".cap p,.bar,.fin p")].every((q) => { const r = q.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; }); }), true); await p.evaluate(() => document.querySelector("#find .stg").click()); }
-      eq("場面" + a + "が終わる", n < 12, true); await p.waitForTimeout(SHOT ? 900 : 30); await shot(p, `f${a}_${w}_end`); await p.click("#find .fin .b"); eq("場面" + a + "の後", await p.evaluate((a) => [!document.querySelector("#find"), knownArt(a), _fdOn], a), [true, true, false]); }
+      eq("場面" + a + "が終わる", n < 12, true); await p.waitForTimeout(SHOT ? 900 : 30); await shot(p, `f${a}_${w}_end`); await p.click("#find .fin .b:last-child"); eq("場面" + a + "の後", await p.evaluate((a) => [!document.querySelector("#find"), knownArt(a), _fdOn], a), [true, true, false]); }
     await p.context().close();
   };
   await Promise.all([fresh(), old(), others(), play(390, 844, ["1", "gd", "2", "3", "4"])(), play(1280, 800, ["9", "5", "6", "7", "8"])()].map((q) => q.catch((e) => { ng++; console.log("NG " + e.stack.slice(0, 700)); })));

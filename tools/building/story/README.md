@@ -14,6 +14,6 @@ python tsugo.py 出力先
 ## 2回目の章（v146 から）
 
 - `python tsugo6.py 出力先`（約35秒）=戦いの晦6枚（待つ2、力をためる、襲う、ひるむ、ひざをつく）。できた `gd_tsugo.webp` を `town/` に置き、表示される位置を `index.html` の `GD_TS` に入れる
-- `python font.py KaiseiDecol-Bold.ttf の場所`（`pip install fonttools brotli`）=場面の書体 `town/st_kn2.woff2`。Kaisei Decol（OFL、github.com/google/fonts の ofl/kaiseidecol）から、「物語」と「霧の中の名所」の節、住人の名前に出る字だけを抜き出す。**せりふに新しい字を足したら作り直し**、ファイル名を変える
+- `python font.py KaiseiDecol-Bold.ttf の場所`（`pip install fonttools brotli`）=場面の書体 `town/st_kn3.woff2`。Kaisei Decol（OFL、github.com/google/fonts の ofl/kaiseidecol）から、「物語」と「霧の中の名所」の節、住人の名前に出る字だけを抜き出す。**せりふに新しい字を足したら作り直し**、ファイル名を変える
 - 依頼板の7枚目は、蒼月の依頼書の紙（`gd_paper_c.webp`）を CSS で暗くして、板の絵の上に重ねている
 - 順番と条件は `index.html` の「物語」の節の先頭と `storyNext`。検査は `node tools/consistency/story.js`
