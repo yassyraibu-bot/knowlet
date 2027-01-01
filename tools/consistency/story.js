@@ -34,7 +34,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     const p = await open("2030-01-01"); eq("初めて開くと土地から", [(await kind(p))[0], /住める場所を、探していた/.test(await see(p))], ["open", true]); eq("土地の印", await marks(p), ["sv0"]); eq("達成するまで何もない", [await kind(p), await p.evaluate(() => document.querySelector(".memo").innerText.split("\n")[0])], [null, "街づくりのめあて"]);
     eq("見るまで、街が消えると書かない", await words(p), [false, true]);
     for (let d = 1; d < 8; d++) { await at(p, "2030-01-0" + d); await build(p, D(1, [d])); const r = await rec(p); eq(d + "日目", [(await kind(p))[0], await p.evaluate(() => storyNext().ds)], ["day", [d]]); const t = await see(p); eq(d + "日目の住人", t.includes("住人 " + d + "人"), true); if (d === 3) eq("3日目は針の予兆", /ねじを巻いた/.test(t), true); eq(d + "日目の記録は変わらない", [await rec(p) === r, await kind(p)], [true, null]); }
-    eq("7日目の印と手帳", [await marks(p), await p.evaluate(() => document.querySelectorAll(".memo li.ok").length)], [SEEN, 4]); eq("7つ達成したあとの手帳は、残りも行き先も出さない", await p.evaluate(() => [/あと\d+日達成/.test(document.querySelector(".memo").textContent), !!document.querySelector(".memo .btn")]), [false, false]); eq("7棟でも、まだ書かない", await words(p), [false, true]); eq("街に住人の数", /住人は7人/.test(await p.evaluate(() => document.querySelector("#main").innerText)), true);
+    eq("7日目の印と手帳", [await marks(p), await p.evaluate(() => document.querySelectorAll(".memo li.ok").length)], [SEEN, 4]); eq("7つ達成したあとの手帳は、残りも行き先も出さない", await p.evaluate(() => [/あと\d+日で達成/.test(document.querySelector(".memo").textContent), !!document.querySelector(".memo .btn")]), [false, false]); eq("7棟でも、まだ書かない", await words(p), [false, true]); eq("街に住人の数", /住人は7人/.test(await p.evaluate(() => document.querySelector("#main").innerText)), true);
     await at(p, "2030-01-08", 7); const r1 = await rec(p); await shown(p); eq("次の日に街が消える", [await kind(p), /お祝いの日/.test(await text(p))], [["week", 20300100, 20300107], true]);
     /* 途中で閉じて開き直すと、残っているものの画面から */
     eq("途中ではまだ印がない", await marks(p), SEEN); await p.reload(); await p.waitForSelector("#story .bag dl", {timeout: 9000}); const t1 = await text(p); eq("開き直すと残ったものから", [/覚えたことは、消えなかった/.test(t1), /すべてそのまま残っています/.test(t1), /連続日数/.test(t1)], [true, true, true]);
@@ -108,7 +108,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
   /* 重いので、6つずつ動かす */
   /* 手帳: 残りの日数は名所と同じ数え方で、今日の分が残っているときだけ、解きに行ける */
   const memo = async () => {
-    const see = (p) => p.evaluate(() => ({n: monthRoad().n, left: [...document.querySelectorAll(".memo li:not(.ok) em")].map((e) => +e.textContent.match(/あと(\d+)日達成/)[1]), btn: !!document.querySelector(".memo .btn")}));
+    const see = (p) => p.evaluate(() => ({n: monthRoad().n, left: [...document.querySelectorAll(".memo li:not(.ok) em")].map((e) => +e.textContent.match(/あと(\d+)日で達成/)[1]), btn: !!document.querySelector(".memo .btn")}));
     const p = await open("2030-01-04", {marks: past("2030-01-01").slice(0, 4)}); await build(p, D(1, [1, 2, 3])); await shown(p, false); eq("手帳の残り", await see(p), {n: 3, left: [2, 4], btn: true});
     await p.click(".memo .btn"); await p.waitForTimeout(300); eq("手帳から解き始める", await p.evaluate(() => quizActive), true); await p.context().close();
     const q = await open("2030-01-04", {marks: past("2030-01-01").slice(0, 5)}); await build(q, D(1, [1, 2, 3, 4])); await shown(q, false); eq("今日の分が済んだ手帳", await see(q), {n: 4, left: [1, 3], btn: false}); await q.context().close();
