@@ -10,6 +10,8 @@ const RULES = [
   ["今日の達成", /todayRec\(\)/, ["todayRec", "todayGoal", "settleToday", "todayTown", "todayNext", "renderHome", "showResult"], "todayGoal().done"],
   ["名所が開く日数", /needOf\(/, ["needOf", "placeState", "roadBox", "openMarkRoad", "renderSettings"], "placeState()"],
   ["今月の達成日数", /monthGoals\(/, ["monthGoals", "monthRoad", "cityCard", "pastBox"], "monthRoad()"],
+  ["目標を達成した日", /goalDays\(/, ["goalDays", "monthGoals", "storyNext", "storyTown"], "monthRoad()"],
+  ["街が消えることを書いてよいか", /bought\("st2"\)/, ["storyTold", "storyNext", "storySeen"], "storyTold()"],
   ["名所が街に残るか", /(myMarks\(\)|mine)\.m\b/, ["placeState", "markInfo"], "placeState().kept"],
   ["名所の状態の文", /開いています|間に合いません|閉まっています|まで入れます/, ["placeState", "untilText"], "placeState().hint"],
   ["間違えたままの問題", /\|\|\{\}\)\.bad/, ["isBad"], "isBad()"],
