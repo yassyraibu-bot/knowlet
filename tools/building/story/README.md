@@ -14,7 +14,7 @@ python tsugo.py 出力先
 ## 2回目の章（v146 から）
 
 - `python tsugo6.py 出力先`（約35秒）=戦いのドルカ6枚（待つ2、力をためる、襲う、ひるむ、ひざをつく）。できた `gd_tsugo.webp` を `town/` に置き、表示される位置を `index.html` の `GD_TS` に入れる
-- `python font.py KaiseiDecol-Bold.ttf の場所`（`pip install fonttools brotli`）=場面の書体 `town/st_kn4.woff2`。Kaisei Decol（OFL、github.com/google/fonts の ofl/kaiseidecol）から、「物語」と「霧の中の名所」の節、住人の名前に出る字だけを抜き出す。**せりふに新しい字を足したら作り直し**、ファイル名を変える
+- `python font.py KaiseiDecol-Bold.ttf の場所`（`pip install fonttools brotli`）=場面の書体 `town/st_kn5.woff2`。Kaisei Decol（OFL、github.com/google/fonts の ofl/kaiseidecol）から、「物語」と「霧の中の名所」の節、住人の名前に出る字だけを抜き出す。**せりふに新しい字を足したら作り直し**、ファイル名を変える
 - 依頼板の7枚目は、蒼月の依頼書の紙（`gd_paper_c.webp`）を CSS で暗くして、板の絵の上に重ねている
 - 順番と条件は `index.html` の「物語」の節の先頭と `storyNext`。検査は `node tools/consistency/story.js`
 
@@ -24,3 +24,5 @@ python tsugo.py 出力先
 - 海と堤（`sea`）、水門の輪（`gate`）、石の線（`stone`）、裏ぶた（`lid`）、手紙（`note`）、札（`tag`）は画像ファイルではなく、`openStory` の中で幅200の小さな絵に描いて2倍にしている
 - 輪を回す場面は `turn:{need:回す角度,free:空回り}`。指で回す、押す、Enter のどれでも進み、18秒触らないとひとりでに回る
 - 印の名前を `st…`、`wq…` から `sv…`、`wr…` に替えたので、前の物語を見た人も最初から見られる。前の印は残るが使わない
+- 泉の絵は2枚。街ができる前と、時が戻った朝は `hd_spring`、噴水が建ったあとは `hd_fountain2`（街に残した噴水があれば、朝も噴水のまま。`morning`）。作り方は `../diorama/hd.py`
+- 海に囲まれているのに真水がわく泉があるので、街を作れる。「泉守り」は、1日目にリンが自分で名乗ってから名前に付ける。序章の足あと（`well`）は、先に時を戻っていたリンのもので、終章で分かる

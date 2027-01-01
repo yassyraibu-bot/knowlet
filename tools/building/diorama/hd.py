@@ -68,24 +68,57 @@ def done(at=(0,3.2,2.1),loc=(0,-15.5,6.3),lens=41,f=.075,exp=0,foc=(0,1.4,1)):
     R={k:pp(p) for k,p in PTS.items()}; x,y,z=ME; R['me']=pp(ME); R['u']=round(abs(w((x+.5,y,z))[0]-w((x-.5,y,z))[0]),4); json.dump(R,open(f'{O}{K}.json','w')); print('PT',R); go()
 STONE=['857f7a','96908a','746e6c']; gold=lambda:mat('d0a040',.12,.35,.7)
 reset(); ME=(1.9,.4,0)
-if K=='fountain': # 朝の中庭。三段の石の噴水
-    cob=T(bricks(['a59c88','b5ab95','93897a','a89f8d'],'5f6a44',64,64,16,16,46),'c',1.3); st=T(bricks(['9a968c','aaa59a','8a867e'],'55564c',64,64,16,8,22),'s'); gr=T(noisy(['5f8a3c','6f9c46','507a34','7aa850'],64,64),'g'); wl=T(bricks(STONE,'45423c',64,64,16,8,26),'w')
-    blocks(lambda x,y:(0,1) if math.hypot(x*.85,y-3)<6.3 or abs(x)<1.6 else (.12,0),[gr,cob])
-    c=(-.4,4.6); disc(st,(*c,0),3.1,.25,40); disc(st,(*c,.2),2.85,.75,40); disc(T(noisy(['3f9fb8','56b4c6','3488a6','7fd0d8'],64,64,cl=3),'w0',1.6,.08),(*c,.9),2.6,.08,40); ring(st,(*c,.98),2.72,.2,'z',40)
-    tube(st,[(*c,.9),(*c,1.2),(*c,2.3)],[.7,.4,.35],16); tube(st,[(*c,2.1),(*c,2.55),(*c,2.75)],[.4,1.5,1.62],28); disc(mat('7fd0e0',.5,.1),(*c,2.72),1.45,.05,28); tube(st,[(*c,2.7),(*c,3.7)],[.3,.22],14); tube(st,[(*c,3.55),(*c,3.9),(*c,4.05)],[.25,.8,.88],22); disc(mat('9fe0ea',.7,.1),(*c,4.03),.78,.04,22); tube(gold(),[(*c,4.0),(*c,4.55)],[.2,.07],10)
-    wt=mat('bfe6ee',.55,.2)
-    for i in range(16): # 皿のふちから落ちる水
-        a=i*2*pi/16+.1; 
-        for r0,z0,z1 in((.86,4.02,2.75),(1.6,2.72,.98)): tube(wt,[(c[0]+(r0+.28*s**.5)*cos(a),c[1]+(r0+.28*s**.5)*sin(a),z0+(z1-z0)*s*s) for s in(0,.3,.6,.85,1)],[.03,.026,.022,.02,.04],5)
-    tube(mat('e4f8fc',1.3,.2),[(*c,4.5),(*c,5.6),(*c,6.4)],[.09,.13,.03],8); PTS['jet']=(*c,6.4); PTS['pool']=(c[0],c[1]-2.4,1)
-    for x in(-6.1,-3.1,3.3,6.3): # 奥の列柱とアーチ
-        box(wl,(x,10.5,2.6),(1,1,5.2)); box(st,(x,10.5,5.3),(1.3,1.3,.3)); 
-    for a,b in((-6.1,-3.1),(-3.1,3.3),(3.3,6.3)): m=(a+b)/2; r=(b-a)/2; [box(wl,(m+r*cos(t),10.5,5.4+min(r,2)*sin(t)),(.75,1,.75),Matrix.Rotation(-t,3,'Y')) for t in[i*pi/12 for i in range(13)]]
-    for x in(-4.7,4.9): rock(st,(x,7.2,1.3),(1.5,.5,2.8),int(x*9),(0,0,0),.06,4); tri(mat('dbe8c8',.35),(x,6.85,1.7),.85,.06)
-    trees((['a8c85a','7fa848','5c8a3e','41693a','2f5034'],['8fc07a','649a5e','47784e','335a44','274438'],['c8d070','9aae50','6c8a3e','4a6a38','345234']),[(rng.uniform(-13,13),rng.uniform(13,20),0,rng.uniform(.9,1.2)) for _ in range(22)]+[(-7.6,7.6,0,.9),(7.8,7.4,0,.95),(-7.4,1,0,.75)])
-    cards(['6fa548','86bd55','548a3c','a0cc62'],420,lambda:(lambda x,y:None if math.hypot(x*.85,y-3)<6.4 or abs(x)<1.9 else (x,y,.1))(rng.uniform(-10,10),rng.uniform(-7,12)),fl=(None,None,['f4f0e0','ffd86a'],['d0a0e8','f0d0f0'])); cards(['548a3c','6fa548'],70,lambda:(lambda a:(c[0]+3.35*cos(a),c[1]+3.3*sin(a),0))(rng.uniform(pi*.95,pi*2.05)),.7,.6,fl=(['d878b0','f4b0d8'],['f4f0e0','c090e0']),name='ff')
-    sky(('dfe9dc','b8dcea','7cb8e0','4a8fd0','3a78c0'),('fffaf0','e6eef4','b8cfe2')); near(['8fb04a','6a903e','4a7034','345a30','244428'],[(-3.35,-7,4.5,.5),(3.5,-7,4.9,.42)])
-    ME=(2.5,.2,0); world((.42,.55,.82),.6); sun((-.62,.35,-.55),8.5,(1,.84,.58),.015); mist((0,15,7),(50,16,20),.01,(1,.95,.82)); done(exp=-.1)
+if K in('fountain','spring'): # 海を閉め切った低い土地の、真水の泉。奥は石の堤と水門、その向こうは高い海。spring=街ができる前
+    F=K=='fountain'; cob=T(bricks(['a59c88','b5ab95','93897a','a89f8d'],'6a6f5c',64,64,16,16,18),'c',1.3); st=T(bricks(['9a968c','aaa59a','8a867e'],'55564c',64,64,16,8,10),'s'); dk=T(bricks(['8a8578','989284','78746a'],'4a4a44',64,64,16,8,16),'dk',1.5); gr=T(noisy(['7c9450','8ea65c','6a8446','a0b46c'],64,64),'g'); sd=T(noisy(['cdb88e','d8c69e','bca67c','c4ae86'],64,64),'sd'); ir=mat('3a3c44',0,.5,.5); wd=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'wd')
+    def g(x,y):
+        d=math.hypot(x*.85,y-3)
+        if F and (d<5.4 or abs(x)<1.6): return (0,1)
+        return (0,2) if d<(7.4 if F else 6.2)+.8*sin(x*1.9+y) or y>8 else (.1,0)
+    blocks(g,[gr,cob,sd]); c=(-.4,4.6)
+    if F:
+        disc(st,(*c,0),3.1,.25,40); disc(st,(*c,.2),2.85,.75,40); disc(T(noisy(['3f9fb8','56b4c6','3488a6','7fd0d8'],64,64,cl=3),'w0',1.6,.08),(*c,.9),2.6,.08,40); ring(st,(*c,.98),2.72,.2,'z',40)
+        tube(st,[(*c,.9),(*c,1.2),(*c,2.3)],[.7,.4,.35],16); tube(st,[(*c,2.1),(*c,2.55),(*c,2.75)],[.4,1.5,1.62],28); disc(mat('7fd0e0',.5,.1),(*c,2.72),1.45,.05,28); tube(st,[(*c,2.7),(*c,3.7)],[.3,.22],14); tube(st,[(*c,3.55),(*c,3.9),(*c,4.05)],[.25,.8,.88],22); disc(mat('9fe0ea',.7,.1),(*c,4.03),.78,.04,22); tube(gold(),[(*c,4.0),(*c,4.55)],[.2,.07],10)
+        wt=mat('bfe6ee',.55,.2)
+        for i in range(16):
+            a=i*2*pi/16+.1
+            for r0,z0,z1 in((.86,4.02,2.75),(1.6,2.72,.98)): tube(wt,[(c[0]+(r0+.28*s**.5)*cos(a),c[1]+(r0+.28*s**.5)*sin(a),z0+(z1-z0)*s*s) for s in(0,.3,.6,.85,1)],[.03,.026,.022,.02,.04],5)
+        tube(mat('e4f8fc',1.3,.2),[(*c,4.5),(*c,5.6),(*c,6.4)],[.09,.13,.03],8)
+    else:
+        disc(T(noisy(['4fb4cc','6cc8d8','3c9cba','96e0e6'],64,64,cl=3),'w0',1.6,.06),(*c,.02),2.5,.14,40); ell(mat('d8fbff',1.1,.1),(*c,.17),(.75,.6,.1)); ell(mat('f0ffff',1.6,.1),(*c,.24),(.3,.26,.12))
+        for i in range(19): a=i*2*pi/19; rock(st,(c[0]+2.72*cos(a),c[1]+2.6*sin(a),.18),(.95,.8,.55+.3*((i*7)%3)),i+3,(0,0,a),.14,3)
+        def foot(x,y,k): # ぬれた小さな靴あと。つま先とかかとに分け、歩く向き(ux,uy)にそろえる
+            ux,uy=.3,-.954; px,py=-uy,ux; x+=px*.16*k; y+=py*.16*k; m=mat('54432e',0,.4)
+            for f,w,l in((.16,.115,.27),(-.28,.09,.12)):
+                V=[(x+ux*(f+l*cos(t))+px*w*sin(t),y+uy*(f+l*cos(t))+py*w*sin(t),.015) for t in[i*pi/8 for i in range(16)]]; add([Vector(q) for q in V],[tuple(range(16))],m,False)
+        for i in range(4): foot(.95+.24*i,1.62-.74*i,-1 if i%2 else 1)
+    PTS['jet']=(*c,6.4); PTS['pool']=(c[0],c[1]-2.4,1)
+    # 堤。手前に傾いた石積みと、上の通り道
+    gx=5.0
+    for x in np.arange(-15,17,1.0):
+        if abs(x-gx)<1.2: continue
+        box(dk,(x,12.2,.9),(1,2.2,2.6)); box(dk,(x,11.0,.35),(1,1.0,1.5)); box(st,(x,11.3,2.28),(1,.45,.2))
+        if int(x)%3==0: rock(dk,(x,10.3,.1),(1.1,.8,.6),int(x*3)+50,(0,0,x),.14,3)
+    # 水門。柱、板、上の輪
+    for s in(-1,1): box(st,(gx+s*1.35,11.6,2.0),(.7,1.7,4.6)); box(st,(gx+s*1.35,11.6,4.35),(.9,1.9,.25))
+    box(wd,(gx,11.6,1.1),(2.0,.25,2.5)); [box(ir,(gx,11.44,z),(2.0,.08,.16)) for z in(.5,1.7)]; box(st,(gx,11.6,4.0),(2.1,.7,.45)); tube(ir,[(gx,11.5,2.3),(gx,11.5,4.0)],.07,8)
+    ring(ir,(gx,11.0,4.3),.78,.085,'y',32); [tube(ir,[(gx,11.0,4.3),(gx+.78*cos(a),11.0,4.3+.78*sin(a))],.05,6) for a in[i*pi/3 for i in range(6)]]; ell(gold(),(gx,10.95,4.3),.17)
+    box(mat('35606a',0,.4),(gx,10.7,.06),(1.9,1.4,.1))
+    # 海。土地より高い
+    m=T(noisy(['2f7f9c','3a90aa','276f8c','5fb4c2'],64,64,cl=4),'sea',.55,.22); box(m,(0,64,-.1),(150,100,1))
+    for i in range(46): box(mat('e8f6f4',.35),(rng.uniform(-26,26),rng.uniform(24,80),.42),(rng.uniform(1,3.4),.3,.05))
+    for x,y,s in((-9.5,30,1.1),(-12,34,1.5)): [rock(mat('5f6a70',0,1),(x+d*1.1*s,y,.4),(1.2*s,1,2.2*s*(1-.3*abs(d))),int(x*3+d),(0,.1*d,d),.2,3) for d in(-1,0,1)]
+    for x,y,s in((9.5,44,1),): box(wd,(x,y,.9),(2.6*s,.8,.5)); tube(wd,[(x,y,1),(x,y,4.6)],.08,6); add([Vector(q) for q in((x+.1,y,1.5),(x+1.7,y,1.7),(x+.1,y,4.5))],[(0,1,2)],mat('f2e6cc',.25),False)
+    # 左右の石。片方は、あとで線が引かれる石
+    for x in(-4.7,): rock(st,(x,7.2,1.3),(1.5,.5,2.8),int(x*9),(0,0,0),.06,4); tri(mat('dbe8c8',.35),(x,6.85,1.7),.85,.06) if F else None
+    # 置かれた灯り
+    lamp(2.9,4.0,1.9,300)
+    cards(['8a9a50','a4b060','6f8444','c0c47a'],300,lambda:(lambda x,y:None if math.hypot(x*.85,y-3)<(7 if F else 6.4) or abs(x)<1.9 and F else (x,y,.1))(rng.uniform(-10,10),rng.uniform(-7,10)),fl=(None,None,['f4f0e0','ffd86a'],None))
+    cards(['b8a860','d0bc78','988c4c'],46,lambda:(lambda s:(s*rng.uniform(5.2,9),rng.uniform(6.5,10),0))(rng.choice([-1,1])),.9,1.5,name='rd')
+    if F: cards(['548a3c','6fa548'],60,lambda:(lambda a:(c[0]+3.35*cos(a),c[1]+3.3*sin(a),0))(rng.uniform(pi*.95,pi*2.05)),.7,.6,fl=(['d878b0','f4b0d8'],['f4f0e0','c090e0']),name='ff')
+    else: cards(['7a9a48','94b058'],26,lambda:(lambda a:(c[0]+3.2*cos(a),c[1]+3.0*sin(a),0))(rng.uniform(pi*1.0,pi*2)),.7,.55,name='ff')
+    for i in range(12): x,y=rng.uniform(-6,6),rng.uniform(-5,2); (abs(x)>2 or not F) and rock(mat(('f4e8da','e8c8b8','d8d4cc')[i%3]),(x,y,.1),(.2,.16,.1),i,(0,0,i),.1,2)
+    sky(('e8eee0','c6e0e6','8cc0dc','5a9cd0','4484c0') if F else ('e8f2ea','c2e4ec','86c4e4','569cd6','4084c8'),('fffaf0','e6eef4','b8cfe2')); near(['a8b060','848e48','667440','4a5a36','34422a'],[(-3.5,-7,3.1,.34)])
+    ME=(2.5,.2,0); world((.42,.55,.82),.6); sun((-.62,.35,-.55),8.5 if F else 6.5,(1,.84,.58) if F else (1,.88,.72),.015); mist((0,40,5),(150,60,16),.0007 if F else .0022,(.9,.96,1)); done(exp=-.1)
 if K=='clock': # 時計塔の中。文字盤の裏から差す光と歯車
     wl=T(bricks(['5c6460','6a726c','4e5652','646a66'],'262c2a',64,64,16,8,8),'w'); wd=T(planks(['6a4830','7a5638','5a3c28'],pw=16),'wd'); fl=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'fl',1.2,.5); gd=gold(); ir=mat('3a342c',0,.4,.7); br=mat('a8702c',0,.35,.8)
     box(fl,(0,2,-.5),(24,24,1)); box(wl,(0,9.5,7),(24,1,20)); [box(wl,(s*6.2,3,7),(1,16,20)) for s in(-1,1)]; [box(wd,(x,8.8,7),(.6,.6,20)) for x in(-5.2,5.2)]; [box(wd,(0,8.7,z),(12,.6,.6)) for z in(.9,10.3)]
