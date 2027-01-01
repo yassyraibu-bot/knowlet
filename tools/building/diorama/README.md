@@ -6,6 +6,7 @@ pip の `bpy`、numpy、scipy、pillow だけで描く。写真や外の素材�
 - `hdpost.py`=光のにじみ、色、ふちの暗さ、切り抜き。できるファイルは `town/hd_*.webp`（900×1050）。立つ位置などは `index.html` の `HD_POS`
 - `res.py`=住人7人（表情は n ふつう、b まばたき、h 正解、s 残念）。`SM=1` を付けると小さい全身になる
 - `sheets.py`=1枚にまとめる。`town/rs_all.webp`（全身）、`rs_face.webp`（顔）、`rs_hero.webp`（主人公）、`rs_owl.webp`（お店の梟）
+- `npc.py`、`npcpack.py`=住人7人とギルドの3人の、持ち場でのしぐさ（v143 から。1人12枚、4つ同時で約2分）。`town/rs_act.webp`、`town/gd_npc.webp`。仕事の順番は `index.html` の `NPC_ACT`。`rs_all.webp` は v142 までの版のために残してある
 - 動く光、粒、水面、影は `index.html` の `hdScene`。住人の名前とせりふは `RS`
 - パスは作ったときの場所のまま。動かすときは直す
 - `town/` の `sh_room`、`sh_ct`、`sh_n` などと `gd_spr`、`go_gd` は v139 までの絵。古い版を開いている端末のために残してある
