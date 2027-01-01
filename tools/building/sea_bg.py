@@ -1,6 +1,6 @@
 """街の背景を、海に囲まれた土地にする（v153 から）。celt_bg.py の絵（bg4 bg5 bg6 bgw とその明かり、空3枚）を読み、
 奥の森と谷の霧を海に、海ぎわを石の堤と砂浜に描き替える。外の素材は使わない。
-pip install bpy numpy pillow scipy ; python sea_bg.py 元の town 出力先   出力: 名前の最後に s を付けた webp"""
+pip install bpy numpy pillow scipy ; python sea_bg.py 元の town 出力先   出力: 名前の最後に t を付けた webp（v155 から。1日と泉の側まで海を入れた）"""
 import sys,os,math
 import numpy as np
 from PIL import Image,ImageFilter
@@ -33,7 +33,7 @@ def bg(nm):
         return -(q+k+.62)*.8+w*.3 # 今週の街は、奥いっぱいを海にする
     def back(x,y): # 奥の海岸。名所の立つ所（keep）の外側
         q,k=qk(x,y); w=fb(q*U,k*U,70,3,9)*.5
-        return -min(q+3.0,k+2.6,9)+w*.2 if big else -9
+        return -min(q+3.0,k+2.2,9)+w*.12 if big else -9 # 1日と泉のすぐ裏まで海
     F=field(front,W,H); B=field(back,W,H); sea=(F>.03)|(B>0); lb,n=label(sea); sz=np.bincount(lb.ravel()); sea&=sz[lb]>W*12
     near=EDT(~sea); d=EDT(sea)
     # 霧を薄くして、草地を明るくする
@@ -56,7 +56,7 @@ def bg(nm):
     sc=s/98
     if big: [boat(im,int(W*u),int(v),k) for u,v,k in((.2,H*.085,.8),(.72,H*.05,.6),(.9,H*.965,1))]
     else: boat(im,int(W*.62),int(H*.2),.9)
-    im.save(f'{O}/{nm}s.webp',quality=80,method=6); L=Image.open(f'{I}/{nm}L.webp').convert('RGB'); k=Image.fromarray(((~sea|(d<3))*255).astype('uint8')).resize(L.size).filter(ImageFilter.GaussianBlur(2)); l=np.asarray(L)*(np.asarray(k)/255.)[...,None]; Image.fromarray(l.astype('uint8')).save(f'{O}/{nm}Ls.webp',quality=80,method=6)
+    im.save(f'{O}/{nm}t.webp',quality=80,method=6); L=Image.open(f'{I}/{nm}L.webp').convert('RGB'); k=Image.fromarray(((~sea|(d<3))*255).astype('uint8')).resize(L.size).filter(ImageFilter.GaussianBlur(2)); l=np.asarray(L)*(np.asarray(k)/255.)[...,None]; Image.fromarray(l.astype('uint8')).save(f'{O}/{nm}Lt.webp',quality=80,method=6)
 def sky(t):
     """山を、水平線まで続く海に替える"""
     a=np.asarray(Image.open(f'{I}/sky{t}.webp').convert('RGB'))/255.; H,W=a.shape[:2]; hz=int(H*.535); g=np.random.default_rng(2); y=np.linspace(0,1,H-hz)[:,None]

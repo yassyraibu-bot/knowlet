@@ -34,7 +34,9 @@ blender --background --factory-startup --python celt_bg.py -- 素材の場所 �
 python pack_bg.py 出力先 ../../town
 ```
 
-v153 からは、できた絵を `python sea_bg.py 元の town 出力先`（`pip install bpy numpy pillow scipy`、1枚約10秒）で海辺に描き替えたもの（名前の最後に `s`）を使う。奥の森と谷川は海に、ふちは石の堤と砂浜に、遠くの山は水平線になる。名前の対応は `index.html` の `artFile`。`s` の付かない絵は元の絵で、v152 までの版のためにも残してある。
+v153 からは、できた絵を `python sea_bg.py 元の town 出力先`（`pip install bpy numpy pillow scipy`、1枚約10秒）で海辺に描き替えたもの（名前の最後に `s`）を使う。奥の森と谷川は海に、ふちは石の堤と砂浜に、遠くの山は水平線になる。名前の対応は `index.html` の `artFile`。`s` の付かない絵は元の絵で、v152 までの版のためにも残してある。月の街の3枚は、v155 から名前の最後が `t`（海を、1日と泉のすぐ裏まで近づけたもの。`python sea_bg.py 元の town 出力先 bg4,bg5,bg6`）。`s` の3枚は v153、v154 のために残してある。
+
+`spring.webp` は、噴水を見つけるまで同じ場所に出す、はじまりの泉（`diorama/springlot.py`。明かりは `lotL.webp` を使う）。`spotOf` が、1日の区画のすぐ奥に泉（噴水）を置き、観覧車と時計塔がよける。
 
 名所の場所（`spotOf`）を変えたら、`celt_bg.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft.py` は、灯台（`m7`）の海の縁と橋（`m3`）の区画の縁を切り落として、背景の水になじませるものです。`pack.py` のあとに使います（`--python soft.py -- 作業の場所`。その中の `t48` から読み、`town` に書く）。
 
