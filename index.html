@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-YYNLOVdN+TmEqHEvqVcr4Z/rj63/POUsTJmlCLBt2Xw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-ONC4hrw0qLN+/vznbxPOUOdruCC5NuUjtjjJRBtq7ws=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -941,7 +941,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=155; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=156; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3488,7 +3488,7 @@ function roadBox(){
     roadRow([townPic(T.now)],"今日の建物",TOWN_NAME[T.now.key]||"","",null,T.now.t>5?"いちばん大きな建物になりました":"今日はここまで大きくなりました",openTownRoad,"rt"));
   if(isGuest())return box;
   var memo=rinMemo();if(memo)box.appendChild(memo);
-  var R=monthRoad(),P=nextPlace(R),S=P&&placeState(P,R),got=PLACES.filter(function(q){var s=placeState(q,R);return s.open&&s.known;}),lit=findNext();
+  var R=monthRoad(),P=nextPlace(R),S=P&&placeState(P,R),got=PLACES.filter(function(q){var s=placeState(q,R);return s.open&&s.known&&!s.any;}),lit=findNext();
   /* 時計のことで、今会いに行ける住人 */
   var wp=lit?null:wqReady(),ww=wp&&wqTalk(wp.art,Date.now()),wy;
   if(wp){wy=el("span","why");if(wqMet(1))wy.appendChild(watchPic(wqHold()));wy.appendChild(el("span",null,"<small>行く理由</small><b>"+ww.why+"</b>"));
@@ -3514,7 +3514,7 @@ function openMarkRoad(){
   c.appendChild(el("p",null,"<b>1日の目標（"+goalN()+"問）を達成した日ごとに、霧の道の灯りが1つともります。</b>灯りが届くと、霧が晴れて入れるようになります。待っているだけでは進みません。"+(storyTold()?"毎月1日に閉まり、また数え直します。":"見つけた名所に入れるのは、月末までです。")));
   c.appendChild(el("p","cnt","今月の達成 <b>"+R.n+"</b>日　今日の分は"+(R.done?"達成しました":"あと<b>"+R.rest+"</b>問")));
   var hid=findNext()||nextPlace(R,true);
-  PLACES.filter(placeKnown).sort(function(a,b){return needOf(a)-needOf(b);}).forEach(function(P){var S=placeState(P,R),r=el("div",S.open?"open":S.late?"no":"yet");r.appendChild(markPic(P.art,S.seen));r.appendChild(el("span",null,"<b>"+P.name+"</b><small>"+S.need+"日達成すると開く</small>"+(wqWhy(P)?"<small class=\"wy\">"+wqWhy(P)+"</small>":"")));r.appendChild(el("em",null,S.hint));l.appendChild(r);});
+  PLACES.filter(placeKnown).sort(function(a,b){return needOf(a)-needOf(b);}).forEach(function(P){var S=placeState(P,R),r=el("div",S.open?"open":S.late?"no":"yet");r.appendChild(markPic(P.art,S.seen));r.appendChild(el("span",null,"<b>"+P.name+"</b><small>"+(P.art===9?S.keep:S.need+"日達成すると開く")+"</small>"+(wqWhy(P)?"<small class=\"wy\">"+wqWhy(P)+"</small>":"")));r.appendChild(el("em",null,S.hint));l.appendChild(r);});
   if(hid)l.appendChild(fogRow(hid,placeState(hid,R)));
   c.appendChild(l);if(moreFog(hid))c.appendChild(el("p","small muted",MORE_FOG));roadGo(c,function(){ov.remove();});ov=showModal(c);}
 /* 建物があとどれだけ育つか。1問は5段階で、別の日に正解するたびに1段階よくなる。
@@ -3666,15 +3666,15 @@ function openNews(){
   if(!r||r.m!==m){var R=monthRoad();r=r&&r.m<m?{m:m,seen:[],past:r.m}:{m:m,seen:PLACES.filter(function(P){var S=placeState(P,R);return S.open&&S.known;}).map(function(P){return P.art;}),past:!r&&d.getDate()<8?p.getFullYear()*100+p.getMonth()+1:0};all[currentUser]=r;store.set(LS_OPENNEWS,all);}
   return r;}
 function openNewsSet(f){var r=openNews(),all=store.get(LS_OPENNEWS,{})||{};f(r);all[currentUser]=r;store.set(LS_OPENNEWS,all);}
-/* 開いたのに、まだ知らせていない名所。見つけていない名所は、見つかる場面（openFind）が知らせる */
-function newPlaces(){if(isGuest())return [];var seen=openNews().seen,R=monthRoad();return PLACES.filter(function(P){var S=placeState(P,R);return seen.indexOf(P.art)<0&&S.open&&S.known;});}
+/* 開いたのに、まだ知らせていない名所。お店はいつでも入れるので、知らせるのは見つけた月だけ。見つけていない名所は、見つかる場面（openFind）が知らせる */
+function newPlaces(){if(isGuest())return [];var seen=openNews().seen,R=monthRoad();return PLACES.filter(function(P){var S=placeState(P,R);return seen.indexOf(P.art)<0&&S.open&&S.known&&(P.art!==9||foundNow(9));});}
 function sawPlaces(Ps){if(Ps.length)openNewsSet(function(r){Ps.forEach(function(P){if(r.seen.indexOf(P.art)<0)r.seen.push(P.art);});});}
 function newsCard(arts){var b=el("div","news"+(arts.length>1?" many":"")),p=el("div","pics"),t=el("div");arts.forEach(function(n){var c=markPic(n,true);c.className="";p.appendChild(c);});if(arts.length)b.appendChild(p);b.appendChild(t);b._t=t;return b;}
 /* 開いた名所と、いつまで入れるか、街に残す条件 */
 function openedBox(Ps){
   var b=newsCard(Ps.map(function(P){return P.art;})),t=b._t,R=monthRoad(),st=markStats(),one=Ps.length===1,keep=Ps.map(function(P){var S=placeState(P,R,st),M=MARKS[P.art],w=one?"":"<b>"+P.name+"</b>　";
-    return w+(!M?"月が変わると街から消えます。来月も、目標を"+S.need+"日達成すると開きます。":S.kept?"閉まっても、街には残ります。来月も、入るには目標を"+S.need+"日達成します。":markLeft(P.art,st)+(M.of==="run"?"と":"で")+"、閉まっても街に残ります。");});
-  t.appendChild(el("p",null,"<b>"+Ps.map(function(P){return P.name;}).join("、")+"が開きました</b><br>"+untilText()));
+    return w+(P.art===9?"見つけた後は、いつでも入れます。":!M?"月が変わると街から消えます。来月も、目標を"+S.need+"日達成すると開きます。":S.kept?"閉まっても、街には残ります。来月も、入るには目標を"+S.need+"日達成します。":markLeft(P.art,st)+(M.of==="run"?"と":"で")+"、閉まっても街に残ります。");});
+  t.appendChild(el("p",null,"<b>"+Ps.map(function(P){return P.name;}).join("、")+"が開きました</b>"+(one&&Ps[0].art===9?"":"<br>"+untilText())));
   if(!storyTold())return b;
   if(Ps.length<4)keep.forEach(function(k){t.appendChild(el("p","small",k));});else t.appendChild(el("p","small","月が変わると閉まります。街に残す条件は、「街の成長」の一覧で見られます。"));
   return b;}
@@ -3782,7 +3782,7 @@ function cityCard(done){
     for(var d=1;d<=days;d++){var c=first+d-1,o=lotFor(base+d,d);if(o.v){if(o.v.ok){got++;if(got<3&&folkOn(base+d))o.who=["","自分","リン"][got];}if(o.v.bad)left++;}lots.push(put(o,c%7,Math.floor(c/7)));}
     /* 過ぎた月には、その月の終わりまでに建っていた名所だけを出す。遊技場は、目標の達成日数で開いた月だけ */
     marks=[];var R=off?{n:monthGoals(base),left:0,end:+new Date(y,mo,1)}:monthRoad();
-    PLACES.forEach(function(P){var n=P.art,S=placeState(P,R),s=spotOf(n,wk,first);if(S.seen)marks.push(put({mk:n,art:"m"+n,z:s[2],sel:msel===n,tag:!off&&S.open?P.name:""},s[0],s[1]));});
+    PLACES.forEach(function(P){var n=P.art,S=placeState(P,R),s=spotOf(n,wk,first);if(S.seen&&!S.any)marks.push(put({mk:n,art:"m"+n,z:s[2],sel:msel===n,tag:!off&&S.open?P.name:""},s[0],s[1]));});
     var fp=off?null:findNext()||nextPlace(R,true),fs=fp&&fp.art!=="gd"?spotOf(fp.art,wk,first):null;if(!marks.some(function(q){return q.mk===1;})){var ws=spotOf(1,wk,first),wl=wellLot();wl.sel=msel==="w";marks.push(put(wl,ws[0],ws[1]));}mist=fs?put({z:fs[2]},fs[0],fs[1]):null;
     var whole=lots.concat(marks),top=Math.max(84,headroom(whole)),bot=Math.max.apply(null,whole.map(function(q){return q.end;}));whole.forEach(function(q){q.cy+=top;});if(mist)mist.cy+=top-(fp.art===1?30:0);/* 泉は見えているので、霧は泉の上に浮かべる */
     var all=got===days;nav.style.display="";h2.textContent=(off?(y!==now.getFullYear()?y+"年":"")+mo+"月":"今月")+"の街";
@@ -3792,7 +3792,7 @@ function cityCard(done){
     /* 買った品の動きを出す所。桜は区画の外の草地、気球は気球のおかげで早く開いた名所、花火は遊技場（まだ開いていなければ、建つ所） */
     var gl=R.n,mk=function(n){return marks.filter(function(q){return q.mk===n;})[0];},A=mk(8),S8=spotOf(8,wk);
     spots={trees:[[-.55,wk-1.5],[-.6,wk-.6],[.55,wk+.75],[1.35,wk+1.5],[2.6,wk+2.35],[3.4,wk+2.45],[4.2,wk+2.4],[5,wk+2.5],[5.8,wk+2.4],[7.4,.5],[7.5,1.4]].map(function(a){return [4+(wk+a[0]-a[1])*hw,top+(a[0]+a[1])*hw*HV,hw*1.25];}),
-      bloom:off?got>0:okToday(),lib:mk(4)?[mk(4).cx,lotTop(mk(4),hw)+12]:null,balls:off?[]:marks.filter(function(q){var P=q.tag&&PLACES.filter(function(p){return p.art===q.mk;})[0];return P&&P.art!==8&&gl<P.need;}).map(function(q){return [q.cx,lotTop(q,hw)-30];}),
+      bloom:off?got>0:okToday(),lib:mk(4)?[mk(4).cx,lotTop(mk(4),hw)+12]:null,balls:off?[]:marks.filter(function(q){var P=q.tag&&PLACES.filter(function(p){return p.art===q.mk;})[0];return P&&P.art!==8&&P.art!==9&&gl<P.need;}).map(function(q){return [q.cx,lotTop(q,hw)-30];}),
       site:!!A,fire:A?[A.cx,lotTop(A,hw)+4]:[4+(wk+S8[0]-S8[1])*hw,top+(S8[0]+S8[1]+S8[2])*hw*HV]};
     show(top+bot+10,all?"n":dayPart(),mo+"月の街。"+days+"日のうち"+got+"棟、名所"+marks.filter(function(q){return q.mk!=="w";}).length+"つ",all&&fresh,["bg"+wk,0,top-12.5*hw*HV,400,Math.min(48,top*.42),[Math.min(56,top*.45),Math.min(124,top+4)]]);
     if(fresh)growAll(h2.textContent);dayPanel(fresh);
@@ -3864,14 +3864,14 @@ const CK={sec:60,miss:5,back:3,run:5,pay:5,cap:80,min:20};
 const WHL={n:8,ok:20,fix:10,all:50,cost:100},LHT={n:6,ok:30,fix:15,all:30,cost:100},FTN={n:12,ok:20,all:40,m:4,cost:50};
 const BR={n:8,ok:20,fix:10,open:50,cost:100};
 const CS={gates:10,life:3,cost:100,prize:{3:30,6:50,10:170},clean:50,min:12};
-const PLACES=[{art:9,lead:"街や勉強に役立つ品を買う",now:function(){var a=shopLeft(),b=coinBalance(),n=a.filter(function(p){return p<=b;}).length,lo=Math.min.apply(null,a);return a.length?{t:coinN(lo)+"から",tag:n?["買える品 "+n+"つ","g"]:["あと"+coinN(lo-b),"r"]}:{t:"",tag:[goodsText(),"g"]};},name:"お店",need:1,go:openShop,how:"コインをためて、店主の梟から、街や勉強に役立つ品を買えます。効果はずっと続きます。値段の交渉もできます。",price:function(){var a=shopLeft();return a.length?"品は <b>"+coinN(Math.min.apply(null,a))+"</b> から":goodsText();}},
+const PLACES=[{art:9,lead:"街や勉強に役立つ品を買う",now:function(){var a=shopLeft(),b=coinBalance(),n=a.filter(function(p){return p<=b;}).length,lo=Math.min.apply(null,a);return a.length?{t:coinN(lo)+"から",tag:n?["買える品 "+n+"つ","g"]:["あと"+coinN(lo-b),"r"]}:{t:"",tag:[goodsText(),"g"]};},name:"お店",need:2,go:openShop,how:"コインをためて、店主の梟から、街や勉強に役立つ品を買えます。効果はずっと続きます。値段の交渉もできます。",price:function(){var a=shopLeft();return a.length?"品は <b>"+coinN(Math.min.apply(null,a))+"</b> から":goodsText();}},
   {art:1,lead:"間違えるまで水を上げる",now:function(){return spotNow("fountain");},name:"噴水",need:1,go:function(t){openSpot("fountain",t);},how:"1問正解するごとに、泉の水が高く上がります。1つ間違えると終わりです。続けるか、水を止めてコインを受け取るかを毎回選びます。3問ごとに石の皿が満ち、満ちた分のコインは間違えても残ります。",price:function(){return "1回 <b>"+coinN(FTN.cost)+"</b>　1日1回（"+(playsToday("fountain")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:2,lead:"60秒の早解き勝負",earn:true,now:function(){return playsToday("clock")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:{t:"無料",tag:["正解1問で"+CK.pay+"枚、"+CK.cap+"枚まで","g"]};},name:"時計塔",need:3,go:openClock,how:"60秒で、左右の2択に何問正解できるかを競います。間違えると針が"+CK.miss+"秒進み、"+CK.run+"問続けて正解すると"+CK.back+"秒もどります。",price:function(){return "<b>無料</b>　1日1回の勝負で、1問正解につきコイン"+CK.pay+"枚、"+CK.cap+"枚まで（"+(playsToday("clock")?"今日は終わりました":"今日はまだです")+"）";}},
   {art:3,pic:"m3b",lead:"苦手な問題で橋を架ける",now:function(){return playsToday("bridge")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(BR.cost,"1回 ");},name:"橋",need:6,go:openBridge,how:"苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。間違えた所は仮止めになり、最後に石を積んだ馬車を渡すときに、同じ問題で締め直します。渡りきれば開通です。",price:function(){return "1回 <b>"+coinN(BR.cost)+"</b>　1日1回（"+(playsToday("bridge")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:4,lead:"論文の結果を予想する難問",now:function(){return BOOKS.every(ownsBook)?{t:"",tag:["どの本も読めます","g"]}:shortOf(bookCost(),"1冊 ");},name:"図書館",need:9,go:openLibrary,how:"本棚から論文の本を選び、実験の条件を読んで結果を予想します。いちばん難しい問題です。開いた本の問題は、ふだんの出題にも加わります。",price:function(){return "1冊 <b>"+coinN(bookCost())+"</b>（ずっと読めます）";}},
   {art:5,lead:"8つのかごに灯りをともす",now:function(){return spotNow("wheel");},name:"観覧車",need:12,go:function(t){openSpot("wheel",t);},how:"8つのかごに、カテゴリーごとの問題が乗っています。正解すると灯りがともり、暗いかごは2周目にもう一度おりてきます。すべてともすと、いちばん上から夜の町を見られます。",price:function(){return "1回 <b>"+coinN(WHL.cost)+"</b>　1日1回（"+(playsToday("wheel")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
-  {art:6,pic:"m6b",lead:"10の門を開けて、王の塔へ",now:function(){return playsToday("castle")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(CS.cost,"1回 ");},name:"城",need:16,go:openCastle,how:"選択式の問題に正解するたびに門が開きます。"+CS.gates+"の門の先にある、王の塔を目指します。"+CS.life+"回間違えると終わりです。",price:function(){return "1回 <b>"+coinN(CS.cost)+"</b>　1日1回（"+(playsToday("castle")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
-  {art:7,lead:"霧の海の船を港へ導く",now:function(){return spotNow("light");},name:"灯台",need:20,go:function(t){openSpot("light",t);},how:"長く解いていない問題が、霧の海の船になります。4つの答えは4つの水路です。選んだ所を灯台の灯りが照らし、正解なら船が港に入ります。間違えても、もう一度だけ選べます。",price:function(){return "1回 <b>"+coinN(LHT.cost)+"</b>　1日1回（"+(playsToday("light")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
+  {art:6,pic:"m6b",lead:"10の門を開けて、王の塔へ",now:function(){return playsToday("castle")?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(CS.cost,"1回 ");},name:"城",need:18,go:openCastle,how:"選択式の問題に正解するたびに門が開きます。"+CS.gates+"の門の先にある、王の塔を目指します。"+CS.life+"回間違えると終わりです。",price:function(){return "1回 <b>"+coinN(CS.cost)+"</b>　1日1回（"+(playsToday("castle")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
+  {art:7,lead:"霧の海の船を港へ導く",now:function(){return spotNow("light");},name:"灯台",need:5,go:function(t){openSpot("light",t);},how:"長く解いていない問題が、霧の海の船になります。4つの答えは4つの水路です。選んだ所を灯台の灯りが照らし、正解なら船が港に入ります。間違えても、もう一度だけ選べます。",price:function(){return "1回 <b>"+coinN(LHT.cost)+"</b>　1日1回（"+(playsToday("light")?"今日は終わりました":"今日はまだです")+"）。練習は無料";}},
   {art:8,lead:"7を揃えてコインを増やす",now:function(){return !arcLeft()?{t:"",tag:["今日は"+arcDay()+"回遊びました"],weak:true}:arcFree()?{t:"無料",tag:["今日の最初の1回","g"]}:shortOf(ARC_COST,"1回 ",["今日あと"+arcLeft()+"回"]);},name:"遊技場",need:25,price:function(){return "1回 <b>"+(arcFree()?"無料</b>（今日の最初の1回）":coinN(ARC_COST)+"</b>")+"　1日"+arcDay()+"回まで（今日はあと"+arcLeft()+"回）";},go:openArcade,how:"8ゲームの勝負です。ときどき入るカットインで、右のリールから1問ずつ3択問題が出ます。3問とも正解すると7が1つ揃い、コインを"+ARC_PAY.n+"枚もらえます。金眼ノ試練を越えた「梟ノ刻 極」の間は、1つ"+ARC_PAY.g+"枚です。1問ごとに制限時間があり、台の設定で変わります。詳しくは台の横の遊技説明書にあります。"}];
 function spotNow(k){return playsToday(k)?{t:"練習は無料",tag:["今日は終わり"],go:"練習する",weak:true}:shortOf(SPOTS[k].cost(),"1回 ");}
 /* end は過ぎた月の終わり。気球は、買った月より前の月には効かない */
@@ -3882,13 +3882,14 @@ function monthRoad(){var d=new Date(),G=todayGoal();
   return {n:monthGoals(Math.floor(dayNum(d)/100)*100),left:new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+(G.done?0:1),done:G.done,rest:G.rest};}
 /* 名所の今の状態。街の絵、一覧、説明、コインの一覧は、どれもこれだけを見て描く（別々に数えると食い違う）。
    need=開くのに要る今月の達成日数 due=あと何日 open=今月入れる late=今月はもう開かない kept=記録の条件を満たして、月が変わっても街に残る（満たした時刻）
+   any=お店とギルドは、見つけた後はいつでも入れる。今月の達成がまだ足りないあいだだけ true（「開きました」の数に入れず、街の絵にも、達成するまで出さない）
    known=見つけた名所か。見つけるまでは、名前も絵も画面に出さない（下の「霧の中の名所」）。kept と seen も、見つけるまでは 0 と false
    seen=街に見えている（入れるか、残っている） hint=ひとことの状態（開いている間は、いつまで入れるか） keep=街に残す条件のひとこと
    R=monthRoad()。過ぎた月は {n:その月の達成日数, left:0, end:その月の終わり} */
 function placeState(P,R,st){
-  var need=needOf(P,R.end),d=need-R.n,known=placeKnown(P),gd=P.art==="gd",open=d<=0||gd&&known,M=MARKS[P.art],t=known&&M&&myMarks().m[P.art]||0,late=!open&&d>R.left;if(R.end&&t>=R.end)t=0;
-  return {need:need,due:Math.max(0,d),open:open,late:late,known:known,kept:t,seen:known&&(open||!!t),hint:open?gd?"いつでも入れます":untilText(true):!late?"あと"+d+"日で達成":"今月は入れません",
-    keep:!M?"目標を"+need+"日達成すると開きます":t?storyTold()?"月が変わっても街に残ります":"街に根づいた名所です":(storyTold()?"街に残すには、":"街に根づかせるには、")+markLeft(P.art,st)};}
+  var need=needOf(P,R.end),d=need-R.n,known=placeKnown(P),always=(P.art==="gd"||P.art===9&&!R.end)&&known,open=d<=0||always,M=MARKS[P.art],t=known&&M&&myMarks().m[P.art]||0,late=!open&&d>R.left;if(R.end&&t>=R.end)t=0;
+  return {need:need,due:Math.max(0,d),open:open,late:late,known:known,kept:t,seen:known&&(open||!!t),any:always&&d>0,hint:open?always?"いつでも入れます":untilText(true):!late?"あと"+d+"日で達成":"今月は入れません",
+    keep:always?"見つけた後は、いつでも入れます":!M?"目標を"+need+"日達成すると開きます":t?storyTold()?"月が変わっても街に残ります":"街に根づいた名所です":(storyTold()?"街に残すには、":"街に根づかせるには、")+markLeft(P.art,st)};}
 /* ---- 霧の中の名所 ----
    まだ見つけていない名所は霧に包まれている。1日の目標を達成した日ごとに道の灯りが1つともり、灯りが届く（placeState の open）と、次に出題画面を開いたときに
    見つかる場面（openFind）が出て、名前、絵、住人が分かる。開く日数は PLACES の need のまま。
@@ -3896,22 +3897,25 @@ function placeState(P,R,st){
      fd0=霧を始めた印、fdpk=前から使っている管理者（下見を最初から出す）
    ・見つけるまで、名前、絵、住人、遊び方をどこにも出さない。名所の名前を画面の文に書くときは placeKnown を確かめる（使い方メモは data-known）。総数も書かない
    ・見つける場面では、街が消えることと、住人の最後の夜には触れない（第一章と第三章で初めて分かる）。c=手がかり near=近づいたとき say=住人のせりふ me=主人公の気づき does=できること col=霧の奥の色。第一章より前に開く所（7日目まで）のせりふには、予兆を入れない */
-const GD_PLACE={art:"gd",need:2,name:"冒険者ギルド"};
+const GD_PLACE={art:"gd",need:8,name:"冒険者ギルド"};
 const FOG={
- 1:{id:"fountain",c:"霧の奥から、水の音が聞こえる",near:"水の音が、すぐそばで聞こえる。",say:["見て。石の皿を重ねたら、泉の水が、こんなに高く上がったよ。今日できたばかりの街の、最初の名所だね。","あっちの屋根の下には、梟のお店もあるよ。"],me:"すくった水は、冷たくて、少し甘かった。",does:"問題に正解するたびに、泉の水が高く上がります。",col:"150,214,232"},
- 9:{id:"shop",who:"店主の梟",c:"だれかに、じっと見られている",near:"屋根の上に、丸い目が2つ光っている。",say:["いらっしゃい。霧の中に街ができたと聞いて、飛んできたよ。"],me:"丸い目が、うれしそうに細くなった。",does:"コインで、街や勉強に役立つ品を買えます。",col:"255,214,140"},
- gd:{id:"gd",who:"受付",c:"足の下から、話し声が聞こえる",near:"草の下に、地下へ続く石段があった。",say:["冒険者ギルドへ、ようこそ。街ができたと聞いて、外からまいりました。"],me:"地下の広間は、暖炉の火で明るかった。",does:"依頼を受けて、問題に正解して敵と戦います。",col:"255,170,90"},
- 2:{id:"clock",c:"霧の向こうで、何かが規則正しく鳴っている",near:"音は、高い所から聞こえる。",say:["やあ、ここが新しい街かい。時計師がいないと聞いてね。"],me:"鐘が鳴って、街に時刻ができた。",does:"60秒で、2択に何問正解できるかを競います。",col:"255,214,140"},
- 3:{id:"bridge",c:"谷のほうから、石を打つ音がする",near:"足もとの道が、谷の手前で切れている。",say:["よう、来たな。ここに、新しい橋を架けるところだ。"],me:"谷の向こうにも、道が続いていた。",does:"苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。",col:"255,190,140"},
+ 1:{id:"fountain",c:"霧の奥から、水の音が聞こえる",near:"水の音が、すぐそばで聞こえる。",say:["見て。石の皿を重ねたら、泉の水が、こんなに高く上がったよ。今日できたばかりの街の、最初の名所だね。"],me:"すくった水は、冷たくて、少し甘かった。",does:"問題に正解するたびに、泉の水が高く上がります。",col:"150,214,232"},
+ 9:{id:"shop",who:"店主の梟",c:"だれかに、じっと見られている",near:"屋根の上に、丸い目が2つ光っている。",say:["いらっしゃい。客が2人になったと聞いて、飛んできたよ。"],me:"丸い目が、うれしそうに細くなった。",does:"コインで、街や勉強に役立つ品を買えます。",col:"255,214,140"},
+ gd:{id:"gd",who:"受付",c:"足の下から、話し声が聞こえる",near:"草の下に、地下へ続く石段があった。",say:["冒険者ギルドへ、ようこそ。橋が架かったと聞いて、外からまいりました。"],me:"地下の広間は、暖炉の火で明るかった。",does:"依頼を受けて、問題に正解して敵と戦います。",col:"255,170,90"},
+ 2:{id:"clock",c:"霧の向こうで、何かが規則正しく鳴っている",near:"音は、高い所から聞こえる。",say:["やあ、ここが新しい街かい。人がふえたら、時刻がいるだろう。"],me:"鐘が鳴って、街に時刻ができた。",does:"60秒で、2択に何問正解できるかを競います。",col:"255,214,140"},
+ 3:{id:"bridge",c:"谷のほうから、石を打つ音がする",near:"足もとの道が、谷の手前で切れている。",say:["よう、来たな。ここに、新しい橋を架けるところだ。向こうの連中も、街へ来たがってる。"],me:"谷の向こうにも、道が続いていた。",does:"苦手な問題に正解するたびに、つり橋の橋桁を1つ架けます。",col:"255,190,140"},
  4:{id:"library",c:"風に、古い紙のにおいが混じっている",near:"窓の奥に、本の背表紙が並んで見える。",say:["ようこそ。今日が、開館の日です。……おや。名簿に、もうお名前があります。"],me:"自分の字に、よく似ていた。",does:"論文の本を開き、実験の結果を予想します。いちばん難しい問題です。",col:"255,236,190"},
- 5:{id:"wheel",c:"高い所で、灯りが1つ揺れている",near:"見上げると、灯りは輪になって並んでいた。",say:["やあ、いい夜だね。上まで行くと、街がぜんぶ見えるよ。"],me:"堤の外は、どこまでも海と霧だった。前にも、ここから見た気がする。",does:"カテゴリーごとの問題に正解して、8つのかごに灯りをともします。",col:"255,190,110"},
+ 5:{id:"wheel",c:"高い所で、灯りが1つ揺れている",near:"見上げると、灯りは輪になって並んでいた。",say:["やあ、いい夜だね。今日からは、ここが街でいちばん高い灯りだよ。"],me:"堤の外は、どこまでも海と霧だった。前にも、ここから見た気がする。",does:"カテゴリーごとの問題に正解して、8つのかごに灯りをともします。",col:"255,190,110"},
  6:{id:"castle",c:"丘の上で、重い門のきしむ音がする",near:"門が、少しだけ開いている。",say:["止まれ。……いや、通れ。おまえは、街を作った者だな。"],me:"門の石は、潮の跡より、ずっと高い所にあった。",does:"問題に正解するたびに門が開きます。10の門の先の、王の塔を目指します。",col:"255,150,90"},
- 7:{id:"light",c:"沖のほうで、光がゆっくり回っている",near:"潮のにおいがして、光が頭の上を通りすぎた。",say:["来たか。船を待っているんだ。……どの船だったかな。"],me:"日誌の最後の日付は、かすれて読めなかった。",does:"長く解いていない問題に答えて、霧の海の船を港へ導きます。",col:"255,240,190"},
+ 7:{id:"light",c:"沖のほうで、光がゆっくり回っている",near:"潮のにおいがして、光が頭の上を通りすぎた。",say:["来たか。まだ海にいる者に、街の場所を知らせるんだ。灯りが高いほど、遠くから見える。"],me:"光は、ゆっくり、沖のほうまで届いていた。",does:"長く解いていない問題に答えて、霧の海の船を港へ導きます。",col:"255,240,190"},
  8:{id:"arcade",c:"夜ふけに、赤い目がいくつも光る",near:"赤い目は、まばたきもせずに、こちらを見ている。",say:["お待ちしていました。月が欠けるころに、いらっしゃると聞いていましたので。"],me:"だれに聞いたのかは、教えてくれなかった。",does:"8ゲームの勝負です。3問とも正解すると、7が揃います。",col:"255,80,40"}};
-/* 見つける順。同じ日に届いたものは、この順に1つずつ */
-const FOG_ORDER=[1,9,"gd",2,3,4,5,6,7,8],LS_FOG="dq_fog_v1",LS_PEEK="dq_peek_v1";
+/* 見つける順。何もない所から街ができていく順にする（水、客、時刻、海への灯り、道、外から来る人、本、楽しみ、守り、夜）。同じ日に届いたものは、この順に1つずつ。
+   時計塔は3日目より遅くしない（物語の3日目に時計師が出る）。日数（need）を変えたら、ここと WQ の話のつながりも直す */
+const FOG_ORDER=[1,9,2,7,3,"gd",4,5,6,8],LS_FOG="dq_fog_v1",LS_PEEK="dq_peek_v1";
 function placeKnown(P){return !isGuest()&&bought("fd"+P.art)>0;}
 function knownArt(n){return placeKnown({art:n});}
+/* 今月見つけた所か */
+function foundNow(n){var m=function(t){return Math.floor(dayNum(t)/100);};return m(bought("fd"+n))===m(Date.now());}
 function fogPlaces(){return FOG_ORDER.map(function(n){return n==="gd"?GD_PLACE:PLACES.filter(function(P){return P.art===n;})[0];});}
 function foundPut(n,t){["fd"+n,"fd0"].forEach(function(a){if(!bought(a))gdPut(a,0,0,t);});}
 /* この版より前から使っている人は、1回だけ、今月もう開いている名所と、街に残っている名所を見つけたことにする。そのほかは霧から始まる。
@@ -3946,22 +3950,24 @@ function setPeek(v){var a=store.get(LS_PEEK,{})||{};a[currentUser]=v?1:0;store.s
    ・持ち主は自分（ドルカ）で、贈り主はリン。分かるのは第五章と終章なので、それより前のせりふには書かない。ドルカの名前、街が消えること、見つけていない名所の名前も書かない
    ・時計を見つけた人と見つけていない人で、第五章と終章の文が少し変わる（openStory の moon と end）
    why=行く理由 say=せりふ（2つ） me=気づき w=時計の絵（0 ふた 1 文字盤 2 中の紙 3 ねじの鍵）
+   a=v155 までの順（橋のほうが先）で会った人の話。灯台だけ
    b=持ち主が先に分かった人（第五章のあと）の [せりふ, 気づき] */
 const WQ={
  1:{why:"泉の底で光るものを、確かめる",say:["泉の底に、こんなものが沈んでたんだ。","懐中時計だね。針が、四時で止まってる。だれのだろう。"],me:"手に取ると、手のひらに、ちょうどよくなじんだ。",w:1},
- gd:{why:"時計の落とし主を、たずねる",say:["落とし物の届けは、出ていません。……ふたに、月の印がありますね。","時計のことは、時計師に聞くのがよいでしょう。高い所で、鐘を鳴らしている人です。"],me:"受付は、時計をしばらく見つめていた。",w:0,b:["あの方も、ときどき、上の石段まで来ていました。中へは、入らずに。","石段の端に、灯りを置いた跡があった。"]},
- 2:{why:"止まった時計を、時計師に見てもらう",say:["これは、わたしの作ったものだ。……おかしいな。店を開けたのは、今日なのに。","裏ぶたが固まっている。開けるなら、石工の細いのみがいるね。"],me:"ねじを巻いても、針は四時から動かなかった。",w:1,b:["贈りものにすると言って、注文した人がいたんだ。とても、うれしそうな顔だった。","月の印は、時計師の彫りかたではなかった。"]},
- 3:{why:"固まった裏ぶたを、石工に開けてもらう",say:["ほら、開いたぜ。内側に、細い線が何本もある。……なんだ、紙きれも入ってる。","おれには読めねえな。古い紙なら、本のにおいのする所へ持っていけ。"],me:"紙は、とてもていねいに、たたまれていた。",w:2,b:["裏ぶたの線、よく見たか。いちばん古い1本だけ、引いた手が違うぜ。","その1本だけが、少し左に傾いていた。"]},
+ gd:{why:"時計の中の紙のことを、外から来た人にたずねる",say:["落とし物の届けは、出ていません。……ふたに、月の印がありますね。","古い紙のことは、本のにおいのする所で聞くのがよいでしょう。"],me:"受付は、時計をしばらく見つめていた。",w:0,b:["あの方も、ときどき、上の石段まで来ていました。中へは、入らずに。","石段の端に、灯りを置いた跡があった。"]},
+ 2:{why:"止まった時計を、直せる人をさがす",say:["これは、わたしの作ったものだ。……おかしいな。店を開けたのは、今日なのに。","だれに売ったのかな。……夜どおし起きている人なら、持ち主を見たかもしれないよ。"],me:"ねじを巻いても、針は四時から動かなかった。",w:1,b:["贈りものにすると言って、注文した人がいたんだ。とても、うれしそうな顔だった。","月の印は、時計師の彫りかたではなかった。"]},
+ 3:{why:"固まった裏ぶたを、石工に開けてもらう",say:["ほら、開いたぜ。内側に、細い線が何本もある。……なんだ、紙きれも入ってる。","おれには読めねえな。外から来る連中なら、くわしいかもな。"],me:"紙は、とてもていねいに、たたまれていた。",w:2,b:["裏ぶたの線、よく見たか。いちばん古い1本だけ、引いた手が違うぜ。","その1本だけが、少し左に傾いていた。"]},
  4:{why:"時計の中の紙を、読める人に見せる",say:["表は、問題の答えですね。……あなたの字に、よく似ています。","裏は、別の人の字です。「いちばん高い灯りのところで、まってる」。"],me:"答えは、ぜんぶ合っていた。",w:2,b:["紙の奥に、もう1つ折り目があります。無理に開くと、破れてしまいそうです。","紙からは、かすかに、潮のにおいがした。"]},
  5:{why:"紙に書かれた「いちばん高い灯り」へ行く",say:["ここで待ち合わせ？　……そういえば、毎晩、灯りが1つ、街の外の道を通るんだ。","だれなのかは、遠くて見えない。いつも、丘の門のほうへ歩いていくよ。"],me:"上から見ると、道の灯りは、丘の門まで続いていた。",w:2,b:["あの灯りの人、いつも下で立ち止まって、街を見てたんだ。","上から、だれもいない道に、手を振った。"]},
- 6:{why:"灯りを持った人が通る、丘の門をたずねる",say:["その時計を持つ者が来たら渡せと、置き手紙があった。……見たことのない字だ。","時計のねじの鍵だ。灯りのことなら、沖の灯りを守る者が、日誌に付けている。"],me:"鍵には、さび1つなかった。",w:3,b:["灯りの者は、門の前まで来て、いつも引き返した。入れと言ったのだがな。","門の内側に、灯りを掛ける釘が残っていた。"]},
- 7:{why:"毎晩通る灯りのことを、沖の灯りの日誌で調べる",say:["灯りのことなら、ここだ。「四時、灯りが1つ、街を見ている」。毎晩、同じだな。","灯りの主は、夜ふけに起きている所で聞くといい。……月のない夜は、潮が高い。門を、忘れるなよ。"],me:"その先のページは、白いままだった。",w:3,b:["日誌の字が、途中で替わっている。だれかが、わたしの分も書いてくれたらしい。","自分の字に、よく似ていた。"]},
+ 6:{why:"灯りを持った人が通る、丘の門をたずねる",say:["その時計を持つ者が来たら渡せと、置き手紙があった。……見たことのない字だ。","時計のねじの鍵だ。灯りの主は、夜ふけに起きている所で聞け。……月のない夜は、潮が高い。水門を、忘れるな。"],me:"鍵には、さび1つなかった。",w:3,b:["灯りの者は、門の前まで来て、いつも引き返した。入れと言ったのだがな。","門の内側に、灯りを掛ける釘が残っていた。"]},
+ 7:{why:"夜どおし起きている人に、持ち主をたずねる",say:["日誌に、こうある。「四時、灯りが1つ、街を見ている」。毎晩、同じだな。持ち主かもしれん。","だが、遠くて顔は見えん。時計の中を見てみろ。固まった裏ぶたは、石工の細いのみで開く。"],me:"その先のページは、白いままだった。",w:1,a:{why:"毎晩通る灯りのことを、沖の灯りの日誌で調べる",say:["灯りのことなら、ここだ。「四時、灯りが1つ、街を見ている」。毎晩、同じだな。","灯りの主は、夜ふけに起きている所で聞くといい。……月のない夜は、潮が高い。門を、忘れるなよ。"],me:"その先のページは、白いままだった。",w:3},
+  b:["日誌の字が、途中で替わっている。だれかが、わたしの分も書いてくれたらしい。","自分の字に、よく似ていた。"]},
  8:{why:"夜ふけに起きている所で、灯りの人をたずねる",say:["灯りの方なら、毎晩、ここへお見えになります。お話しになれるのは、ここだけだそうです。","月のない夜に、あなたに会いにいらっしゃいます。お待ちになりますか。"],me:"鍵を差すと、針が一度だけ鳴って、また四時で止まった。",w:3,b:["あの方の灯りは、お預かりしています。また、お使いになる日まで。","灯りは、まだ温かかった。"]}};
 const WQ_ORDER=FOG_ORDER.filter(function(n){return n!==9;}),WQ_KEEP="灯りの人が、どう過ごしたかを聞く";
 function wqMet(n){return bought("wr"+n);}
 /* そのとき（t）の話。0=持ち主を探している 1=第五章のあと */
 function wqStage(t){return bought("sv5")&&t>bought("sv5")?1:0;}
-function wqTalk(n,t){var q=WQ[n],o=n!==1&&wqStage(t)&&q.b;return o?{why:WQ_KEEP,say:[o[0]],me:o[1],w:1}:q;}
+function wqTalk(n,t){var q=WQ[n],o=n!==1&&wqStage(t)&&q.b;if(!o&&q.a&&wqMet(3)&&wqMet(3)<(wqMet(n)||t))return q.a;return o?{why:WQ_KEEP,say:[o[0]],me:o[1],w:1}:q;}
 /* 次に会う所の番号。全員に会ったか、時計を見つけないまま第五章を見たときは null */
 function wqNext(){if(isGuest()||bought("sv5")&&!wqMet(1))return null;var n=WQ_ORDER.filter(function(n){return !wqMet(n);})[0];return n===undefined?null:n;}
 function wqPlace(n){return fogPlaces().filter(function(P){return P.art===n;})[0];}
@@ -4003,7 +4009,7 @@ async function openFind(P,w,re){
     ok=(await Promise.all([stFont(),gd?Promise.all(["gd_hall","gd_npc","wk_"+heroLook()].map(getArt)).then(a=>!a.includes(false)):D.ready.then(()=>true)]).catch(()=>[0,false]))[1];
   const blocked=_view!=="home"||quizActive||me!==currentUser||document.querySelector(".modal,#cm,#pay,#arc,.pl9");
   if(blocked){_fdOn=false;return;}
-  const root=el("div","pl9"),box=el("div","stg"),cv=mkCanvas(800,1280),x=cv.getContext("2d"),cap=el("div","cap"),fin=el("div","fin"),bar=el("div","bar"),skip=el("button",null,"とばす"),found=()=>{if(w){if(!w.again&&!wqMet(w.n))gdPut("wr"+w.n,0,0,Date.now());return;}if(placeKnown(P))return;const t=Date.now(),L=[P];if(P.art===1)PLACES.forEach(q=>{if(q.art===9&&placeState(q,monthRoad()).open)L.push(q);});L.forEach(q=>foundPut(q.art,t));sawPlaces(L.filter(q=>q.art!=="gd"));};
+  const root=el("div","pl9"),box=el("div","stg"),cv=mkCanvas(800,1280),x=cv.getContext("2d"),cap=el("div","cap"),fin=el("div","fin"),bar=el("div","bar"),skip=el("button",null,"とばす"),found=()=>{if(w){if(!w.again&&!wqMet(w.n))gdPut("wr"+w.n,0,0,Date.now());return;}if(placeKnown(P))return;const t=Date.now();foundPut(P.art,t);if(!gd)sawPlaces([P]);};
   /* 絵が届かないとき（圏外など）は、場面を出さずに見つけたことにして、ふだんのお知らせに任せる */
   if(!ok&&(w||re)){_fdOn=false;toast("絵を読み込めませんでした。電波のよい所で、もう一度試してください。");return;}
   if(!ok){_fdOn=false;const t=Date.now();foundPut(P.art,t);renderHome();return;}
@@ -4038,8 +4044,8 @@ async function openFind(P,w,re){
         const n=wqNext(),N=n!=null&&wqPlace(n),S=N&&placeState(N,monthRoad());if(w.again)fin.appendChild(el("h2",null,P.name));else{fin.appendChild(el("p","s","次に行く理由"));fin.appendChild(el("h2",null,N?wqTalk(n,Date.now()).why:bought("sv5")?"止まった時計を持って、街を建てる":"月のない夜に、時計を持ち主に返す"));fin.appendChild(el("p",null,N?S.open?S.known?N.name+"には、今日も行けます。":"灯りが届いています。霧が晴れると会えます。":(S.known?N.name+"が、次の行き先です。":"手がかりは、「"+FOG[n].c+"」。")+(S.late?"今月は入れません。来月また数え直します。":"1日の目標を、あと"+S.due+"日達成すると会えます。"):bought("sv5")?bought("sv6")?"時計の話は、これで終わりです。":"続きは、月の終わりに分かります。":"次の月のない夜を、待ちます。"));}
         btn("街へ戻る","",close).focus({preventScroll:true});return;}
       if(re){fin.appendChild(el("h2",null,P.name));btn("街へ戻る","",close).focus({preventScroll:true});return;}
-      const S=placeState(P,monthRoad()),two=P.art===1&&knownArt(9);
-      fin.appendChild(el("h2",null,P.name));fin.appendChild(el("p",null,"<b>"+(two?"お店も一緒に見つかりました。":"")+"できることがふえました。</b><br>"+F.does));fin.appendChild(el("p","s",gd?"いつでも入れます。":untilText()+"。"+(S.kept&&MARKS[P.art]?"<br>「"+MARKS[P.art].how+"」をもう満たしているので、"+S.keep+"。":"")));
+      const S=placeState(P,monthRoad());
+      fin.appendChild(el("h2",null,P.name));fin.appendChild(el("p",null,"<b>できることがふえました。</b><br>"+F.does));fin.appendChild(el("p","s",gd||P.art===9?"これからは、いつでも入れます。":untilText()+"。"+(S.kept&&MARKS[P.art]?"<br>「"+MARKS[P.art].how+"」をもう満たしているので、"+S.keep+"。":"")));
       const q=P.art===wqNext()&&S.open?btn(P.art===1?"泉の底で光るものを、確かめる":"時計を見せる","q",()=>{close();clearTimeout(_stTm);openWatch(P.art);}):null,g=btn("街へ戻る",q?"sec":"",close);(q||g).focus({preventScroll:true});},
     close=()=>{gone=true;_fdOn=false;cancelAnimationFrame(raf);if(D)D.show(false);document.removeEventListener("keydown",key,true);removeEventListener("resize",size);root.remove();Snd.sync();if(re||w&&w.again)return;walGain=true;renderHome();window.scrollTo(0,0);if(cutOff)toast(SCENE_TIP);},
     next=()=>{if(!over&&t>.4)go(i+1);},key=e=>{if(e.isComposing)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();over?close():pass();}else if((e.key==="Enter"||e.key===" "||e.key==="ArrowRight")&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();next();}},pass=()=>{cutOff=!over;done();};let cutOff=false;
@@ -4053,7 +4059,7 @@ function monthGoals(base){return goalDays(base).length;}
 function placeBox(P){
   var b=el("div","arcbox"),R=monthRoad(),S=placeState(P,R),n=R.n,need=S.need;b.dataset.art=P.art;b.appendChild(markPic(P.art,S.seen));
   b.appendChild(el("h3",null,P.name));b.appendChild(el("p",null,P.how));b.appendChild(el("p",null,P.price()));
-  if(S.open){b.appendChild(el("p","muted","今月の達成が"+need+"日になり、開きました。<b>"+untilText()+"。</b>"+(storyTold()?"月が変わると閉まり、また数え直します。":"")));var go=el("button","btn",P.name+"に入る");go.onclick=function(){openPay(function(){P.go(false);});};b.appendChild(go);return b;}
+  if(S.open){b.appendChild(el("p","muted",P.art===9?"一度見つけたので、<b>いつでも入れます。</b>":"今月の達成が"+need+"日になり、開きました。<b>"+untilText()+"。</b>"+(storyTold()?"月が変わると閉まり、また数え直します。":"")));var go=el("button","btn",P.name+"に入る");go.onclick=function(){openPay(function(){P.go(false);});};b.appendChild(go);return b;}
   var bar=el("div","bar",'<i style="width:'+Math.floor(n/need*100)+'%"></i>');b.appendChild(bar);
   if(S.late)b.appendChild(el("p",null,"<b>"+S.hint+"。</b>今月の達成は"+n+"日で、開くには"+need+"日要ります。来月1日から、また数え直します。"+(P.art!==8&&!hasItem("ball")&&need-3-n<=R.left?"ただし、お店の「先回りの気球」を買えば、今月でもまだ間に合います。":"")));
   else b.appendChild(el("p",null,"1日の目標を今月"+need+"日達成すると開きます。今"+n+"日で、<b>あと"+S.due+"日の達成</b>が要ります。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")));
@@ -4073,7 +4079,7 @@ function openCoinMenu(){
   var pill=$("#walNow"),pb=pill.getBoundingClientRect(),root=el("div"),dim=el("div","dim"),sh=el("div","sheet"),top=el("div","top"),tx=el("div","tx"),x=el("button","x",icon("x")),list=el("div","list"),bal=coinBalance(),R=monthRoad(),n=R.n,shut=[],late=[],use=[],earn=[],wide=innerWidth>640,busy=false;
   root.id="cm";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","コインを使う場所");
   root.style.setProperty("--t",Math.max(12,Math.min(innerHeight*.4,pb.bottom+8))+"px");root.style.setProperty("--r",Math.max(12,document.documentElement.clientWidth-pb.right)+"px");
-  var left=shopLeft().filter(function(p){return p>bal;}),open1=placeState(PLACES[0],R).open,hint=!placeKnown(PLACES[0])?"1日の目標を達成すると、使える場所が見つかります":!open1?"目標を1日達成すると、お店が開きます":left.length?"次の品まで、あと"+coinN(Math.min.apply(null,left)-bal):shopLeft().length?"どの品でも買えます":goodsText();
+  var left=shopLeft().filter(function(p){return p>bal;}),hint=!placeKnown(PLACES[0])?"1日の目標を達成していくと、使える場所が見つかります":left.length?"次の品まで、あと"+coinN(Math.min.apply(null,left)-bal):shopLeft().length?"どの品でも買えます":goodsText();
   tx.appendChild(el("p",null,"持っているコイン"));tx.appendChild(el("b",null,bal.toLocaleString("ja-JP")+"<small>枚</small>"));tx.appendChild(el("p","nx",hint));
   x.type="button";x.setAttribute("aria-label","閉じる");top.appendChild(tx);top.appendChild(coinPile(bal));top.style.setProperty("--pw",pileWide(bal)+"px");top.appendChild(x);
   function shell(P,tagName,cls){var c=el(tagName,"card "+cls),im=new Image(),d=el("span","d");im.alt="";im.onerror=function(){im.onerror=null;im.className="alt";im.src="town/m"+P.art+".webp?v="+TOWN_VER;};im.src="town/go_"+(P.pic==="gd"?"gd_"+heroLook():P.pic||"m"+P.art)+".webp?v="+TOWN_VER;c.dataset.art=P.art;c.appendChild(im);c.appendChild(d);d.appendChild(el("strong",null,P.name));d.appendChild(el("span","h",P.lead||""));c._d=d;return c;}
@@ -6198,9 +6204,9 @@ function storyTown(base,until){
     /* 建物1つの絵と、置く場所 */
     one:(o,t)=>{const key=up.indexOf(o)+t;if(pic[key])return pic[key];const w=2*hw*o.z+.9,m=TOWN_META[artFor(o.art)||o.art],h=w*m[0],c=mkCanvas(Math.ceil(w*2),Math.ceil(h*2)),x=c.getContext("2d");x.setTransform(2,0,0,2,0,0);_snow=decoList().includes("snow");putTown(x,o.art,w/2,h*m[1],w,t,2,false);_snow=false;return pic[key]={c:c,x:o.cx-w/2,y:o.cy-h*m[1],w:c.width/2,h:c.height/2};}};
   return T;}
-/* 場面の書体（town/st_kn7.woff2）。場面に出る字だけ。届かなければ、ふだんの書体で出す */
+/* 場面の書体（town/st_kn8.woff2）。場面に出る字だけ。届かなければ、ふだんの書体で出す */
 let _stFont=null;
-function stFont(){return _stFont||(_stFont=fetch("town/st_kn7.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Story",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_stFont=null;}));}
+function stFont(){return _stFont||(_stFont=fetch("town/st_kn8.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Story",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_stFont=null;}));}
 /* 場面を開く。again=「これまでの場面」から見ているので、何も残さない */
 async function openStory(j,again){
   if(_stOn)return;_stOn=true;const me=currentUser,k=j.k,still=calm(),saved=store.get(LS_STORY,{})||{},cut=!again&&saved[me]&&saved[me].k===k&&saved[me].base===j.base,A=storyTown(j.base,j.until),nb=dayNum(stEnd(j.base))-1,turn=["first","second","short","end","after"].includes(k),N=turn?storyTown(nb,nb):null,
@@ -9000,10 +9006,10 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>街の名所</b>：今月入れる名所は、街に建って見えます。<span data-told="1">月末に閉まりますが、続けた日数や克服した苦手の数などの条件を満たした名所は、月が変わっても街に残ります。</span><span data-told="0">続けた日数や克服した苦手の数などの条件を満たした名所は、街に根づきます。</span>条件は、出題画面の「街の成長」の一覧を押すと見られます。</li>
      <li><b>霧の中の名所</b>：まだ見つけていない名所は、霧に包まれています。1日の目標を達成した日ごとに道の灯りが1つともり、灯りが届くと見つかります。日がたつだけでは進みません。見つけた名所は月末まで入れます。次の名所の下の「行く理由」は、物語の続きです。会える日になると「会いに行く」が出ます。<span data-told="1">毎月1日に閉まり、数え直します。</span>出題画面の「霧の中の手がかり」や「次の名所」を押すと、あと何日の達成が要るかを見られます。</li>
      <li><b>これまでの場面</b>：一度出た場面は、出題画面の下のほうの「これまでの場面」で、いつでももう一度見られます。とばした場面も入ります。見返しても、街や記録は変わりません。</li>
-     <li data-known="gd"><b>冒険者ギルド</b>：依頼板の依頼を受け、問題に正解して敵と戦う遊び場です。依頼は、新月から蒼月までの6つのランクがあります。名所とちがい、いつでも入れます。出題画面の「冒険者ギルド」か、右上のコインの一覧から入ります。コイン、戦利品、経験がもらえる戦いは1日3回までで、そのあとは稽古になります。敵の弱点のカテゴリーは、毎週日曜日に替わります。戦利品の出る率は、何回倒しても変わりません。武器屋と薬屋では、街のコインを使います。集めた品は「持ち物」と「図鑑」で見られます。</li>
+     <li data-known="gd"><b>冒険者ギルド</b>：依頼板の依頼を受け、問題に正解して敵と戦う遊び場です。依頼は、新月から蒼月までの6つのランクがあります。見つけた後は、いつでも入れます。出題画面の「冒険者ギルド」か、右上のコインの一覧から入ります。コイン、戦利品、経験がもらえる戦いは1日3回までで、そのあとは稽古になります。敵の弱点のカテゴリーは、毎週日曜日に替わります。戦利品の出る率は、何回倒しても変わりません。武器屋と薬屋では、街のコインを使います。集めた品は「持ち物」と「図鑑」で見られます。</li>
     <li><b>コイン</b>：問題に正解したときと、1日の目標を達成したときにたまり、街の名所で遊ぶときに使います。このアプリの中だけのもので、現実のお金とは関係ありません。</li>
      <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、右上の「受け取る」を押すと、コインになります。名所の中で正解した分は、街へ戻るときに、そのままコインに入ります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
-     <li data-known="9"><b>お店</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===9))}日達成すると入れます。店主の梟から品を買うと、効果がずっと続きます。1日に1回、値段の交渉もできます。応じてもらえたら、難しい問題3問に全問正解すると、その日だけ1割引きになります。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
+     <li data-known="9"><b>お店</b>：見つけた後は、いつでも入れます。店主の梟から品を買うと、効果がずっと続きます。1日に1回、値段の交渉もできます。応じてもらえたら、難しい問題3問に全問正解すると、その日だけ1割引きになります。「成績」の「全部を最初から」を選ぶと、買った品もなくなります（「成績だけリセット」では残ります）。</li>
      <li data-known="2"><b>時計塔</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===2))}日達成すると入れます。60秒で2択に何問正解できるかを競います。コインが出るのは1日1回の勝負だけ（1問${CK.pay}枚、${CK.cap}枚まで）で、練習は何度でもできます。2択なので、正解しても建物は育ちません。間違えた問題は復習に入ります。</li>
      <li><b>わかるのでスキップ</b>：よく知っている問題を飛ばし、次に出る時期を先へ延ばします。解いていないので、コインは出ず、建物も育たず、1日の目標、連続日数、正答率にも数えません。</li>
      <li data-known="6"><b>城</b>：1日の目標を今月${needOf(PLACES.find(P=>P.art===6))}日達成すると入れます。選択式の問題に正解すると門が1つ開き、10の門の先にある、王の塔を目指します。3回間違えると終わりです。コインのほうびが出るのは1日1回の挑戦（100枚）だけで、練習は何度でも無料です。答えはふだんの成績と街の建物にも残り、正解した分のコインは、練習でももらえます。</li>
