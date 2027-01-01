@@ -1,5 +1,5 @@
 /* Knowlet — Service Worker (オフライン対応) */
-const CACHE = "dq-cache-v145"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
+const CACHE = "dq-cache-v146"; /* 更新時は index.html の APP_VERSION と同じ番号にする */
 const ARC = "kn-arcade-2"; /* 遊技場の絵と音。版が上がっても消さない。差し替えたら index.html の ARC_VER と同じ番号にする */
 const TOWN = "kn-town-2"; /* 街の建物の絵。同じく消さない。差し替えたら index.html の TOWN_VER と同じ番号にする */
 const SOUND = "kn-sound-1"; /* BGMと操作音。同じく消さない。差し替えたら index.html の SOUND_VER と同じ番号にする */
