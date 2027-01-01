@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-yLkR3GfVwAeZhLy+BBL2x0wyXaIxnw6ghX4DOssfyGM=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-LyDj1G0k5ajZl2juBnSV8JPidf4Qvk0pxN/qFSiBbFQ=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -866,7 +866,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 .fogrow{display:flex;align-items:center;gap:12px;padding:8px 2px} .fogrow canvas{flex:none;width:66px;height:48px;border-radius:8px} .fogrow b,.fogrow small{display:block;line-height:1.5} .fogrow small{color:var(--muted)} .rd .fogpic{width:84px;height:62px;border-radius:9px} .news .fogpic{border-radius:9px}
 .cityfog{position:absolute;transform:translate(-50%,-50%);width:27%;min-width:84px;aspect-ratio:1.45;padding:0;border:0;color:#17362f;font:900 24px/1 "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;cursor:pointer;background:radial-gradient(closest-side at 50% 50%,#f2f7f4f2,#eef4f1cc 45%,#eef4f100),radial-gradient(closest-side at 30% 60%,#eef4f1d9,#eef4f100),radial-gradient(closest-side at 70% 42%,#eef4f1d9,#eef4f100)} .cityfog:focus-visible{outline:3px solid var(--go);outline-offset:-6px;border-radius:30px}
 #cm .fogc canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0} #cm .peek{margin:14px 0 4px;border-top:1px dashed #8a9a92;color:inherit} #cm .peek summary{min-height:44px;padding:10px 2px;cursor:pointer;font-weight:700} #cm .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 2px} #cm .pk .try{position:static}
-.memo{margin-top:10px;padding:10px 14px;border-radius:10px;background:#f4ead0;color:#1c2b27;text-shadow:none} .memo b{font-size:15px} .memo ul{list-style:none;margin:4px 0 0;padding:0} .memo li{padding:2px 0 2px 24px;position:relative;line-height:1.5;font-size:14px} .memo li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border:2px solid #8a561d;border-radius:3px} .memo li.ok{color:#5a5038} .memo li.ok::before{background:#8a561d;box-shadow:inset 0 0 0 2px #f4ead0}
+.memo{margin-top:10px;padding:10px 14px;border-radius:10px;background:#f4ead0;color:#1c2b27;text-shadow:none} .memo b{font-size:15px} .memo ul{list-style:none;margin:4px 0 0;padding:0} .memo li{padding:2px 0 2px 24px;position:relative;line-height:1.5;font-size:14px} .memo li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border:2px solid #8a561d;border-radius:3px} .memo li{display:flex;justify-content:space-between;gap:10px} .memo li em{font-style:normal;font-weight:700;color:#7a4a12;white-space:nowrap} .memo li.ok em{font-weight:400;color:#5a5038} .memo p{margin:4px 0 0;font-size:13px;line-height:1.6} .memo p.td{margin-top:8px} .memo .btn{margin-top:8px;width:100%} .memo li.ok{color:#5a5038} .memo li.ok::before{background:#8a561d;box-shadow:inset 0 0 0 2px #f4ead0}
 .strow{justify-content:space-between;align-items:center;gap:12px;padding:8px 0} .strow p{margin:0} .strow :is(small,b){display:block}
 @media(prefers-reduced-motion:reduce){#story,#story *{animation:none}}
   /* ===== 霧の丘の飾り。名所の中(.pl9、#arc)には効かせない ===== */
@@ -941,7 +941,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=150; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=151; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3475,6 +3475,8 @@ function townPic(st){var k=townArt(st),W=192,H=192,cv=mkCanvas(W,H),t=dayPart();
 function roadRow(pics,small,name,right,body,note,go,cls,why){
   var b=el("button","rd "+cls),p=el("span","pc"),t=el("span","tx"),h=el("span","hd");b.type="button";pics.forEach(function(c,i){if(i)p.appendChild(el("i","ar"));p.appendChild(c);});
   h.appendChild(el("strong",null,"<small>"+small+"</small>"+name));if(right)h.appendChild(el("em",null,right));t.appendChild(h);if(body)t.appendChild(body);if(note)t.appendChild(el("span","nt",note));b.appendChild(p);b.appendChild(t);if(why){b.classList.add("hasy");b.appendChild(why);}b.onclick=go;return b;}
+/* 「あと○日で達成」の意味。待つ日数ではなく、1日の目標を達成する日数だと分かるように書く */
+function dueNote(R,S,end){return "1日の目標（"+goalN()+"問）を今月"+S.need+"日達成すると、"+end+"（今"+R.n+"日）。<br>"+(R.done?"今日の分は達成しました":"今日の分は、あと"+R.rest+"問です");}
 function pips(n,need){var d=el("span","pips");d.setAttribute("aria-hidden","true");for(var i=0;i<need;i++)d.appendChild(el("i",i<n?"y":""));return d;}
 function roadBox(){
   var box=el("div","road"),T=todayNext(),nx=T.next,bar=el("span","bar",'<i style="width:'+Math.max(4,Math.round(T.pct))+'%"></i>');
@@ -3490,8 +3492,8 @@ function roadBox(){
     var wi=wp.art==="gd"?new Image():markPic(wp.art,true);if(wp.art==="gd"){wi.src="town/go_gd_"+heroLook()+".webp?v="+TOWN_VER;wi.alt="";}
     box.appendChild(roadRow([wi],"会いに行く",wp.name,"","",wqWho(wp.art)+"に会えます。押すと、会いに行きます",function(){openWatch(wp.art);},"rw",wy));}
   if(lit)box.appendChild(roadRow([fogPic(lit)],"霧の道","霧が晴れはじめています","",pips(1,1),"灯りが届きました。押すと、見つけに行きます",function(){openFind(lit);},"rm"));
-  else if(P&&!S.late&&!S.known)box.appendChild(roadRow([fogPic(P)],"霧の中の手がかり",FOG[P.art].c,"目標達成 あと<b>"+S.due+"</b>日",pips(R.n,S.need),R.done?"今日の分は達成しました":"今日の分は、あと"+R.rest+"問です",openMarkRoad,"rm",wp?null:whyBox(P)));
-  else if(P&&!S.late)box.appendChild(roadRow([markPic(P.art,true)],"次の名所",P.name,"目標達成 あと<b>"+S.due+"</b>日",pips(R.n,S.need),R.done?"今日の分は達成しました":"今日の分は、あと"+R.rest+"問です",openMarkRoad,"rm",wp?null:whyBox(P)));
+  else if(P&&!S.late&&!S.known)box.appendChild(roadRow([fogPic(P)],"霧の中の手がかり",FOG[P.art].c,"あと<b>"+S.due+"</b>日で達成",pips(R.n,S.need),dueNote(R,S,"霧が晴れます"),openMarkRoad,"rm",wp?null:whyBox(P)));
+  else if(P&&!S.late)box.appendChild(roadRow([markPic(P.art,true)],"次の名所",P.name,"あと<b>"+S.due+"</b>日で達成",pips(R.n,S.need),dueNote(R,S,"開きます"),openMarkRoad,"rm",wp?null:whyBox(P)));
   else box.appendChild(roadRow([got.length?markPic(got[got.length-1].art,true):fogPic(P)],"今月の名所",P?got.length+"か所が開きました":"すべて開きました","",null,P?"ほかの場所は、今月は入れません。来月1日から数え直します":untilText(),openMarkRoad,"rm",wp?null:whyBox(null)));
   if(placeKnown(GD_PLACE))box.appendChild(gdDoor());return box;}
 /* 説明の中の「問題を解く」。出題画面の開始ボタンと同じ動きをする */
@@ -3509,7 +3511,7 @@ function openMarkRoad(){
   c.appendChild(el("p",null,"<b>1日の目標（"+goalN()+"問）を達成した日ごとに、霧の道の灯りが1つともります。</b>灯りが届くと、霧が晴れて入れるようになります。待っているだけでは進みません。"+(storyTold()?"毎月1日に閉まり、また数え直します。":"見つけた名所に入れるのは、月末までです。")));
   c.appendChild(el("p","cnt","今月の達成 <b>"+R.n+"</b>日　今日の分は"+(R.done?"達成しました":"あと<b>"+R.rest+"</b>問")));
   var hid=findNext()||nextPlace(R,true);
-  PLACES.filter(placeKnown).sort(function(a,b){return needOf(a)-needOf(b);}).forEach(function(P){var S=placeState(P,R),r=el("div",S.open?"open":S.late?"no":"yet");r.appendChild(markPic(P.art,S.seen));r.appendChild(el("span",null,"<b>"+P.name+"</b><small>"+S.need+"日達成で開く</small>"+(wqWhy(P)?"<small class=\"wy\">"+wqWhy(P)+"</small>":"")));r.appendChild(el("em",null,S.hint));l.appendChild(r);});
+  PLACES.filter(placeKnown).sort(function(a,b){return needOf(a)-needOf(b);}).forEach(function(P){var S=placeState(P,R),r=el("div",S.open?"open":S.late?"no":"yet");r.appendChild(markPic(P.art,S.seen));r.appendChild(el("span",null,"<b>"+P.name+"</b><small>"+S.need+"日達成すると開く</small>"+(wqWhy(P)?"<small class=\"wy\">"+wqWhy(P)+"</small>":"")));r.appendChild(el("em",null,S.hint));l.appendChild(r);});
   if(hid)l.appendChild(fogRow(hid,placeState(hid,R)));
   c.appendChild(l);if(moreFog(hid))c.appendChild(el("p","small muted",MORE_FOG));roadGo(c,function(){ov.remove();});ov=showModal(c);}
 /* 建物があとどれだけ育つか。1問は5段階で、別の日に正解するたびに1段階よくなる。
@@ -3878,8 +3880,8 @@ function monthRoad(){var d=new Date(),G=todayGoal();
    R=monthRoad()。過ぎた月は {n:その月の達成日数, left:0, end:その月の終わり} */
 function placeState(P,R,st){
   var need=needOf(P,R.end),d=need-R.n,known=placeKnown(P),gd=P.art==="gd",open=d<=0||gd&&known,M=MARKS[P.art],t=known&&M&&myMarks().m[P.art]||0,late=!open&&d>R.left;if(R.end&&t>=R.end)t=0;
-  return {need:need,due:Math.max(0,d),open:open,late:late,known:known,kept:t,seen:known&&(open||!!t),hint:open?gd?"いつでも入れます":untilText(true):!late?"目標達成 あと"+d+"日":"今月は入れません",
-    keep:!M?"目標を"+need+"日達成で開きます":t?storyTold()?"月が変わっても街に残ります":"街に根づいた名所です":(storyTold()?"街に残すには、":"街に根づかせるには、")+markLeft(P.art,st)};}
+  return {need:need,due:Math.max(0,d),open:open,late:late,known:known,kept:t,seen:known&&(open||!!t),hint:open?gd?"いつでも入れます":untilText(true):!late?"あと"+d+"日で達成":"今月は入れません",
+    keep:!M?"目標を"+need+"日達成すると開きます":t?storyTold()?"月が変わっても街に残ります":"街に根づいた名所です":(storyTold()?"街に残すには、":"街に根づかせるには、")+markLeft(P.art,st)};}
 /* ---- 霧の中の名所 ----
    まだ見つけていない名所は霧に包まれている。1日の目標を達成した日ごとに道の灯りが1つともり、灯りが届く（placeState の open）と、次に出題画面を開いたときに
    見つかる場面（openFind）が出て、名前、絵、住人が分かる。開く日数は PLACES の need のまま。
@@ -3966,7 +3968,7 @@ function wqWhy(P){var n=P.art;if(isGuest()||n===9)return "";if(n===wqNext())retu
 /* 出題画面の「行く理由」。会う順番の所がもっと先にあるときは、その続きも書く。P がなければ、持ち主を待つ話だけ */
 function whyBox(P){
   var n=wqNext(),t=P?wqWhy(P):"",more="",Q=n!=null&&wqPlace(n),S=Q&&placeState(Q,monthRoad()),b,x;
-  if(Q&&(!P||Q.art!==P.art)&&!S.open)more="時計の話の続きは、"+(S.known?Q.name:"霧の中")+"（"+(S.late?"来月また数え直し":"目標達成 あと"+S.due+"日")+"）";
+  if(Q&&(!P||Q.art!==P.art)&&!S.open)more="時計の話の続きは、"+(S.known?Q.name:"霧の中")+"（"+(S.late?"来月また数え直し":"あと"+S.due+"日で達成")+"）";
   if(!Q&&wqMet(8)&&!bought("sv5")){more=bought("sv4")?"毎月25日から月末まで、ギルドの依頼板で会えます":"";if(!P||!t)t="月のない夜に、時計を持ち主に返す";else more="時計の持ち主には、月のない夜に会えます";}
   if(!t&&!more)return null;if(!t){t=more;more="";}
   b=el("span","why");if(wqMet(1))b.appendChild(watchPic(wqHold()));x=el("span",null,"<small>行く理由</small><b>"+t+"</b>"+(more?"<small>"+more+"</small>":""));b.appendChild(x);return b;}
@@ -4026,7 +4028,7 @@ async function openFind(P,w){
     draw=()=>{const b=B[Math.max(0,i)];x.setTransform(2,0,0,2,0,0);b.f(over?1:cl(t/b.d));},
     frame=n=>{if(gone||!root.isConnected)return;raf=requestAnimationFrame(frame);const d=l?Math.min(.1,(n-l)/1000):0;l=n;if(document.hidden||over&&still)return;t+=d;T+=d;if(!over&&t>=B[i].d)go(i+1);draw();},
     done=()=>{if(over)return;over=true;found();if(i<2&&D){D.cv.style.visibility="";D.show(true);}i=B.length-1;const btn=(t,c,f)=>{const g=el("button","b "+c,t);g.type="button";g.onclick=f;fin.appendChild(g);return g;};song(quiet);draw();skip.hidden=true;cap.innerHTML="";cap.className="cap";fin.hidden=false;if(w){
-        const n=wqNext(),N=n!=null&&wqPlace(n),S=N&&placeState(N,monthRoad());if(w.again)fin.appendChild(el("h2",null,P.name));else{fin.appendChild(el("p","s","次に行く理由"));fin.appendChild(el("h2",null,N?wqTalk(n,Date.now()).why:bought("sv5")?"止まった時計を持って、街を建てる":"月のない夜に、時計を持ち主に返す"));fin.appendChild(el("p",null,N?S.open?S.known?N.name+"には、今日も行けます。":"灯りが届いています。霧が晴れると会えます。":(S.known?N.name+"が、次の行き先です。":"手がかりは、「"+FOG[n].c+"」。")+(S.late?"今月は入れません。来月また数え直します。":"目標達成 あと"+S.due+"日。"):bought("sv5")?bought("sv6")?"時計の話は、これで終わりです。":"続きは、月の終わりに分かります。":"次の月のない夜を、待ちます。"));}
+        const n=wqNext(),N=n!=null&&wqPlace(n),S=N&&placeState(N,monthRoad());if(w.again)fin.appendChild(el("h2",null,P.name));else{fin.appendChild(el("p","s","次に行く理由"));fin.appendChild(el("h2",null,N?wqTalk(n,Date.now()).why:bought("sv5")?"止まった時計を持って、街を建てる":"月のない夜に、時計を持ち主に返す"));fin.appendChild(el("p",null,N?S.open?S.known?N.name+"には、今日も行けます。":"灯りが届いています。霧が晴れると会えます。":(S.known?N.name+"が、次の行き先です。":"手がかりは、「"+FOG[n].c+"」。")+(S.late?"今月は入れません。来月また数え直します。":"1日の目標を、あと"+S.due+"日達成すると会えます。"):bought("sv5")?bought("sv6")?"時計の話は、これで終わりです。":"続きは、月の終わりに分かります。":"次の月のない夜を、待ちます。"));}
         btn("街へ戻る","",close).focus({preventScroll:true});return;}
       const S=placeState(P,monthRoad()),two=P.art===1&&knownArt(9);
       fin.appendChild(el("h2",null,P.name));fin.appendChild(el("p",null,"<b>"+(two?"お店も一緒に見つかりました。":"")+"できることがふえました。</b><br>"+F.does));fin.appendChild(el("p","s",gd?"いつでも入れます。":untilText()+"。"+(S.kept&&MARKS[P.art]?"<br>「"+MARKS[P.art].how+"」をもう満たしているので、"+S.keep+"。":"")));
@@ -5551,7 +5553,7 @@ function shopFx(id,cv,calm){
    ball(dt){cam=[190,44,210];town('town_d');const k=E((t-1.3)/3),cx=X(298),top=Y(133),bw=104,hx=cx-34,bx=-70+(hx+70)*k,by=top-24-(1-k)*20+Math.sin(t*1.5)*(calm?0:3)-24*Math.sin(k*3.14),ar=t>4.4,rp=E((t-4.2)/.6);
      if(rp>0){x.strokeStyle='#5a3a1c';x.lineWidth=1.6;const L=30*rp;for(const q of[-4,4]){x.beginPath();x.moveTo(bx+q,by-2);x.lineTo(bx+q,by+L);x.stroke();}for(let j=4;j<L;j+=6){x.beginPath();x.moveTo(bx-4,by+j);x.lineTo(bx+4,by+j);x.stroke();}}
      if(ar){x.globalCompositeOperation='lighter';const q=x.createRadialGradient(cx,Y(188),0,cx,Y(188),Z(60)),v=.34*E((t-4.6)/.5);q.addColorStop(0,`rgba(255,220,120,${v})`);q.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=q;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';}
-     img('balloon',bx,by,bw,{r:(1-k)*.06*(k>0?1:0)});const nm=knownArt(2)?'時計塔':'霧の中の場所';if(!ar)tag(nm+'　目標達成 あと3日',W/2,H-16,{flat:1,f:17,k:B(t/.35),bg:'#e6e9f2',c:'#3d475f'});else tag(nm+'　もう入れます',W/2,H-16,{flat:1,f:17,k:B((t-4.6)/.35)});},
+     img('balloon',bx,by,bw,{r:(1-k)*.06*(k>0?1:0)});const nm=knownArt(2)?'時計塔':'霧の中の場所';if(!ar)tag(nm+'　あと3日で達成',W/2,H-16,{flat:1,f:17,k:B(t/.35),bg:'#e6e9f2',c:'#3d475f'});else tag(nm+'　もう入れます',W/2,H-16,{flat:1,f:17,k:B((t-4.6)/.35)});},
    fire(dt){cam=[0,-74,268];town('town_n');const rx=X(134),ry=Y(38);if(!calm){if(t>1&&t<8&&R()<dt*1.9)ps.push({x:rx+(R()-.5)*Z(80),y:ry,vx:(R()-.5)*50,vy:-150-R()*50,g:70,l:1,m:.95,rk:1,c:['255,205,110','255,110,130','130,200,255','200,150,255','140,240,180'][R()*5|0]});}
      else if(!ps.length)[[-86,-44],[14,-84],[92,-40]].forEach((a,i)=>{for(let j=0;j<70;j++){const an=j/70*TAU*3,s=.4+(j%7)/10;ps.push({x:rx+a[0]+Math.cos(an)*46*s,y:ry+a[1]+Math.sin(an)*46*s,vx:0,vy:0,dx:Math.cos(an),dy:Math.sin(an),l:.9,m:1e9,c:['255,205,110','255,110,130','130,200,255'][i]});}});
      x.globalCompositeOperation='lighter';x.lineCap='round';const nw=[];parts(dt,p=>{x.strokeStyle=`rgba(${p.c},${cl(p.l*1.4)})`;x.lineWidth=p.rk?2.6:2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-(p.dx!=null?p.dx*5:p.vx*.07),p.y-(p.dy!=null?p.dy*5:p.vy*.07));x.stroke();if(p.rk&&p.l<.12){p.l=0;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,90);g.addColorStop(0,`rgba(${p.c},.5)`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.fillRect(0,0,W,H);for(let j=0;j<90;j++){const a=j/90*TAU*3,s=(.35+R()*.65)*104;nw.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:24,l:1,m:1.3+R()*.5,c:p.c});}}else if(!p.rk){const d=1-1.2*dt;p.vx*=d;p.vy*=d;}});ps.push(...nw);x.globalCompositeOperation='source-over';
@@ -6101,8 +6103,11 @@ function storySeen(){
   [1,2,3].forEach(n=>add("card",T("c"+n),{n:n,base:m0(dayNum(T("c"+n))),until:dayNum(T("c"+n))}));return out.sort((a,b)=>(b.k==="open")-(a.k==="open")||a.t-b.t);}
 /* 最初の7日間だけ出す、街づくりのめあて。第一章のあとは出さない */
 function rinMemo(){
-  if(isGuest()||!bought("sv0")||storyTold())return null;const n=monthRoad().n,b=el("div","memo"),u=el("ul");b.appendChild(el("b",null,bought("svd1")?"リンの手帳　街づくりのめあて":"街づくりのめあて"));
-  [[1,"最初の家を建てる"],[3,"住人を3人にする"],[5,"窓の灯りを、5つにする"],[7,"7つ目の建物で、お祝い！"]].forEach(([k,t])=>{const l=el("li",n>=k?"ok":"",t+(n>=k?"<span class=\"small\">（できました）</span>":""));u.appendChild(l);});b.appendChild(u);return b;}
+  if(isGuest()||!bought("sv0")||storyTold())return null;const R=monthRoad(),n=R.n,g=goalN(),b=el("div","memo"),u=el("ul");b.appendChild(el("b",null,bought("svd1")?"リンの手帳　街づくりのめあて":"街づくりのめあて"));
+  b.appendChild(el("p",null,"1日の目標（"+g+"問）を達成した日ごとに、建物が1棟、住人が1人、窓の灯りが1つふえます。"));
+  [[1,"最初の家を建てる"],[3,"住人を3人にする"],[5,"窓の灯りを、5つにする"],[7,"7つ目の建物で、お祝い！"]].forEach(([k,t])=>u.appendChild(el("li",n>=k?"ok":"","<span>"+t+"</span><em>"+(n>=k?"できました":"あと"+(k-n)+"日で達成")+"</em>")));b.appendChild(u);if(n>=7)return b;
+  b.appendChild(el("p","td",R.done?"今日の分は達成しました。明日も"+g+"問解くと、また1つふえます。":"今日の分は、あと"+R.rest+"問です。"));
+  if(!R.done&&!noQuestions()){const a=el("button","btn","今日の分を解く");a.type="button";a.onclick=()=>{const s=document.getElementById("home_start");if(!s)goView("home");else if(s.disabled)s.scrollIntoView({block:"center"});else s.click();};b.appendChild(a);}return b;}
 function storyBox(b){
   if(bought("sv6"))b.appendChild(el("p",null,"<b>リンが過ごした日　"+rinDays().toLocaleString("ja-JP")+"日</b><br><span class=\"small muted\">1日の目標を達成した日の合計です。街が最初に戻っても、この数は減りません。</span>"));
   b.appendChild(el("p","small muted","これまでに見た場面です。もう一度見ても、街や記録は変わりません。"));
