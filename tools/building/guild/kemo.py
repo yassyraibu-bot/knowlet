@@ -2,9 +2,9 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import spr; from spr import *
 def hero(p,o={}):
-    g=lambda k,d:p.get(k,d); F=Matrix.Rotation(rd(g('face',48)),3,'Z'); ln=Matrix.Rotation(rd(g('lean',0)),3,'Y'); b=g('bob',0)
+    g=lambda k,d:p.get(k,d); F=FB=Matrix.Rotation(rd(g('face',48)),3,'Z'); ln=Matrix.Rotation(rd(g('lean',0)),3,'Y'); b=g('bob',0)
     def W(q,l=1):
-        q=F@Vector(q); q=ln@q if l else q; return q+Vector((0,0,b if l else 0))
+        q=FB@Vector(q); q=ln@q if l else q; return q+Vector((0,0,b if l else 0))
     st_=o.get('style','hero'); sk=mat(o.get('skin','e6b48c')); ha=mat(o.get('hair','7a3a1e')); tu=mat(o.get('tun','2f6a4c')); td=mat(o.get('tund','1f4a38')); tr=mat('d9b04a',.15); lg=mat('4a3a32'); bt=mat('33241e'); le=mat('6a4430'); ca=mat('8a2a30'); st=mat('a9b4c0',.05,.4,.3)
     for s,k in((-1,'fr'),(1,'fl')):
         f=Vector(g(k,(s*.13,0,0))); hip=W((s*.1,0,.82)); ft=W(f+Vector((0,0,.08)),0); kn=(hip+ft)/2+F@Vector((0,-.07,.02))
@@ -15,7 +15,8 @@ def hero(p,o={}):
     for s,k,df in((-1,'hr',(-.28,-.12,.85)),(1,'hl',(.28,-.12,.85))):
         sh=W((s*.22,0,1.27)); h=W(g(k,df)); el=(sh+h)/2+F@Vector((s*.06,.06,-.04)); big=1.35 if st_=='smith' else 1; tube(sk if st_=='smith' else tu,[sh,el],[.085*big,.07*big]); tube(le if st_!='guide' else tu,[el,h],[.075*big,.06*big]); ell(sk,h,.065*big)
         if st_=='hero': ell(st,sh+Vector((0,0,.03)),(.115,.115,.085)); tube(tr,[sh+Vector((0,0,-.04)),sh+Vector((0,0,-.015))],[.12,.118],12)
-    H=W((0,-.03,1.58)); hp=lambda q:H+ln@(F@Vector(q)); ell(sk,H,(.2,.195,.215),F,24); tube(sk,[W((0,0,1.34)),W((0,0,1.45))],.07)
+    H=W((0,-.03,1.58)); F=FB@Matrix.Rotation(rd(g('hy',0)),3,'Z')@Matrix.Rotation(rd(g('ht',0)),3,'X') # 頭だけの向き（hy=左右、ht=上下）
+    hp=lambda q:H+ln@(F@Vector(q)); ell(sk,H,(.2,.195,.215),F,24); tube(sk,[W((0,0,1.34)),W((0,0,1.45))],.07)
     ell(ha,hp((0,.045,.05)),(.222,.2,.215),F,24)
     if st_=='hero':
         for x,y,z,r in((-.14,-.14,.13,.085),(-.04,-.185,.145,.085),(.07,-.18,.14,.08),(.16,-.11,.1,.08),(-.19,-.04,.0,.07),(.19,0,-.02,.08),(-.18,.06,-.1,.07)): ell(ha,hp((x,y,z)),(r,r*.7,r*1.15),F)
@@ -62,6 +63,7 @@ def hero(p,o={}):
         ell(mat(o.get('eye','20161a') if not o.get('big') else '20161a',rough=1),hp((s*.082,-.186,-.02)),(.03,.016,.05),F); ell(mat('5a2c18'),hp((s*.08,-.19,.05)),(.042,.014,.012),F)
         if o.get('big'): ell(mat(o['eye'] if isinstance(o['eye'],str) else o['eye'][(s+1)//2],.25),hp((s*.082,-.196,-.032)),(.022,.014,.032),F); ell(mat('ffffff',1.2),hp((s*.082-.01,-.21,-.002)),(.009,.006,.011),F)
     if o.get('big'): (ell(mat('7a2a22'),hp((0,-.192,-.112)),(.03,.012,.022),F) if o.get('joy')=='h' else tube(mat('8a4434'),[hp((-.03,-.196,-.11-(.014 if o.get('joy')=='s' else 0))),hp((0,-.2,-.118+(.012 if o.get('joy')=='s' else 0))),hp((.03,-.196,-.11-(.014 if o.get('joy')=='s' else 0)))],.007,6)); [ell(mat('e8a088'),hp((s*.125,-.16,-.085)),(.03,.01,.016),F) for s in(-1,1)]
+    F=FB
     if 'extra' in o: o['extra'](W,hp,F,p)
     if st_!='hero': return
     fl=g('flare',0); v=[];f=[];n=12
@@ -71,6 +73,13 @@ def hero(p,o={}):
     for i in range(n):
         for j in range(10): f.append((i*11+j,i*11+j+1,(i+1)*11+j+1,(i+1)*11+j))
     add(v,f,ca); tube(ca,[W((0,-.01,1.31)),W((0,-.01,1.42))],[.2,.13],14); tube(tr,[W((-.1,-.17,1.34)),W((.1,-.17,1.34))],.02,6)
+    if g('sheath',0): # 街の中の姿。剣は鞘に入れて背負い、盾も背中に掛ける
+        q=.3*fl; a,b_=W((.25,.34+q,.62)),W((-.2,.24,1.38)); d=(b_-a).normalized(); s=(FB@Vector((1,0,.5))).normalized()
+        tube(le,[a,a.lerp(b_,.5),b_],[.04,.05,.055],8,.6); tube(tr,[a-d*.03,a+d*.05],.046,8); tube(tr,[b_-d*.02,b_+d*.03],.06,8); tube(tr,[b_+d*.05-s*.11,b_+d*.05+s*.11],.024,8); tube(le,[b_+d*.05,b_+d*.19],.028,8); ell(tr,b_+d*.21,.036)
+        c=W((.02,.33+q,.98)); n=FB@Vector((0,1,0)); tube(st,[c,c+n*.045],[.21,.21],18); tube(mat('24506a'),[c,c+n*.06],[.17,.17],18); ell(tr,c+n*.065,.055)
+        if g('book',0):
+            c=W((0,-.36,1.06)); M=FB@Matrix.Rotation(rd(-22),3,'X'); [(box(mat('2b5f8a'),c+FB@Vector((s*.085,0,0)),(.19,.03,.25),M@Matrix.Rotation(rd(s*12),3,'Z')),box(mat('f2e8cc',.15),c+FB@Vector((s*.085,.02,.02)),(.165,.03,.235),M@Matrix.Rotation(rd(s*12),3,'Z'))) for s in(-1,1)]
+        return
     h=W(g('hr',(-.28,-.12,.85))); d=(ln@(F@Vector(g('sword',(-.1,-.75,.5))))).normalized(); s=d.cross(Vector((0,1,0))).normalized()
     kd=p.get('kind',0); kl=(1,1.08,1.12,1.3)[kd]; kw=(.045,.05,.085,.09)[kd]; tube(mat(('b6bfca','e4ebf2','93a78c','9ad6ff')[kd],(.15,.35,.25,1.6)[kd],.25,.3),[h+d*.1,h+d*.85*kl,h+d*kl],[kw,kw*.9,.006],8,.35); tube(tr,[h+d*.09-s*.14,h+d*.09+s*.14],.028,8); ell(tr,h-d*.1,.038)
     c=W(g('hl',(.28,-.12,.85)))+F@Vector((.03,-.09,0)); tube(st,[c,c+F@Vector((.02,-.04,0))],[.22,.22],18); tube(mat('24506a'),[c,c+F@Vector((.025,-.055,0))],[.18,.18],18); ell(tr,c+F@Vector((.03,-.065,0)),.06)

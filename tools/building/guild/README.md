@@ -14,3 +14,8 @@ pip の `bpy` 5.3.1、numpy、pillow だけで描く。写真の素材は使っ�
 - `board.py`=依頼板（`town/gd_board.webp`）、`board.py 1 32 a`（b、c）=手に取った依頼書（`town/gd_paper_a.webp` など）。紙の位置 `SL` は `index.html` の `SLOT` と同じ。字と敵の絵は画面側で重ねる。描いたあと `boardpost.py` で光をにじませて webp にする
 - 外の写真や3Dの素材は使っていない。パスは作ったときの場所のまま。動かすときは直す
 - 書体は `town/gd3.woff2`（`gd2.woff2` に、新しい文の字を足したもの。作り方は同じ）。`gd2.woff2` は v141 までの版のために残してある
+
+## 街の中を歩く主人公（v143 から）
+- `walk.py 姿 出力先`（deer、squirrel、wolf、human。1つ約5分、4つ同時で約8分）=歩く8方向×6枚、立つ8方向×2枚、しぐさ24枚。剣は鞘に入れて背負い、盾も背中（`kemo.py` の `sheath`）。頭だけの向きは `hy`、`ht`
+- `walkpack.py 元のフォルダ town`=`town/wk_*.webp`（64×92 が横11、縦8）。表示される WK_FOOT を `index.html` に入れる
+- 動き方は `index.html` の `heroWalk`、立ち寄る所は `HD_WALK`（名所）と `gdScene` の `walk`（ギルド）。変えたら `node tools/consistency/walk.js`
