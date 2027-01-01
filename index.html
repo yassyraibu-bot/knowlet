@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-kc1NXc/2m8Pt+4az8gRf+1ANLADJFdS1ZkcGVrJ516U=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-iQszjSxXs0rmKZYWlT2SaMO1LcC9pT403uOWju9OtIw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -801,7 +801,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 #gd .row{flex:none;display:flex;gap:8px;margin-top:10px} #gd .row>*{flex:1} #gd .b{min-height:48px;padding:4px 12px;border:1px solid var(--ln);border-radius:0;box-shadow:none;background:#0a1512;color:#f0eadc;font-weight:700;line-height:1.3;transform:none} #gd .b:disabled{opacity:.42;background:#0a1512;color:#f0eadc} #gd .b.go{background:#7ad6bd;color:#04211a;border-color:#7ad6bd;font-size:18px} #gd .b.s{min-height:44px;font-size:15px} #gd .b.s.go{background:#1f5f50;color:#eafff8;opacity:1}
 #gd .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px} #gd .menu .b{min-height:52px;font-size:17px} #gd .menu .go{grid-column:1/-1}
 #gd .it{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #1f3a33} #gd .it canvas{width:44px;height:44px;image-rendering:pixelated} #gd .it b{display:block;line-height:1.35} #gd .it .sub{display:block} #gd .it .b{min-width:88px} #gd .it.no canvas{filter:brightness(0) invert(.28)} #gd .rate{font-size:17px;line-height:1.2;text-align:right;white-space:nowrap} #gd .rate small{display:block;font:500 13px/1.4 system-ui,sans-serif;color:#a9b8b0} #gd .r1 .rate,#gd .r1 b,#gd .up{color:#f2c766} #gd .r2 .rate,#gd .r2 b{color:#8fd0ff}
-#gd .gain{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;margin-bottom:6px} #gd details{border-top:1px solid #1f3a33} #gd summary{min-height:48px;padding:10px 0;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;line-height:1.45;list-style:none} #gd summary::-webkit-details-marker{display:none} #gd summary i{flex:none;font-style:normal;font-size:13px;padding:2px 8px;background:#2f7d55;color:#fff} #gd summary i.x{background:#9a3a30} #gd details div{padding:0 0 12px;user-select:text;-webkit-user-select:text} #gd .ex{white-space:pre-line}
+#gd .sum{border-top:1px solid #1f3a33} #gd .sum p{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1f3a33} #gd .sum b{color:#f2c766;font-variant-numeric:tabular-nums} #gd .gain{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;margin-bottom:6px} #gd details{border-top:1px solid #1f3a33} #gd summary{min-height:48px;padding:10px 0;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;line-height:1.45;list-style:none} #gd summary::-webkit-details-marker{display:none} #gd summary i{flex:none;font-style:normal;font-size:13px;padding:2px 8px;background:#2f7d55;color:#fff} #gd summary i.x{background:#9a3a30} #gd details div{padding:0 0 12px;user-select:text;-webkit-user-select:text} #gd .ex{white-space:pre-line}
 @media(max-height:640px){#gd .ch button{min-height:46px} #gd .scene{min-height:120px} #gd .q{font-size:18px} #gd .panel,#gd .boss:not([hidden])~.panel{max-height:72%}}
 @media(max-width:360px){#gd .nm{font-size:14px} #gd .nm b{font-size:15px} #gd .b.go{font-size:16px} #gd .cap{font-size:26px}}
 @media(max-height:480px) and (min-width:560px){#gd>header>div,#gd .app{max-width:900px} #gd .app{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr auto} #gd .scene{grid-area:1/1/4/2;min-height:0} #gd .boss{grid-area:1/2} #gd .panel,#gd .boss:not([hidden])~.panel{grid-area:2/2;max-height:none} #gd .me{grid-area:3/2}}
@@ -879,7 +879,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=137; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=138; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3835,7 +3835,7 @@ function openCoinMenu(){
     for(i=0;i<a[0];i++)dn.appendChild(el("i",i<n?"y":""));c._d.appendChild(dn);c._d.appendChild(el("span","n","<span>今月 "+n+" / "+a[0]+"日</span><b>"+(a[2].late?"来月また数え直し":a[2].hint)+"</b>"));if(a[2].late)c.classList.add("late");
     if(isLeader()&&a[1].art!==9){var t=el("button","try","試しに入る");t.type="button";t.setAttribute("aria-label","管理者として"+a[1].name+"に試しに入る");t.onclick=function(){close();a[1].go(true);};c.appendChild(t);}
     return c;}).filter(function(c){return !c.classList.contains("late")||!late.push(c);});
-  var gv=gdNow(),gc=shell({art:"gd",pic:"gd",name:"冒険者ギルド",lead:"番人を倒して、珍しい品をねらう"},"button","on");gc.type="button";gc._d.appendChild(el("span","c",gv.t+'<i class="'+(gv.tag[1]||"")+'">'+gv.tag[0]+"</i>"));gc.appendChild(el("span","in"+(gv.weak?" s":""),"入る"));gc.onclick=function(){enter({go:openGuild});};
+  var gv=gdNow(),gc=shell({art:"gd",pic:"gd",name:"冒険者ギルド",lead:"番人を倒して、珍しい品をねらう"},"button","on");gc.type="button";gc._d.appendChild(el("span","c",gv.t+'<i class="'+(gv.tag[1]||"")+'">'+gv.tag[0]+"</i>"));gc.appendChild(el("span","in"+(gv.weak?" s":""),"入る"));gc.onclick=function(){enter({go:openGuild,free:true});};
   [["いつでも入れる",[gc]],["コインを使う",use],["コインをもらう",earn],["これから開ける名所",shut,"1日の目標を達成した日数で開きます。"+(R.done?"今日の分は達成しました。":"今日の分は、あと"+R.rest+"問です。")],["今月は入れない名所",late]].forEach(function(g){if(!g[1].length)return;list.appendChild(el("h2",null,g[0]));if(g[2])list.appendChild(el("p","ex",g[2]));g[1].forEach(function(c){list.appendChild(c);});});
   list.querySelectorAll(".card").forEach(function(c,i){c.style.animationDelay=60+i*45+"ms";});
   sh.appendChild(top);sh.appendChild(list);root.appendChild(dim);root.appendChild(sh);document.body.appendChild(root);holdTouch(root);pill.setAttribute("aria-expanded","true");coinSpin(pill.querySelector(".kcoin"),3,1000);
@@ -3847,7 +3847,7 @@ function openCoinMenu(){
   /* 画面を一度暗くしてから入る。一覧の絵は横長なので、画面いっぱいに広げると一部だけが大きく映ってしまう。
      まだ受け取っていない代金があれば、先に受け取る */
   function enter(P){
-    if(busy)return;busy=true;var go=function(){gone();openPay(function(){P.go(false);});};if(calm())return go();
+    if(busy)return;busy=true;var go=function(){gone();if(P.free)return P.go(false);openPay(function(){P.go(false);});};if(calm())return go();
     var v=el("div","cmveil");document.body.appendChild(v);
     v.animate([{opacity:0},{opacity:1}],{duration:170,easing:"ease-out",fill:"forwards"}).finished.catch(function(){}).then(function(){
       try{go();}finally{requestAnimationFrame(function(){v.animate([{opacity:1},{opacity:0}],{duration:300,easing:"ease-in",fill:"forwards"}).finished.catch(function(){}).then(function(){v.remove();});});}});}
@@ -4144,8 +4144,9 @@ function openSpot(kind,trial){
      経験、持ち物、苔石、鍛えた数は、どれもこの記録から数える（gdState）。a の書き方:
        戦い "gb0"＋結果(w 勝ち l 負け q 退いた)＋経験(36進2桁)＋落とした品(GD_DROP の順の2進を36進1桁)＋使った霧露の薬＋使った紅玉の薬＋見つけた弱点(0〜3)＋ジャンルの目印2文字。w は落としたコイン
        買った品 "gi"＋GD_BUY の目印、鍛えた "gf"＋剣の番号＋段
+   - ギルドで正解した分のコインは、街の建築代金にしない。答えたその場で受け取り済みにし（gdTake）、戦いのあとに受付で渡す（pay）。演出の途中で閉じても、もう残高に入っている。1日の目標のごほうびだけは街で受け取る
    - 装備の選択と、戦いの途中の控え（閉じたら退いた扱いにする）だけは、この端末に置く（dq_guild_v1）
-   - 絵は town/gd_*.webp と go_gd.webp、書体は gd.woff2、曲は sound/bgm_guild.mp3 と bgm_saidan.mp3。作り方は tools/building/guild/、tools/sound/hall.py、battle.py */
+   - 絵は town/gd_*.webp と go_gd.webp、書体は gd2.woff2、曲は sound/bgm_guild.mp3 と bgm_saidan.mp3。作り方は tools/building/guild/、tools/sound/hall.py、battle.py */
 const GD_DAY=3,GD_MIN=8,GD_SP={"b0":[0,0,115,136,-65,-147],"b1":[116,0,115,134,-65,-145],"b2":[232,0,105,137,-47,-148],"b3":[338,0,122,143,-73,-144],"b4":[461,0,126,138,-59,-149],"b5":[588,0,106,130,-65,-138],"h00":[695,0,43,71,-22,-74],"h01":[739,0,44,69,-23,-72],"h02":[784,0,57,84,-39,-87],"h03":[842,0,81,65,-30,-67],"h04":[924,0,51,67,-33,-67],"h05":[976,0,43,104,-23,-107],"h10":[1020,0,44,71,-22,-74],"h11":[0,144,45,69,-23,-72],"h12":[46,144,59,87,-41,-90],"h13":[106,144,83,65,-30,-67],"h14":[190,144,51,67,-33,-67],"h15":[242,144,43,107,-23,-110],"h20":[286,144,45,71,-22,-74],"h21":[332,144,46,69,-23,-72],"h22":[379,144,59,88,-41,-91],"h23":[439,144,84,65,-30,-67],"h24":[524,144,51,67,-33,-67],"h25":[576,144,43,109,-23,-112],"h30":[620,144,49,71,-22,-74],"h31":[670,144,50,69,-23,-72],"h32":[721,144,63,94,-45,-97],"h33":[785,144,88,66,-30,-67],"h34":[874,144,51,67,-33,-67],"h35":[926,144,43,109,-23,-112],"g00":[970,144,54,72,-33,-74],"g01":[1025,144,54,70,-33,-72],"g10":[0,254,56,72,-35,-74],"g11":[57,254,56,70,-35,-72],"g20":[114,254,57,72,-36,-74],"g21":[172,254,57,70,-36,-72],"g30":[230,254,60,72,-39,-74],"g31":[291,254,60,70,-39,-72],"guide0":[352,254,24,68,-12,-71],"guide1":[377,254,24,67,-12,-70],"herb0":[402,254,24,72,-12,-75],"herb1":[427,254,24,71,-12,-74],"smith0":[452,254,33,68,-16,-71],"smith1":[486,254,33,67,-16,-70],"i_armor0":[520,254,34,26,-17,-29],"i_armor1":[555,254,34,26,-17,-29],"i_coin":[590,254,30,29,-15,-32],"i_hipotion":[621,254,26,33,-13,-35],"i_potion":[648,254,22,31,-11,-35],"i_shard":[671,254,31,27,-15,-29],"i_shield2":[703,254,32,32,-16,-34],"i_sword0":[736,254,26,27,-17,-27],"i_sword1":[763,254,26,27,-17,-27],"i_sword2":[790,254,27,28,-17,-28],"i_sword3":[818,254,30,29,-18,-29]};
 const GD_IT={
   sword0:{n:"旅立ちの剣",k:"w",atk:0,s:0,d:"使い慣れた最初の剣"},
@@ -4164,6 +4165,8 @@ const GD_DROP=[["shard",50,0],["potion",50,0],["sword2",15,1],["shield2",15,1],[
 const GD_FORGE=[[2,10],[4,20],[6,30]]; /* 苔石、コイン */
 const GD_BOSS={n:"苔むす祭壇の番人",hp:115,atk:26,coin:[3,6]};
 function gdPut(a,c,w,t){t=t||Date.now();coinsOf(currentUser).p[t.toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,"0")]={t:t,c:c,w:w,a:a};saveCoins();}
+/* 今答えた問題のコインを、街の未受け取りに残さず、受け取り済みにする。戻り値は枚数 */
+function gdTake(q){var n=(session.step||{}).coin||0,g=coinsOf(currentUser).g,d=dayNum(progress[q.id].last);if(n){g[d]=gotPack(gotMarks((g[d]||"")+qMark(q.id)));saveCoins();}return n;}
 function gdWeek(t){var d=new Date(t);d.setDate(d.getDate()-d.getDay());return dayNum(d);}
 function gdGenre(){return qMark(currentGenre).slice(0,2);}
 function gdLocal(f){var o=store.get("dq_guild_v1",{});if(!o||typeof o!=="object"||Array.isArray(o))o={};var r=o[currentUser];if(!r||typeof r!=="object")r=o[currentUser]={};if(f){f(r);store.set("dq_guild_v1",o);}return r;}
@@ -4191,18 +4194,18 @@ function gdQs(){
 function gdWeak(M){const cs=[...M.keys()],key=gdWeek(Date.now())+"\n"+currentGenre+"\n";return cs.sort((a,b)=>{const x=qMark(key+a),y=qMark(key+b);return x<y?-1:x>y?1:a<b?-1:1;}).slice(0,cs.length>3?2:cs.length>1?1:0);}
 function gdNow(){var S=gdState();return S.left?{t:"無料",tag:["今日あと"+S.left+"戦","g"]}:{t:"稽古は無料",tag:["今日のほうびは終わり"],go:"入る",weak:true};}
 let _gdFont=null;
-function gdFont(){return _gdFont||(_gdFont=fetch("town/gd.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Guild",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_gdFont=null;}));}
+function gdFont(){return _gdFont||(_gdFont=fetch("town/gd2.woff2?v="+TOWN_VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new FontFace("Knowlet Guild",b).load();}).then(function(f){document.fonts.add(f);}).catch(function(){_gdFont=null;}));}
 /* 出題画面に置く、ギルドの入口 */
 function gdDoor(){
   var v=gdNow(),i=new Image();i.src="town/go_gd.webp?v="+TOWN_VER;i.alt="";
-  return roadRow([i],"いつでも入れます","冒険者ギルド",v.weak?"":"あと<b>"+gdState().left+"</b>戦",null,v.weak?"今日のほうびは終わり。稽古は無料":"番人を倒して、珍しい品をねらう",function(){openPay(openGuild);},"rg");}
+  return roadRow([i],"いつでも入れます","冒険者ギルド",v.weak?"":"あと<b>"+gdState().left+"</b>戦",null,v.weak?"今日のほうびは終わり。稽古は無料":"番人を倒して、珍しい品をねらう",openGuild,"rg");}
 function openGuild(){
   if(quizActive||isGuest()||document.getElementById("gd"))return;
   if(gdQs().n<GD_MIN){toast("選択式の問題が"+GD_MIN+"問以上あると入れます");return;}
   gdFont();
   const before=session,mine=session={qs:[],idx:0,correct:0,results:[],exam:false,keep:true},still=calm(),esc=escapeHtml,KEY="dq_guildsnd_v1";
-  let S=gdState(),B=null,where="",gone=false,ac=null,A=null,snd=placeSnd(KEY,.9),quiet=store.get(KEY,1)===0;
-  const ui=placeShell("gd","冒険者ギルド",()=>{if(where==="battle")return quit();if(where==="hall"||!where)return leave();hall(where==="result");}),root=ui.root;
+  let S=gdState(),B=null,where="",gone=false,ac=null,A=null,skip=()=>{},snd=placeSnd(KEY,.9),quiet=store.get(KEY,1)===0;
+  const ui=placeShell("gd","冒険者ギルド",()=>{if(where==="battle")return quit();if(where==="pay")return skip();if(where==="hall"||!where)return leave();hall(where==="result");}),root=ui.root;
   const E=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},app=E("div","app"),sc=E("div","scene"),cv=E("canvas"),hud=E("div","hud"),cap=E("div","cap"),pn=E("div","panel"),bb=E("div","boss"),me=E("div","me");
   cv.setAttribute("role","img");cv.setAttribute("aria-label","地下の祭壇にある、冒険者ギルド");cap.setAttribute("aria-live","polite");bb.hidden=me.hidden=true;sc.append(cv,hud,cap);app.append(bb,sc,pn,me);ui.show(app);
   bb.innerHTML='<div class="nm"><b class="f">'+GD_BOSS.n+'</b><span class="wk"></span></div><div class="br"><i></i></div>';me.innerHTML='<div class="nm f"><b></b><span></span></div><div class="br hp"><i></i></div>';
@@ -4211,10 +4214,10 @@ function openGuild(){
   const audio=()=>{try{if(!ac){ac=newAC();A=gdSound(ac);A.out.gain.value=snd.gain();}ac.resume();}catch(e){A=null;}},P=(k,...a)=>{if(A&&snd.on)A[k](...a);},H=k=>{if(snd.on)sfx(k);};
   const vis=()=>{if(ac)document.hidden?ac.suspend():ac.resume();};document.addEventListener("visibilitychange",vis);
   const K=gdScene(cv,still),V=K.V,P0=K.P0,tween=(o,k,to,ms)=>K.tween(o,k,to,still?Math.min(ms,60):ms),ms=n=>new Promise(r=>setTimeout(r,n));
-  const leave=()=>{gone=true;B=null;session=before;K.stop();if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);if(mine.marks&&mine.marks.length)_news=_news.concat(mine.marks);ui.close();};
+  const leave=()=>{gone=true;B=null;session=before;K.stop();if(ac)ac.close().catch(()=>{});document.removeEventListener("keydown",key);document.removeEventListener("visibilitychange",vis);if(mine.marks&&mine.marks.length)_news=_news.concat(mine.marks);walSet(coinBalance());ui.close();};
   const show=h=>{pn.innerHTML=h;pn.querySelectorAll("canvas[data-i]").forEach(c=>K.icon(c,c.dataset.i));},on=(s,f)=>pn.querySelectorAll(s).forEach(b=>{b.onclick=()=>{audio();H("tap");f(b);};});
   const key=e=>{if(where!=="battle"||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||!/^[1-5]$/.test(e.key))return;const b=pn.querySelectorAll("[data-c]")[e.key-1];if(b&&!b.disabled)b.click();};document.addEventListener("keydown",key);
-  const have=i=>S.inv[i]||0,wn=i=>GD_IT[i].n+(S.up[i]?" +"+S.up[i]:""),fresh=()=>{S=gdState();V.hero.kind=GD_IT[S.w].s;hud.innerHTML=where==="battle"?"":'<span class="cn">'+coinN(coinBalance())+"</span>";};
+  const have=i=>S.inv[i]||0,wn=i=>GD_IT[i].n+(S.up[i]?" +"+S.up[i]:""),fresh=()=>{S=gdState();V.hero.kind=GD_IT[S.w].s;hud.innerHTML=where==="battle"?"":'<span class="cn">'+coinN(coinBalance())+"</span>";},desk={x:450,b:905,z:2.15};
   const CAM={hall:{x:450,b:1085,z:1},board:{x:560,b:960,z:1.6},smith:{x:190,b:1010,z:1.7},herb:{x:710,b:1010,z:1.7},me:{x:450,b:1075,z:1.9},field:{x:450,b:1100,z:1},hero:{x:300,b:1085,z:1.5},dash:{x:520,b:1100,z:1.14}},cam=(n,now)=>{V.to={...CAM[n]};if(now)V.cam={...CAM[n]};};
   const caption=async(t,n)=>{cap.textContent=t;cap.classList.add("on");await ms(n);cap.classList.remove("on");};
   /* 弱点。見つけたものだけ名前を出す */
@@ -4222,7 +4225,7 @@ function openGuild(){
   const head=t=>'<div class="hd"><h2 class="f">'+t+'</h2></div>',ico=i=>'<canvas data-i="'+i+'" aria-hidden="true"></canvas>',row=(i,t,d,r,c)=>'<div class="it '+(c||"")+'">'+ico(i)+"<span><b>"+t+'</b><span class="sub">'+d+"</span></span>"+(r||"")+"</div>";
   const menu=(w,c)=>{where=w;cam(c||w);ui.back.textContent=w==="hall"?"← 街へ戻る":"← ギルドの広間";fresh();};
   function hall(now){
-    V.bg="hall";V.hero.win=0;V.loot=[];V.darkTo=V.dark=0;if(now){cam("hall",true);}menu("hall");bb.hidden=me.hidden=true;song("guild");
+    V.bg="hall";V.bag=null;V.hero.win=0;V.loot=[];V.darkTo=V.dark=0;if(now){cam("hall",true);}menu("hall");bb.hidden=me.hidden=true;song("guild");
     show('<p class="say">'+(!S.n?"ようこそ、冒険者ギルドへ。祭壇の番人の討伐依頼が届いています。":S.left?"おかえりなさい。今日のほうびが出る戦いは、あと"+S.left+"回です。":"今日のほうびは出しきりました。稽古なら、何度でもできます。")+'</p><div class="menu"><button class="b go f" data-g="board">依頼板を見る</button><button class="b" data-g="smith">武器屋</button><button class="b" data-g="herb">薬屋</button><button class="b" data-g="gear">支度</button><button class="b" data-g="how">あそび方</button></div>');on("[data-g]",b=>GO[b.dataset.g]());}
   const rate=["よく出る","たまに出る","めったに出ない"];
   const GO={
@@ -4238,7 +4241,7 @@ function openGuild(){
     gear(){menu("gear","me");const L=Object.keys(GD_IT).filter(i=>have(i)&&"wa".includes(GD_IT[i].k));
       show(head("支度　レベル"+S.lv)+'<div class="sb"><p>体力 <b>'+S.hp+"</b>　攻撃 <b>"+S.atk+"</b>　受ける傷 <b>"+(S.def?"-"+S.def:"そのまま")+'</b><br><span class="sub">次のレベルまで、あと'+S.need+"の経験。正解1問で10、勝つと20</span></p>"+L.map(i=>{const e=S.w===i||S.a===i;return row(i,wn(i),GD_IT[i].d,'<button class="b s '+(e?"go":"")+'" data-e="'+i+'" '+(e?"disabled":"")+">"+(e?"装備中":"装備")+"</button>",i==="sword3"?"r2":/2$/.test(i)?"r1":"");}).join("")+["potion","hipotion","shard"].filter(have).map(i=>row(i,GD_IT[i].n,GD_IT[i].d,'<span class="rate f">'+have(i)+"個</span>")).join("")+"</div>");
       on("[data-e]",b=>{const i=b.dataset.e;gdLocal(o=>{o[GD_IT[i].k]=i;});GO.gear();});},
-    how(){menu("how","hall");show(head("あそび方")+'<div class="sb"><ul><li>問題に正解すると、番人を攻撃します。間違えると、番人の一撃を受けます。体力がなくなると負けですが、失うものはありません。</li><li>番人には、週ごとに変わる弱点のカテゴリーがあります。その問題に正解すると、1.6倍の傷を与えます。問題は4問ごとに、弱点とほかのカテゴリーが混ざります。</li><li>勝つと、コインを少しと、運がよければ品を落とします。月渦の大剣が出るのは2%です。率はいつも同じです。</li><li>ほうびが出る戦いは1日'+GD_DAY+"回までです。そのあとは稽古になり、コイン、品、経験はもらえません。途中で退いた戦いも1回に数えます。</li><li>正解すると経験がたまり、レベルが上がります。負けても経験は残ります。</li><li>答えは、ふだんの出題と同じように成績に残り、街の建物も育ちます。正解した分の代金も、いつもどおり街で受け取れます。</li></ul></div>");}};
+    how(){menu("how","hall");show(head("あそび方")+'<div class="sb"><ul><li>問題に正解すると、番人を攻撃します。間違えると、番人の一撃を受けます。体力がなくなると負けですが、失うものはありません。</li><li>番人には、週ごとに変わる弱点のカテゴリーがあります。その問題に正解すると、1.6倍の傷を与えます。問題は4問ごとに、弱点とほかのカテゴリーが混ざります。</li><li>勝つと、コインを少しと、運がよければ品を落とします。月渦の大剣が出るのは2%です。率はいつも同じです。</li><li>ほうびが出る戦いは1日'+GD_DAY+"回までです。そのあとは稽古になり、討伐の報酬、品、経験はもらえません。途中で退いた戦いも1回に数えます。</li><li>正解すると経験がたまり、レベルが上がります。負けても経験は残ります。</li><li>答えは、ふだんの出題と同じように成績に残り、街の建物も育ちます。</li><li>正解した分のコインは、戦いのあとに受付で受け取ります。同じ問題でもらえるのは1日1回です。1日の目標を達成したお祝いだけは、街で受け取ります。</li></ul></div>");}};
   cv.addEventListener("click",e=>{if(where!=="hall")return;const [x,y]=K.at(e),k=x<330&&y>560?"smith":x>680&&y>560?"herb":x>550&&y>640&&y<900?"board":Math.abs(x-450)<80&&y>860?"gear":Math.abs(x-450)<110&&y>640?"board":"";if(k){audio();H("tap");GO[k]();}});
   /* ---- 戦い。途中の控え（cur）は、閉じたときに次に入った所で「退いた」として書く ---- */
   const b36=n=>Math.min(35,n).toString(36),code=(r,x,d,k)=>"gb0"+r+Math.min(1295,x.xp).toString(36).padStart(2,"0")+b36(d)+b36(x.p)+b36(x.h)+(k!=null?k:x.k)+x.g,keepCur=()=>{if(B&&B.real)gdLocal(o=>{o.cur={t:B.t,xp:B.xp,p:B.p,h:B.h,k:B.k,g:B.g};});},done=(r,coin,bits)=>{if(!B.real)return;gdPut(code(r,B,bits),0,coin,B.t);gdLocal(o=>{delete o.cur;});};
@@ -4249,7 +4252,7 @@ function openGuild(){
   const bars=()=>{bb.querySelector("i").style.width=100*B.bhp/GD_BOSS.hp+"%";me.querySelector("i").style.width=100*B.hp/S.hp+"%";me.querySelector("b").textContent="レベル"+S.lv+(B.real?"":"　稽古");me.querySelector("span").textContent=B.hp+" / "+S.hp;bb.querySelector(".wk").innerHTML="弱点 "+weakTxt(B.weak,B.k);};
   async function battle(){
     fresh();where="battle";fresh();const Q=gdQs();delete mine.ht;
-    const m=B={real:S.left>0,t:Date.now(),hp:S.hp,bhp:GD_BOSS.hp,log:[],order:[],M:Q.M,weak:gdWeak(Q.M),used:new Set(),xp:0,p:0,h:0,k:S.know,g:gdGenre(),coins0:mine.coins||0,busy:true};
+    const m=B={real:S.left>0,t:Date.now(),hp:S.hp,bhp:GD_BOSS.hp,log:[],order:[],M:Q.M,weak:gdWeak(Q.M),used:new Set(),xp:0,p:0,h:0,k:S.know,g:gdGenre(),earn:0,paid:0,goal:0,busy:true};
     ui.back.textContent="← 退く";Object.assign(V.boss,{f:0,x:260,y:0,show:true,cr:0});Object.assign(V.hero,{f:0,x:-260,y:0,win:0});V.loot=[];V.bg="field";V.darkTo=V.dark=0;V.flash=1;V.flashC="#000";cam("field",true);V.cam.z=1.3;song("saidan");bb.hidden=me.hidden=false;bars();
     show('<p class="q">祭壇の前に、番人が立ちふさがった。</p>');tween(V.hero,"x",0,600);await tween(V.boss,"x",0,700);if(B!==m)return;P("slam");V.shake=14;await caption(GD_BOSS.n,S.n?450:900);if(B===m)ask();}
   function ask(){B.busy=false;const x=pick();B.q=x.q;B.c=x.c;B.ch=shuffle(x.q.choices.map((t,i)=>[String(t),i===+x.q.answer]));drawQ();}
@@ -4261,7 +4264,7 @@ function openGuild(){
   const left=i=>have(i)-(i==="potion"?B.p:B.h);
   function drink(i){if(!B||B.busy||left(i)<1)return;B[i==="potion"?"p":"h"]++;const h=Math.min(GD_IT[i].heal,S.hp-B.hp);B.hp+=h;keepCur();K.pop(P0.hero[0],P0.hero[1]-190,"+"+h,"#b6f09a");K.heal();H("goal");bars();drawQ();}
   async function answer(n){
-    if(!B||B.busy)return;B.busy=true;const m=B,q=B.q,ok=B.ch[n][1],h=V.hero,b=V.boss,dead=()=>B!==m;B.log.push({q,ok,my:B.ch[n][0]});session=mine;recordResult(q,ok);if(ok)B.xp+=10;
+    if(!B||B.busy)return;B.busy=true;const m=B,q=B.q,ok=B.ch[n][1],h=V.hero,b=V.boss,dead=()=>B!==m;B.log.push({q,ok,my:B.ch[n][0]});session=mine;recordResult(q,ok);{const n=gdTake(q);if(n){B.earn+=n;B.paid++;}B.goal+=session.step.coinGoal||0;}if(ok)B.xp+=10;
     pn.querySelectorAll("[data-c]").forEach((x,k)=>{x.disabled=true;x.className=B.ch[k][1]?"ok":k===n?"ng":"dim";});pn.querySelectorAll("[data-u]").forEach(x=>{x.disabled=true;});
     if(ok){
       const wi=B.weak.indexOf(B.c),moon=S.w==="sword3"&&!B.hitOnce,w=wi>=0||moon,blue=h.kind===3;B.hitOnce=1;if(wi>=0)B.k|=1<<wi;const d=Math.round(S.atk*(w?1.6:1)*(.96+Math.random()*.08)),kill=d>=B.bhp;keepCur();H("ok");h.f=2;
@@ -4279,19 +4282,27 @@ function openGuild(){
     const D=GD_DROP.filter((d,i)=>bits>>i&1),conv={};D.forEach(d=>{if(GD_DUP[d[0]]&&inv[d[0]])conv[d[0]]=1;});done("w",coin,bits); /* ここで書くので、演出の途中で閉じてもほうびは残る */
     b.f=5;P("crumble");V.shake=18;await ms(260);await tween(b,"cr",1,1000);b.show=false;if(B!==m)return;h.f=5;H("finish");
     const rare=D.some(d=>d[2]===2);cam("field");if(D.length){const n=D.length;D.forEach((d,k)=>V.loot.push({id:d[0],r:d[2],x:d[2]===2?560:540+(k-(n-1)/2)*(n>3?84:104),y:d[2]===2?810:935,t:d[2]===2?-.7:-k*.16}));if(rare){V.darkTo=.5;await ms(500);P("rare");V.shake=10;V.flash=.7;V.flashC="#9fd4ff";await caption("月渦の大剣",1500);}else await ms(500+n*160);}else await ms(300);
-    if(B===m)result("番人を倒した",{coin,D,conv,lv,win:1});}
-  async function lose(){const m=B,lv=S.lv;B.busy=true;done("l",0,0);V.hero.f=4;V.darkTo=.6;await caption("力尽きた",900);if(B===m)result("街へ運ばれた",{lv});}
-  function quit(){if(!B||B.bhp<=0||B.hp<=0)return;const lv=S.lv;if(!B.log.length){B=null;gdLocal(o=>{delete o.cur;});return hall(true);}done("q",0,0);result("戦いから退いた",{lv});}
+    if(B===m)pay("番人を倒した",{coin,D,conv,lv,win:1});}
+  async function lose(){const m=B,lv=S.lv;B.busy=true;done("l",0,0);V.hero.f=4;V.darkTo=.6;await caption("力尽きた",900);if(B===m)pay("街へ運ばれた",{lv});}
+  function quit(){if(!B||B.bhp<=0||B.hp<=0)return;const lv=S.lv;if(!B.log.length){B=null;gdLocal(o=>{delete o.cur;});return hall(true);}done("q",0,0);pay("戦いから退いた",{lv});}
+  /* 受付で報酬を受け取る。コインはもう残高に入っているので、ここでは見せるだけ。渡す分がなければ、そのまま結果へ */
+  function pay(t,r){
+    const m=B,coin=r.coin||0,sum=coin+B.earn;if(!sum)return result(t,r);where="pay";V.bg="hall";V.loot=[];V.darkTo=V.dark=0;V.hero.win=0;V.bag={t:still?9:-.35,open:0};V.cam={...desk,z:1.9};V.to={...desk};V.flash=1;V.flashC="#000";song("guild");bb.hidden=me.hidden=true;ui.back.textContent="← 結果を見る";
+    const now=coinBalance(),pill=n=>{hud.innerHTML='<span class="cn">'+coinN(n)+"</span>";};pill(now-sum);let over=false,tm=0;const on1=()=>!gone&&where==="pay"&&B===m;
+    skip=()=>{if(over||!on1())return;over=true;clearInterval(tm);result(t,r);};setTimeout(()=>{if(on1())P("drop");},still?0:520);
+    show('<p class="say">'+(!B.real?"稽古、お疲れさまでした。正解した分の報酬です。":r.win?"番人の討伐、確かに見届けました。こちらが報酬です。":"ご無事でなによりです。正解した分の報酬をお渡しします。")+'</p><div class="sum">'+(coin?"<p><span>討伐の報酬</span><b>"+coinN(coin)+"</b></p>":"")+(B.earn?"<p><span>正解の報酬（"+B.paid+"問）</span><b>"+coinN(B.earn)+"</b></p>":"")+'</div><div class="row"><button class="b go f" data-take>報酬を受け取る</button></div>');
+    pn.querySelector("[data-take]").onclick=async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;audio();V.bag.t=Math.max(V.bag.t,.6);V.bag.open=1;V.bag.o=0;P("purse");if(!still)K.spill(Math.max(8,Math.min(26,Math.round(sum/4))));const c=K.px(524,790);K.pop(480,690,"+"+coinN(sum),"#ffd76a",1);
+      await ms(still?0:260);if(!on1())return;const go=()=>{if(!on1())return;const t0=performance.now();H("coin");clearInterval(tm);tm=setInterval(()=>{const p=still?1:Math.min(1,(performance.now()-t0)/600);if(!on1())return clearInterval(tm);pill(Math.round(now-sum+sum*p));if(p>=1)clearInterval(tm);},40);};coinFly(c,hud.firstChild,Math.round(sum/6),go);await ms(still?700:2100);skip();};}
   function result(t,r){
-    const L=B.log,xp=B.xp,real=B.real,miss=L.filter(x=>!x.ok).length,pay=(mine.coins||0)-B.coins0;B=null;where="result";song("guild");ui.back.textContent="← ギルドの広間";bb.hidden=me.hidden=true;fresh();const up=S.lv>r.lv;if(up)H("goal");
-    show('<div class="hd"><h2 class="f">'+t+"</h2><span>"+L.length+"問中 "+(L.length-miss)+'問正解</span></div><div class="sb"><p class="gain">'+(real?(r.win?"<span>コイン +"+r.coin+"</span>":"")+"<span>経験 +"+xp+"</span>"+(up?'<span class="up">レベル'+S.lv+"になった。体力と攻撃が上がった</span>":""):"<span>稽古なので、ほうびはありません</span>")+(pay?'<span class="sub">問題の代金 +'+coinN(pay)+"（街で受け取れます）</span>":"")+"</p>"+(r.D||[]).map(([i,p,q])=>row(i,GD_IT[i].n,r.conv[i]?"2つ目なので、苔石"+GD_DUP[i]+"個になった":GD_IT[i].d,"wa".includes(GD_IT[i].k)&&!r.conv[i]&&S[GD_IT[i].k]!==i?'<button class="b s" data-e="'+i+'">装備</button>':'<span class="rate f">'+p+"%</span>","r"+q)).join("")+(r.win&&real&&!r.D.length?'<p class="sub">今回は戦利品がなかった。</p>':"")+'<h3 class="f">ふりかえり</h3>'+(miss?'<p class="sub">間違えた問題は、復習に入ります。</p>':"")+[...L].sort((a,b)=>a.ok-b.ok).map(x=>"<details "+(x.ok?"":"open")+'><summary><i class="'+(x.ok?"":"x")+'">'+(x.ok?"正解":"不正解")+"</i><span>"+esc(x.q.question)+"</span></summary><div><b>"+esc(x.q.choices[x.q.answer])+"</b>"+(x.ok?"":'<p class="sub">選んだ答え　'+esc(x.my)+"</p>")+'<p class="ex">'+esc(x.q.explanation||"")+"</p></div></details>").join("")+'</div><div class="row"><button class="b" data-h>広間へ戻る</button><button class="b go f" data-go>'+(S.left?"もう1戦":"稽古をする")+"</button></div>");
+    const L=B.log,xp=B.xp,real=B.real,miss=L.filter(x=>!x.ok).length,sum=(r.coin||0)+B.earn,goal=B.goal;B=null;where="result";V.cam.z=Math.min(V.cam.z,2.15);song("guild");ui.back.textContent="← ギルドの広間";bb.hidden=me.hidden=true;fresh();const up=S.lv>r.lv;if(up)H("goal");
+    show('<div class="hd"><h2 class="f">'+t+"</h2><span>"+L.length+"問中 "+(L.length-miss)+'問正解</span></div><div class="sb"><p class="gain">'+(real?(sum?"<span>報酬 +"+coinN(sum)+"</span>":"")+"<span>経験 +"+xp+"</span>"+(up?'<span class="up">レベル'+S.lv+"になった。体力と攻撃が上がった</span>":""):(sum?"<span>報酬 +"+coinN(sum)+"</span>":"")+"<span>稽古なので、戦利品と経験はありません</span>")+(goal?'<span class="sub">1日の目標を達成しました。お祝いの'+coinN(goal)+"は、街で受け取れます</span>":"")+"</p>"+(r.D||[]).map(([i,p,q])=>row(i,GD_IT[i].n,r.conv[i]?"2つ目なので、苔石"+GD_DUP[i]+"個になった":GD_IT[i].d,"wa".includes(GD_IT[i].k)&&!r.conv[i]&&S[GD_IT[i].k]!==i?'<button class="b s" data-e="'+i+'">装備</button>':'<span class="rate f">'+p+"%</span>","r"+q)).join("")+(r.win&&real&&!r.D.length?'<p class="sub">今回は戦利品がなかった。</p>':"")+'<h3 class="f">ふりかえり</h3>'+(miss?'<p class="sub">間違えた問題は、復習に入ります。</p>':"")+[...L].sort((a,b)=>a.ok-b.ok).map(x=>"<details "+(x.ok?"":"open")+'><summary><i class="'+(x.ok?"":"x")+'">'+(x.ok?"正解":"不正解")+"</i><span>"+esc(x.q.question)+"</span></summary><div><b>"+esc(x.q.choices[x.q.answer])+"</b>"+(x.ok?"":'<p class="sub">選んだ答え　'+esc(x.my)+"</p>")+'<p class="ex">'+esc(x.q.explanation||"")+"</p></div></details>").join("")+'</div><div class="row"><button class="b" data-h>広間へ戻る</button><button class="b go f" data-go>'+(S.left?"もう1戦":"稽古をする")+"</button></div>");
     typeset(pn);on("[data-h]",()=>hall(true));on("[data-go]",()=>battle());on("[data-e]",b=>{const i=b.dataset.e;gdLocal(o=>{o[GD_IT[i].k]=i;});fresh();b.disabled=true;b.textContent="装備中";b.classList.add("go");});}
   show('<p class="say">絵を読み込んでいます。</p>');ui.back.textContent="← 街へ戻る";song("guild");
   K.load(n=>"town/"+n+".webp?v="+TOWN_VER).then(()=>{if(gone)return;if(settle())toast("前の戦いは途中で終わったので、退いた扱いにしました");fresh();cam("hall",true);V.cam.z=1.35;hall();caption("冒険者ギルド",1100);}).catch(()=>{if(!gone)show('<p class="say">絵を読み込めませんでした。電波のよい所で、もう一度入ってください。</p>');});
 }
 /* ギルドの画面の上半分。背景の絵に、ドット絵と光の粒を重ねる。still は動きを減らす設定 */
 function gdScene(cv,still){
-  const IW=900,IH=1500,g=cv.getContext("2d");let sheet=new Image(),BG={field:new Image(),hall:new Image()},ready=false,stopped=false,raf=0,dpr=1,W=0,H=0;
+  const IW=900,IH=1500,g=cv.getContext("2d");let sheet=new Image(),BAG=new Image(),BG={field:new Image(),hall:new Image()},ready=false,stopped=false,raf=0,dpr=1,W=0,H=0;
   const V={bg:"hall",cam:{x:450,b:1085,z:1},to:{x:450,b:1085,z:1},t:0,shake:0,flash:0,flashC:"#fff",dark:0,darkTo:0,parts:[],txt:[],fx:[],hero:{f:0,x:0,y:0,a:1,kind:0,tw:null},boss:{f:0,x:0,y:0,a:1,show:true,cr:0},loot:[]};
   const P0={hero:[211,1044],boss:[555,927],gh:[450,1038]};
   function size(){const r=cv.parentNode.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w!==W||h!==H){W=w;H=h;cv.width=W;cv.height=H}}
@@ -4303,6 +4314,11 @@ function gdScene(cv,still){
   function shadow(x,y,rx,v,a=.45){const X=x*v.s+v.ox,Y=y*v.s+v.oy,r=rx*v.s;g.save();g.translate(X,Y);g.scale(1,.3);const d=g.createRadialGradient(0,0,0,0,0,r);d.addColorStop(0,`rgba(8,12,18,${a})`);d.addColorStop(.6,`rgba(8,12,18,${a*.7})`);d.addColorStop(1,"rgba(8,12,18,0)");g.fillStyle=d;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore()}
   function glow(x,y,r,c,a,v){const X=x*v.s+v.ox,Y=y*v.s+v.oy,R=r*v.s;g.globalCompositeOperation="lighter";g.globalAlpha=Math.max(0,Math.min(1,a));const d=g.createRadialGradient(X,Y,0,X,Y,R);d.addColorStop(0,c);d.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=d;g.fillRect(X-R,Y-R,2*R,2*R);g.globalAlpha=1;g.globalCompositeOperation="source-over"}
   const motes=[...Array(34)].map((_,i)=>({x:(i*397)%1280,y:200+(i*211)%800,p:i*1.7,s:.4+(i%5)*.16}));
+  /* 受付の台に置く報酬の袋。上から落ちて、少しはずむ。こぼれた金貨は台の上で止まる */
+  function bag(b,dt,v){b.t+=dt;if(b.t<0)return;const X=524,Y=826,k=Math.min(1,b.t/.5),dy=k<.6?-(1-(k/.6)**2)*190:-Math.sin((k-.6)/.4*Math.PI)*16,q=b.open?1+.16*Math.exp(-(b.o+=dt)*7)*Math.cos(b.o*26):k<.6?1:1-.12*Math.sin((k-.6)/.4*Math.PI),s=Math.max(1,Math.round(1.75*v.s*2)/2);
+   shadow(X,Y-4,52*(.5+.5*k),v,.55);if(b.open)glow(X,Y-60,120,"rgba(255,200,80,.8)",.5+.12*Math.sin(V.t*4),v);g.imageSmoothingEnabled=false;const w=56*s/Math.sqrt(q),H2=56*s*q;g.drawImage(BAG,b.open?56:0,0,56,56,X*v.s+v.ox-w/2,(Y+dy)*v.s+v.oy-H2*.94,w,H2);
+   for(const c of b.c||[]){if((c.t+=dt)<0)continue;if(!c.on){c.vy+=1500*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.x<350||c.x>556){c.x=c.x<350?350:556;c.vx*=-.5;}if(c.vy>0&&c.y>c.g){c.y=c.g;if(c.vy>160){c.vy*=-.38;c.vx*=.5;}else c.on=1;}}spr("i_coin",c.x,c.y+12,1,v);}}
+  const spill=n=>{V.bag.c=[...Array(n)].map((_,i)=>({x:524+(Math.random()-.5)*30,y:770,vx:-90+(Math.random()-.5)*330,vy:-260-Math.random()*300,g:818+Math.random()*14,t:-i*.022,on:0}));},px=(x,y)=>{const r=cv.getBoundingClientRect(),v=view();return [r.left+(x*v.s+v.ox)/dpr,r.top+(y*v.s+v.oy)/dpr];};
   function burst(x,y,n,cols,sp=1,up=1,size=7){if(still)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,q=(80+Math.random()*340)*sp;V.parts.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q*.7-180*up*sp,c:cols[i%cols.length],t:0,l:.5+Math.random()*.5,s:size*(.5+Math.random()),g:900})}}
   function pop(x,y,s,c,z=1){V.txt.push({x,y,s,c,z,t:0})}
   function draw(dt){if(!W||!ready)return;V.t+=dt;const c=V.cam,T=V.to,e=1-Math.pow(.004,dt);for(const k of["x","b","z"])c[k]+=(T[k]-c[k])*e;V.dark+=(V.darkTo-V.dark)*e;const v=view(),t=V.t;
@@ -4312,7 +4328,7 @@ function gdScene(cv,still){
    if(V.bg==="hall"){ // 店の人は台の奥に立つ
     for(const[n,x,y,cut,k]of[["guide",450,880,806,2.2],["smith",153,938,856,2.35],["herb",747,938,856,2.35]]){shadowless(n+(Math.floor(t*1.3+x)%2),x,y,cut,k,v)}
     const f=.45+.12*Math.sin(t*9)+.07*Math.sin(t*23);glow(450,770,210,"rgba(255,130,45,.5)",f,v);for(const x of[284,612])glow(x,552,90,"rgba(255,170,80,.55)",f,v);glow(450,390,150,"rgba(90,230,200,.4)",.35+.15*Math.sin(t*1.3),v);
-    shadow(P0.gh[0],P0.gh[1],58,v,.6);spr(`g${h.kind}${Math.floor(t*1.2)%2}`,P0.gh[0],P0.gh[1],2.8,v,{dy:4});
+    if(V.bag)bag(V.bag,dt,v);else{shadow(P0.gh[0],P0.gh[1],58,v,.6);spr(`g${h.kind}${Math.floor(t*1.2)%2}`,P0.gh[0],P0.gh[1],2.8,v,{dy:4});}
     for(const m of motes)glow(m.x*.7,1000-((t*12*m.s+m.y)%760),7*m.s+3,m.p%3<1.4?"rgba(200,255,240,.8)":"rgba(255,180,90,.9)",.25+.25*Math.sin(t*2+m.p),v)
    }else{
     const bx=P0.boss[0]+b.x,by=P0.boss[1]+b.y,ff=.45+.13*Math.sin(t*11)+.08*Math.sin(t*23);glow(440,500,230,"rgba(90,230,200,.45)",.3+.15*Math.sin(t*1.2),v);
@@ -4342,9 +4358,9 @@ function gdScene(cv,still){
   let last=0;function loop(n){if(stopped)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(!document.hidden)draw(dt);raf=requestAnimationFrame(loop);}
   function tween(o,k,to,ms){const a=o[k],s=performance.now();return new Promise(r=>{const f=()=>{const q=Math.min(1,(performance.now()-s)/ms),e=1-(1-q)**3;o[k]=a+(to-a)*e;q<1&&!stopped?requestAnimationFrame(f):r()};f()})}
   function icon(c,id){const q=GD_SP["i_"+id];c.width=c.height=36;const x=c.getContext("2d");x.imageSmoothingEnabled=false;if(q)x.drawImage(sheet,q[0],q[1],q[2],q[3],18-(q[2]>>1),18-(q[3]>>1),q[2],q[3])}
-  const load=src=>Promise.all([[sheet,"gd_spr"],[BG.hall,"gd_hall"],[BG.field,"gd_field"]].map(([i,n])=>new Promise((y,x)=>{i.onload=y;i.onerror=x;i.src=src(n);}))).then(()=>{ready=true;size();raf=requestAnimationFrame(loop);});
+  const load=src=>Promise.all([[sheet,"gd_spr"],[BG.hall,"gd_hall"],[BG.field,"gd_field"],[BAG,"gd_bag"]].map(([i,n])=>new Promise((y,x)=>{i.onload=y;i.onerror=x;i.src=src(n);}))).then(()=>{ready=true;size();raf=requestAnimationFrame(loop);});
   const at=e=>{const r=cv.getBoundingClientRect(),v=view();return [((e.clientX-r.left)*dpr-v.ox)/v.s,((e.clientY-r.top)*dpr-v.oy)/v.s];},heal=()=>{for(let k=0;k<14;k++)V.parts.push({x:P0.hero[0]-50+Math.random()*100,y:P0.hero[1]-Math.random()*40,vx:0,vy:-120-Math.random()*120,c:"#b6f09a",t:0,l:.9,s:7,g:0});};
-  return {V,P0,load,tween,icon,burst,pop,at,heal,stop(){stopped=true;cancelAnimationFrame(raf);ro.disconnect();}};
+  return {V,P0,load,tween,icon,burst,pop,at,heal,spill,px,stop(){stopped=true;cancelAnimationFrame(raf);ro.disconnect();}};
 }
 /* ギルドの打撃音。雑音と波形から作る */
 function gdSound(ac){
@@ -4356,6 +4372,8 @@ function gdSound(ac){
     hit(w){noise(.22,2400,260,.9);tone(150,46,.28,.8);if(w){noise(.5,700,90,.9,.5,.03);tone(90,30,.6,.9,"sine",.03);for(const f of[1180,1770,2490])tone(f,f*.99,.7,.09,"triangle",.02)}},
     slam(){tone(80,26,.7,1);noise(.55,420,70,1,.5);noise(.3,1800,300,.35,.7,.02)},
     crumble(){for(let i=0;i<9;i++)noise(.3,500-i*30,80,.6,.6,i*.11+Math.random()*.05);tone(60,24,1.4,.7)},
+    drop(){tone(120,60,.16,.5);noise(.12,900,300,.3);for(let i=0;i<4;i++)tone(2600+i*420,2500+i*420,.09,.05,"triangle",.02+i*.03)},
+    purse(){noise(.18,700,2600,.16);for(let i=0;i<14;i++){const f=[2093,2637,3136,3520][i%4]*(1+Math.random()*.02);tone(f,f*.995,.22,.07,"triangle",.05+i*.055+Math.random()*.02)}for(const [i,f] of [587,740,880,1175].entries())tone(f,f,.9,.09,"triangle",.1+i*.08)},
     rare(){for(let i=0;i<7;i++)tone([294,370,440,587,740,880,1175][i],[294,370,440,587,740,880,1175][i]*1.002,1.9,.13,"triangle",.5+i*.09);tone(55,110,1,.7);noise(1.1,200,4200,.28,1.2)}
   };}
 /* 観覧車、灯台、噴水の場面と音。座標は m。kit は3つに共通の道具（絵の読み込み、夜空、霧、灯り） */

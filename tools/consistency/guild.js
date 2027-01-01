@@ -43,19 +43,28 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     eq("勝ち、重なった品、買い物、鍛える", r.rich, {lv: 2, xp: 100, inv: {sword0: 1, potion: 3, hipotion: 0, shard: 9, sword2: 1, shield2: 1, sword3: 1, sword1: 1}, up: {sword3: 1}, win: 2, n: 2, know: 0, left: 3, w: "sword3", bal: 1000 + 8 - 180 - 10 - 15});
     eq("同期の順番", r.same, true); eq("同期したあと", [r.merged.win, r.merged.n, r.merged.xp, r.merged.inv.shard], [3, 4, 160, 10]); eq("今日の回数と弱点", r.today, [1, 2]); eq("壊れた記録", r.bad, true); eq("弱点の数", r.weak, [2, true, 1, 0]); eq("最初から", r.reset, 0); eq("取り消し", r.undo, true); eq("成績だけのリセット", r.only, true);
   };
-  const ready = (p) => p.waitForFunction(() => document.querySelector("#gd [data-h]") || document.querySelector("#gd [data-c]:not([disabled])"), null, {timeout: 9000});
+  const ready = (p) => p.waitForFunction(() => document.querySelector("#gd [data-h]") || document.querySelector("#gd [data-take]") || document.querySelector("#gd [data-c]:not([disabled])"), null, {timeout: 9000});
   const tap = (p, ok) => p.evaluate((ok) => { const q = document.querySelector("#gd .q").textContent, x = allQuestions().find((y) => y.question === q); [...document.querySelectorAll("#gd [data-c]")].find((e) => (e.textContent === x.choices[0]) === ok).click(); }, ok);
+  // 戦いのあとの受付。報酬があれば、受け取ってから結果に進む
+  const end = async (p, take) => { await p.waitForSelector("#gd [data-take], #gd [data-h]", {timeout: 9000}); if (await p.$("#gd [data-take]")) { if (take) await p.click("#gd [data-take]"); else await p.click("#gd .bk0"); } await p.waitForSelector("#gd [data-h]", {timeout: 9000}); };
   const go = async (p) => { await p.evaluate(() => openGuild()); await p.waitForSelector("#gd [data-g=board]"); };
   // 途中で閉じる、退く、1日の回数、稽古
   const play = async () => {
     const {p, load} = await open(); await go(p); await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await p.waitForTimeout(300); eq("戦いの曲", await p.evaluate(() => document.getElementById("gd").dataset.song), "saidan"); await tap(p, true); await p.waitForTimeout(200); await load();
     await go(p); eq("途中で閉じた戦い", await p.evaluate(() => { const S = gdState(); return [S.n, S.win, S.xp, S.left, !!gdLocal().cur]; }), [1, 0, 10, 2, false]);
     await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await p.click("#gd .bk0"); eq("1問も答えずに退く", await p.evaluate(() => [gdState().n, !!gdLocal().cur]), [1, false]);
-    await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await tap(p, true); await p.waitForTimeout(1200); await ready(p); await p.click("#gd .bk0"); eq("退く", await p.evaluate(() => [gdState().n, document.querySelector("#gd h2").textContent]), [2, "戦いから退いた"]);
+    await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await tap(p, true); await p.waitForTimeout(1200); await ready(p); await p.click("#gd .bk0"); eq("報酬は受付で見せる前に残高に入り、工事の代金にならない", await p.evaluate(() => [payDue().sum, coinBalance() > 0, !!document.querySelector("#gd [data-take]")]), [0, true, true]); await end(p, true); eq("受け取ったあとの表示", await p.evaluate(() => document.querySelector("#gd .hud").textContent === coinN(coinBalance())), true); eq("退く", await p.evaluate(() => [gdState().n, document.querySelector("#gd h2").textContent]), [2, "戦いから退いた"]);
     await p.click("[data-h]"); await p.evaluate(() => gdPut("gb0l000000" + gdGenre(), 0, 0)); await p.click("[data-g=board]"); eq("4回目は稽古", await p.$eval("[data-go]", (e) => e.textContent), "稽古をする（ほうびなし）");
-    const was = await p.evaluate(() => JSON.stringify([gdState().xp, gdState().inv, coinBalance(), Object.keys(coinsOf(currentUser).p).length])); await p.click("[data-go]"); let n = 0; for (; n < 9; n++) { await ready(p); if (await p.$("#gd [data-h]")) break; await tap(p, true); await p.waitForTimeout(100); }
-    eq("稽古に勝っても、ほうびは増えない", await p.evaluate(() => JSON.stringify([gdState().xp, gdState().inv, coinBalance(), Object.keys(coinsOf(currentUser).p).length])), was); eq("稽古の答えも成績に残る", await p.evaluate(() => Object.values(progress).filter((x) => x.seen).length >= 6), true);
+    const was = await p.evaluate(() => JSON.stringify([gdState().xp, gdState().inv, Object.keys(coinsOf(currentUser).p).length])); await p.click("[data-go]"); let n = 0; for (; n < 9; n++) { await ready(p); if (await p.$("#gd [data-h], #gd [data-take]")) break; await tap(p, true); await p.waitForTimeout(100); } await end(p, false);
+    eq("稽古に勝っても、ほうびは増えない", await p.evaluate(() => JSON.stringify([gdState().xp, gdState().inv, Object.keys(coinsOf(currentUser).p).length])), was); eq("稽古の答えも成績に残る", await p.evaluate(() => Object.values(progress).filter((x) => x.seen).length >= 6), true);
     await p.click("[data-h]"); await p.click("#gd .bk0"); eq("街へ戻る", await p.evaluate(() => !document.getElementById("gd") && !!document.querySelector("#main .rg")), true);
+  };
+  // 1日の目標のお祝いは街に残り、正解した分は残らない。同じ問題は1日1回。ほかの端末の記録と合わせても二重にならない
+  const split = async () => {
+    const {p} = await open(); await p.evaluate(() => { settings.dailyGoal = 2; }); await go(p); await p.click("[data-g=board]"); await p.click("[data-go]"); for (let i = 0; i < 2; i++) { await ready(p); await tap(p, true); await p.waitForTimeout(900); } await ready(p); await p.click("#gd .bk0"); await end(p, false);
+    eq("目標のお祝いだけ街に残る", await p.evaluate(() => { const d = payDue(); return [d.sum, d.pay, d.goals.length, /お祝いの50枚は、街で/.test(document.querySelector("#gd .gain").textContent)]; }), [50, 50, 1, true]);
+    eq("同期で増えない", await p.evaluate(() => { const a = coinBalance(), c = JSON.parse(JSON.stringify(coinsOf(currentUser))); coinByU[currentUser] = mergeCoin(c, c); return coinBalance() === a; }), true);
+    eq("もう一度解いても増えない", await p.evaluate(() => { const a = coinBalance(), q = allQuestions().find((x) => (progress[x.id] || {}).seen); session = {qs: [], results: [], correct: 0, keep: true}; recordResult(q, true); return [coinBalance() === a, payDue().sum]; }), [true, 50]);
   };
   // 負け、薬、音を消す
   const lose = async () => {
@@ -64,5 +73,5 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
     eq("負け", await p.evaluate(() => { const S = gdState(); return [S.n, S.win, S.inv.potion, document.querySelector("#gd h2").textContent]; }), [1, 0, 1, "街へ運ばれた"]);
     await p.evaluate(() => { document.querySelector("#gd [data-h]").click(); document.querySelector("#gd .bk0").click(); sound.on = false; }); await go(p); await p.evaluate(() => Snd.sync()); eq("BGMを切った設定", await p.evaluate(() => Snd.now.id), "");
   };
-  await Promise.all([count(), play(), lose()]); await b.close(); sv.close(); console.log(ng ? `NG ${ng}件` : "OK"); process.exit(ng ? 1 : 0);
+  await Promise.all([count(), play(), lose(), split()]); await b.close(); sv.close(); console.log(ng ? `NG ${ng}件` : "OK"); process.exit(ng ? 1 : 0);
 })().catch((e) => { console.log("NG 途中で止まりました: " + e.message); process.exit(1); });
