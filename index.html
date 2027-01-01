@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-dyp7KSBBIFVc7P1stoR47ofX6tjk2HAjL9OCg6Ax6ag=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-rKB+dOkg5kH/gTS9wI1exCcyDThvzVJVHIemxucJ4Zw=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -859,7 +859,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=135; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=136; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"4択",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -1062,7 +1062,7 @@ let cityByU=store.get(LS_CITYBYU,{}); /* 月の街: ユーザーごとに、日�
 /* 回数・時刻・トークン数など数字のはずの欄を数字にそろえる（画面にそのまま出すため、文字が入っているとHTMLとして動いてしまう） */
 function cleanNums(d){
   function fix(o,keys){if(o&&typeof o==="object")keys.forEach(function(k){if(o[k]!=null&&typeof o[k]!=="number")o[k]=Number(o[k])||0;});}
-  function prog(p){Object.keys(p||{}).forEach(function(id){fix(p[id],["seen","wrong","correct","ease","reps","interval","lapses","due","last","g","gd","gx","gs","bad","wc","wd","ww"]);});}
+  function prog(p){Object.keys(p||{}).forEach(function(id){fix(p[id],["seen","wrong","correct","ease","reps","interval","lapses","due","last","g","gd","gx","gs","bad","wc","wd","ww","sf"]);});}
   function hist(h){(Array.isArray(h)?h:[]).forEach(function(x){fix(x,["t","last","total","correct"]);});}
   Object.keys(d.progByU||{}).forEach(function(u){prog(d.progByU[u]);});prog(d.progress);
   Object.keys(d.histByU||{}).forEach(function(u){hist(d.histByU[u]);});hist(d.history);
@@ -1866,7 +1866,8 @@ function mergeProg(a,b){
   var base=function(p,q){if(!fresh(p)&&fresh(q)&&q.seen>=(p.gs||0)){["g","gd","gx","bad","wc","wd","ww"].forEach(function(k){p[k]=q[k];});p.gs=Math.min(p.seen||0,q.seen);}};
   if(fresh(a))base(b,a);else base(a,b);
   fixGrade(a);fixGrade(b);
-  var r=(b.seen||0)>(a.seen||0)||((b.seen||0)===(a.seen||0)&&(b.last||0)>(a.last||0))?b:a,n=(b.last||0)>(a.last||0)?b:a;
+  /* 答えた回数も時刻も同じなら、復習日を早めた・戻した時刻(sf)が新しい方 */
+  var d=(b.seen||0)-(a.seen||0)||(b.last||0)-(a.last||0)||(b.sf||0)-(a.sf||0),r=d>0?b:a,n=(b.last||0)>(a.last||0)?b:a;
   if(r!==n&&n.g){["g","gd","gx","bad","wc","wd","ww"].forEach(function(k){r[k]=n[k];});}
   return r;
 }
@@ -2032,11 +2033,15 @@ function afterPay(){
   syncWallet(true);}
 function coinN(n){return n.toLocaleString("ja-JP")+"枚";}
 const DAY=86400000;
+/* 次の復習の時期。due-interval*DAY は、間隔を最後に決めた時刻になる。
+   間隔を延ばすのは1日1回だけ（同じ日の2回目からの正解では変えない）。間違えると、その日のうちでも最初の間隔からやり直す */
+function srsSetDay(p){return p.reps>0&&p.due!=null?dayNum(p.due-(p.interval||0)*DAY):0;}
 function updateSRS(id,correct){
   const s=settings.srs||{step1:1,step2:3,lapseMin:10,ease:2.5};
   const p=getProg(id);
   if(p.ease==null){p.ease=s.ease||2.5;p.reps=0;p.interval=0;p.lapses=0;}
   if(correct){
+    if(srsSetDay(p)===dayNum(Date.now())){if(p.due<=Date.now())p.due=Date.now()+p.interval*DAY;return;} /* 後ろの条件は、間隔を1日より短く設定しているときだけ当てはまる */
     if(p.reps===0)p.interval=s.step1;
     else if(p.reps===1)p.interval=s.step2;
     else p.interval=Math.round(p.interval*p.ease*10)/10;
@@ -2048,8 +2053,56 @@ function updateSRS(id,correct){
     p.due=Date.now()+(s.lapseMin||10)*60000;
   }
 }
-function dueQuestions(){const now=Date.now();
-  return (serveQs().filter(q=>{const p=progress[q.id];return p&&p.due!=null&&p.due<=now;})
+/* 復習の時期が来ているか。日付で区切り、その日の0時から出す。間違えた問題（○分後）と、1日より短い間隔は時刻で決める */
+function isDue(p){
+  if(!p||p.due==null)return false;if(!(p.reps>0&&p.interval>=1))return p.due<=Date.now();
+  const d=new Date(p.due-p.interval*DAY);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+Math.round(p.interval)).getTime()<=Date.now();}
+/* 出す順。間違えたまま、復習の時期、今日まだ答えていない、今日もう答えた（建物が大きくならない）の順 */
+function serveRank(q){const p=progress[q.id]||{};return p.bad?0:isDue(p)?1:p.last&&dayNum(p.last)===dayNum(Date.now())?3:2;}
+function byServe(qs){return shuffle(qs).map(q=>[serveRank(q),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+/* ---- 延びすぎた復習を早める ----
+   v135 までは同じ日に何度正解しても間隔が延びた。設定で数を見て、本人がボタンを押したときだけ直す。
+   覚えた度合い g が上がるのは1日1回なので、続けて正解した数 reps が g より多ければ延びすぎと見る。
+   最上位(5)は見分けられず、最後がスキップ（ck=last）のものは本人が延ばしたので、どちらも数えない。
+   直すのは reps、interval、ease、due だけ。sf=直した時刻。前の値はこの端末に控え、UNDO_DAYS 日以内なら戻せる */
+const LS_SRSFIX="dq_srsfix_v1";
+function srsPull(p){
+  if(!p||!(p.g>=1&&p.g<5)||!(p.reps>p.g)||p.due==null||!(p.interval>0)||p.bad||p.last&&p.ck===p.last)return null;
+  const s=settings.srs,ease=Math.max(1.3,(p.ease||2.5)-.1*(p.reps-p.g));let e=Math.max(1.3,ease-.1*p.g),iv=0;
+  for(let i=0;i<p.g;i++){iv=i===0?s.step1:i===1?s.step2:Math.round(iv*e*10)/10;e=Math.min(3,e+.1);}
+  return iv<p.interval?{reps:p.g,interval:iv,ease:Math.round(ease*100)/100,due:p.due-(p.interval-iv)*DAY}:null;}
+function srsOver(){return allQuestions().map(q=>({q:q,p:progress[q.id],to:srsPull(progress[q.id])})).filter(x=>x.to);}
+function srsFixRec(){const o=store.get(LS_SRSFIX,null);return o&&o.u===currentUser&&o.t>0&&o.l&&Date.now()-o.t<UNDO_DAYS*DAY?o:null;}
+/* 控えのうち、そのあと答えていない（値が直したときのままの）問題 */
+function srsFixed(o){return Object.keys(o.l).filter(id=>{const p=progress[id];return p&&p.sf===o.t&&(p.seen||0)===o.l[id].seen&&(p.last||0)===o.l[id].last;});}
+function srsFix(){
+  const a=srsOver(),t=Date.now(),l={};if(!a.length)return 0;
+  a.forEach(x=>{const p=x.p;l[x.q.id]={reps:p.reps,interval:p.interval,ease:p.ease,due:p.due,seen:p.seen||0,last:p.last||0};});
+  if(!lsSet(LS_SRSFIX,JSON.stringify({u:currentUser,t:t,l:l})))return -1;
+  a.forEach(x=>{weakPin(x.p);Object.assign(x.p,x.to,{sf:t});});saveProgress();return a.length;}
+function srsUnfix(){
+  const o=srsFixRec();if(!o)return 0;const ids=srsFixed(o),t=Date.now();
+  ids.forEach(id=>{const b=o.l[id];Object.assign(progress[id],{reps:b.reps,interval:b.interval,ease:b.ease,due:b.due,sf:t});});
+  saveProgress();try{localStorage.removeItem(LS_SRSFIX);}catch(e){}return ids.length;}
+/* 設定の「復習の間隔」の下の欄 */
+function srsFixBox(){
+  const box=el("div"),a=srsOver(),o=srsFixRec(),n=o?srsFixed(o).length:0,day=t=>{const d=new Date(t);return (d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+"/":"")+(d.getMonth()+1)+"/"+d.getDate();};
+  const redraw=msg=>{const b=srsFixBox(),p=el("p","small",msg);p.setAttribute("role","status");b.appendChild(p);box.replaceWith(b);};
+  box.id="srsfix";box.style.marginTop="18px";box.appendChild(el("h3",null,"延びすぎた復習"));
+  box.appendChild(el("p","small",a.length?"前の版で同じ日に何度も正解し、次の復習が先へ延びすぎた問題が、<b>"+a.length+"問</b>あります（すべてのジャンル）。":"次の復習が先へ延びすぎた問題は、見つかりませんでした。"));
+  if(a.length){
+    const now=a.filter(x=>isDue(Object.assign({},x.p,x.to))&&!isDue(x.p)).length,de=el("details"),ul=el("ul","small");
+    box.appendChild(el("p","small muted","早めると、"+(now?"そのうち"+now+"問が今日の復習に入ります。":"今日の復習は増えません。")+"コイン、建物、覚えた度合い、成績は変わりません。「金」の問題は延びすぎか見分けられないので、数に入れていません。"));
+    de.appendChild(el("summary","small","問題ごとの復習日を見る"));
+    a.sort((x,y)=>x.to.due-y.to.due).forEach(x=>{const li=el("li");li.textContent=x.q.question+"（"+day(x.p.due)+" → "+(isDue(Object.assign({},x.p,x.to))?"今日":day(x.to.due))+"）";ul.appendChild(li);});
+    ul.style.cssText="max-height:280px;overflow:auto;padding-left:1.4em;overflow-wrap:anywhere";de.style.margin="0 0 12px";de.appendChild(ul);box.appendChild(de);
+    const b=el("button","btn sec",a.length+"問の復習日を早める");b.onclick=()=>{const k=srsFix();redraw(k<0?"保存容量が足りず、元に戻すための控えを残せないので、変えていません。":k+"問の復習日を早めました。");};box.appendChild(b);}
+  if(n){
+    box.appendChild(el("p","small",day(o.t)+"に早めた問題のうち、まだ答えていない"+n+"問は、"+day(o.t+(UNDO_DAYS-1)*DAY)+"まで、この端末で元に戻せます。")).style.marginTop="12px";
+    const u=el("button","btn ghost","元に戻す");u.onclick=()=>{const k=srsUnfix();redraw(k+"問の復習日を元に戻しました。");};box.appendChild(u);}
+  return box;}
+function dueQuestions(){
+  return (serveQs().filter(q=>isDue(progress[q.id]))
     .sort((a,b)=>(progress[a.id].due)-(progress[b.id].due)));}
 
 /* ====================== クラウド同期（GitHub Gist） ====================== */
@@ -2157,9 +2210,13 @@ async function bkWrite(text){
     /* 書いたものを読み直し、同じ中身のときだけ「保存した」と言う */
     if(await (await fh.getFile()).text()!==text)throw bkErr("保存したファイルの中身を確かめられませんでした。もう一度保存してください。");
   }catch(e){try{await bkDir.removeEntry(name);}catch(x){}throw e;} /* 今作りかけた自分のファイルだけを片付ける */
-  lsSet(LS_BKLAST,JSON.stringify({t:Date.now(),name:name}));
+  bkDone("dir",name);
   return name;
 }
+/* 前回の保存。by は dir=フォルダ share=共有の画面 dl=ダウンロード（v135 以前の記録には by がなく、すべて dir）。
+   フォルダを決めてある端末では、フォルダに書いたときだけを数える。同期にもバックアップにも入れない */
+function bkLast(){var r=null;try{r=safeParse(localStorage.getItem(LS_BKLAST)||"null");}catch(e){}return r&&typeof r==="object"&&r.t>0?r:null;}
+function bkDone(by,name){if(by!=="dir"&&bkDir)return;lsSet(LS_BKLAST,JSON.stringify({t:Date.now(),name:name,by:by}));bkTell("");}
 function bkDownload(text){
   var url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
   var a=el("a");a.href=url;a.download=backupName()+".json";a.click();setTimeout(function(){URL.revokeObjectURL(url);},60000);
@@ -2171,19 +2228,87 @@ function bkErrText(e){
   if(e.name==="QuotaExceededError")return "空き容量が足りないため、保存できませんでした。";
   return "保存できませんでした（"+e.name+"）。「ダウンロードで保存」を試してください。";
 }
+/* 1回保存する。結果の文を返す。ボタンを押した直後に呼ぶ（フォルダの選択、許可、共有の画面は、押した直後でないと開けない） */
+async function bkSave(){
+  if(bkCanDir()){
+    await bkLoad();
+    if(!bkDir&&!await bkPick())return "保存先を選ばなかったので、保存していません。";
+    var n=await bkWrite(backupText());return "「"+bkDir.name+"」フォルダに保存しました: "+n;
+  }
+  var text=backupText(),name=backupName()+".json";
+  if(bkIsApple()&&navigator.canShare){
+    var f=new File([text],name,{type:"application/json"});
+    if(navigator.canShare({files:[f]})){
+      try{await navigator.share({files:[f]});bkDone("share",name);return "共有の画面を閉じました。「ファイル」アプリに入っているか確かめてください。";}
+      catch(e){if(e.name==="AbortError")return "途中でやめたので、保存していません。";}
+    }
+  }
+  return bkDown(text);
+}
+function bkDown(text){bkDownload(text);bkDone("dl","");return "ダウンロードを始めました。";}
+/* ---- 自動の保存とお知らせ ----
+   アプリを開いたときと、アプリに戻ったときに bkCheck を呼ぶ。
+   保存先のフォルダがある端末: 前回の保存が昨日以前なら、そのまま保存する。許可が切れていると、押した直後でないと許可を聞けないので、出題画面にボタンを出す。
+   それ以外の端末（iPhone など）: 自動では保存できないので、前回から BK_WAIT 日たったら出題画面にお知らせを出す。
+   「あとで」を押すと、フォルダがある端末は次の日まで、それ以外は BK_LATER 日、出さない */
+const BK_WAIT=7,BK_LATER=3,LS_BKAUTO="dq_bkauto_v1",LS_BKLATER="dq_bklater_v1";
+let bkAsk="",bkBusy=false;
+function bkAutoOn(){return localStorage.getItem(LS_BKAUTO)!=="0";}
+/* 時刻 t から今日まで、日付が何回変わったか */
+function daysFrom(t){var a=new Date(t),b=new Date();return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);}
+function bkTell(msg){bkAsk=msg;bkCard();}
+async function bkCheck(){
+  if(bkBusy||KN_GUEST||isGuest())return;
+  if(!bkAutoOn()||!userQ.length&&!Object.keys(progByU).some(userHasData))return bkTell("");
+  bkBusy=true;
+  try{
+    await bkLoad();var last=bkLast(),n=last?daysFrom(last.t):0,ago=last?"前回のバックアップから"+n+"日たちました。":"この端末では、まだバックアップの記録がありません。",later=Number(localStorage.getItem(LS_BKLATER))||0;
+    if(!bkDir){
+      if(last&&n<BK_WAIT||later&&daysFrom(later)<BK_LATER)return bkTell("");
+      return bkTell(ago+(bkCanDir()?"保存先のフォルダを決めると、次から1日1回、自動で保存します。":bkIsApple()?"「保存する」を押し、「“ファイル”に保存」を選んでください。":""));
+    }
+    if(last&&!n)return bkTell("");
+    var why="";
+    if(await bkDir.queryPermission({mode:"readwrite"})!=="granted")why="自動で保存するには、フォルダへの許可が要ります。「保存する」を押して、許可してください。";
+    else try{await bkOnce();}catch(e){why="自動で保存できませんでした。"+bkErrText(e);}
+    bkTell(why&&!(later&&!daysFrom(later))?why:"");
+  }catch(e){}finally{bkBusy=false;}
+}
+/* タブを2つ開いていても、自動の保存は1日1回にする */
+async function bkOnce(){
+  var go=async function(){var l=bkLast();if(l&&!daysFrom(l.t))return;await bkWrite(backupText());if(!quizActive)toast("バックアップを自動で保存しました");};
+  return navigator.locks?navigator.locks.request("kn-backup",{ifAvailable:true},function(k){return k?go():null;}):go();
+}
+/* 同期が終わってから確かめる（ほかの端末の分も入れるため） */
+function bkTick(n){n=n==null?20:n;setTimeout(function(){if(_syncing&&n>0)bkTick(n-1);else bkCheck();},1500);}
+/* 出題画面の上のお知らせ */
+function bkCard(){
+  var old=document.getElementById("bkask"),sky=document.querySelector("#main .sky");if(old&&old.dataset.busy)return;if(old)old.remove();
+  if(!bkAsk||quizActive||_view!=="home"||!sky||isGuest()||!hasPerm("settings"))return;
+  var c=el("div","card"),p=el("p","small"),r=el("div","row"),go=el("button","btn sec","保存する"),no=el("button","btn ghost","あとで");
+  c.id="bkask";c.style.cssText="border:0;margin:0;padding:14px 0";c.appendChild(el("b",null,"バックアップ"));p.setAttribute("role","status");p.style.margin="2px 0 10px";p.textContent=bkAsk;
+  go.onclick=async function(){
+    var msg;c.dataset.busy="1";go.disabled=no.disabled=true;
+    try{msg=await bkSave();}catch(e){msg=bkErrText(e);}
+    p.textContent=msg;no.disabled=false;
+    if(bkAsk)go.disabled=false;else{go.remove();no.textContent="閉じる";}
+  };
+  no.onclick=function(){if(bkAsk)lsSet(LS_BKLATER,String(Date.now()));bkAsk="";c.remove();};
+  r.appendChild(go);r.appendChild(no);c.appendChild(p);c.appendChild(r);sky.parentNode.insertBefore(c,sky);
+}
 /* 設定画面の保存先の欄。row は「バックアップを保存」などが並ぶ行 */
 function backupDest(card,row,save){
   var dir=bkCanDir(),busy=false,box=el("div","bkdest"),where=el("p","small"),tip=el("p","small muted"),acts=el("div","row"),st=el("p","small");
   st.setAttribute("role","status");
   var pick=el("button","btn sec"),forget=el("button","btn ghost","保存先を忘れる"),dl=el("button","btn ghost","ダウンロードで保存");
   function draw(){
-    var last=null;try{last=safeParse(localStorage.getItem(LS_BKLAST)||"null");}catch(e){}
+    var last=bkLast(),when=last?"（前回の保存 "+new Date(last.t).toLocaleString()+"）":"";
     if(dir){
-      where.textContent=bkDir?"保存先:「"+bkDir.name+"」フォルダ"+(last&&last.t?"（前回の保存 "+new Date(last.t).toLocaleString()+"）":""):"保存先: まだ決まっていません。最初の保存のときに選びます。";
+      where.textContent=bkDir?"保存先:「"+bkDir.name+"」フォルダ"+when:"保存先: まだ決まっていません。最初の保存のときに選びます。";
       tip.textContent=(bkIsPC()?"おすすめは、knowlet フォルダの中の「04_データ」にある「バックアップ」です。なければ、選ぶ画面で新しく作れます。":"おすすめは、バックアップ専用のフォルダです。")+"公開用の「05_配信用」には入れないでください。許可を聞かれたときに毎回の許可を選ぶと、次から聞かれにくくなります。";
       pick.textContent=bkDir?"保存先を変える":"保存先を選ぶ";forget.style.display=bkDir?"":"none";
     }else{
-      where.textContent=bkIsApple()?"保存先: 保存のたびに選びます（iPhone と iPad では、アプリがフォルダを覚えられません）。":"保存先: ブラウザの「ダウンロード」（このブラウザでは、アプリがフォルダを覚えられません）。";
+      where.textContent=bkIsApple()?"保存先: 保存のたびに選びます（iPhone と iPad では、アプリがフォルダを覚えられません）。":"保存先: ブラウザの「ダウンロード」（このブラウザでは、アプリがフォルダを覚えられません）。";where.textContent+=when;
       tip.textContent=bkIsApple()?"「バックアップを保存」を押し、出てきた画面で「“ファイル”に保存」を選びます。おすすめは、iCloud Drive に作る「knowletバックアップ」フォルダです。":"PC の Chrome か Edge で開くと、保存先のフォルダを決めておけます。";
     }
   }
@@ -2192,29 +2317,18 @@ function backupDest(card,row,save){
     try{var msg=await fn();if(msg)st.textContent=msg;}catch(e){st.textContent=bkErrText(e);}
     busy=false;[save,pick,forget,dl].forEach(function(b){b.disabled=false;});draw();
   }
-  save.onclick=function(){run(async function(){
-    if(dir){
-      await bkLoad();
-      if(!bkDir&&!await bkPick())return "保存先を選ばなかったので、保存していません。";
-      var n=await bkWrite(backupText());return "「"+bkDir.name+"」フォルダに保存しました: "+n;
-    }
-    var text=backupText();
-    if(bkIsApple()&&navigator.canShare){
-      var f=new File([text],backupName()+".json",{type:"application/json"});
-      if(navigator.canShare({files:[f]})){
-        try{await navigator.share({files:[f]});return "共有の画面を閉じました。「ファイル」アプリに入っているか確かめてください。";}
-        catch(e){if(e.name==="AbortError")return "途中でやめたので、保存していません。";}
-      }
-    }
-    bkDownload(text);return "ダウンロードを始めました。";
-  });};
+  save.onclick=function(){run(bkSave);};
   pick.onclick=function(){run(async function(){return await bkPick()?"保存先を「"+bkDir.name+"」フォルダにしました。":"";});};
   forget.onclick=function(){run(async function(){await bkForget();return "保存先を忘れました。保存済みのファイルはそのまま残っています。";});};
-  dl.onclick=function(){run(async function(){bkDownload(backupText());return "ダウンロードを始めました。";});};
+  dl.onclick=function(){run(async function(){return bkDown(backupText());});};
   box.appendChild(where);box.appendChild(tip);
   if(dir){acts.appendChild(pick);acts.appendChild(forget);}
   if(dir||bkIsApple())acts.appendChild(dl);
   if(acts.children.length)box.appendChild(acts);
+  var al=el("label","row small"),ac=el("input");al.style.cssText="align-items:center;gap:10px;color:var(--txt);margin-top:10px";ac.type="checkbox";ac.style.width="auto";ac.checked=bkAutoOn();
+  al.appendChild(ac);al.appendChild(document.createTextNode(dir?"1日1回、アプリを開いたときに自動で保存する":"前回の保存から"+BK_WAIT+"日たったら知らせる"));
+  ac.onchange=function(){lsSet(LS_BKAUTO,ac.checked?"1":"0");bkTell("");};box.appendChild(al);
+  if(dir)box.appendChild(el("p","small muted","古いファイルは自動では消しません。増えてきたら、フォルダの中の古いものを消してかまいません。"));
   card.insertBefore(box,row);card.appendChild(st);
   draw();bkLoad().then(draw);
 }
@@ -3187,6 +3301,8 @@ function stepText(ok){
 /* 苦手: 間違えた日より後の、別々の2日に正解したら卒業。wc=正解した日数 wd=最後に数えた日 ww=数え始めたときの誤答数 */
 const WEAK_DAYS=2;
 function weakCount(p){return p.ww===p.wrong?(p.wc||0):p.ww==null&&p.lastResult&&p.reps>=2?1:0;}
+/* 以前の版の苦手は reps で数えるので、reps だけを変える前に今の数を決めておく */
+function weakPin(p){if(p.wrong>0&&p.ww==null){p.wc=weakCount(p);p.ww=p.wrong;if(p.last)p.wd=dayNum(p.last);}}
 function isWeak(p){return !!p&&p.wrong>0&&weakCount(p)<WEAK_DAYS;}
 function weakStep(p,ok,day){
   if(!ok){p.wc=0;p.wd=day;p.ww=p.wrong;return false;}
@@ -5084,12 +5200,12 @@ document.documentElement.style.overflow='hidden';enter();$('#out').focus();
 let _daily=null;
 function dailyPick(){
   if(todayBlocks().length)return null;
-  var day=dayNum(Date.now()),key=[day,currentUser,currentGenre].join("|"),now=Date.now();
+  var day=dayNum(Date.now()),key=[day,currentUser,currentGenre].join("|");
   var list=serveQs().filter(function(q){return q.type==="mc"&&Array.isArray(q.choices)&&q.choices.length>1;});
   if(!list.length)return null;
   var kept=_daily&&_daily.key===key&&list.filter(function(q){return q.id===_daily.id;})[0];
   if(!kept||_daily.order.length!==kept.choices.length){
-    var rank=function(q){var p=progress[q.id];return !p||!p.seen?3:p.bad?0:p.due!=null&&p.due<=now?1:isWeak(p)?2:4;};
+    var rank=function(q){var p=progress[q.id];return !p||!p.seen?3:p.bad?0:isDue(p)?1:isWeak(p)?2:4;};
     kept=list.map(function(q){return {q:q,r:rank(q),h:qMark(day+q.id)};}).sort(function(a,b){return a.r-b.r||(a.h<b.h?-1:a.h>b.h?1:0);})[0];
     _daily={key:key,id:kept.q.id,why:["間違えたままの問題","復習の時期が来た問題","苦手な問題","まだ解いていない問題",""][kept.r],order:shuffle(kept.q.choices.map(function(c,i){return i;}))};kept=kept.q;}
   return kept;
@@ -5102,8 +5218,8 @@ function dailyCard(q){
 }
 /* 途中のクイズがあるときは、その記録を消さないよう、この1問だけを出す */
 function startDaily(q,i){
-  if(quizActive)return;var paused=!!getResume(),k=norm(q.question),rank=function(x){return (progress[x.id]||{}).bad?0:1;};
-  var rest=paused?[]:shuffle(poolFromFilter().filter(function(x){return x.id!==q.id&&norm(x.question)!==k;})).sort(function(a,b){return rank(a)-rank(b);}).slice(0,Math.max(0,filter.count-1));
+  if(quizActive)return;var paused=!!getResume(),k=norm(q.question);
+  var rest=paused?[]:byServe(poolFromFilter().filter(function(x){return x.id!==q.id&&norm(x.question)!==k;})).slice(0,Math.max(0,filter.count-1));
   session={qs:[q].concat(rest),idx:0,correct:0,results:[],exam:false,daily:true,keep:paused,order:_daily.order};
   quizActive=true;setNav("");showQuestion();window.scrollTo(0,0);
   var b=[].filter.call(document.querySelectorAll("#main .choice"),function(x){return +x.dataset.i===i;})[0];if(b)b.click();
@@ -5278,6 +5394,7 @@ function renderHome(){
     else startRow.appendChild(r);
     if(!none){quickCard.appendChild(el("p","small muted",(due.length?"復習の時期が来た問題が "+due.length+" 問あります。":"今、復習の時期が来た問題はありません。")+"条件は下の「出題設定」で変えられます。"));quickCard.lastChild.style.margin="8px 0 0";}
   })();
+  bkCard();
   if(city)m.appendChild(city.more);
   var collsHere=collectionsInGenre();
   if(collsHere.length){
@@ -5433,10 +5550,7 @@ function resumeQuiz(){var r=getResume();if(!r)return;var P=resumePlan(r),res=P.r
   quizActive=true;setNav("");
   if(session.idx>=session.qs.length)showResult();else showQuestion();}
 function startQuiz(pool,keepOrder,n){
-  /* 間違えたままの問題を先に出す */
-  /* 今日もう答えた問題は、建物が大きくならないので後に回す */
-  const today=dayNum(Date.now()),rank=q=>{const p=progress[q.id]||{};return p.bad?0:p.last&&dayNum(p.last)===today?2:1;};
-  const qs=(keepOrder?pool.slice():shuffle(pool).sort((a,b)=>rank(a)-rank(b))).slice(0,n||filter.count);
+  const qs=(keepOrder?pool.slice():byServe(pool)).slice(0,n||filter.count);
   session={qs,idx:0,correct:0,results:[],exam:filter.examMode};
   quizActive=true;setNav("");showQuestion();window.scrollTo(0,0);
 }
@@ -5585,7 +5699,7 @@ function recordResult(q,correct){
 /* 「わかるのでスキップ」。解いて確かめていないので、次に出る時期だけを先へ延ばし、コイン、街、覚えた度合い、解いた数、目標、連続日数、苦手、雨雲は変えない。
    last と ck を同じ時刻にして、街に数えない目印にする（時計塔と同じ。syncCity）。今日もう解いた問題は、街に数えてあるので last を変えない */
 function recordSkip(q,town){
-  const p=getProg(q.id),t=Date.now();if(p.wrong>0&&p.ww==null){p.wc=weakCount(p);p.ww=p.wrong;if(p.last)p.wd=dayNum(p.last);} /* 以前の版の苦手は reps で数えるので、延ばす前に今の数を決めておく */
+  const p=getProg(q.id),t=Date.now();weakPin(p);
   updateSRS(q.id,true);if(!p.last||p.ck===p.last||dayNum(p.last)!==dayNum(t))p.last=p.ck=t;saveProgress();
   session.step={skip:true,bad:!!p.bad,was:p.g,now:p.g,coin:0,coinGoal:0,from:town,to:town,marks:[]};session.town0=session.town0||town;session.results.push({q:q,correct:true,skip:true});saveResume(session.idx+1);}
 /* 虫めがねを使って正解した問題。解いた数には入れるが、覚えた度合い、復習の時期、街、コインは変えない */
@@ -7545,7 +7659,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
   const srsCard=el("div","card");
   srsCard.appendChild(el("h2",null,"復習の間隔（SRS）"));
   srsCard.innerHTML+=`
-    <p class="small muted">復習の出題間隔を調整できます。正解を重ねるほど間隔は自動で延びます（倍率＝易しさ係数 ease）。</p>
+    <p class="small muted">復習の出題間隔を調整できます。正解を重ねるほど間隔は自動で延びます（倍率＝易しさ係数 ease）。延びるのは1日1回だけで、復習はその日の0時から出せます。</p>
     <div class="row">
       <div style="flex:1;min-width:140px"><label>初回正解の間隔（日）</label><input id="sr_s1" type="number" min="0" step="0.5"></div>
       <div style="flex:1;min-width:140px"><label>2回目正解の間隔（日）</label><input id="sr_s2" type="number" min="0" step="0.5"></div>
@@ -7556,6 +7670,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
     </div>
     <div class="row" style="margin-top:12px"><button class="btn" id="sr_save">SRS設定を保存</button><button class="btn sec" id="sr_def">既定値に戻す</button></div>
     <p class="small muted" id="sr_note"></p>`;
+  if(!isGuest())srsCard.appendChild(srsFixBox());
   m.appendChild(srsCard);
   const sq=srsCard.querySelector.bind(srsCard);
   function fillSRS(){sq("#sr_s1").value=settings.srs.step1;sq("#sr_s2").value=settings.srs.step2;sq("#sr_lp").value=settings.srs.lapseMin;sq("#sr_ea").value=settings.srs.ease;
@@ -7635,7 +7750,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
    <ul class="small muted" style="padding-left:18px">
      <li><b>開き方</b>：スマホ・PCともブラウザでこのアプリのURLを開きます。スマホは「ホーム画面に追加」すると、アプリのようにすぐ起動できます。</li>
      <li><b>PCとスマホで同じデータを使う</b>：設定の「同期・バックアップ」でクラウド同期を設定すると、成績・問題が自動で同期されます（アプリを開いた時・戻った時に自動）。別の端末でも同じトークンと Gist ID を設定してください。</li>
-     <li><b>バックアップ</b>：設定の「同期・バックアップ」から、全データをファイルに保存・復元できます。PC の Chrome と Edge では、保存先のフォルダを一度決めると、次から同じ場所に入ります。</li>
+     <li><b>バックアップ</b>：設定の「同期・バックアップ」から、全データをファイルに保存・復元できます。PC の Chrome と Edge では、保存先のフォルダを一度決めると、1日1回、アプリを開いたときに自動で保存します。iPhone などでは自動で保存できないので、前回から${BK_WAIT}日たつと、出題画面にお知らせを出します。どちらも設定で止められます。</li>
      <li><b>今日の1問</b>：その日まだ解いていないときは、出題画面の街の下に1問が出ます。選択肢を押すとそのまま解答になり、続けて解くこともできます。</li>
      <li><b>建物の大きさと種類</b>：1問目から完成した家が建ち、解くほど大きな建物に建て替わります。1問の点数は、やさしい1点、ふつう1.5点、むずかしい2点で、4、9、15、24、40点で大きくなります。種類は、解いた問題の難しさで変わります。</li>
      <li><b>建物の色</b>：その日の問題をどれだけ覚えたかで、標準、緑、紫、水、金の順に変わります。次の段階に上がるのは、別の日に正解したときです。出題画面の「街の成長」で色を押すと、くわしい説明が出て、その色の問題を解けます。</li>
@@ -7658,7 +7773,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>BGMと操作音</b>：「設定」の「音」で、曲と音量を選べます。スマホでは「その他」からも、BGMを止めたり流したりできます。名所の中の音の大きさは「操作音」に合わせます。iPhoneなどは、画面を押すまで音を出せない決まりなので、起動画面の「はじめる」を押すと流れ始めます。</li>
      <li><b>途中でやめても大丈夫</b>：クイズを途中で閉じても、次に開いた時に続きから再開できます。</li>
      <li><b>苦手の復習</b>：出題画面の「苦手な問題」からすぐに始められます。全部の問題文は「成績」の「苦手な問題」で読めて、1問ずつ選んで解けます。出題設定で「苦手な問題のみ」を選ぶか、結果画面の「間違えた問題を復習」を押します。</li>
-     <li><b>忘れかけた問題の復習</b>：復習の時期が来た問題があると、出題画面の「クイズを始める」の横に「復習」ボタンが出ます。正解するほど次の復習までの間隔が延びます。間隔は「設定」で変えられます。</li>
+     <li><b>忘れかけた問題の復習</b>：復習の時期が来た問題があると、出題画面の「クイズを始める」の横に「復習」ボタンが出ます。「クイズを始める」でも、間違えたままの問題の次に出ます。正解するほど次の復習までの間隔が延びますが、同じ日に何度正解しても、延びるのは1回だけです。間隔は「設定」で変えられます。</li>
      <li><b>問題を増やす</b>：「その他」→「AI生成」でまとめて作るか、「問題追加」で1問ずつ作れます。ファイルからの取り込みも「問題追加」の下にあります。</li>
      <li><b>数式</b>：問題文・解説に <code>$...$</code>（LaTeX）で書くと、きれいな数式で表示されます。</li>
      <li><b>アプリの更新</b>：新しい版が出ると画面上にお知らせが出ます。上の「最新版に更新」でも更新できます。</li>
@@ -7686,7 +7801,7 @@ setUserBadge();$("#walDue").onclick=()=>{if(!quizActive)openPay(afterPay);};$("#
 setGenreBadge();
 applyNavPerms();
 updateBoardBadge();
-initSync(true);
+initSync(true);bkTick();
 checkUpdate();
 /* 起動画面。押さないと音を出せない端末では、すぐに「はじめる」を出す。曲の読み込みは待たず、届いたら流れる。
    音を使わないとき、押さなくても鳴らせる端末では、そのまま始まる */
@@ -7698,7 +7813,7 @@ checkUpdate();
   const w=Snd.warm();if(!w){wait(1100).then(end);return;}
   Snd.start();wait(250).then(()=>{if(done)return;if(Snd.now.state==="running"){wait(850).then(end);return;}b.classList.add("ask");go.focus({preventScroll:true});});
 })();
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){newDay();checkUpdate();initSync();}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){newDay();checkUpdate();initSync();bkTick();}});
 window.addEventListener("online",function(){initSync(true);if(_guestSt==="fail")startGuestLoad();});
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>

@@ -12,7 +12,8 @@ const RULES = [
   ["今月の達成日数", /monthGoals\(/, ["monthGoals", "monthRoad", "cityCard", "pastBox"], "monthRoad()"],
   ["名所が街に残るか", /(myMarks\(\)|mine)\.m\b/, ["placeState", "markInfo"], "placeState().kept"],
   ["名所の状態の文", /開いています|間に合いません|閉まっています|まで入れます/, ["placeState", "untilText"], "placeState().hint"],
-  ["間違えたままの問題", /\|\|\{\}\)\.bad/, ["isBad", "startDaily"], "isBad()"],
+  ["間違えたままの問題", /\|\|\{\}\)\.bad/, ["isBad"], "isBad()"],
+  ["復習の時期", /(\bp|progress\[[^\]]+\]\)?)\.due\b/, ["srsSetDay", "updateSRS", "isDue", "dueQuestions", "srsPull", "srsFix", "srsFixBox"], "isDue()、dueQuestions()"],
   ["出題できる問題", /questionsActive\(/, ["questionsActive", "similarGroups", "cleanupDuplicates", "dedupeNew", "renderGen", "questionFormCard"], "serveQs()、servable()"],
   ["品の値段", /\.p\s*[<>]=?\s*(b|bal)\b/, [], "shopPrice()、shopLeft()"],
 ];
