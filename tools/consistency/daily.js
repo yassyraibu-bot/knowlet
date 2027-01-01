@@ -20,7 +20,7 @@ const ok = (n, c, x) => { console.log((c ? "ok  " : "NG  ") + n, x === undefined
       if (!localStorage.getItem("seeded")) { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); localStorage.setItem("dq_curuser_v1", "u1"); localStorage.setItem("seeded", "1"); }
       if (kind === "pc") { window.__picks = 0; window.showDirectoryPicker = async () => { window.__picks++; return (await navigator.storage.getDirectory()).getDirectoryHandle("バックアップ", {create: true}); }; }
       else { window.showDirectoryPicker = undefined; navigator.canShare = () => true; navigator.share = async (d) => { if (window.__abort) throw new DOMException("x", "AbortError"); window.__shared = d.files[0].name; }; }
-    }, [Object.assign({dq_userq_v1: Q, dq_genres_v1: ["架空の科目"], dq_users_v1: [{id: "u1", name: "テスト", pin: "", leader: true}], dq_settings_v1: {dailyGoal: 10, apiKey: "DUMMY-KEY", sync: {token: "DUMMY-TOKEN", gistId: "", auto: false}}}, store), kind]);
+    }, [Object.assign({dq_userq_v1: Q, dq_genres_v1: ["架空の科目"], dq_users_v1: [{id: "u1", name: "テスト", pin: "", leader: true}], dq_settings_v1: {dailyGoal: 10, apiKey: "DUMMY-KEY", sync: {token: "DUMMY-TOKEN", gistId: "", auto: false}}, dq_coinbyu_v1: {u1: {d: {}, g: {}, p: Object.fromEntries(["sv0", "svd1", "svd2", "svd3", "svd4", "svd5", "svd6", "svd7"].map((a, i) => ["aaaaaaa" + i, {t: 1 + i, c: 0, w: 0, a}]))}} /* 物語の最初の場面は見た後とする */}, store), kind]);
     const p = await c.newPage(); p.setDefaultTimeout(5000); p.on("pageerror", (e) => ok("pageerror " + e.message, false));
     await p.clock.install({time: new Date(time)}); await p.goto(url); await p.waitForFunction(() => document.querySelector("#main").children.length > 0);
     return p;

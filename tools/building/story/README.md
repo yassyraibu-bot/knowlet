@@ -1,6 +1,6 @@
 # 物語の場面の絵
 
-`town/st_tsugo.webp`（150×178 が横に2枚。立つ、杖をかかげる）は、月の終わりの場面に出る「晦（つごもり）」の絵です。形、色、模様はすべてこのフォルダのスクリプトで作ったオリジナルで、外の素材は使っていません。
+`town/st_tsugo.webp`（150×178 が横に2枚。立つ、杖をかかげる）は、月の終わりの場面に出る「ドルカ」（v149 までの名は晦、つごもり）の絵です。形、色、模様はすべてこのフォルダのスクリプトで作ったオリジナルで、外の素材は使っていません。
 
 ```
 pip install bpy numpy pillow
@@ -13,7 +13,14 @@ python tsugo.py 出力先
 
 ## 2回目の章（v146 から）
 
-- `python tsugo6.py 出力先`（約35秒）=戦いの晦6枚（待つ2、力をためる、襲う、ひるむ、ひざをつく）。できた `gd_tsugo.webp` を `town/` に置き、表示される位置を `index.html` の `GD_TS` に入れる
-- `python font.py KaiseiDecol-Bold.ttf の場所`（`pip install fonttools brotli`）=場面の書体 `town/st_kn3.woff2`。Kaisei Decol（OFL、github.com/google/fonts の ofl/kaiseidecol）から、「物語」と「霧の中の名所」の節、住人の名前に出る字だけを抜き出す。**せりふに新しい字を足したら作り直し**、ファイル名を変える
+- `python tsugo6.py 出力先`（約35秒）=戦いのドルカ6枚（待つ2、力をためる、襲う、ひるむ、ひざをつく）。できた `gd_tsugo.webp` を `town/` に置き、表示される位置を `index.html` の `GD_TS` に入れる
+- `python font.py KaiseiDecol-Bold.ttf の場所`（`pip install fonttools brotli`）=場面の書体 `town/st_kn4.woff2`。Kaisei Decol（OFL、github.com/google/fonts の ofl/kaiseidecol）から、「物語」と「霧の中の名所」の節、住人の名前に出る字だけを抜き出す。**せりふに新しい字を足したら作り直し**、ファイル名を変える
 - 依頼板の7枚目は、蒼月の依頼書の紙（`gd_paper_c.webp`）を CSS で暗くして、板の絵の上に重ねている
 - 順番と条件は `index.html` の「物語」の節の先頭と `storyNext`。検査は `node tools/consistency/story.js`
+
+## 新しい物語（v150 から）
+
+- 話の全体: 主人公は霧の海に街を開く人、リンは最初の住人で泉守り。最初の7日間は街づくりに見せる。街を消しているのは、リンが死ぬ前へ時を戻しつづける、もう1人の主人公（ドルカ）。最初の世界で水門を中から閉めて死んだのは主人公で、リンが先に時を戻っていた。終章で主人公は同じことをくり返し、次の月からは「次の自分」が街を建てる
+- 海と堤（`sea`）、水門の輪（`gate`）、石の線（`stone`）、裏ぶた（`lid`）、手紙（`note`）、札（`tag`）は画像ファイルではなく、`openStory` の中で幅200の小さな絵に描いて2倍にしている
+- 輪を回す場面は `turn:{need:回す角度,free:空回り}`。指で回す、押す、Enter のどれでも進み、18秒触らないとひとりでに回る
+- 印の名前を `st…`、`wq…` から `sv…`、`wr…` に替えたので、前の物語を見た人も最初から見られる。前の印は残るが使わない
