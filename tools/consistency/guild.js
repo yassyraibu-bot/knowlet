@@ -1,0 +1,68 @@
+// 冒険者ギルドの記録の検査。架空の問題と記録だけを使い、数え方、同期での合わさり方、1日の回数、途中で閉じたとき、最初からと取り消し、曲を調べる。
+// 使い方: node tools/consistency/guild.js   （Playwright が必要。通信はすべて止める。約15秒）
+const {chromium} = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
+const ROOT = path.resolve(process.env.APP_DIR || path.join(__dirname, "../..")), MIME = {html: "text/html", js: "text/javascript", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", woff2: "font/woff2", webmanifest: "application/json"};
+const qs = Array.from({length: 40}, (_, i) => ({id: "t" + i, type: "mc", difficulty: 1 + (i % 3), category: ["分野" + (i % 5)], genre: i < 35 ? "架空の科目A" : "架空の科目B", author: "ai", explanation: "説明" + i, updatedAt: 1000 + i, question: `架空の問題${i}はどれですか`, choices: ["あ" + i, "い" + i, "う" + i, "え" + i], answer: 0}));
+let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.stringify(b); if (x !== y) { ng++; console.log(`NG ${what}: ${x}（正しくは ${y}）`); } };
+
+(async () => {
+  const sv = http.createServer((q, s) => fs.readFile(path.join(ROOT, path.normalize(decodeURIComponent(q.url.split("?")[0]))), (e, d) => { s.writeHead(e ? 404 : 200, {"content-type": MIME[q.url.split("?")[0].split(".").pop()] || "application/octet-stream"}); s.end(e ? "" : d); }));
+  await new Promise((r) => sv.listen(0, "127.0.0.1", r));
+  const url = `http://127.0.0.1:${sv.address().port}/index.html`, b = await chromium.launch({args: ["--autoplay-policy=no-user-gesture-required"]});
+  const open = async () => {
+    const c = await b.newContext({viewport: {width: 390, height: 740}, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce", serviceWorkers: "block"}); await c.route(/^https:/, (r) => r.abort());
+    await c.addInitScript((s) => { if (localStorage.getItem("seeded")) return; for (const k in s) localStorage.setItem(k, typeof s[k] === "string" ? s[k] : JSON.stringify(s[k])); localStorage.setItem("seeded", "1"); }, {dq_userq_v1: qs, dq_genres_v1: ["架空の科目A", "架空の科目B"], dq_curgenre_v1: "架空の科目A", dq_users_v1: [{id: "u1", name: "検査用", pin: "", leader: true}], dq_curuser_v1: "u1", dq_settings_v1: {dailyGoal: 10}});
+    const p = await c.newPage(); p.on("pageerror", (e) => { ng++; console.log("NG エラー: " + e.message); });
+    const load = async () => { await p.goto(url); await p.waitForFunction(() => document.querySelector("#main").children.length > 0, null, {timeout: 8000}); await p.evaluate(() => { const e = document.getElementById("boot"); if (e) e.remove(); }); };
+    await load(); return {p, load};
+  };
+  // 数え方と同期
+  const count = async () => {
+    const {p} = await open(), r = await p.evaluate(() => {
+      const o = {}, g = gdGenre(), t = Date.now() - 20 * 864e5, P = () => coinsOf(currentUser).p, pick = (S) => ({lv: S.lv, xp: S.xp, inv: S.inv, up: S.up, win: S.win, n: S.n, know: S.know, left: S.left, w: S.w, bal: coinBalance()});
+      P().seedaaaa = {t: t - 9, c: 0, w: 1000, a: "clock"};
+      o.first = pick(gdState());
+      // 全部の品が出て勝つ、苔石10個ずつが重なる、薬を1つ使う、鋼の剣を2台で別々に買う、鍛える
+      gdPut("gb0w1ev101" + g, 0, 5, t); gdPut("gb0w1eg002" + g, 0, 3, t + 1); gdPut("gis1", 180, 0, t + 2); gdPut("gis1", 180, 0, t + 3); gdPut("gf31", 10, 0, t + 4); gdPut("gip0", 15, 0, t + 5);
+      o.rich = pick(gdState());
+      // 2台の記録を合わせる。順番が逆でも、2回合わせても同じ
+      const a = JSON.parse(JSON.stringify(coinsOf(currentUser))), c = JSON.parse(JSON.stringify(a)); a.p.onlyaaaa = {t: t + 10, c: 0, w: 4, a: "gb0w1e1000" + g}; c.p.onlybbbb = {t: t + 11, c: 0, w: 0, a: "gb0l0a0000" + g};
+      const key = (m) => JSON.stringify(Object.keys(m.p).sort().map((k) => [k, m.p[k]])), m1 = mergeCoin(a, c), m2 = mergeCoin(c, a); o.same = key(m1) === key(m2) && key(mergeCoin(m1, c)) === key(m1);
+      coinByU[currentUser] = m1; o.merged = pick(gdState());
+      // 今日の戦いは1日の回数と、今週の弱点に数える。ほかのジャンルの弱点は数えない
+      gdPut("gb0q0a0002" + g, 0, 0); gdPut("gb0q000001" + "zz", 0, 0); const S = gdState(); o.today = [S.left, S.know];
+      // 壊れた記録は無視する
+      const n = gdState().n; P().badaaaaa = {t, c: 0, w: 0, a: "gb0w1"}; o.bad = gdState().n === n;
+      // 弱点は同じ週なら変わらない
+      const M = gdQs().M, w1 = gdWeak(M), w2 = gdWeak(new Map([...M].reverse())); o.weak = [w1.length, JSON.stringify(w1) === JSON.stringify(w2), gdWeak(new Map([["a", []], ["b", []]])).length, gdWeak(new Map([["a", []]])).length];
+      // 最初からにすると消え、取り消すと戻る
+      const before = gdState().xp; resetAll(); o.reset = gdState().n; undoReset(); o.undo = gdState().xp === before;
+      const nn = gdState().n; resetProgress(); o.only = gdState().n === nn; return o;
+    });
+    eq("はじめの持ち物", r.first, {lv: 1, xp: 0, inv: {sword0: 1, potion: 2, hipotion: 0, shard: 0}, up: {}, win: 0, n: 0, know: 0, left: 3, w: "sword0", bal: 1000});
+    eq("勝ち、重なった品、買い物、鍛える", r.rich, {lv: 2, xp: 100, inv: {sword0: 1, potion: 3, hipotion: 0, shard: 9, sword2: 1, shield2: 1, sword3: 1, sword1: 1}, up: {sword3: 1}, win: 2, n: 2, know: 0, left: 3, w: "sword3", bal: 1000 + 8 - 180 - 10 - 15});
+    eq("同期の順番", r.same, true); eq("同期したあと", [r.merged.win, r.merged.n, r.merged.xp, r.merged.inv.shard], [3, 4, 160, 10]); eq("今日の回数と弱点", r.today, [1, 2]); eq("壊れた記録", r.bad, true); eq("弱点の数", r.weak, [2, true, 1, 0]); eq("最初から", r.reset, 0); eq("取り消し", r.undo, true); eq("成績だけのリセット", r.only, true);
+  };
+  const ready = (p) => p.waitForFunction(() => document.querySelector("#gd [data-h]") || document.querySelector("#gd [data-c]:not([disabled])"), null, {timeout: 9000});
+  const tap = (p, ok) => p.evaluate((ok) => { const q = document.querySelector("#gd .q").textContent, x = allQuestions().find((y) => y.question === q); [...document.querySelectorAll("#gd [data-c]")].find((e) => (e.textContent === x.choices[0]) === ok).click(); }, ok);
+  const go = async (p) => { await p.evaluate(() => openGuild()); await p.waitForSelector("#gd [data-g=board]"); };
+  // 途中で閉じる、退く、1日の回数、稽古
+  const play = async () => {
+    const {p, load} = await open(); await go(p); await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await p.waitForTimeout(300); eq("戦いの曲", await p.evaluate(() => document.getElementById("gd").dataset.song), "saidan"); await tap(p, true); await p.waitForTimeout(200); await load();
+    await go(p); eq("途中で閉じた戦い", await p.evaluate(() => { const S = gdState(); return [S.n, S.win, S.xp, S.left, !!gdLocal().cur]; }), [1, 0, 10, 2, false]);
+    await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await p.click("#gd .bk0"); eq("1問も答えずに退く", await p.evaluate(() => [gdState().n, !!gdLocal().cur]), [1, false]);
+    await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await tap(p, true); await p.waitForTimeout(1200); await ready(p); await p.click("#gd .bk0"); eq("退く", await p.evaluate(() => [gdState().n, document.querySelector("#gd h2").textContent]), [2, "戦いから退いた"]);
+    await p.click("[data-h]"); await p.evaluate(() => gdPut("gb0l000000" + gdGenre(), 0, 0)); await p.click("[data-g=board]"); eq("4回目は稽古", await p.$eval("[data-go]", (e) => e.textContent), "稽古をする（ほうびなし）");
+    const was = await p.evaluate(() => JSON.stringify([gdState().xp, gdState().inv, coinBalance(), Object.keys(coinsOf(currentUser).p).length])); await p.click("[data-go]"); let n = 0; for (; n < 9; n++) { await ready(p); if (await p.$("#gd [data-h]")) break; await tap(p, true); await p.waitForTimeout(100); }
+    eq("稽古に勝っても、ほうびは増えない", await p.evaluate(() => JSON.stringify([gdState().xp, gdState().inv, coinBalance(), Object.keys(coinsOf(currentUser).p).length])), was); eq("稽古の答えも成績に残る", await p.evaluate(() => Object.values(progress).filter((x) => x.seen).length >= 6), true);
+    await p.click("[data-h]"); await p.click("#gd .bk0"); eq("街へ戻る", await p.evaluate(() => !document.getElementById("gd") && !!document.querySelector("#main .rg")), true);
+  };
+  // 負け、薬、音を消す
+  const lose = async () => {
+    const {p} = await open(); await go(p); await p.click("#gd header button:last-child"); eq("音を消すと、曲も止まる", await p.evaluate(() => document.getElementById("gd").dataset.song), ""); await p.click("#gd header button:last-child"); eq("音を出すと、曲も戻る", await p.evaluate(() => document.getElementById("gd").dataset.song), "guild");
+    await p.click("[data-g=board]"); await p.click("[data-go]"); await ready(p); await tap(p, false); await p.waitForTimeout(1500); await ready(p); await p.click("[data-u=potion]"); eq("薬で25回復", await p.$eval("#gd .me span", (e) => e.textContent), "49 / 50"); await tap(p, false); await p.waitForTimeout(1500); await ready(p); await tap(p, false); await p.waitForSelector("#gd [data-h]", {timeout: 9000});
+    eq("負け", await p.evaluate(() => { const S = gdState(); return [S.n, S.win, S.inv.potion, document.querySelector("#gd h2").textContent]; }), [1, 0, 1, "街へ運ばれた"]);
+    await p.evaluate(() => { document.querySelector("#gd [data-h]").click(); document.querySelector("#gd .bk0").click(); sound.on = false; }); await go(p); await p.evaluate(() => Snd.sync()); eq("BGMを切った設定", await p.evaluate(() => Snd.now.id), "");
+  };
+  await Promise.all([count(), play(), lose()]); await b.close(); sv.close(); console.log(ng ? `NG ${ng}件` : "OK"); process.exit(ng ? 1 : 0);
+})().catch((e) => { console.log("NG 途中で止まりました: " + e.message); process.exit(1); });
