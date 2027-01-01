@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-LyDj1G0k5ajZl2juBnSV8JPidf4Qvk0pxN/qFSiBbFQ=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-cO3C5k32R3nwnciS/JzH8X3p/IvKqwycZDHTTSPxd1s=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -867,7 +867,7 @@ html:has(.pl9),html:has(#arc){overflow:hidden;overscroll-behavior:none}
 .cityfog{position:absolute;transform:translate(-50%,-50%);width:27%;min-width:84px;aspect-ratio:1.45;padding:0;border:0;color:#17362f;font:900 24px/1 "KnCelt","Hiragino Mincho ProN","Yu Mincho",serif;cursor:pointer;background:radial-gradient(closest-side at 50% 50%,#f2f7f4f2,#eef4f1cc 45%,#eef4f100),radial-gradient(closest-side at 30% 60%,#eef4f1d9,#eef4f100),radial-gradient(closest-side at 70% 42%,#eef4f1d9,#eef4f100)} .cityfog:focus-visible{outline:3px solid var(--go);outline-offset:-6px;border-radius:30px}
 #cm .fogc canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0} #cm .peek{margin:14px 0 4px;border-top:1px dashed #8a9a92;color:inherit} #cm .peek summary{min-height:44px;padding:10px 2px;cursor:pointer;font-weight:700} #cm .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 2px} #cm .pk .try{position:static}
 .memo{margin-top:10px;padding:10px 14px;border-radius:10px;background:#f4ead0;color:#1c2b27;text-shadow:none} .memo b{font-size:15px} .memo ul{list-style:none;margin:4px 0 0;padding:0} .memo li{padding:2px 0 2px 24px;position:relative;line-height:1.5;font-size:14px} .memo li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border:2px solid #8a561d;border-radius:3px} .memo li{display:flex;justify-content:space-between;gap:10px} .memo li em{font-style:normal;font-weight:700;color:#7a4a12;white-space:nowrap} .memo li.ok em{font-weight:400;color:#5a5038} .memo p{margin:4px 0 0;font-size:13px;line-height:1.6} .memo p.td{margin-top:8px} .memo .btn{margin-top:8px;width:100%} .memo li.ok{color:#5a5038} .memo li.ok::before{background:#8a561d;box-shadow:inset 0 0 0 2px #f4ead0}
-.strow{justify-content:space-between;align-items:center;gap:12px;padding:8px 0} .strow p{margin:0} .strow :is(small,b){display:block}
+#fold_story{scroll-margin-top:118px} .strow{justify-content:space-between;align-items:center;gap:12px;padding:8px 0} .strow p{margin:0} .strow :is(small,b){display:block}
 @media(prefers-reduced-motion:reduce){#story,#story *{animation:none}}
   /* ===== 霧の丘の飾り。名所の中(.pl9、#arc)には効かせない ===== */
   body>header .brand h1{font-family:"KnUncial",serif;font-weight:400;font-size:23px;letter-spacing:.01em}
@@ -941,7 +941,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=151; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=152; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3190,6 +3190,7 @@ function openMoreMenu(){var c=el("div");c.appendChild(el("h2",null,"その他の
   [].forEach.call(nav.children,function(b){var v=b.dataset.view;if(TAB_MAIN.indexOf(v)>=0||b.style.display==="none")return;
     var x=el("button",v===_navActive?"active":null);x.appendChild(el("span",null,escapeHtml(b.textContent)));x.appendChild(el("span","muted","›"));
     x.onclick=function(){if(ov)ov.remove();goView(v);};lst.appendChild(x);});
+  if(anyScene()){var sc=el("button");sc.appendChild(el("span",null,"これまでの場面"));sc.appendChild(el("span","muted","›"));sc.onclick=function(){if(ov)ov.remove();goScenes();};lst.appendChild(sc);}
   if(!isGuest()){var sb=el("button"),sl=el("span"),on=function(){return sound.on&&sound.vb>0;},say=function(){sl.textContent=on()?"BGMを止める":"BGMを流す";};sb.appendChild(sl);say();sb.onclick=function(){if(on())sound.on=false;else{sound.on=true;if(!sound.vb)sound.vb=60;}Snd.save();say();};lst.appendChild(sb);}
   c.appendChild(lst);ov=showModal(c);}
 document.getElementById("tabbar").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;var t=b.dataset.tab;if(t==="more")openMoreMenu();else goView(t);});
@@ -3717,7 +3718,7 @@ function cityCard(done){
   var mr=monthRoad(),opened=PLACES.filter(function(P){var S=placeState(P,mr);return S.open&&S.known;}).length;
   card.appendChild(fold("city","街の成長","今月入れる名所 "+opened+"か所",function(h){
     [notes,panel,coinBox()].concat(placeList()).forEach(function(e){h.appendChild(e);});}));
-  var sn=storySeen(),wn=isGuest()?[]:WQ_ORDER.filter(wqMet);if(sn.length||wn.length)card.appendChild(fold("story","街の記録",sn.length?stName(sn[sn.length-1]).join("　"):"四時で止まった時計",storyBox));
+  if(anyScene()){var sn=fold("story","これまでの場面","もう一度見られます",storyBox);sn.id="fold_story";card.appendChild(sn);}
   function okToday(){var r=recOf(today);return !!(r&&r.ok);}
   function recOf(k){return (cityByU[currentUser]||{})[k];}
   function lotFor(k,n){var r=recOf(k),v=null;if(r&&r.b&&(r.ok||k===today)){v=townState(dayBlocks(r,by),r.l);v.ok=!!r.ok;}return {k:k,n:n,z:1,v:v,art:v?townArt(v):"lot",future:k>today,today:k===today,sel:k===sel,flag:flags.has(k),rest:rests.has(k)};}
@@ -3985,12 +3986,12 @@ function watchPic(k){
   if(k===2){px(30,42,20,16,"#8b7a52");px(31,43,18,14,"#fbf4dc");for(i=0;i<4;i++)px(33,45+i*3,i%2?10:13,1,"#6a7690");}
   if(k===3){disc(42,45,5,"#5b3512");disc(42,45,4,"#dfe6ea");disc(42,45,1,"#5b3512");px(41,49,3,10,"#dfe6ea");px(44,54,4,2,"#dfe6ea");px(44,57,3,2,"#dfe6ea");}
   return c;}
-/* 住人に時計を見せる場面を開く。again=物語の記録から、もう一度見る（t=会った時刻） */
+/* 住人に時計を見せる場面を開く。again=「これまでの場面」から、もう一度見る（t=会った時刻） */
 function openWatch(n,again,t){openFind(wqPlace(n),Object.assign({again:!!again,n:n},wqTalk(n,again?t:Date.now())));}
 /* 見つかる場面。灯りのともる霧の道 → 霧が晴れる → 住人のひとこと → 主人公の気づき → 名前。名前が出たところで見つけた印を残すので、途中で閉じたらもう一度はじめから。
-   w（wqTalk の話）を渡すと、霧の道と発見の代わりに、時計を見せる場面になる */
+   re=「これまでの場面」から、もう一度見る。w（wqTalk の話）を渡すと、霧の道と発見の代わりに、時計を見せる場面になる */
 let _fdOn=false;
-async function openFind(P,w){
+async function openFind(P,w,re){
   if(_fdOn||_stOn||quizActive||document.querySelector(".pl9,#arc"))return;_fdOn=true;
   const me=currentUser,F=FOG[P.art],id=F.id,gd=id==="gd",still=calm(),need=Math.min(P.need,placeState(P,monthRoad()).need),D=gd?null:hdScene(id),
     ok=(await Promise.all([stFont(),gd?Promise.all(["gd_hall","gd_npc","wk_"+heroLook()].map(getArt)).then(a=>!a.includes(false)):D.ready.then(()=>true)]).catch(()=>[0,false]))[1];
@@ -3998,7 +3999,7 @@ async function openFind(P,w){
   if(blocked){_fdOn=false;return;}
   const root=el("div","pl9"),box=el("div","stg"),cv=mkCanvas(800,1280),x=cv.getContext("2d"),cap=el("div","cap"),fin=el("div","fin"),bar=el("div","bar"),skip=el("button",null,"とばす"),found=()=>{if(w){if(!w.again&&!wqMet(w.n))gdPut("wr"+w.n,0,0,Date.now());return;}if(placeKnown(P))return;const t=Date.now(),L=[P];if(P.art===1)PLACES.forEach(q=>{if(q.art===9&&placeState(q,monthRoad()).open)L.push(q);});L.forEach(q=>foundPut(q.art,t));sawPlaces(L.filter(q=>q.art!=="gd"));};
   /* 絵が届かないとき（圏外など）は、場面を出さずに見つけたことにして、ふだんのお知らせに任せる */
-  if(!ok&&w){_fdOn=false;toast("絵を読み込めませんでした。電波のよい所で、もう一度試してください。");return;}
+  if(!ok&&(w||re)){_fdOn=false;toast("絵を読み込めませんでした。電波のよい所で、もう一度試してください。");return;}
   if(!ok){_fdOn=false;const t=Date.now();foundPut(P.art,t);renderHome();return;}
   root.id="find";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label",w?"時計のことを、住人に聞く場面":"霧の中の場所が見つかる場面");root.tabIndex=-1;cap.setAttribute("aria-live","polite");cv.setAttribute("aria-hidden","true");fin.hidden=true;skip.type="button";
   if(D){D.cv.className="in";D.cv.style.visibility="hidden";D.cv.setAttribute("aria-hidden","true");D.cv.style.objectPosition=(HD_POS[id].me[0]-.1)*100+"% 50%";box.appendChild(D.cv);}
@@ -4030,13 +4031,14 @@ async function openFind(P,w){
     done=()=>{if(over)return;over=true;found();if(i<2&&D){D.cv.style.visibility="";D.show(true);}i=B.length-1;const btn=(t,c,f)=>{const g=el("button","b "+c,t);g.type="button";g.onclick=f;fin.appendChild(g);return g;};song(quiet);draw();skip.hidden=true;cap.innerHTML="";cap.className="cap";fin.hidden=false;if(w){
         const n=wqNext(),N=n!=null&&wqPlace(n),S=N&&placeState(N,monthRoad());if(w.again)fin.appendChild(el("h2",null,P.name));else{fin.appendChild(el("p","s","次に行く理由"));fin.appendChild(el("h2",null,N?wqTalk(n,Date.now()).why:bought("sv5")?"止まった時計を持って、街を建てる":"月のない夜に、時計を持ち主に返す"));fin.appendChild(el("p",null,N?S.open?S.known?N.name+"には、今日も行けます。":"灯りが届いています。霧が晴れると会えます。":(S.known?N.name+"が、次の行き先です。":"手がかりは、「"+FOG[n].c+"」。")+(S.late?"今月は入れません。来月また数え直します。":"1日の目標を、あと"+S.due+"日達成すると会えます。"):bought("sv5")?bought("sv6")?"時計の話は、これで終わりです。":"続きは、月の終わりに分かります。":"次の月のない夜を、待ちます。"));}
         btn("街へ戻る","",close).focus({preventScroll:true});return;}
+      if(re){fin.appendChild(el("h2",null,P.name));btn("街へ戻る","",close).focus({preventScroll:true});return;}
       const S=placeState(P,monthRoad()),two=P.art===1&&knownArt(9);
       fin.appendChild(el("h2",null,P.name));fin.appendChild(el("p",null,"<b>"+(two?"お店も一緒に見つかりました。":"")+"できることがふえました。</b><br>"+F.does));fin.appendChild(el("p","s",gd?"いつでも入れます。":untilText()+"。"+(S.kept&&MARKS[P.art]?"<br>「"+MARKS[P.art].how+"」をもう満たしているので、"+S.keep+"。":"")));
       const q=P.art===wqNext()&&S.open?btn(P.art===1?"泉の底で光るものを、確かめる":"時計を見せる","q",()=>{close();clearTimeout(_stTm);openWatch(P.art);}):null,g=btn("街へ戻る",q?"sec":"",close);(q||g).focus({preventScroll:true});},
-    close=()=>{gone=true;_fdOn=false;cancelAnimationFrame(raf);if(D)D.show(false);document.removeEventListener("keydown",key,true);removeEventListener("resize",size);root.remove();Snd.sync();walGain=true;renderHome();window.scrollTo(0,0);},
-    next=()=>{if(!over&&t>.4)go(i+1);},key=e=>{if(e.isComposing)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();over?close():done();}else if((e.key==="Enter"||e.key===" "||e.key==="ArrowRight")&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();next();}};
+    close=()=>{gone=true;_fdOn=false;cancelAnimationFrame(raf);if(D)D.show(false);document.removeEventListener("keydown",key,true);removeEventListener("resize",size);root.remove();Snd.sync();if(re||w&&w.again)return;walGain=true;renderHome();window.scrollTo(0,0);if(cutOff)toast(SCENE_TIP);},
+    next=()=>{if(!over&&t>.4)go(i+1);},key=e=>{if(e.isComposing)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();over?close():pass();}else if((e.key==="Enter"||e.key===" "||e.key==="ArrowRight")&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();next();}},pass=()=>{cutOff=!over;done();};let cutOff=false;
   if(sound.on&&sound.vb>0&&id!=="arcade"){const mu=el("button"),say=()=>{mu.textContent=quiet?"音を出す":"音を消す";};mu.type="button";say();mu.onclick=()=>{quiet=!quiet;store.set("dq_story_snd",quiet?0:1);say();song(quiet);};bar.insertBefore(mu,skip);}
-  skip.onclick=done;box.onclick=e=>{if(!e.target.closest("button"))next();};document.addEventListener("keydown",key,true);addEventListener("resize",size);holdTouch(root);size();document.body.appendChild(root);root.focus({preventScroll:true});go(0);raf=requestAnimationFrame(frame);}
+  skip.onclick=pass;box.onclick=e=>{if(!e.target.closest("button"))next();};document.addEventListener("keydown",key,true);addEventListener("resize",size);holdTouch(root);size();document.body.appendChild(root);root.focus({preventScroll:true});go(0);raf=requestAnimationFrame(frame);}
 /* 開いている名所に、いつまで入れるか。short=一覧の短い書き方 */
 function untilText(short){var d=new Date(),z=new Date(d.getFullYear(),d.getMonth()+1,0);return d.getDate()===z.getDate()?"今日まで入れます":(z.getMonth()+1)+(short?"/"+z.getDate():"月"+z.getDate()+"日")+"まで入れます";}
 function markLeft(n,st){var M=MARKS[n],v=Math.min(M.need-1,(st||markStats())[M.of]);return "あと"+(M.need-v)+(M.of==="run"?"日続ける":M.unit);}
@@ -6049,6 +6051,8 @@ function updateHomeCounts(){
    ・休んだことや、解けなかった問題を責めるせりふは書かない。リンが亡くなるところは見せない。「データ」「削除」の語は使わない
    絵は town/st_tsugo.webp、gd_tsugo.webp（ドルカ）のほかは、街と名所の絵をそのまま使い、海、水門、石の線、札は下の関数で描く */
 const LS_STORY="dq_story_v1",ST_W=150,ST_H=178,WHEEL=[200,.36],ST_NAME={open:["序章","霧の中の土地"],day:["序章","はじまりの街"],week:["第一章","消えた七日"],first:["第一章","消えた街"],second:["第二章","二度目の朝"],sword:["第四章","月に映る夜"],moon:["第五章","月のない夜"],end:["終章","次の朝"]};
+/* 見返すときの、リンと過ごした日の名前 */
+const ST_DAY=["","最初の住人","石の線","逆に回った針","水の中の門","いちばん高い灯り","お祝いの約束","7つ目の灯り"];
 const ST_HI="はじめまして。灯りが見えたんだ。ここ、住んでもいい？";
 /* 2回目より後の月替わりの、リンのひとこと。見た回数で順に替わる */
 const ST_SAY=["……おはよう。また、最初の朝だね。","石の線、また0本からだね。1本目、引いておくよ。","きみの足音は、ちゃんと覚えてるよ。ほかは、少し忘れちゃったけど。","今度は、どんな街になるかな。ぼく、いちばん近くで見てるね。"];
@@ -6067,7 +6071,7 @@ const ST_PL=["","fountain","clock","bridge","library","wheel","castle","light"],
 const ST_CARD=["","今日も、遠くから見た。石の線が、1本ふえていた。","声をかけてしまった。リンは、笑ってくれた。それで、終わった。","次の自分へ。会いに行く。あとを、たのむ。"];
 /* 依頼 c に初めて勝った時刻（from より後）。なければ 0 */
 function stWin(c,from){const p=coinsOf(currentUser).p;let t=0;for(const k in p)if((p[k].a||"").startsWith("gb"+c+"w")&&p[k].t>(from||0)&&(!t||p[k].t<t))t=p[k].t;return t;}
-const stWho=n=>RS[ST_PL[n]].n.split(" ").pop(),stName=j=>j.k==="mem"?["第三章　四時の針",stWho(j.n)+"の思い出"]:j.k==="card"?["遊技場の預かり札",j.n+"枚目"]:ST_NAME[j.k];
+const stWho=n=>RS[ST_PL[n]].n.split(" ").pop(),stName=j=>j.k==="mem"?["第三章　四時の針",stWho(j.n)+"の思い出"]:j.k==="card"?["遊技場の預かり札",j.n+"枚目"]:j.k==="day"&&j.n?["序章　"+j.n+"日目",ST_DAY[j.n]]:j.k==="short"||j.k==="after"?["月の終わり",Math.floor(j.base/100)%100+"月の街"]:ST_NAME[j.k];
 /* 街に残る名所の番号 */
 function stKept(){return ST_PL.map((v,n)=>n).filter(n=>n&&knownArt(n)&&myMarks().m[n]);}
 /* 昔の街の場面に使う、いちばんよく育った月 */
@@ -6095,7 +6099,9 @@ function storyNext(){
 function storySeen(){
   const p=coinsOf(currentUser).p,mon=t=>{for(const k in p)if(p[k].t===t&&/^svm\d{6}$/.test(p[k].a||""))return +p[k].a.slice(3)*100;return 0;},m0=k=>Math.floor(k/100)*100,out=[],T=k=>bought("sv"+k),add=(k,t,o)=>{if(t)out.push({k:k,...o,t:t});},t2=T(2),t3=T(3),t6=T(6),ds=[1,2,3,4,5,6,7].filter(n=>T("d"+n));
   add("open",T(0),{base:m0(dayNum(T(0))),until:m0(dayNum(T(0)))});
-  if(ds.length){const t=T("d"+ds[0]),d=dayNum(Math.max(...ds.map(n=>T("d"+n))));add("day",t,{ds:ds,base:m0(d),until:d});}
+  ds.forEach(n=>{const t=T("d"+n),d=dayNum(t);add("day",t+n/10,{n:n,ds:[n],again:t2>0&&t>t2,base:m0(d),until:d});});
+  /* 章のない月の終わり。m=それまでに見た数（ひとことが、見たときと同じになるように） */
+  Object.keys(p).filter(q=>/^svm\d{6}$/.test(p[q].a||"")).map(q=>({b:+p[q].a.slice(3)*100,t:p[q].t})).sort((a,b)=>a.t-b.t).forEach((q,i,L)=>{if(L.some((o,x)=>o.b===q.b&&(x<i||[t2,t3,t6].includes(o.t))))return;const a=t6>0&&q.t>t6;add(a?"after":"short",q.t,{base:q.b,until:q.b+31,m:a?L.slice(0,i).filter(o=>o.t>t6).length:i});});
   if(t2){const b=mon(t2),d=dayNum(t2);add(b?"first":"week",t2,b?{base:b,until:b+31}:{base:m0(d),until:d-1,day:d});}
   if(mon(t3))add("second",t3,{base:mon(t3),until:mon(t3)+31});
   ST_PL.map((v,n)=>({n:n,t:n&&T("p"+n)})).filter(j=>j.t).sort((a,b)=>a.t-b.t).forEach((j,i)=>add("mem",j.t,{n:j.n,first:!i,all:i===6,base:m0(dayNum(j.t)),until:dayNum(j.t)}));
@@ -6111,9 +6117,17 @@ function rinMemo(){
 function storyBox(b){
   if(bought("sv6"))b.appendChild(el("p",null,"<b>リンが過ごした日　"+rinDays().toLocaleString("ja-JP")+"日</b><br><span class=\"small muted\">1日の目標を達成した日の合計です。街が最初に戻っても、この数は減りません。</span>"));
   b.appendChild(el("p","small muted","これまでに見た場面です。もう一度見ても、街や記録は変わりません。"));
-  const row=(a,c,go)=>{const r=el("div","row strow"),g=el("button","btn sec","もう一度見る");r.appendChild(el("p",null,"<small>"+a+"</small><b>"+c+"</b>"));g.type="button";g.setAttribute("aria-label",a+"「"+c+"」をもう一度見る");g.onclick=go;r.appendChild(g);b.appendChild(r);};
-  storySeen().forEach(j=>{const n=stName(j);row(n[0]+"　"+stDay(dayNum(j.t)),n[1],()=>openStory(j,true));});
-  WQ_ORDER.forEach(n=>{const t=wqMet(n);if(t&&knownArt(n))row("四時で止まった時計　"+stDay(dayNum(t)),wqPlace(n).name,()=>openWatch(n,true,t));});}
+  const sec=(h,L)=>{if(!L.length)return;b.appendChild(el("h3",null,h));L.forEach(([a,c,go])=>{const r=el("div","row strow"),g=el("button","btn sec","もう一度見る");r.appendChild(el("p",null,"<small>"+a+"</small><b>"+c+"</b>"));g.type="button";g.setAttribute("aria-label",a+"「"+c+"」をもう一度見る");g.onclick=go;r.appendChild(g);b.appendChild(r);});},
+    all=storySeen(),st=f=>all.filter(f).map(j=>{const n=stName(j);return [n[0]+"　"+stDay(dayNum(j.t)),n[1],()=>openStory(j,true)];}),mon=j=>j.k==="short"||j.k==="after",day=a=>stDay(dayNum(bought(a)));
+  sec("街とリン",st(j=>j.k!=="card"&&!mon(j)));
+  sec("見つけた名所",fogPlaces().filter(placeKnown).map(P=>["見つけた日　"+day("fd"+P.art),P.name,()=>openFind(P,null,true)]));
+  sec("遊技場の預かり札",st(j=>j.k==="card"));sec("月の終わり",st(mon));
+  sec("四時で止まった時計",WQ_ORDER.filter(n=>wqMet(n)&&knownArt(n)).map(n=>["四時で止まった時計　"+stDay(dayNum(wqMet(n))),wqPlace(n).name,()=>openWatch(n,true,wqMet(n))]));}
+/* 見返せる場面があるか。まだ何も見ていなければ、見出しも出さない */
+function anyScene(){return !isGuest()&&(storySeen().length>0||fogPlaces().some(placeKnown)||WQ_ORDER.some(wqMet));}
+/* 「その他」から開く。出題画面の「これまでの場面」を広げて、そこまで動かす */
+function goScenes(){goView("home");const f=document.getElementById("fold_story"),b=f&&f.querySelector(".foldh");if(!b)return;if(b.getAttribute("aria-expanded")==="false")b.click();f.scrollIntoView({block:"start"});}
+const SCENE_TIP="とばした場面は、「これまでの場面」で見られます";
 /* 出題画面を描くたびに呼ぶ。起動画面、同期、ほかの画面が終わるのを待ってから始める */
 let _stTm=0,_stOn=false,_stSay=""; /* _stSay=場面が終わってから出すお知らせ */
 function stSay(){if(_stSay)toast(_stSay);_stSay="";}
@@ -6142,7 +6156,7 @@ function storyTown(base,until){
 /* 場面の書体（town/st_kn4.woff2）。場面に出る字だけ。届かなければ、ふだんの書体で出す */
 let _stFont=null;
 function stFont(){return _stFont||(_stFont=fetch("town/st_kn4.woff2?v="+TOWN_VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new FontFace("Knowlet Story",b).load()).then(f=>{document.fonts.add(f);}).catch(()=>{_stFont=null;}));}
-/* 場面を開く。again=「物語の記録」から見ているので、何も残さない */
+/* 場面を開く。again=「これまでの場面」から見ているので、何も残さない */
 async function openStory(j,again){
   if(_stOn)return;_stOn=true;const me=currentUser,k=j.k,still=calm(),saved=store.get(LS_STORY,{})||{},cut=!again&&saved[me]&&saved[me].k===k&&saved[me].base===j.base,A=storyTown(j.base,j.until),nb=dayNum(stEnd(j.base))-1,turn=["first","second","short","end","after"].includes(k),N=turn?storyTown(nb,nb):null,
     need=["hd_fountain","rs_act2","wk_"+heroLook(),"st_tsugo","gd_tsugo"].concat(k==="day"?j.ds.includes(3)?"hd_clock":[]:k==="mem"?"hd_"+ST_PL[j.n]:k==="sword"?["gd_hall","gd_npc","gd_more"]:k==="end"?"hd_wheel":k==="card"?"hd_arcade":[]),got=await Promise.all([Promise.all(need.map(getArt)),A.load("e"),A.load("n"),(N||A).load("d"),stFont()]).catch(()=>[[false]]);
@@ -6362,12 +6376,12 @@ async function openStory(j,again){
       {d:7,dt:"最初の朝",c:"いいよ、と答えたのは、自分ではなかった。",f:(p,t)=>{fountain(t,ez(p*1.6),1,0,1);fog(.8,t);}},
       {d:8,dt:"最初の朝",c:"頭巾をかぶる。灯りと、覚えたことを書いた帳面を残して、<br>霧の中へ、歩いていく。",f:(p,t)=>{fill("#8fa3b4",1);lamp(200,VH*.3,230,.5);dorka(200,VH*(.66-.08*p),1.5-.5*p,1-.75*p);fog(1+p,t);}},
       {d:16,bag:sum("覚えたことは、すべて残っている","それを持って、次の自分が、また街を建てます。<br>1日の目標を達成した日は、リンに「あした」が来た日です。これまでに、"+rinDays().toLocaleString("ja-JP")+"日ありました。"),in:()=>fx("finish"),f:(p,t)=>{fountain(t,1);fog(.3,t);}}];},
-    after:()=>{const p=coinsOf(me).p,e=bought("sv6"),c=Object.keys(p).filter(q=>/^svm/.test(p[q].a||"")&&p[q].t>e).length;return [
+    after:()=>{const p=coinsOf(me).p,e=bought("sv6"),c=Object.keys(p).filter(q=>/^svm/.test(p[q].a||"")&&p[q].t>e).length,m=again&&j.m>=0?j.m:c;return [
       {d:3.6,dt:eve+"　夜",c:mo+"月は、"+A.n+"棟。",in:()=>bgm(1,.5),f:(p,t)=>{town(A,"n",all);sky(1,t);moon(1-ez(p),1);fade(p,4);}},
-      {d:6.5,who:DK,c:ST_SAY2[c%ST_SAY2.length].replace("N",A.n),f:(p,t)=>{fill("#26324a",1);lamp(200,VH*.34,230,.35);dorka(200,VH*.62,1.5,ez(p*2));fog(1,t);}},
+      {d:6.5,who:DK,c:ST_SAY2[m%ST_SAY2.length].replace("N",A.n),f:(p,t)=>{fill("#26324a",1);lamp(200,VH*.34,230,.35);dorka(200,VH*.62,1.5,ez(p*2));fog(1,t);}},
       {d:3.6,tick:Math.min(M,12),in:low,f:(p,t)=>{town(A,"n",gone(p));fill("#060718",.25);sky(.4,t);fill(DAWN,ez((p-.85)/.15));}},
       at(6,LN,ST_HI,(p,t)=>{fountain(t,ez(p*2.4));fill(DAWN,1-ez(p*3));},{in:()=>bgm(.7,1)})];},
-    short:()=>{const p=coinsOf(me).p,c=Object.keys(p).filter(q=>/^svm/.test(p[q].a||"")).length;return [
+    short:()=>{const p=coinsOf(me).p,c=again&&j.m>=0?j.m:Object.keys(p).filter(q=>/^svm/.test(p[q].a||"")).length;return [
       {d:2.8,dt:eve+"　夜",c:mo+"月は、"+A.n+"棟。",in:()=>bgm(1,.5),f:(p,t)=>{town(A,"n",all);sky(1,t);moon(1-ez(p),1);fade(p,4);}},
       {d:3.6,tick:Math.min(M,12),in:low,f:(p,t)=>{town(A,"n",gone(p));fill("#060718",.25);sky(.4,t);moon(0,1-ez(p*4));boss(ez(p*4)*(1-ez(p*4-3)),1,0);fill(DAWN,ez((p-.85)/.15));}},
       at(5.5,LN,ST_SAY[Math.max(0,c-1)%ST_SAY.length],(p,t)=>fountain(t,ez(p*3)),{in:()=>bgm(.7,1)})];},
@@ -6384,8 +6398,8 @@ async function openStory(j,again){
     frame=n=>{if(over||!root.isConnected)return;raf=requestAnimationFrame(frame);const d=l?Math.min(.1,(n-l)/1000):0;l=n;if(document.hidden)return;t+=d;T+=d;const w=B[i].turn;if(w){/* 長く触らないときは、ひとりでに回りはじめる */if(t>18)push(d*2.2);if(ang>=w.need)go(i+1);}else if(t>=B[i].d)go(i+1);if(!over)draw();},
     push=v=>{const w=B[i]&&B[i].turn;if(!w||over)return;const a=Math.floor(ang/.8);ang=Math.min(w.need,ang+v);if(Math.floor(ang/.8)>a)tone(w.free?240:130,.07,.2,"triangle",w.free?160:80);},
     spot=e=>{const r=box.getBoundingClientRect();return Math.atan2((e.clientY-r.top)*400/r.width-WHEEL[1]*VH,(e.clientX-r.left)*400/r.width-WHEEL[0]);},
-    next=()=>{if(over)return;if(B[i].turn)push(1.6);else if(t>.5)go(i+1);},pass=()=>{if(over)return close();if(pack>i){hush();go(pack);}else if(pack<0){seen();close();}else done();},
-    done=()=>{seen();hush(1);const n=stName(j);if(!n||k==="day"||k==="card")return close();over=true;cancelAnimationFrame(raf);bar.hidden=bag.hidden=true;cap.innerHTML="";dt.textContent="";fin.hidden=false;fin.innerHTML="<p>"+n[0]+"</p><h2>"+n[1]+"</h2>";const g=el("button","b","街へ戻る");g.type="button";g.onclick=close;fin.appendChild(g);g.focus({preventScroll:true});},
+    next=()=>{if(over)return;if(B[i].turn)push(1.6);else if(t>.5)go(i+1);},pass=()=>{if(over)return close();if(!again)_stSay=_stSay||SCENE_TIP;if(pack>i){hush();go(pack);}else if(pack<0){seen();close();}else done();},
+    done=()=>{seen();hush(1);const n=stName(j);if(["day","card","short","after"].includes(k))return close();over=true;cancelAnimationFrame(raf);bar.hidden=bag.hidden=true;cap.innerHTML="";dt.textContent="";fin.hidden=false;fin.innerHTML="<p>"+n[0]+"</p><h2>"+n[1]+"</h2>";const g=el("button","b","街へ戻る");g.type="button";g.onclick=close;fin.appendChild(g);g.focus({preventScroll:true});},
     close=()=>{over=true;_stOn=false;cancelAnimationFrame(raf);hush(.3);if(ac)setTimeout(()=>{gm.disconnect();ge.disconnect();},2500);document.removeEventListener("keydown",key,true);removeEventListener("resize",size);root.remove();if(again)return;walGain=true;renderHome();window.scrollTo(0,0);stSay();},
     key=e=>{if(e.isComposing)return;if(e.key==="Escape"){e.preventDefault();pass();}else if((e.key==="Enter"||e.key===" "||e.key==="ArrowRight")&&!(e.target.closest&&e.target.closest("button"))){e.preventDefault();next();}};
   if(ac&&(hear||sound.vs)){const mu=el("button"),say=()=>{mu.textContent=snd.on?"音を消す":"音を出す";};mu.type="button";say();mu.onclick=()=>{snd.on=!snd.on;store.set("dq_story_snd",snd.on?1:0);say();out();};bar.appendChild(mu);}
@@ -8905,6 +8919,7 @@ if(settings.snap&&settings.snap.gistId&&!settings.snap.owner&&settings.sync&&set
      <li><b>苦手への挑戦</b>：週に1回（日曜始まり）、よく間違える5問が出ます。全問正解すると、その日の建物に旗が立ちます。間違えたことのある問題が5問以上になると始められます。</li>
      <li><b>街の名所</b>：今月入れる名所は、街に建って見えます。<span data-told="1">月末に閉まりますが、続けた日数や克服した苦手の数などの条件を満たした名所は、月が変わっても街に残ります。</span><span data-told="0">続けた日数や克服した苦手の数などの条件を満たした名所は、街に根づきます。</span>条件は、出題画面の「街の成長」の一覧を押すと見られます。</li>
      <li><b>霧の中の名所</b>：まだ見つけていない名所は、霧に包まれています。1日の目標を達成した日ごとに道の灯りが1つともり、灯りが届くと見つかります。日がたつだけでは進みません。見つけた名所は月末まで入れます。次の名所の下の「行く理由」は、物語の続きです。会える日になると「会いに行く」が出ます。<span data-told="1">毎月1日に閉まり、数え直します。</span>出題画面の「霧の中の手がかり」や「次の名所」を押すと、あと何日の達成が要るかを見られます。</li>
+     <li><b>これまでの場面</b>：一度出た場面は、出題画面の下のほうの「これまでの場面」で、いつでももう一度見られます。とばした場面も入ります。見返しても、街や記録は変わりません。</li>
      <li data-known="gd"><b>冒険者ギルド</b>：依頼板の依頼を受け、問題に正解して敵と戦う遊び場です。依頼は、新月から蒼月までの6つのランクがあります。名所とちがい、いつでも入れます。出題画面の「冒険者ギルド」か、右上のコインの一覧から入ります。コイン、戦利品、経験がもらえる戦いは1日3回までで、そのあとは稽古になります。敵の弱点のカテゴリーは、毎週日曜日に替わります。戦利品の出る率は、何回倒しても変わりません。武器屋と薬屋では、街のコインを使います。集めた品は「持ち物」と「図鑑」で見られます。</li>
     <li><b>コイン</b>：問題に正解したときと、1日の目標を達成したときにたまり、街の名所で遊ぶときに使います。このアプリの中だけのもので、現実のお金とは関係ありません。</li>
      <li><b>建築代金</b>：あなたは街の建築家です。正解した分の代金は、右上の「受け取る」を押すと、コインになります。名所の中で正解した分は、街へ戻るときに、そのままコインに入ります。1日の目標を達成した日は施主に鍵を渡し、届かない日は受領書に判子を押します。受け取るまで、なくなりません。</li>
