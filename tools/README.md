@@ -17,7 +17,7 @@
 
 名所やギルドの中を歩く主人公（立ち寄る所、しぐさ、絵）を変えたら、`node tools/consistency/walk.js` を実行する（約20秒）
 
-街を歩く画面（`openWalk`）、街の区画の並び、結果画面から街へ出るボタンを変えたら、`node tools/consistency/town.js` を実行する（約20秒）
+街を歩く画面（`openWalk`）、街の区画の並び、近くで歩く画面（`streetView`）、街へ戻るボタンを変えたら、`node tools/consistency/town.js` を実行する（約1分。近くの画面は WebGL を使うので、ほかの検査と同時に動かすと時間切れになることがある）
 
 物語の場面、街が消えることを書いた文、月替わりの決まりを変えたら、`node tools/consistency/story.js` を実行する（約30秒。`SHOT=フォルダ` を付けると場面の絵も残す）。画面の文で街が消えることに触れるときは、必ず `storyTold()` を確かめる（第一章を見るまでは書かない）
 

@@ -40,6 +40,21 @@ v153 からは、できた絵を `python sea_bg.py 元の town 出力先`（`pip
 
 `wg4.webp`〜`wg6.webp` は、街を歩く画面（v163 から）だけで使う、幅2000の細かい地面。`bg4t`〜`bg6t` から `walk_bg.py` で作る。街の背景を作り直したら、これも作り直す。明かりは `bg4Lt`〜`bg6Lt` を使う。`mgd.webp` は、街に置く冒険者ギルドの石段（`PYTHONPATH=guild python3 diorama/gdstair.py ../../town/lot.webp 出力.webp`）
 
+### 近くで歩く街（v164 から）
+
+「近くで歩く」を押したときの街は、低い所（見下ろす角度28度）から正面に見た絵 `f_名前.webp`（明かりだけの絵は `f_名前L.webp`）を、`index.html` の `streetView`（WebGL2）が奥行きのある地面の上に立てて並べる。建物と名所の形は `celt.py` などと同じで、向きと表面の模様だけが違う。模様は自分で作り、Poly Haven の素材も写真も使わない。
+
+```
+pip install bpy numpy pillow scipy
+python street_tex.py 模様の場所
+python street.py -- 模様の場所 絵の場所 both 20 10_1,10_2,…,m1,…,m9,tr1,tr2,lot   （1枚約10秒。TH=使う計算装置の数）
+python street.py -- 模様の場所 絵の場所 top 24 tg0,tg1,tg2,tg3,tg4,tg5             （区画の地面を真上から）
+python street_pack.py 絵の場所 模様の場所 ../../town                             （縮めて保存。街のまわり gw4〜gw6 と、草と波の模様 gdt・sdt、名所の地面 tgm も作る）
+PYTHONPATH=guild python street_dio.py ../../town                                （泉とギルドの石段）
+```
+
+`f_` の絵が無い建物は、全体の街の絵で代わりに出る。建物の形を足したり変えたりしたら、`f_` の絵も作り直す。海岸線を変えたら `street_pack.py` の `so` と `ea` も合わせる。
+
 名所の場所（`spotOf`）を変えたら、`celt_bg.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft.py` は、灯台（`m7`）の海の縁と橋（`m3`）の区画の縁を切り落として、背景の水になじませるものです。`pack.py` のあとに使います（`--python soft.py -- 作業の場所`。その中の `t48` から読み、`town` に書く）。
 
 お店で品の効果を見せる `shd2`・`shn2` は、日曜始まりで5週ある月の街を、アプリで幅1200に描いて写したものです。名所の形を変えたら写し直し、`shopFx` の中の位置も合わせます。
