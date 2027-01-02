@@ -38,17 +38,17 @@ function look() {
   same("コイン", coin);
   // 名所。1つの名所が、どの画面でも同じ状態に見えるか
   const list = {}; $a(".fold.sub").forEach((f) => { const b = f.querySelector(".foldh b").cloneNode(true), s = b.querySelector("small"); if (s) s.remove(); const n = b.textContent; if (list[n]) bad.push("名所が一覧に2回出ています: " + n); list[n] = {small: tx(f.querySelector(".foldh small")), hint: tx(f.querySelector(".foldh>span")), box: tx(f.querySelector(".arcbox")), go: $a(".arcbox .btn", f).length > 0}; });
-  const names = PLACES.filter(placeKnown).map((P) => P.name), fogged = PLACES.filter((P) => !placeKnown(P)).map((P) => P.name), tags = $a(".citytag").map((e) => e.textContent), lamp = $a(".mkrow button").reduce((o, b) => { o[tx(b)] = b.classList.contains("has"); return o; }, {});
+  const names = fogPlaces().filter(placeKnown).map((P) => P.name), fogged = fogPlaces().filter((P) => !placeKnown(P)).map((P) => P.name), tags = $a(".citytag").map((e) => e.textContent), lamp = $a(".mkrow button").reduce((o, b) => { o[tx(b)] = b.classList.contains("has"); return o; }, {});
   names.forEach((n) => {
-    const kind = (t) => (/まで入れます|いつでも入れます/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
-    same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) || PLACES.some((P) => P.name === n && placeState(P, monthRoad()).any) ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
+    const kind = (t) => (/まで入れます/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
+    same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) || n === GD_PLACE.name && placeState(GD_PLACE, monthRoad()).seen ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
     if (!list[n].small) bad.push("名所「" + n + "」の名前の下に、条件が書かれていません");
     if (n in lamp && tags.includes(n) && !lamp[n]) bad.push("名所「" + n + "」は街に出ているのに、名所の並びでは建っていない絵");
   });
   // 見つけていない名所の名前は、どこにも出ない
   const all = [tx(document.querySelector("#main")), mr, tr, cmT].join(" "); fogged.forEach((n) => { if (n in list || n in rows || n in cm || tags.includes(n) || (n.length > 1 && all.includes(n))) bad.push("見つけていない名所「" + n + "」の名前が出ています"); });
   const op = num(/名所 (\d+)か所/, tx($a(".foldh").find((b) => /街の成長/.test(b.textContent))));
-  same("入れる名所の数", {見出し: op, 街の札: tags.length + PLACES.filter((P) => placeState(P, monthRoad()).any).length, 一覧: Object.values(list).filter((x) => /まで入れます|いつでも入れます/.test(x.hint)).length});
+  same("入れる名所の数", {見出し: op, 街の札: tags.length + (placeState(GD_PLACE, monthRoad()).seen ? 1 : 0), 一覧: Object.values(list).filter((x) => /まで入れます/.test(x.hint)).length});
   // 色ごとの問題数と、押したときの説明
   $a(".grow .lad").forEach((d) => { const v = $a("button", d).map((b) => num(/(\d+)/, tx(b))), up = num(/問題が、(\d+)問/, tx(d.closest(".grow"))) || 0; let u = 0;
     $a("button", d).forEach((b, i) => { b.click(); const m = document.querySelector(".modal"), t = tx(m); $a(".lvlist em", m).forEach((e, j) => same("色" + (j + 1) + "の問題数", {一覧: v[j], 説明: num(/(\d+)/, tx(e))})); same("色" + (i + 1) + "の問題数", {一覧: v[i], 押した色: num(/」は (\d+) ?問/, t)}); u += num(/このうち(\d+)問/, t) || 0; same("色の問題数の合計", {一覧: v.reduce((x, y) => x + y, 0), 説明: num(/の(\d+)問を、/, t)}); m.remove(); });
@@ -56,7 +56,7 @@ function look() {
   // 期限とお知らせ
   same("いつまで入れるか", Object.fromEntries(Object.entries(list).filter(([, x]) => /まで入れます/.test(x.hint)).map(([n, x]) => [n, x.hint])));
   const inBox = $a("#main .news").map(tx).find((t) => /が開きました 1?\d月|が開きました 今日/.test(t)) || "", R0 = monthRoad(), told = openNews().seen;
-  PLACES.forEach((P) => { const S0 = placeState(P, R0), on = S0.open && placeKnown(P); if (on && !S0.any && !told.includes(P.art) && !inBox.includes(P.name)) bad.push("名所「" + P.name + "」が開いたのに、お知らせがありません"); if (!on && inBox.split("が開きました")[0].includes(P.name)) bad.push("名所「" + P.name + "」は入れないのに、開いたお知らせが出ています"); });
+  PLACES.forEach((P) => { const S0 = placeState(P, R0), on = S0.open && placeKnown(P); if (on && !backNext() && !told.includes(P.art) && !inBox.includes(P.name)) bad.push("名所「" + P.name + "」が開いたのに、お知らせがありません"); if (!on && inBox.split("が開きました")[0].includes(P.name)) bad.push("名所「" + P.name + "」は入れないのに、開いたお知らせが出ています"); });
   // 出題できる問題
   resetFilter(); renderHome(); open();
   const pt = tx(document.getElementById("home_poolcount")) || document.getElementById("home_poolcount").textContent, g = num(/(\d+)問$/, tx(document.querySelector(".gchip.on"))), wk = num(/苦手な問題 (\d+)問/, $a("#main h2").map(tx).join(" ")), sl = num(/間違えたままの問題 (\d+) 問/, tx(document.querySelector("#main"))) || 0;
