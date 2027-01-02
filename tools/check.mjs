@@ -9,7 +9,7 @@ const RULES = [
   ["1日の目標", /settings\.dailyGoal/, ["(先頭)", "showStorageBanner", "goalN", "renderHome"], "goalN()、todayGoal()"],
   ["今日の達成", /todayRec\(\)/, ["todayRec", "todayGoal", "settleToday", "todayTown", "todayNext", "renderHome", "showResult"], "todayGoal().done"],
   ["名所が開く日数", /needOf\(/, ["needOf", "placeState", "openMarkRoad", "renderSettings"], "placeState()"],
-  ["今月の達成日数", /monthGoals\(/, ["monthGoals", "monthRoad", "cityCard", "pastBox"], "monthRoad()"],
+  ["今月の達成日数", /monthGoals\(/, ["monthGoals", "monthRoad", "cityCard", "pastBox", "memTown"], "monthRoad()"],
   ["目標を達成した日", /goalDays\(/, ["goalDays", "monthGoals", "storyNext", "storyTown", "stBest", "rinDays", "fogStart", "folkOn"], "monthRoad()"],
   ["街が消えることを書いてよいか", /bought\("sv2"\)/, ["storyTold", "storyNext", "storySeen"], "storyTold()"],
   ["名所の思い出の印", /(myMarks\(\)|mine)\.m\b/, ["placeState", "markInfo", "fogStart"], "placeState().mark"],
