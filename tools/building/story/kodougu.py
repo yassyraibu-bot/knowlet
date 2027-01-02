@@ -1,7 +1,7 @@
 """物語の海、水門、石、時計、手紙、札などを、箱庭と同じ立体で描く。python kodougu.py 場面 大きさ 回数
 模様も形も計算で作り、外の素材は使わない。場面の名前は、下の if K… を参照。透ける絵は RGBA で出す"""
 import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D_)
-exec(open(D_+'/hd.py').read().split("STONE=")[0].replace('__file__','__file__'))
+exec(open(D_+'/hd.py').read().split("STONE=")[0].replace('__file__','__file__')); exec(open(D_+'/daimon.py').read())
 gold=lambda c='d0a040',r=.32:mat(c,0,r,.85); reset(); PT={}
 def shot(loc,at,lens,foc,f,W=900,H=1050,transp=False,exp=0,name=None):
     w=cam(loc,at,lens,foc,f,'x',int(W*Q),int(H*Q),N,transp); s=bpy.context.scene; s.view_settings.exposure=exp; s.render.filepath=f'{O}{name or K}raw.png'
@@ -29,34 +29,24 @@ def sea_(z,pal=('31809d','3789a5','2b7693','4a9fb5'),foam=60,y0=-60,y1=90,skip=N
         box(mat('e8f6f4',.3),(x,y,z+.09),(rng.uniform(.5,1.8),.14,.04))
 # ---- 堤の中の土地を、少し上から見た絵。o=外の海の高さ i=中の水の高さ g=水門(0 開 1 閉) h=家の数
 if K[:2]=='um':
-    o_,i_,g_,h_,near_=dict(um0=(-.55,None,0,0,0),um1=(1.2,1.1,0,0,0),um2=(2.35,2.25,0,0,0),um3=(-.55,None,1,0,0),um4=(1.2,None,1,0,0),um5=(2.35,None,1,0,0),um6=(2.45,None,1,2,1),um7=(2.95,.75,1,6,0),um8=(2.45,None,1,3,1),um9=(2.45,None,1,4,1),um10=(2.45,None,1,5,1),um11=(2.45,None,1,6,1))[K]
+    o_,i_,g_,h_,near_=dict(um0=(-.9,None,0,0,0),um1=(2.2,2.1,0,0,0),um2=(4.5,4.4,0,0,0),um3=(-.9,None,1,0,0),um4=(2.2,None,1,0,0),um5=(4.5,None,1,0,0),um6=(5.0,None,1,2,1),um7=(5.6,1.5,1,6,0),um8=(5.0,None,1,3,1),um9=(5.0,None,1,4,1),um10=(5.0,None,1,5,1),um11=(5.0,None,1,6,1))[K]
     st,dk,wd=STN(),DKS(),WD(); sd=T(noisy(['cdb88e','d8c69e','bca67c','c4ae86'],64,64,cl=2),'sd',1.4); gr=T(noisy(['8a9a50','9cab5c','748848','aab868'],64,64,cl=2),'gr',1.4); ir=mat('2a2c34',0,.5,.5)
-    cx,cy=0,1.5; RX,RY=10.4,9.0; ga=radians=pi*.5-.62 # 水門は右の奥（泉の絵と同じ）
-    V=[];n=120 # 海の底と土地
+    cx,cy=0,3.5; RX,RY=14.5,13.0; ga=pi*.5-.42 # 大昔の水門は右の奥（泉の絵と同じ）。街ひとつ入る、大きな輪の壁
+    V=[];n=130 # 海の底と土地
     for j in range(n):
         for i in range(n):
-            x=(i/(n-1)-.5)*52; y=j/(n-1)*54-22; d=math.hypot((x-cx)/RX,(y-cy)/RY); z=.12*noise.noise(Vector((x*.35,y*.35,2))); z-=0 if d<1 else min(1.6,(d-1)*.75)
+            x=(i/(n-1)-.5)*70; y=j/(n-1)*72-28; d=math.hypot((x-cx)/RX,(y-cy)/RY); z=.12*noise.noise(Vector((x*.35,y*.35,2))); z-=0 if d<1 else min(2.0,(d-1)*1.1)
             V.append((x,y,z))
     add(V,[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(n-1) for i in range(n-1)],sd)
-    N_=62
-    for k in range(N_): # 堤。外と内に傾く石積み
-        a=2*pi*(k+.5)/N_; d=abs((a-ga+pi)%(2*pi)-pi)
-        if d<.11: continue
-        R_=Matrix.Rotation(a+pi/2,3,'Z'); px_,py_=cx+RX*cos(a),cy+RY*sin(a); u=Vector((cos(a),sin(a)*RX/RY,0)).normalized()
-        box(st,Vector((px_,py_,2.96))+u*.38,(1.0,.34,.3),R_)
-        if k%4==0: rock(dk,Vector((px_,py_,-.1))+u*1.5,(1.1,.9,.8),k,(0,0,a),.14,3)
-    L=[ga+.13+(2*pi-.26)*q/240 for q in range(241)]
-    def band(m,sec): # 堤の断面を、輪にそって一周させる
-        V=[]
-        for a in L:
-            b=Vector((cx+RX*cos(a),cy+RY*sin(a),0)); e=Vector((cos(a),sin(a)*RX/RY,0)).normalized(); V+=[b+e*p+Vector((0,0,z)) for p,z in sec]
-        k=len(sec); add(V,[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(240) for j in range(k)]+[tuple(range(k)),tuple(240*k+j for j in range(k))[::-1]],m,False)
-    band(st,[(.62,-.5),(.55,2.85),(-.55,2.85),(-.62,-.5)]); band(dk,[(1.25,-.5),(1.1,1.6),(.5,1.6),(.5,-.5)]); band(dk,[(-.5,-.5),(-.5,1.2),(-1.05,1.2),(-1.2,-.5)])
-    G=Vector((cx+RX*cos(ga),cy+RY*sin(ga),0)); u=Vector((cos(ga),sin(ga)*RX/RY,0)).normalized(); t_=Vector((-u.y,u.x,0)); R_=Matrix.Rotation(math.atan2(t_.y,t_.x),3,'Z')
-    for s in(-1,1): box(st,G+t_*s*1.25+Vector((0,0,1.9)),(.7,1.9,4.2),R_); box(st,G+t_*s*1.25+Vector((0,0,4.05)),(.95,2.1,.25),R_)
-    box(wd,G-u*.2+Vector((0,0,1.15+(0 if g_ else 1.75))),(1.9,.25,2.4),R_); [box(ir,G-u*.36+Vector((0,0,z+(0 if g_ else 1.75))),(1.9,.08,.15),R_) for z in(.5,1.8)]; box(st,G+Vector((0,0,3.75)),(1.9,.7,.4),R_)
-    c=G-u*.75+Vector((0,0,4.0)); W=[c+t_*.72*cos(b)+Vector((0,0,.72*sin(b))) for b in [q*2*pi/32 for q in range(33)]]; tube(ir,W,.09,8); [tube(ir,[c,c+t_*.72*cos(b)+Vector((0,0,.72*sin(b)))],.05,6) for b in[q*pi/3 for q in range(6)]]; ell(gold(),c-u*.05,.17)
-    sx,sy=-.4,2.6; PT['spring']=(sx,sy,.1); PT['gate']=tuple(c); PT['by']=tuple(G-u*2.4); PT['me']=(sx+1.9,sy-1.4,0) # 泉
+    DM=Dai(1.5,light=5,moss=14); F_=lambda a:(Vector((cx+RX*cos(a),cy+RY*sin(a),0)),Vector((cos(a)/RX,sin(a)/RY,0)).normalized())
+    GS=.66; gw=.43; DM.wall(F_,ga+gw,ga+2*pi-gw,220,6.0,.85,.5,8,2)
+    def at_(a,k): p,e=F_(a); return Matrix.Translation(p)@Matrix(((-e.y,e.x,0,0),(e.x,e.y,0,0),(0,0,1,0),(0,0,0,1)))@Matrix.Scale(k,4)
+    DM.gate(at_(ga,GS),0 if g_ else 1)
+    for k in range(7):
+        a=ga+gw+.35+(2*pi-2*gw-.7)*k/6; M=at_(a,.34); DM.bx(M,DM.st,(0,0,-2),(5.4,6.6,20.5),(.8,.8)); DM.bx(M,DM.tp,(0,0,18.5),(5,6,.9)); DM.bx(M,DM.br,(0,0,19.4),(3.4,3.8,2.2),(.25,.25)); DM.rg(M,DM.go,(0,0,22.8),1.1,.24,24)
+    for i in range(34): a=rng.uniform(0,2*pi); p,e=F_(a); rock(DM.dk,p+e*rng.uniform(1.3,2.3)*(1 if i%3 else -1)+Vector((0,0,-.1)),(rng.uniform(.4,1.1),rng.uniform(.4,.9),rng.uniform(.3,.7)),i,(0,0,a),.16,3)
+    G,e_=F_(ga); u=e_; c=G-u*1.3+Vector((0,0,15*GS))
+    sx,sy=-.4,2.6; PT['spring']=(sx,sy,.1); PT['gate']=tuple(c); PT['by']=tuple(G-u*4.2); PT['gt']=tuple(G+Vector((0,0,3.6))); PT['me']=(sx+1.9,sy-1.4,0) # 泉
     ell(T(noisy(['4fb4cc','6cc8d8','3c9cba','96e0e6'],64,64,cl=3),'w0',1.6,.06),(sx,sy,.1),(1.35,1.1,.05),None,32); ell(mat('e4fbff',1.1,.1),(sx,sy,.16),(.4,.3,.05))
     for i in range(13): a=i*2*pi/13; rock(st,(sx+1.55*cos(a),sy+1.3*sin(a),.15),(.62,.5,.4+.16*((i*7)%3)),i+3,(0,0,a),.14,3)
     if h_: # 1日目に見つけた噴水。家のある絵は3日目からなので、いつも建っている
@@ -67,33 +57,61 @@ if K[:2]=='um':
             for i in range(q): b=i*2*pi/q; x,y=sx+a*cos(b),sy+a*.9*sin(b); tube(ws,[(x,y,z+.85),(x+.1*cos(b),y+.1*sin(b),z+.5),(x+.14*cos(b),y+.14*sin(b),z-.1)],.035,5)
         tube(ws,[(sx,sy,1.9),(sx,sy,2.75)],.07,6); ell(ws,(sx,sy,2.8),(.13,.13,.17),None,12)
     gc=[tmat(tuft(p,fl=f),'gt%d'%i,alpha=True,proj='UV') for i,(p,f) in enumerate(((['8a9a50','a4b060','6f8444','c0c47a'],None),(['7a9a48','94b058','c0c47a'],['f4f0e0','ffd86a'])))]
-    for i in range(330):
+    for i in range(620):
         a,r=rng.uniform(0,2*pi),rng.uniform(.25,.84)**.7; x,y=cx+RX*r*cos(a),cy+RY*r*sin(a)
         if math.hypot(x-sx,(y-sy)*1.1)<2.0 or abs(x-sx-1.9)<.9 and y<sy and y>sy-2.6: continue
-        card(gc[i%2],(x,y,.02),.55,.5,rng.uniform(-.5,.5))
+        card(gc[i%2],(x,y,.02),.48,.42,rng.uniform(-.5,.5))
     for i in range(26): a,r=rng.uniform(0,2*pi),rng.uniform(.3,.85); rock(mat(('f4e8da','e8c8b8','d8d4cc')[i%3]),(cx+RX*r*cos(a),cy+RY*r*sin(a),.1),(.16,.13,.09),i,(0,0,i),.1,2)
     wl=T(noisy(['e6dcc4','f0e8d4','d8ccb0'],64,64),'pl'); rf=T(bricks(['b85a44','c86a50','a44c3a'],'6a3026',64,64,8,8),'rf',1.6); rb=T(bricks(['4a7a9a','5a8cac','3c6a88'],'24465c',64,64,8,8),'rb',1.6)
     for k,(x,y) in enumerate(((-4.4,4.6),(-1.5,7.2),(2.3,6.6),(-6.8,1.6),(5.0,3.2),(6.6,.4))[:h_]):
         w,d,h=1.9,1.5,1.35; box(wl,(x,y,h/2),(w,d,h)); roof((x,y,h),w+.5,d+.6,1.1,(rf,rb)[k%2]); box(wd,(x-.35,y-d/2-.02,.42),(.44,.08,.84)); box(mat('ffc870',5),(x+.45,y-d/2-.02,.75),(.42,.06,.42)); box(wd,(x+.45,y-d/2-.04,.75),(.07,.06,.46)); box(st,(x+.6,y+.1,h+1.0),(.3,.3,.8))
     if h_: lamp(sx+1.3,sy+.9,1.5,140); PT['lamp']=(sx+1.3,sy+.9,1.8)
-    sea_(o_,foam=150 if o_>0 else 40,skip=lambda x,y:math.hypot((x-cx)/(RX-.35),(y-cy)/(RY-.35))<1)
-    if o_<0: [(lambda o:setattr(o,'scale',(1,1,1)))(ell(mat('6fb6c4',.05,.05),(x,y,z),(a,b,.03),None,28)) for x,y,z,a,b in((-3.4,-2.2,.05,1.1,.5),(3.2,-1.4,.05,.9,.4),(-9.8,-6,-.5,1.9,.8))]
+    sea_(o_,foam=150 if o_>0 else 40,skip=lambda x,y:math.hypot((x-cx)/(RX+.9),(y-cy)/(RY+.9))<1)
+    if o_<0: [(lambda o:setattr(o,'scale',(1,1,1)))(ell(mat('6fb6c4',.05,.05),(x,y,z),(a,b,.03),None,28)) for x,y,z,a,b in((-3.4,-2.2,.05,1.1,.5),(3.2,-1.4,.05,.9,.4),(-4.8,7.6,.06,1.9,.8))]
     if i_ is not None:
         m=T(noisy(['2f8fac','4aa6be','2a7f9c','6cc2cc'],64,64,cl=4),'in',.55,.12); b=next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'); b.inputs['Alpha'].default_value=.84; V=[(cx,cy,i_)]+[(cx+RX*.97*cos(2*pi*k/60),cy+RY*.97*sin(2*pi*k/60),i_) for k in range(60)]; add(V,[(0,k+1,(k+1)%60+1) for k in range(60)],m,False)
         for i in range(26): a,r=rng.uniform(0,2*pi),rng.uniform(0,.8); box(mat('e8f6f4',.3),(cx+RX*r*cos(a),cy+RY*r*sin(a),i_+.03),(rng.uniform(.4,1.2),.1,.03))
-    PT['boat']=(-3.6,-1.6,(i_ or 0)+.05); PT['out']=(-3.4,-11.2,o_+.1); PT['front']=(1.1,cy-RY,2.9); PT['u0']=(0,-8,0); PT['u1']=(1,-8,0)
-    sky(('e8f2ea','c2e4ec','86c4e4','569cd6','4084c8'),('fffaf0','e6eef4','b8cfe2'),y=88,cy=.5); world((.42,.55,.82),.65); sun((-.5,.42,-.72),7.2,(1,.88,.72),.02)
-    if near_: shot((-2.2,-24,13.5),(-1.2,-2.6,1.2),38,(0,-6,2),.16,exp=-.1)
-    else: shot((0,-25.5,20.5),(0,1.0,.4),34,(0,1.5,1),.2,exp=-.1)
+    PT['boat']=(-3.6,-1.6,(i_ or 0)+.05); PT['out']=(-3.9,-13.6,o_+.1); PT['front']=(1.6,cy-RY,6.1); PT['dike']=(1.6,cy-RY,6.1); PT['u0']=(0,-8,0); PT['u1']=(1,-8,0)
+    sky(('e8f2ea','c2e4ec','86c4e4','569cd6','4084c8'),('fffaf0','e6eef4','b8cfe2'),y=88,cy=.5).scale=(1.5,1,1.3); world((.42,.55,.82),.65); sun((-.5,.42,-.72),7.2,(1,.88,.72),.02)
+    if near_: shot((-2.6,-32,20),(-.6,-1.0,3.3),35,(0,-7,3),.16,exp=-.1)
+    else: shot((0,-36,29.5),(0,2.6,1.6),36,(0,2.5,1),.2,exp=-.1)
+
+# ---- 嵐の夜、大昔の門が上がって、海が引いていく。dr0 満ちている dr1 引いていく dr2 海の底
+if K[:2]=='dr':
+    lv,op=dict(dr0=(7.2,0),dr1=(3.4,.45),dr2=(None,1))[K]; DM=Dai(1.5,light=7,moss=18); R0=78; ga=rd(3); gw=.206; F_=lambda a:(Vector((R0*sin(a),R0*cos(a)-14,0)),Vector((sin(a),cos(a),0)))
+    def at_(a,k): p,e=F_(a); return Matrix.Translation(p)@Matrix(((e.y,e.x,0,0),(-e.x,e.y,0,0),(0,0,1,0),(0,0,0,1)))@Matrix.Scale(k,4)
+    DM.wall(F_,rd(-36),ga-gw,60,17.5,2.6,1.0,5,3); DM.wall(F_,ga+gw,rd(36),54,17.5,2.6,1.0,5,3); DM.gate(at_(ga,2.0),op)
+    sd=T(noisy(['7c745e','8a8168','6c6552','948a70'],64,64,cl=2),'sd',1.0,.45); wet=mat('3c5a72',.02,.06)
+    V=[((i/119-.5)*170,-14+j/89*100,.0+.55*noise.noise(Vector((i*.16,j*.14,3)))+.18*noise.noise(Vector((i*.5,j*.45,7)))) for j in range(90) for i in range(120)]; add(V,[(q*120+i,q*120+i+1,q*120+i+121,q*120+i+120) for q in range(89) for i in range(119)],sd)
+    box(wet,(0,36,-.45),(170,100,.5)) # 残った水たまり
+    for i in range(70): x,y=rng.uniform(-34,36),rng.uniform(-4,58); rock(mat(('4c5648','5a5c50','40504a')[i%3],0,.5),(x,y,.1),(rng.uniform(.5,2.6),rng.uniform(.5,2),rng.uniform(.4,1.8)),i+90,(0,0,i),.2,3)
+    kk=[tmat(tuft(['3f5a3c','54704a','2f4832'],fl=None),'kk%d'%i,alpha=True,proj='UV') for i in range(2)]
+    for i in range(90): x,y=rng.uniform(-22,24),rng.uniform(-3,40); card(kk[i%2],(x,y,0),1.5,1.2,rng.uniform(-.5,.5))
+    if lv:
+        m=T(noisy(['16365a','1e4570','122c4c','2f5f8c'],48,48,cl=3),'sea',.5,.14); nx,ny=170,150; V=[]
+        for j in range(ny):
+            for i in range(nx): x=(i/(nx-1)-.5)*170; y=-14+j/(ny-1)*84; V.append((x,y,lv+.75*noise.noise(Vector((x*.12,y*.2,lv)))+.25*noise.noise(Vector((x*.4,y*.55,4)))))
+        add(V,[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)],m)
+        for i in range(120): x,y=rng.uniform(-40,42),rng.uniform(0,60); box(mat('9fc0e0',.25),(x,y,lv+.5),(rng.uniform(.8,3.6),.25,.05))
+    G=F_(ga)[0]
+    if op and lv: # 門の外へ流れ出る水の、白いすじ
+        for i in range(46): x=rng.uniform(-6.5,6.5); y=rng.uniform(-22,2); box(mat('cfe2f4',.35),(G.x+x*(1-.02*y),G.y+y,(lv+.5) if lv else .22),(.16,rng.uniform(1.5,5),.05),Matrix.Rotation(-x*.012*(-y)*.1,3,'Z'))
+    PT['deck']=(G.x+10.8,G.y-7.4,8.6); ell(mat('ffd28a',30),PT['deck'],.42); pt(PT['deck'][0],PT['deck'][1]-.6,PT['deck'][2]+.3,900) # 門の足もとの、小さな灯り
+    dx,dy,dz=PT['deck']; box(DM.tp,(dx-.9,dy+.6,dz-1.5),(5.2,3.4,.5)); box(DM.dk,(dx-.9,dy+1.1,dz-2.4),(3.8,2.4,1.4)); PT['rin']=(dx-1.6,dy,dz-1.25)
+    PT['boat']=(-7.2,25,(lv or 0)+.3); PT['u0']=(-7.2,25,0); PT['u1']=(-6.2,25,0)
+    sky(('3c4e78','2c3a62','1b2748','101834','0a1028'),('56668e','303e68','1c2849'),y=110,cy=.5); bpy.context.collection.objects[-1].scale=(1.7,1,2.3); world((.16,.24,.46),.85); sun((.4,.7,-.55),2.3,(.6,.74,1),.05); area((-10,-10,26),2600,12,(.25,.8,-.5),(.55,.68,1)); mist((0,45,8),(170,60,24),.0028,(.6,.72,1))
+    shot((0,-15,11.5),(1.6,60,17.5),33,(0,40,8),.6,exp=.35)
 
 # ---- 水門の近く。mg=壁と口 md=板 mw=輪 を、同じ正面のカメラで別々に描いて重ねる
 if K in('mg','md','mw'):
-    st=T(bricks(['9a968c','aaa59a','8a867e'],'55564c',64,64,16,8,12),'s',.9); dk=T(bricks(['8a857a','7c776d','6e6a61'],'45463e',64,64,16,8,16),'dk',.9); wd=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'wd',1.0); ir=mat('33363f',0,.42,.75); B=.0
+    st=T(bricks(['9a968c','aaa59a','8a867e'],'55564c',64,64,16,8,12),'s',.9); dk=T(bricks(['8a857a','7c776d','6e6a61'],'45463e',64,64,16,8,16),'dk',.9); wd=T(planks(['7a5638','8a6442','6a4a30'],pw=16),'wd',1.0); ir=mat('33363f',0,.42,.75); B=.0; DM=Dai(.8,light=4,moss=16); st,dk,wd,ir=DM.st,DM.dk,DM.br,DM.bd; go_=DM.go
     PT.update(hub=(0,-.9,1.9),r=(1.55,-.9,1.9),a=(-1.55,0,-.55),b=(1.55,0,-3.35))
     if K=='mg':
         for s in(-1,1): box(st,(s*4.3,.6,0),(5.4,1.4,14)); box(dk,(s*1.95,-.15,0),(.75,.5,14)); box(ir,(s*1.52,-.3,-2),(.12,.3,5.4))
         box(st,(0,.6,3.5),(3.4,1.4,8.05)); box(st,(0,-.18,-.35),(3.3,.55,.42)); box(st,(0,.6,-5.6),(3.4,1.4,4.4)); box(st,(0,-.35,-3.6),(4.9,.9,.5))
         box(ir,(0,-.34,.55),(.16,.16,2.7)); box(st,(0,-.2,1.9),(1.2,.5,1.2)); [ell(ir,(x,-.48,1.9+z),.07) for x in(-.45,.45) for z in(-.45,.45)]
+        for s in(-1,1):
+            DM.ds(Matrix.Identity(4),DM.sh,(s*3.35,-.16,1.9),1.0,.1); DM.rg(Matrix.Identity(4),go_,(s*3.35,-.2,1.9),1.0,.07,40); DM.tk(Matrix.Identity(4),go_,(s*3.35,-.24,1.9),.86,.07); box(go_,(s*3.35,-.13,3.5),(2.7,.1,.14)); box(go_,(s*3.35,-.13,-.1),(2.7,.1,.14))
         sea_(-2.72,foam=26,y0=.05,y1=60); box(T(noisy(['2f7f9c','3a90aa','276f8c','5fb4c2'],64,64,cl=4),'sf',.8,.2),(0,.6,-3.3),(3.3,1,1.1))
         sky(('e8f2ea','c2e4ec','86c4e4','569cd6','4084c8'),('fffaf0','e6eef4','b8cfe2'),y=60,cy=.5)
         gc=[tmat(tuft(['6f9448','8db55c','557f38','a4c070']),'g%d'%i,alpha=True,proj='UV') for i in range(3)]
@@ -103,7 +121,7 @@ if K in('mg','md','mw'):
         for z in(-.95,-2.7): box(ir,(0,-.16,z),(3.1,.1,.24)); [ell(gold(),(-1.3+i*.52,-.24,z),.06) for i in range(6)]
         box(ir,(0,-.14,-.75),(.3,.16,.5)); box(ir,(0,-.05,-3.32),(3.1,.3,.12))
     if K=='mw':
-        c=(0,-.9,1.9); ring(ir,c,1.5,.13,'y',72); ring(mat('555a66',0,.35,.8),(0,-1.0,1.9),1.5,.05,'y',72); ring(ir,c,.5,.07)
+        c=(0,-.9,1.9); ring(go_,c,1.5,.13,'y',72); ring(ir,(0,-1.0,1.9),1.5,.05,'y',72); ring(ir,c,.5,.07)
         for i in range(6):
             a=i*pi/3+pi/2; tube(ir,[c,(1.5*cos(a),-.9,1.9+1.5*sin(a))],.085,10); b=a+pi/6; p=lambda q:(q*cos(b),-.95,1.9+q*sin(b)); tube(ir,[p(1.5),p(1.72)],.1,10); tube(T(planks(['c08a3a','d09a48','a87430'],pw=8),'h') if i==0 else wd,[p(1.68),p(1.9),p(2.02)],[.12,.15,.1],12)
         ell(ir,c,(.3,.22,.3)); ell(gold(),(0,-1.1,1.9),(.17,.12,.17))
@@ -243,16 +261,35 @@ def storm_(y0,y1,nx,ny,w,s):
     C=noisy(['1b2f58','223a68','182a50','2a4878'],ny//3,ny//3); F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]; P=hx('0f1b38','172848','22385f','3a5683','7f98bd','d5e0ee'); mm=[mat('%02x%02x%02x'%tuple(int(q*255) for q in c),.02 if k<4 else .12,.16 if k<4 else .6) for k,c in enumerate(P)]
     o=add(V,F,mm[0]); [o.data.materials.append(q) for q in mm[1:]]
     for p in o.data.polygons:
-        h=sum(H[q] for q in p.vertices)/4+rng.normal()*.16+.12*noise.noise(Vector(p.center)*2)-(.62 if K=='a1' else 0); p.material_index=0 if h<-.6 else 1 if h<-.1 else 2 if h<.4 else 3 if h<.8 else 4 if h<1.05 or K=='a1' else 5
+        h=sum(H[q] for q in p.vertices)/4+rng.normal()*(0 if K=='a1' else .16)+(.05 if K=='a1' else .12)*noise.noise(Vector(p.center)*2)-(.62 if K=='a1' else 0); p.material_index=0 if h<-.6 else 1 if h<-.1 else 2 if h<.4 else 3 if h<.8 else 4 if h<1.05 or K=='a1' else 5
 if K in('a0','a1'):
     if K=='a0':
         storm_(-14,70,230,330,90,1); sky(('3a4a72','2c3a60','1c2848','111a36','0a1028'),('5a6a94','303e68','1a2446'),y=80,cy=.55,em=.55); w0=rng
         for i in range(0): pass
-    else: storm_(-15,-8.6,260,90,34,.9)
+    else: storm_(-15,-8.6,620,210,34,.9)
     world((.12,.18,.36),.9); sun((.35,.7,-.5),2.6,(.62,.76,1),.05); area((-5,-2,9),700,5,(.4,.8,-.8),(.6,.74,1)); area((0,24,10),1600,10,(0,-.9,-.5),(.5,.66,1))
     shot((0,-17,5.0) if K=='a0' else (0,-19,3.2),(0,3,1.6) if K=='a0' else (0,-9,1.1),40 if K=='a0' else 34,(0,-2,1),.3,900 if K=='a0' else 1350,1050,K=='a1',exp=.35)
-if K=='fn':
-    boat(WD(),Matrix.Rotation(.18,4,'Z')); tube(WD(),[(-1.2,-.9,.8),(.4,-1.25,.35),(1.0,-1.35,.15)],.045,6); world((.5,.6,.8),.7); sun((-.45,.6,-.75),4,(1,.92,.8),.04); PT['in']=(0,0,.55); PT['lo']=(0,-.3,.05); shot((0,-13,6.5),(0,0,.5),80,(0,0,.4),4,640,380,True)
+# 小舟は4枚。fn=砂の上の舟 fo=浮いている舟（水から下は描かない） fg,ff=それぞれの手前の側だけ。人の絵を、奥の舟と手前の側の間にはさむ
+if K in('fn','fo','ff','fg'):
+    near=K in('ff','fg'); wet=K in('fo','ff'); M=Matrix.Rotation(.18,4,'Z'); WL=.2; n=24; R_=[]
+    for i in range(n+1):
+        u=-1+2*i/n; w=.95*(1-abs(u)**2.4)**.7+.02; z=.42*u*u; a=[(w,.75+z),(w*.82,.3+z*.8),(w*.3,z*.6),(-w*.3,z*.6),(-w*.82,.3+z*.8),(-w,.75+z)]
+        if wet: # 水面 WL で切る
+            g=lambda p,q:(p[0]+(q[0]-p[0])*(WL-p[1])/(q[1]-p[1]+1e-9),WL)
+            if a[2][1]<WL: a[2]=g(a[1],a[2]) if a[1][1]>WL else a[1]
+            if a[3][1]<WL: a[3]=g(a[4],a[3]) if a[4][1]>WL else a[4]
+        R_.append([(2.3*u,y,zz) for y,zz in a])
+    V=[M@Vector(p) for r in R_ for p in r]; J=range(3,5) if near else (range(5) if not wet else (0,1,3,4)); wd=WD()
+    o=add(V,[(i*6+j,i*6+j+1,i*6+j+7,i*6+j+6) for i in range(n) for j in J],wd,False); k=o.modifiers.new('s','SOLIDIFY'); k.thickness=.08
+    tr=mat('5a3a22')
+    for s_ in((5,) if near else (0,5)): tube(tr,[tuple(M@Vector(r[s_])) for r in R_],.075,8)
+    for q in((4,) if near else (1,4)): tube(tr,[tuple(M@(Vector(r[q])*1.02)) for r in R_],.035,6)
+    if not near:
+        box(WD(),tuple(M@Vector((0,0,.26))),(2.3,.7,.06),M.to_3x3()); [box(wd,tuple(M@Vector((2.3*u,0,.55))),(.38,1.55 if abs(u)<.3 else 1.25,.09),M.to_3x3()) for u in(-.52,0,.52)]
+        tube(tr,[tuple(M@Vector(p)) for p in((-1.75,.42,.62),(1.55,.5,.72))],.04,6); box(tr,tuple(M@Vector((-1.9,.42,.62))),(.5,.05,.2),M.to_3x3())
+    if wet: # 水ぎわの白い線
+        fo=mat('d8eef2',.5); tube(fo,[tuple(M@Vector((r[3][0]*1.02,r[3][1]*1.05-.13*(1-abs(r[3][0]/2.3)**3),WL))) for r in R_],.03,5)
+    world((.5,.6,.8),.7); sun((-.45,.6,-.75),4,(1,.92,.8),.04); PT['in']=tuple(M@Vector((0,0,.6))); PT['lo']=tuple(M@Vector((0,-.95,.75))); PT['w']=tuple(M@Vector((0,-.6,WL))); shot((0,-13,5.2),(0,0,.5),80,(0,0,.4),4,640,380,True)
 if K=='fl':
     P=[(-5+10*i/60,0,-1.15*sin(pi*i/60)) for i in range(61)]; rope_=mat('6a4a2c',0,.9); tube(rope_,P,.035,6)
     for i in range(14):
