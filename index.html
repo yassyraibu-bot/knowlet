@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-0qmgtzZILBedvkWIHWPR/sW2J7lajzroQLAtvOVKL2A=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-RZayKJFs/UDpvlUq31a8bsMKdJyil9+6LKauWOesy0o=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6590,10 +6590,10 @@ function rinMemo(){
 function storyBox(b){
   if(bought("sv6"))b.appendChild(el("p",null,"<b>リンが過ごした日　"+rinDays().toLocaleString("ja-JP")+"日</b><br><span class=\"small muted\">1日の目標を達成した日の合計です。街が最初に戻っても、この数は減りません。</span>"));
   b.appendChild(el("p","small muted","これまでに見た場面です。もう一度見ても、街や記録は変わりません。"));
-  const sec=(h,L)=>{if(!L.length)return;b.appendChild(el("h3",null,h));L.forEach(([a,c,go,two])=>{const r=el("div","row strow"),g=el("button","btn sec","もう一度見る");r.appendChild(el("p",null,"<small>"+a+"</small><b>"+c+"</b>"+(two&&bought("sv6")?"<small>見返すと、意味が変わる場面</small>":"")));g.type="button";g.setAttribute("aria-label",a+"「"+c+"」をもう一度見る");g.onclick=go;r.appendChild(g);b.appendChild(r);});},
-    all=storySeen(),st=f=>all.filter(f).map(j=>{const n=stName(j);return [n[0]+"　"+stDay(dayNum(j.t)),n[1],()=>openStory(j,true),j.k==="open"||j.k==="day"&&j.ds.includes(1)||j.k==="mem"&&ST_PL[j.n]==="castle"];}),mon=j=>j.k==="short"||j.k==="after",day=a=>stDay(dayNum(bought(a)));
+  const sec=(h,L)=>{if(!L.length)return;b.appendChild(el("h3",null,h));L.forEach(([a,c,go])=>{const r=el("div","row strow"),g=el("button","btn sec","もう一度見る");r.appendChild(el("p",null,"<small>"+a+"</small><b>"+c+"</b>"));g.type="button";g.setAttribute("aria-label",a+"「"+c+"」をもう一度見る");g.onclick=go;r.appendChild(g);b.appendChild(r);});},
+    all=storySeen(),st=f=>all.filter(f).map(j=>{const n=stName(j);return [n[0]+"　"+stDay(dayNum(j.t)),n[1],()=>openStory(j,true)];}),mon=j=>j.k==="short"||j.k==="after",day=a=>stDay(dayNum(bought(a)));
   sec("街とリン",st(j=>j.k!=="card"&&!mon(j)));
-  sec("見つけた名所",fogPlaces().filter(placeKnown).map(P=>["見つけた日　"+day("fd"+P.art),P.name,()=>openFind(P,null,true),[3,4,7,8].includes(P.art)]));
+  sec("見つけた名所",fogPlaces().filter(placeKnown).map(P=>["見つけた日　"+day("fd"+P.art),P.name,()=>openFind(P,null,true)]));
   sec("遊技場の預かり札",st(j=>j.k==="card"));sec("月の終わり",st(mon));
   sec("四時で止まった時計",WQ_ORDER.filter(n=>wqMet(n)&&knownArt(n)).map(n=>["四時で止まった時計　"+stDay(dayNum(wqMet(n))),wqPlace(n).name,()=>openWatch(n,true,wqMet(n))]));}
 /* 見返せる場面があるか。まだ何も見ていなければ、見出しも出さない */
