@@ -14,8 +14,10 @@ for f in sorted(glob.glob(S+'/*.png')):
     i=Image.open(f); W,H=i.size
     if k.startswith('tg'):
         a=np.asarray(i.convert('RGB')).astype(float)
-        if k=='tg4': # 水路に、さざなみをつける
-            w=(a[...,2]>a[...,0]+18)[...,None]; r=np.random.default_rng(4); q=G(r.standard_normal(a.shape[:2]),(3,9),mode='wrap'); q/=q.std(); e=G(w[...,0].astype(float),7); a=np.where(w,np.array([52,150,196.])*(1+.07*q)[...,None]+((1-e)*60)[...,None],a)
+        if k=='tg4': # 水路は道の内側に通し、外側には道の石を残す（道を歩く主人公が、水の上を通らないように）
+            b=np.asarray(Image.open(f'{S}/tg0.png').convert('RGB')).astype(float); n=a.shape[0]; y,x=np.mgrid[0:n,0:n]; e=12-np.maximum(abs(x+.5-n/2),abs(y+.5-n/2))/n*24 # 端からの深さ（1区画=24）
+            r=np.random.default_rng(4); q=G(r.standard_normal(a.shape[:2]),(3,9),mode='wrap'); q/=q.std(); w=np.array([52,150,196.])*(1+.07*q)[...,None]; w=w*(.72+.28*sm(0,.5,np.minimum(e-1.45,2.75-e)))[...,None]
+            c=np.where((e<1.3)[...,None],b,np.where((e<2.9)[...,None],np.array([150,146,132.])*(1+.06*q)[...,None],a)); a=np.where(((e>1.45)&(e<2.75))[...,None],w,c)
         t=Image.fromarray(np.clip(a,0,255).astype('uint8')).resize((512,512),Image.LANCZOS); t.save(f'{O}/{k}.webp',quality=74,method=6)
         if k=='tg0': # 名所の2区画分の地面 tgm。道の幅は変えず、中の草だけを折り返して広げる
             m=np.r_[0:384,383:127:-1,128:512]; Image.fromarray(np.asarray(t)[m][:,m]).resize((800,800),Image.LANCZOS).save(f'{O}/tgm.webp',quality=70,method=6)
@@ -28,6 +30,8 @@ for f in sorted(glob.glob(S+'/*.png')):
     else:
         a=np.asarray(i.convert('RGBA')).astype(float); dark=a[...,:3].max(2)<9
         if k=='m3': a[...,3]*=~(dark&(a[...,3]>200))
+        if k=='m3': # 岸の四角い土台は、手前を消して街の地面になじませる
+            u=np.minimum(x,W-1-x)/W; v=y/H; a[...,3]*=1-sm(.80,.87,v)*(u<.17)*1. ; a[...,3]*=~((u>.085)&(u<.16)&(v>.825))
         al=a[...,3]/255; sh=dark&(al<.93); a[...,3]=np.where(sh,al*edge*.8,al)*255
         p=a.copy(); p[...,:3]*=p[...,3:]/255; p=np.stack([np.asarray(Image.fromarray(p[...,c].astype('float32')).resize((w,round(H*w/W)),Image.LANCZOS)) for c in range(4)],2); p[...,:3]/=np.maximum(p[...,3:]/255,1e-3)
         Image.fromarray(np.clip(p,0,255).astype('uint8')).save(f'{O}/f_{n}.webp',quality=72,alpha_quality=55,method=6)
