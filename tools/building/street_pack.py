@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as G
 S,T,O=sys.argv[1:4]; only=sys.argv[4].split(',') if len(sys.argv)>4 else None
+ISO=bool(os.environ.get('ISO')); PRE='' if ISO else 'f_' # ISO=1 は、家の前の飾りの、全体の街用の絵
 K=np.sin(np.radians(28)); SIZE={'m8':72,**{f'm{i}':48 for i in(1,2,3,4,5,6,7,9)}}
 def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 tot=0
@@ -24,9 +25,13 @@ for f in sorted(glob.glob(S+'/*.png')):
         continue
     w=1000 if k=='m8' else 840 if k in SIZE else 560; y,x=np.mgrid[0:H,0:W]; g=H-K*W # 地面のひし形の上の端
     edge=sm(0,.1*W,x)*sm(0,.1*W,W-1-x)*sm(g,g+.14*W*K,y)*sm(0,.07*W*K,H-1-y)
+    if k.startswith('yd'):
+        w=300 if ISO else 480
+        if L and k not in('yd2','yd8'): continue # 光るのは石灯りと灯りの飾り紐だけ
+        if ISO: edge=sm(1,.72,abs(x-W/2)/(W/2)+abs(y-(H-W*.3215))/(W*.3215))
     if L:
         a=np.asarray(i.convert('RGB')).astype(float); D=Image.open(f'{S}/{k}.png').convert('RGBA'); d=np.asarray(D).astype(float); body=sm(.5,.95,d[...,3]/255)*(d[...,:3].max(2)>8); a*=np.maximum(body,edge)[...,None]
-        w=w//2; o=Image.fromarray(np.clip(a,0,255).astype('uint8')).resize((w,round(H*w/W)),Image.LANCZOS); o.save(f'{O}/f_{n}.webp',quality=62,method=6)
+        w=w//2; o=Image.fromarray(np.clip(a,0,255).astype('uint8')).resize((w,round(H*w/W)),Image.LANCZOS); o.save(f'{O}/{PRE}{n}.webp',quality=62,method=6)
     else:
         a=np.asarray(i.convert('RGBA')).astype(float); dark=a[...,:3].max(2)<9
         if k=='m3': a[...,3]*=~(dark&(a[...,3]>200))
@@ -34,8 +39,8 @@ for f in sorted(glob.glob(S+'/*.png')):
             u=np.minimum(x,W-1-x)/W; v=y/H; a[...,3]*=1-sm(.80,.87,v)*(u<.17)*1. ; a[...,3]*=~((u>.085)&(u<.16)&(v>.825))
         al=a[...,3]/255; sh=dark&(al<.93); a[...,3]=np.where(sh,al*edge*.8,al)*255
         p=a.copy(); p[...,:3]*=p[...,3:]/255; p=np.stack([np.asarray(Image.fromarray(p[...,c].astype('float32')).resize((w,round(H*w/W)),Image.LANCZOS)) for c in range(4)],2); p[...,:3]/=np.maximum(p[...,3:]/255,1e-3)
-        Image.fromarray(np.clip(p,0,255).astype('uint8')).save(f'{O}/f_{n}.webp',quality=72,alpha_quality=55,method=6)
-    tot+=os.path.getsize(f'{O}/f_{n}.webp')
+        Image.fromarray(np.clip(p,0,255).astype('uint8')).save(f'{O}/{PRE}{n}.webp',quality=72,alpha_quality=55,method=6)
+    tot+=os.path.getsize(f'{O}/{PRE}{n}.webp')
 print('sprites',tot//1024,'KB')
 if only: sys.exit()
 r=np.random.default_rng(3)
