@@ -65,6 +65,8 @@ PYTHONPATH=guild python street_dio.py ../../town                                
 
 v167 からは、同じ `yard.py` に、仕上げの柱の組（`fi1`〜`fi3`、1区画の幅。光るのは `fi3` だけ）と、建築素材の絵（`mt1`〜`mt3`、`f_mt番号.webp` だけ）もある。描き方と縮め方は飾りと同じ。
 
+v170 からは、名所の工事の絵（`kb1`=杭と縄と土台、`kb2`=低い壁と足場、`kb3`=高い足場と骨組み。2区画四方）も `yard.py` にある。夜の明かりはないので、`kb1L` などは透明なだけの絵。どの名所も同じ絵を使い、何が建つかは完成まで分からない。
+
 ```
 python street.py -- 模様の場所 絵A both 24 yd1,…,yd9          ISO=1 python street.py -- 模様の場所 絵B both 24 yd1,…,yd9     （それぞれ約1分半）
 python street_pack.py 絵A 模様の場所 town yd1,…,yd9            ISO=1 python street_pack.py 絵B 模様の場所 town yd1,…,yd9
