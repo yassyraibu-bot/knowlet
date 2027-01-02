@@ -3,18 +3,19 @@
 python street.py -- 模様の場所 出力先 day|light|both|top|topL 回数 名前,名前...
 出力: 名前.png（地面を抜いた絵。影だけ落とす）、名前L.png（明かりだけ）、top の 名前.png（区画の地面を真上から）、名前.json（高さ、中心の位置）"""
 import sys,os
-_h=os.path.dirname(os.path.abspath(__file__)); _A=sys.argv[sys.argv.index('--')+1:]; TOP=_A[2].startswith('top'); ANG=28
+_h=os.path.dirname(os.path.abspath(__file__)); _A=sys.argv[sys.argv.index('--')+1:]; TOP=_A[2].startswith('top'); ANG=28; ISO=bool(os.environ.get('ISO')) # ISO=1 は、飾り（yd1〜yd9）を全体の街の向き（斜め40度）で描くとき
 if TOP: sys.argv[sys.argv.index('--')+3]='light' if _A[2]=='topL' else 'day'
 def PATCH(s):
     def r(a,b,n=1):
         nonlocal s
         assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
-    r('ELEV=math.radians(40)','ELEV=math.radians(%s)'%('89.99' if TOP else ANG)); r('DW=TILE*math.sqrt(2)','DW=TILE',2)
-    r('up=Vector((-sin(ELEV)/math.sqrt(2),sin(ELEV)/math.sqrt(2),cos(ELEV)))','up=Vector((0,sin(ELEV),cos(ELEV)))',2)
-    r('d=Vector((cos(ELEV)/math.sqrt(2),-cos(ELEV)/math.sqrt(2),sin(ELEV)))','d=Vector((0,-cos(ELEV),sin(ELEV)))'); r('right=Vector((1,1,0))/math.sqrt(2)','right=Vector((1,0,0))')
-    r('o.rotation_euler=d.to_track_quat(\'Z\',\'Y\').to_euler()','o.rotation_euler=(pi/2-ELEV,0,0)')
-    r('e=Vector((1,1,0))/math.sqrt(2); n=Vector((1,-1,.9)).normalized()','e=Vector((1,0,0)); n=Vector((0,-1,.55)).normalized()')
-    r('PXW={24.:960,48.:1280,72.:1920,12.:480}[TILE]','PXW={24.:720,48.:1100,72.:1400}[TILE]')
+    if not ISO:
+        r('ELEV=math.radians(40)','ELEV=math.radians(%s)'%('89.99' if TOP else ANG)); r('DW=TILE*math.sqrt(2)','DW=TILE',2)
+        r('up=Vector((-sin(ELEV)/math.sqrt(2),sin(ELEV)/math.sqrt(2),cos(ELEV)))','up=Vector((0,sin(ELEV),cos(ELEV)))',2)
+        r('d=Vector((cos(ELEV)/math.sqrt(2),-cos(ELEV)/math.sqrt(2),sin(ELEV)))','d=Vector((0,-cos(ELEV),sin(ELEV)))'); r('right=Vector((1,1,0))/math.sqrt(2)','right=Vector((1,0,0))')
+        r('o.rotation_euler=d.to_track_quat(\'Z\',\'Y\').to_euler()','o.rotation_euler=(pi/2-ELEV,0,0)')
+        r('e=Vector((1,1,0))/math.sqrt(2); n=Vector((1,-1,.9)).normalized()','e=Vector((1,0,0)); n=Vector((0,-1,.55)).normalized()')
+        r('PXW={24.:960,48.:1280,72.:1920,12.:480}[TILE]','PXW={24.:720,48.:1100,72.:1400,12.:560}[TILE]')
     a=s.index("e=nt.nodes.new('ShaderNodeTexEnvironment')"); b=s.index("bg.inputs[1].default_value=1.05",a); s=s[:a]+"bg.inputs[0].default_value=(.66,.79,1,1); "+s[b:]
     r("c.device='GPU'","c.device='CPU'"); a=s.index("p=bpy.context.preferences.addons['cycles']"); b=s.index("sc.view_settings.view_transform",a); s=s[:a].rstrip()+"\n    ENV(sc,light)\n    "+s[b:]
     if TOP: r('full=dh/2+max(dh/2,top+.3)','full=dh')
@@ -27,7 +28,7 @@ def ENV(sc,light):
     if light: m=bpy.data.materials.new('sh'); m.use_nodes=True; b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value=(.16,.17,.09,1); b.inputs['Roughness'].default_value=1; me.materials.append(m)
     else: o.is_shadow_catcher=True
 _s0=open(os.path.join(_h,'celt.py'),encoding='utf8').read(); _q="exec(compile(_s,'city.py','exec'))"; assert _s0.count(_q)==1
-_s0=_s0.replace(_q,'_s=PATCH(_s); '+_q).replace('CAM=-pi/4','CAM=-pi/2'); CELT_LIB=1; __file__=os.path.join(_h,'celt.py'); exec(compile(_s0,'celt.py','exec'))
+_s0=_s0.replace(_q,'_s=PATCH(_s); '+_q).replace('CAM=-pi/4','CAM=-pi/4' if ISO else 'CAM=-pi/2'); CELT_LIB=1; __file__=os.path.join(_h,'celt.py'); exec(compile(_s0,'celt.py','exec'))
 _g0,_z0=grnd,zone
 if TOP:
     def _only(l):
@@ -58,7 +59,7 @@ else:
     def around(q,step,fn): _ar(q,step,lambda x,y:fn(x,y) if y>-7.5 or abs(x)>7.5 else None) # 正面の戸口を、木で隠さない
     def tr1(F): oak(0,0,9,3.5,.15,3000); heath(2.6,-1.6,.9); heath(-2.9,-.6,.7)
     def tr2(F): oak(-3.4,1.5,8,3,.15,2400); oak(3.2,-.6,6.4,2.5,.15,1900); heath(.4,-2.4,1)
-    DEF.update({'tr1':tr1,'tr2':tr2})
+    DEF.update({'tr1':tr1,'tr2':tr2}); exec(compile(open(os.path.join(_h,'yard.py'),encoding='utf8').read(),'yard.py','exec'))
 _hx=hexa; _jr=random.Random(5)
 def hexa(m,P,a0,a1,b0,b1,c0,c1):
     """面がぴったり重なると黒くなるので、1つずつごくわずかに大きくする"""

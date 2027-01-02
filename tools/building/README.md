@@ -58,3 +58,14 @@ PYTHONPATH=guild python street_dio.py ../../town                                
 名所の場所（`spotOf`）を変えたら、`celt_bg.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft.py` は、灯台（`m7`）の海の縁と橋（`m3`）の区画の縁を切り落として、背景の水になじませるものです。`pack.py` のあとに使います（`--python soft.py -- 作業の場所`。その中の `t48` から読み、`town` に書く）。
 
 お店で品の効果を見せる `shd2`・`shn2` は、日曜始まりで5週ある月の街を、アプリで幅1200に描いて写したものです。名所の形を変えたら写し直し、`shopFx` の中の位置も合わせます。
+
+### 家の前の飾り（v166 から）
+
+飾り9種類（`yd1`〜`yd9`）は `yard.py` に描き、`street.py` から読む。1枚は1区画の半分の幅。近くの街用は `f_yd番号.webp`、全体の街用は `yd番号.webp`（`ISO=1` を付けて、街と同じ斜めの向きで描く）。明かりの絵（末尾 `L`）は、石灯り（2）と灯りの飾り紐（8）だけにある。番号は利用者の記録に残るので、変えない。写真や外部の模型は使っていない。
+
+```
+python street.py -- 模様の場所 絵A both 24 yd1,…,yd9          ISO=1 python street.py -- 模様の場所 絵B both 24 yd1,…,yd9     （それぞれ約1分半）
+python street_pack.py 絵A 模様の場所 town yd1,…,yd9            ISO=1 python street_pack.py 絵B 模様の場所 town yd1,…,yd9
+```
+
+全体の街用を描き直して大きさが変わったら、絵Bの `yd番号.json` の h と base を `index.html` の `TOWN_META` に書く。`town/go_yd.webp` は、コインの一覧の札に使う、近くの街の画面の写し。
