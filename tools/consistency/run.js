@@ -41,14 +41,14 @@ function look() {
   const names = fogPlaces().filter(placeKnown).map((P) => P.name), fogged = fogPlaces().filter((P) => !placeKnown(P)).map((P) => P.name), tags = $a(".citytag").map((e) => e.textContent), lamp = $a(".mkrow button").reduce((o, b) => { o[tx(b)] = b.classList.contains("has"); return o; }, {});
   names.forEach((n) => {
     const kind = (t) => (/まで入れます/.test(t) ? "入れる" : /あと/.test(t) ? "あと" + num(/あと ?(\d+)/, t) + "日" : t ? "今月は入れない" : null);
-    same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) || n === GD_PLACE.name && placeState(GD_PLACE, monthRoad()).seen ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
+    same("名所「" + n + "」に入れるか", {一覧: kind(list[n] && list[n].hint), 街の札: tags.includes(n) ? "入れる" : kind(list[n].hint) === "入れる" ? "札なし" : null, 名所の開き方: kind(rows[n] && rows[n].t), コインの一覧: kind(cm[n] || ""), 説明: list[n].go ? "入れる" : /今月は入れません/.test(list[n].box) ? "今月は入れない" : "あと" + num(/あと ?(\d+) ?日の達成/, list[n].box) + "日"});
     if (!list[n].small) bad.push("名所「" + n + "」の名前の下に、条件が書かれていません");
     if (n in lamp && tags.includes(n) && !lamp[n]) bad.push("名所「" + n + "」は街に出ているのに、名所の並びでは建っていない絵");
   });
   // 見つけていない名所の名前は、どこにも出ない
   const all = [tx(document.querySelector("#main")), mr, tr, cmT].join(" "); fogged.forEach((n) => { if (n in list || n in rows || n in cm || tags.includes(n) || (n.length > 1 && all.includes(n))) bad.push("見つけていない名所「" + n + "」の名前が出ています"); });
   const op = num(/名所 (\d+)か所/, tx($a(".foldh").find((b) => /街の成長/.test(b.textContent))));
-  same("入れる名所の数", {見出し: op, 街の札: tags.length + (placeState(GD_PLACE, monthRoad()).seen ? 1 : 0), 一覧: Object.values(list).filter((x) => /まで入れます/.test(x.hint)).length});
+  same("入れる名所の数", {見出し: op, 街の札: tags.length, 一覧: Object.values(list).filter((x) => /まで入れます/.test(x.hint)).length});
   // 色ごとの問題数と、押したときの説明
   $a(".grow .lad").forEach((d) => { const v = $a("button", d).map((b) => num(/(\d+)/, tx(b))), up = num(/問題が、(\d+)問/, tx(d.closest(".grow"))) || 0; let u = 0;
     $a("button", d).forEach((b, i) => { b.click(); const m = document.querySelector(".modal"), t = tx(m); $a(".lvlist em", m).forEach((e, j) => same("色" + (j + 1) + "の問題数", {一覧: v[j], 説明: num(/(\d+)/, tx(e))})); same("色" + (i + 1) + "の問題数", {一覧: v[i], 押した色: num(/」は (\d+) ?問/, t)}); u += num(/このうち(\d+)問/, t) || 0; same("色の問題数の合計", {一覧: v.reduce((x, y) => x + y, 0), 説明: num(/の(\d+)問を、/, t)}); m.remove(); });

@@ -38,6 +38,8 @@ v153 からは、できた絵を `python sea_bg.py 元の town 出力先`（`pip
 
 `spring.webp` は、噴水を見つけるまで同じ場所に出す、はじまりの泉（`diorama/springlot.py`。明かりは `lotL.webp` を使う）。`spotOf` が、1日の区画のすぐ奥に泉（噴水）を置き、観覧車と時計塔がよける。
 
+`wg4.webp`〜`wg6.webp` は、街を歩く画面（v163 から）だけで使う、幅2000の細かい地面。`bg4t`〜`bg6t` から `walk_bg.py` で作る。街の背景を作り直したら、これも作り直す。明かりは `bg4Lt`〜`bg6Lt` を使う。`mgd.webp` は、街に置く冒険者ギルドの石段（`PYTHONPATH=guild python3 diorama/gdstair.py ../../town/lot.webp 出力.webp`）
+
 名所の場所（`spotOf`）を変えたら、`celt_bg.py` の `layout`（`keep`）と海岸線（`shore`）も合わせて描き直します。`soft.py` は、灯台（`m7`）の海の縁と橋（`m3`）の区画の縁を切り落として、背景の水になじませるものです。`pack.py` のあとに使います（`--python soft.py -- 作業の場所`。その中の `t48` から読み、`town` に書く）。
 
 お店で品の効果を見せる `shd2`・`shn2` は、日曜始まりで5週ある月の街を、アプリで幅1200に描いて写したものです。名所の形を変えたら写し直し、`shopFx` の中の位置も合わせます。
