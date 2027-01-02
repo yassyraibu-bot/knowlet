@@ -29,7 +29,7 @@ def sea_(z,pal=('31809d','3789a5','2b7693','4a9fb5'),foam=60,y0=-60,y1=90,skip=N
         box(mat('e8f6f4',.3),(x,y,z+.09),(rng.uniform(.5,1.8),.14,.04))
 # ---- 堤の中の土地を、少し上から見た絵。o=外の海の高さ i=中の水の高さ g=水門(0 開 1 閉) h=家の数
 if K[:2]=='um':
-    o_,i_,g_,h_,near_=dict(um0=(-.55,None,0,0,0),um1=(1.2,1.1,0,0,0),um2=(2.35,2.25,0,0,0),um3=(-.55,None,1,0,0),um4=(1.2,None,1,0,0),um5=(2.35,None,1,0,0),um6=(2.45,None,1,2,1),um7=(2.95,.75,1,6,0))[K]
+    o_,i_,g_,h_,near_=dict(um0=(-.55,None,0,0,0),um1=(1.2,1.1,0,0,0),um2=(2.35,2.25,0,0,0),um3=(-.55,None,1,0,0),um4=(1.2,None,1,0,0),um5=(2.35,None,1,0,0),um6=(2.45,None,1,2,1),um7=(2.95,.75,1,6,0),um8=(2.45,None,1,3,1),um9=(2.45,None,1,4,1),um10=(2.45,None,1,5,1),um11=(2.45,None,1,6,1))[K]
     st,dk,wd=STN(),DKS(),WD(); sd=T(noisy(['cdb88e','d8c69e','bca67c','c4ae86'],64,64,cl=2),'sd',1.4); gr=T(noisy(['8a9a50','9cab5c','748848','aab868'],64,64,cl=2),'gr',1.4); ir=mat('2a2c34',0,.5,.5)
     cx,cy=0,1.5; RX,RY=10.4,9.0; ga=radians=pi*.5-.62 # 水門は右の奥（泉の絵と同じ）
     V=[];n=120 # 海の底と土地
@@ -59,6 +59,13 @@ if K[:2]=='um':
     sx,sy=-.4,2.6; PT['spring']=(sx,sy,.1); PT['gate']=tuple(c); PT['by']=tuple(G-u*2.4); PT['me']=(sx+1.9,sy-1.4,0) # 泉
     ell(T(noisy(['4fb4cc','6cc8d8','3c9cba','96e0e6'],64,64,cl=3),'w0',1.6,.06),(sx,sy,.1),(1.35,1.1,.05),None,32); ell(mat('e4fbff',1.1,.1),(sx,sy,.16),(.4,.3,.05))
     for i in range(13): a=i*2*pi/13; rock(st,(sx+1.55*cos(a),sy+1.3*sin(a),.15),(.62,.5,.4+.16*((i*7)%3)),i+3,(0,0,a),.14,3)
+    if h_: # 1日目に見つけた噴水。家のある絵は3日目からなので、いつも建っている
+        ws=mat('c8f0fa',.9,.1); wf=mat('8fd8ec',.35,.08)
+        for z,a,h in((.3,.34,.9),(1.1,.22,.8)): box(st,(sx,sy,z+h/2),(a*2,a*2,h))
+        for z,a in((1.05,.95),(1.8,.55)): ell(st,(sx,sy,z),(a,a*.9,.2),None,28); ell(wf,(sx,sy,z+.13),(a*.86,a*.78,.09),None,28)
+        for z,a,q in((.25,.95,14),(1.15,.55,10)):
+            for i in range(q): b=i*2*pi/q; x,y=sx+a*cos(b),sy+a*.9*sin(b); tube(ws,[(x,y,z+.85),(x+.1*cos(b),y+.1*sin(b),z+.5),(x+.14*cos(b),y+.14*sin(b),z-.1)],.035,5)
+        tube(ws,[(sx,sy,1.9),(sx,sy,2.75)],.07,6); ell(ws,(sx,sy,2.8),(.13,.13,.17),None,12)
     gc=[tmat(tuft(p,fl=f),'gt%d'%i,alpha=True,proj='UV') for i,(p,f) in enumerate(((['8a9a50','a4b060','6f8444','c0c47a'],None),(['7a9a48','94b058','c0c47a'],['f4f0e0','ffd86a'])))]
     for i in range(330):
         a,r=rng.uniform(0,2*pi),rng.uniform(.25,.84)**.7; x,y=cx+RX*r*cos(a),cy+RY*r*sin(a)
