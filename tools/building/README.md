@@ -63,6 +63,8 @@ PYTHONPATH=guild python street_dio.py ../../town                                
 
 飾り9種類（`yd1`〜`yd9`）は `yard.py` に描き、`street.py` から読む。1枚は1区画の半分の幅。近くの街用は `f_yd番号.webp`、全体の街用は `yd番号.webp`（`ISO=1` を付けて、街と同じ斜めの向きで描く）。明かりの絵（末尾 `L`）は、石灯り（2）と灯りの飾り紐（8）だけにある。番号は利用者の記録に残るので、変えない。写真や外部の模型は使っていない。
 
+v167 からは、同じ `yard.py` に、仕上げの柱の組（`fi1`〜`fi3`、1区画の幅。光るのは `fi3` だけ）と、建築素材の絵（`mt1`〜`mt3`、`f_mt番号.webp` だけ）もある。描き方と縮め方は飾りと同じ。
+
 ```
 python street.py -- 模様の場所 絵A both 24 yd1,…,yd9          ISO=1 python street.py -- 模様の場所 絵B both 24 yd1,…,yd9     （それぞれ約1分半）
 python street_pack.py 絵A 模様の場所 town yd1,…,yd9            ISO=1 python street_pack.py 絵B 模様の場所 town yd1,…,yd9
