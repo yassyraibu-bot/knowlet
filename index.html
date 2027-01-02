@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 動かしてよいプログラムと通信先の制限。index.html 内のスクリプトを変えたら必ず `node tools/csp.mjs` を実行する（しないとアプリが起動しない） -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-WvZVVMmmc7PEjaHAewaHiefJUWbPoiW2i+HcaCnZxCU=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-itAp/rJ8mW3oReibhZf9+vUNtNpdUi8ts1V5yhtkHUg=' 'sha256-HXtRAgWbSlYT3NTbqBkgYFnen3bc4NxyBBWKC7MWFOk=' 'sha256-fnSH1bdorq62B8tNPg5coIQOpoVd+w0ox4b20Uqv0Co=' 'sha256-juiCSE2rv+GMm8O6yRUAmHQEV/TepM5qOC1wneOt594=' 'sha256-3Z59hFvLNOs3bHeYPd+LHUQyNaO4ct8AV+2rIHw8ITs=' 'sha256-A7imlzdcC/7O+QV+UBId5bT080czJ3oiso4DsBK5KOs='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.anthropic.com https://api.github.com https://gist.githubusercontent.com; img-src 'self' data: blob: https:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f4a42">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -951,7 +951,7 @@ window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$
 <script>
 "use strict";
 /* ====================== 定数 ====================== */
-const APP_VERSION=164; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
+const APP_VERSION=165; /* 更新時は sw.js の CACHE "dq-cache-vNN" と同じ番号にする */
 const DIFF={1:"やさしい",2:"ふつう",3:"むずかしい"};
 const TYPE={mc:"選択式",fill:"穴埋め",reason:"記述(理由)"};
 const LS_PROG="dq_progress_v1", LS_USERQ="dq_userq_v1", LS_SET="dq_settings_v1", LS_HIST="dq_history_v1", LS_HIDDEN="dq_hidden_v1";
@@ -3291,7 +3291,7 @@ const PART={d:["#fff",.3],e:["#ffc9a0",.75],n:["#6575bb",1],x:["#6575bb",0],y:["
 const _art={},_artP={},_spr=new Map();
 function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
 /* 描き直した絵は、名前を変えて置く（届いた絵は端末に残るため）。v153 から、街の背景と空は海辺の絵（末尾 s） */
-function artFile(k){return /^bg[456]L?$/.test(k)?k+"t":/^(bgwL?|sky[den])$/.test(k)?k+"s":k==="springL"?"lotL":k;}
+function artFile(k){return /^bg[456]L?$/.test(k)?k+"t":/^(bgwL?|sky[den])$/.test(k)?k+"s":k==="springL"?"lotL":/^(tg4|f_m3L?)$/.test(k)?k+"w":k;}
 function getArt(k){return _artP[k]||(_artP[k]=new Promise(function(ok){var i=new Image(),n=0,ver=TOWN_VER;i.onload=function(){_art[k]=i;ok(true);};
   /* 読めなかったら1回だけやり直す。それでも読めないとき（圏外など）は、次に使うときにもう一度読む */
   i.onerror=function(){if(n++){delete _artP[k];return ok(false);}setTimeout(function(){i.src="town/"+artFile(k)+".webp?v="+ver;},700);};i.src="town/"+artFile(k)+".webp?v="+ver;}));}
@@ -3891,16 +3891,20 @@ function walkLots(){
   const room=Math.max(...L.map(o=>{const h=(o.a+o.b+o.z)*hw*HV;return (o.art?topOf(o.art):.3)*2*hw*o.z-h;}))+42,top=cityTop(hw,room);
   L.forEach(o=>{o.cx=4+(wk+o.a-o.b)*hw;o.cy=top+(o.a+o.b+o.z)*hw*HV;});
   return {L:L,wk:wk,hw:hw,top:top,H:Math.max(...fogPlaces().map(P=>{const s=spotOf(P.art,wk,first);return top+(s[0]+s[1]+2*s[2])*hw*HV;}),top+(7+wk)*hw*HV)+10,today:L.find(o=>o.today),month:y*100+mo,by:by};}
-/* 歩ける道。整数の線の上の、区画の角と、家の前（a が半分の所）。線の外にある名所は、正面の手前まで道をのばす。最後に q.at（立つ所）を決める */
+/* 歩ける道。整数の線の上の、区画の角と、家の前（a が半分の所）。線の外にある名所は、となりの建物との間を通って、正面の手前まで道をのばす（建物の上を通さない）。灯台へは桟橋を渡る。
+   q.at=主人公が立つ所、q.na・q.nb=そこの住人の場所（主人公が通る線から外す）。線と、建物、住人、木が重ならないことは tools/consistency/town.js が調べる */
 function walkRoads(L,wk){
   const N=new Map(),id=p=>p[0].toFixed(2)+","+p[1].toFixed(2),add=p=>{const k=id(p);if(!N.has(k))N.set(k,{p:p,n:[]});return N.get(k);},join=(p,q)=>{const a=add(p),b=add(q);a.n.push(b);b.n.push(a);};
   for(let b=0;b<=wk;b++)for(let a=0;a<7;a+=.5){join([a,b],[a+.5,b]);if(b<wk&&a%1===0)join([a,b],[a,b+1]);}for(let b=0;b<wk;b++)join([7,b],[7,b+1]);
   const near=(x,y,used)=>{let r=null,m=1e9;N.forEach((v,k)=>{const d=Math.hypot(v.p[0]-x,v.p[1]-y);if(d<m&&!(used&&used.has(k))){m=d;r=v.p;}});return r;},used=new Set();
   L.forEach(q=>{if(!q.P&&!q.mist&&q.mk!=="w"){q.at=[q.a+.5,q.b+1];return;}
-    const x=q.a+q.z/2,f=q.b+q.z,sea=q.P&&(q.P.art===3||q.P.art===7);
-    if(q.P&&!sea){if(f>wk+.01){const s=Math.min(7,Math.ceil(q.a+q.z-.01));join([s,wk],[s,f]);join([s,f],[x,f]);q.at=[x,f];}else if(x<0&&Math.abs(f%1)<.01){join([0,f],[x,f]);q.at=[x,f];}}
-    if(!q.at)q.at=near(x,sea?q.b+q.z/2:Math.min(f,wk),used);used.add(id(q.at));});
-  return {near:near,route(A,B){const s=N.get(id(A)),e=N.get(id(B)),D=new Map([[s,0]]),F=new Map(),Q=[s];while(Q.length){Q.sort((a,b)=>D.get(a)-D.get(b));const c=Q.shift();if(c===e)break;c.n.forEach(n=>{const d=D.get(c)+Math.hypot(c.p[0]-n.p[0],c.p[1]-n.p[1]);if(!(D.get(n)<=d)){D.set(n,d);F.set(n,c);if(!Q.includes(n))Q.push(n);}});}const r=[];for(let c=e;c;c=F.get(c))r.unshift(c.p);return r;},
+    const x=q.a+q.z/2,f=q.b+q.z,art=q.P?q.P.art:0;
+    if(art===7){join([6,wk],[6,f]);join([6,f],[7,f]);join([7,f],[8.5,f]);q.at=[8.5,f];}
+    else if(art&&art!==3){if(f>wk+.01){const s=art===9?6:Math.ceil(q.a+q.z-.01);join([s,wk],[s,f]);join([s,f],[x,f]);q.at=[x,f];}else if(x<0&&Math.abs(f%1)<.01){join([0,f],[x,f]);q.at=[x,f];}}
+    if(!q.at&&art&&art!==3&&f===0){if(x*2%1){const s=Math.floor(x*2)/2;join([s,0],[x,0]);join([x,0],[s+.5,0]);}q.at=[x,0];}
+    if(!q.at)q.at=near(x,art===3?q.b+1:Math.min(f,wk),used);used.add(id(q.at));
+    const o=art&&FOG[art].id;if(o&&(RS[o]||o==="gd")){q.na=q.at[0]+(art===3?-.3:art===7?.24:.3);q.nb=q.at[1]-(art===7?.07:.2);}});
+  return {near:near,lines:()=>[...N.values()].flatMap(v=>v.n.map(n=>[v.p,n.p])),route(A,B){const s=N.get(id(A)),e=N.get(id(B)),D=new Map([[s,0]]),F=new Map(),Q=[s];while(Q.length){Q.sort((a,b)=>D.get(a)-D.get(b));const c=Q.shift();if(c===e)break;c.n.forEach(n=>{const d=D.get(c)+Math.hypot(c.p[0]-n.p[0],c.p[1]-n.p[1]);if(!(D.get(n)<=d)){D.set(n,d);F.set(n,c);if(!Q.includes(n))Q.push(n);}});}const r=[];for(let c=e;c;c=F.get(c))r.unshift(c.p);return r;},
     /* 矢印のキーの向きにある、となりの所 */
     step(A,x,y){const s=N.get(id(A)),t=s.n.find(n=>(n.p[0]-A[0])*x+(n.p[1]-A[1])*y>.01&&Math.abs((n.p[0]-A[0])*y)+Math.abs((n.p[1]-A[1])*x)<.01);if(t)return t.p;return y&&A[0]%1?near(A[0]+.01,A[1]+y):null;}};}
 /* ---- 近くで見る街 ----
@@ -3936,23 +3940,22 @@ if(m.w<.5){c.rgb*=kind==2?mix(tint,vec3(1.),.3):tint;c.rgb=mix(c.rgb,haze*c.a,sm
     proj(a,b,z){const Y=b-fb,d=ST_D-Y*ST_C;return d<.3?null:{x:w/2+(a-fa)*S*ST_D/d,y:y0*h-((z||0)-Y*ST_S)*S*ST_D/d,k:S*ST_D/d};},
     inv(x,y){const v=(y0*h-y)/(S*ST_D),Y=-v*ST_D/(ST_S-v*ST_C),d=ST_D-Y*ST_C;return [fa+(x-w/2)*d/(S*ST_D),fb+Y];},
     end(){const e=g.getExtension("WEBGL_lose_context");if(e)e.loseContext();}};}
-/* 近くで見る街の地面に置く印。0=今日の枠、1〜31=日付の石、32〜62=お休み券を使った日の青い石 */
-function streetMarks(){const c=mkCanvas(1024,1024),x=c.getContext("2d");for(let i=0;i<63;i++){x.save();x.translate(i%8*128+64,Math.floor(i/8)*128+64);if(!i){x.strokeStyle="#ffd873";x.lineWidth=5;x.strokeRect(-58,-58,116,116);}
+/* 近くで見る街の地面に置く印。0=今日の枠、1〜31=日付の石、32〜62=お休み券を使った日の青い石、63=桟橋の板 */
+function streetMarks(){const c=mkCanvas(1024,1024),x=c.getContext("2d");for(let i=0;i<64;i++){x.save();x.translate(i%8*128+64,Math.floor(i/8)*128+64);if(i===63){for(let k=0;k<4;k++){x.fillStyle=["#9a7650","#8a6743","#a5825a","#937049"][k];x.fillRect(-64+k*32,-60,30,120);x.fillStyle="#4b351f";x.fillRect(-34+k*32,-60,3,120);x.fillRect(-52+k*32,-50,4,4);x.fillRect(-52+k*32,46,4,4);}}else if(!i){x.strokeStyle="#ffd873";x.lineWidth=5;x.strokeRect(-58,-58,116,116);}
   else{const s=i>31;x.fillStyle="rgba(20,26,14,.35)";x.beginPath();x.arc(3,6,52,0,7);x.fill();x.fillStyle=s?"#8fc3dc":"#c9c2ac";x.strokeStyle=s?"#4b87a3":"#8d866f";x.lineWidth=5;x.beginPath();x.arc(0,0,50,0,7);x.fill();x.stroke();x.fillStyle="#2c2f27";x.font='700 58px "KnCelt","Hiragino Mincho ProN",serif';x.textAlign="center";x.textBaseline="middle";x.fillText(String(s?i-31:i),0,4);}x.restore();}return c;}
 const streetCell=i=>[i%8/8,Math.floor(i/8)/8,i%8/8+.125,Math.floor(i/8)/8+.125];
-/* 区画の外の木 [a,b,大きさ,絵]。名所の上には置かない */
-function streetTrees(L,wk){let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;},T=[],box=(n,a0,a1,b0,b1)=>{for(let i=0;i<n;i++)T.push([a0+(a1-a0)*R(),b0+(b1-b0)*R(),.85+R()*.5,R()<.5?"tr1":"tr2"]);};
+/* 区画の外の木 [a,b,大きさ,絵]。名所と道の上には置かない */
+function streetTrees(L,wk,lines){let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;},T=[],box=(n,a0,a1,b0,b1)=>{for(let i=0;i<n;i++)T.push([a0+(a1-a0)*R(),b0+(b1-b0)*R(),.85+R()*.5,R()<.5?"tr1":"tr2"]);};
   box(9,7.5,10,-1.7,wk-2.5);box(8,-2.5,-.7,wk-1.2,wk+2.3);box(5,-.3,1.5,wk+.9,wk+2.3);box(4,4.6,7.4,-1.6,-.7);box(3,-2.5,-.6,-1.6,0);
-  return T.filter(t=>!L.some(q=>(q.P||q.mist||q.mk)&&t[0]>q.a-.35&&t[0]<q.a+q.z+.35&&t[1]>q.b-.2&&t[1]<q.b+q.z+.35));}
+  return T.filter(t=>!L.some(q=>(q.P||q.mist||q.mk)&&t[0]>q.a-.35&&t[0]<q.a+q.z+.35&&t[1]>q.b-.2&&t[1]<q.b+q.z+.35)&&!lines.some(([p,q])=>t[0]>Math.min(p[0],q[0])-.45&&t[0]<Math.max(p[0],q[0])+.45&&t[1]>Math.min(p[1],q[1])-.25&&t[1]<Math.max(p[1],q[1])+.45));}
 /* o.from=このクイズの前の今日の建物。渡すと、今日の区画まで歩いて行き、目の前で建つ */
 async function openWalk(o){
   if(quizActive||isGuest()||document.querySelector(".pl9,#arc,#cm"))return;_wkBack=false;
-  const from=o&&o.from,V=walkLots(),{L,wk,hw,top,H}=V,T=V.today,roads=walkRoads(L,wk),t=dayPart(),still=calm(),X=(a,b)=>4+(wk+a-b)*hw,Y=(a,b)=>top+(a+b)*hw*HV,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hero="wk_"+heroLook(),snow=decoList().includes("snow");
+  const from=o&&o.from,V=walkLots(),{L,wk,hw,top,H}=V,T=V.today,roads=walkRoads(L,wk),t=dayPart(),still=calm(),X=(a,b)=>4+(wk+a-b)*hw,Y=(a,b)=>top+(a+b)*hw*HV,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hero="wk_"+heroLook(),light=L.find(q=>q.P&&q.P.art===7),pier=light?light.at[1]:0,snow=decoList().includes("snow");
   const ui=placeShell("wlk","街を歩く",()=>end()),root=ui.root,gl=el("canvas","wg"),vig=el("i","wv "+t),cv=el("canvas"),g=cv.getContext("2d"),all=el("button","b wt","近くで歩く"),box=el("div","wb"),load=el("p","wl","街へ向かっています…");
   cv.setAttribute("role","img");cv.setAttribute("aria-label","歩ける街。押した所へ主人公が歩きます。矢印のキーでも歩けます");gl.setAttribute("aria-hidden","true");root.tabIndex=-1;all.type="button";box.setAttribute("aria-live","polite");box.hidden=true;all.hidden=true;gl.hidden=vig.hidden=true;
   ui.head("出題画面");ui.show(gl,vig,cv,all,box,load);root.focus({preventScroll:true});
-  /* 名所の人は、主人公が立つ所のとなりにいる */
-  L.forEach(q=>{const id=q.P&&FOG[q.P.art].id;if(q.P&&(RS[id]||id==="gd")){q.na=q.at[0]+(q.at[0]>6.6?-.26:.26);q.nb=q.at[1]-.07;q.sheet=RS[id]?"rs_act2":"gd_npc";q.row=RS[id]?RS[id].c:0;q.act=npcAct(NPC_ACT[RS[id]?id:"guide"],still);}});
+  L.forEach(q=>{const id=q.na!=null&&FOG[q.P.art].id;if(id){q.sheet=RS[id]?"rs_act2":"gd_npc";q.row=RS[id]?RS[id].c:0;q.act=npcAct(NPC_ACT[RS[id]?id:"guide"],still);}});
   const fromArt=from?townArt(from):"",arts=L.map(q=>q.art).filter(Boolean).concat("lot",fromArt||[]),people=[hero,"rs_act2","gd_npc"],storm=L.some(q=>q.v&&q.v.bad);
   await Promise.all([loadBack("bg"+wk,t),loadTown(arts,t,storm),...people.map(getArt)]);
   if(!root.isConnected)return;if(!_art["bg"+wk]||!_art[hero]){load.textContent="街の絵を読み込めませんでした。電波のよい所で、もう一度開いてください。";return;}
@@ -3970,7 +3973,7 @@ async function openWalk(o){
   function end(){_wkAt={p:me.p,m:V.month,near:near};gone=true;removeEventListener("resize",size);root.removeEventListener("keydown",key);root.removeEventListener("keyup",keyup);if(st)st.end();ui.close();}
   /* 近くの街の絵は、はじめて近くに寄ったときに読む */
   async function zoom(v){if(busy||v===near)return;box.hidden=true;look=null;if(v&&!st&&st!==false){busy=true;load.hidden=false;load.textContent="街の中へ入っています…";const c=["gw"+wk,"gdt","sdt","tg0","tgm","f_tr1","f_tr2"],n=new Set(L.map(q=>q.art).concat(fromArt).filter(Boolean));n.forEach(k=>{c.push("f_"+k);if(t!=="d")c.push("f_"+k+"L");const m=/_([1-5])$/.exec(k);if(m)c.push("tg"+m[1]);});
-      await Promise.all([...new Set(c)].map(getArt).concat(document.fonts?document.fonts.load('700 58px KnCelt',"0123456789").catch(()=>0):0));busy=false;if(gone)return;load.hidden=true;st=_art["gw"+wk]&&_art.tg0?streetView(gl):false;if(st){marks=st.tex("marks",streetMarks());trees=streetTrees(L,wk);gl.addEventListener("webglcontextlost",()=>{if(!gone){st=false;if(near){near=false;zoom(true);}}});}
+      await Promise.all([...new Set(c)].map(getArt).concat(document.fonts?document.fonts.load('700 58px KnCelt',"0123456789").catch(()=>0):0));busy=false;if(gone)return;load.hidden=true;st=_art["gw"+wk]&&_art.tg0?streetView(gl):false;if(st){marks=st.tex("marks",streetMarks());trees=streetTrees(L,wk,roads.lines());gl.addEventListener("webglcontextlost",()=>{if(!gone){st=false;if(near){near=false;zoom(true);}}});}
       else{st=false;await getArt("wg"+wk);if(gone)return;fine=!!_art["wg"+wk];BK=5;ground();}}
     near=v;gl.hidden=vig.hidden=!(v&&st);ims.clear();all.textContent=v?"街の全体に戻る":"近くで歩く";ca=me.a;cb=me.b;if(!v||!st){z=v?big():fit();px=v?X(me.a,me.b):200;py=v?Y(me.a,me.b):H/2;}root.dataset.near=v?(st?"2":"1"):"";dirty=true;}
   all.onclick=()=>zoom(!near);
@@ -4021,6 +4024,7 @@ async function openWalk(o){
     const s=look&&dn?1:still?1:.13;px+=(tx-px)*s;py+=(ty-py)*s;
     g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=rgb(sea,1);g.fillRect(0,0,cv.width,cv.height);const gap=(u-py)*z*K;if(gap>0){g.fillStyle=rgb(top0,1);g.fillRect(0,0,cv.width,gap+2);}
     g.setTransform(z*K,0,0,z*K,(w/2-px*z)*K,(cyy()-py*z)*K);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="medium";g.drawImage(back,0,0,400,H);
+    if(pier)for(let i=0;i<16;i++){const a=7.1+i*.115;g.fillStyle=["#9a7650","#8a6743","#a5825a"][i%3];g.beginPath();[[a,-.1],[a+.1,-.1],[a+.1,.1],[a,.1]].forEach(([u,v])=>g.lineTo(X(u,pier+v),Y(u,pier+v)));g.fill();}
     const Q=[],hs=near?.27:.46,shade=(x,y,k)=>{g.fillStyle="rgba(20,28,18,.32)";g.beginPath();g.ellipse(x,y,20*k,9*k,0,0,7);g.fill();};
     L.forEach(q=>{const wd=2*hw*q.z+.9;let n=q.art,bad=q.v&&q.v.bad;if(q===T&&shownArt){n=shownArt;bad=false;}
       if(n){const flat=n==="lot"||n==="spring",m=TOWN_META[artFor(n)||n],over=(x,y)=>q.cy>y+1&&Math.abs(q.cx-x)<hw*q.z*.7&&q.cy-topOf(n)*wd<y-1;Q.push([flat?q.cy-999:q.cy,()=>{
@@ -4038,16 +4042,17 @@ async function openWalk(o){
   /* ---- 近くの街 ---- */
   const HK=.245; /* 主人公の背の高さ（区画に対する割合） */
   function drawStreet(){
-    const e=look&&dn?1:still?1:.11;ca+=((look?look[0]:clamp(me.a,-1.6,7.3))-ca)*e;cb+=((look?look[1]:me.b)-cb)*e;
+    const e=look&&dn?1:still?1:.11;ca+=((look?look[0]:clamp(me.a,-1.6,8.9))-ca)*e;cb+=((look?look[1]:me.b)-cb)*e;
     const ti=t==="d"?[1,1,.985]:t==="e"?[1.06,.83,.68]:[.36,.43,.74],c=box.hidden?0:box.offsetHeight,y0=clamp((h-c)*(c?.72:.6)/h,.3,.66);yy+=(y0-yy)*(still?1:.12);
     st.begin({w:w,h:h,K:K,a:ca,b:cb,S:S(),y:yy,snow:snow,tint:ti,haze:t==="d"?[.72,.84,.9]:t==="e"?[.86,.6,.45]:[.1,.15,.32],t:ck});
     const im=(n,dot)=>st.tex(n,_art[n],dot),ok=(a,b,m)=>{const d=ST_D-(b-cb)*ST_C;return d>.4&&b-cb>-9&&Math.abs(a-ca)*S()*ST_D/d<w/2+m*S()*ST_D/d;};
     st.flat(im("gw"+wk),[-6,-6,13,wk+6],null,1,true);
     for(let b=0;b<wk;b++)for(let a=0;a<7;a++)if(ok(a+.5,b+.5,1)){const q=L.find(q=>q.n&&q.a===a&&q.b===b),n=q===T&&shownArt?shownArt:q?q.art:"",m=/_([1-5])$/.exec(n);st.flat(im("tg"+(m?m[1]:0))||im("tg0"),[a,b,a+1,b+1]);}
     L.forEach(q=>{if((q.P&&q.P.art!==3&&q.P.art!==7||q.mk==="w")&&ok(q.a+q.z/2,q.b+q.z/2,q.z))st.flat(im(q.z>1.6?"tgm":"tg0")||im("tg0"),[q.a,q.b,q.a+q.z,q.b+q.z]);});
+    if(pier)for(let i=0;i<10;i++)st.flat(marks,[7.1+i*.18,pier-.09,7.28+i*.18,pier+.09],streetCell(63));
     const em=q=>!q.v&&!(q===T&&shownArt);L.forEach(q=>{if(q.n&&ok(q.a+.5,q.b+.5,1)){if(em(q))st.flat(marks,[q.a+.14,q.b+.42,q.a+.48,q.b+.76],streetCell(q.rest?q.n+31:q.n),q.future?.72:1);if(q===T)st.flat(marks,[q.a+.02,q.b+.02,q.a+.98,q.b+.98],streetCell(0),t==="n"?.55+.2*Math.sin(ck*2.6):.75+.25*Math.sin(ck*2.6),false,t==="n");}});
     /* 立っているもの。奥から順に描く。主人公のすぐ手前の列は透かす */
-    const Q=[];shown=[];const mx=me.a,hp=st.proj(mx,me.b),cover=(a,b,W,tp,tree)=>{if(b<me.b+.02||!hp)return false;const p=st.proj(a,b),y=p?p.y-tp*p.k:1e9;if(!p)return true;return !tree&&(W<1.6?b-me.b<1.02:b-me.b<2.2&&Math.abs(p.x-hp.x)<W*.75*p.k)||Math.abs(p.x-hp.x)<W*.5*p.k&&y<hp.y+4;};
+    const Q=[];shown=[];const mx=me.a,hp=st.proj(mx,me.b),cover=(a,b,W,tp,tree)=>{if(b<me.b+.02||!hp)return false;const p=st.proj(a,b),y=p?p.y-tp*p.k:1e9;if(!p)return true;return !tree&&(W<1.6?b-me.b<1.02:me.b<b-W/2+.1&&b-me.b<2.2&&Math.abs(p.x-hp.x)<W*.48*p.k)||Math.abs(p.x-hp.x)<W*.5*p.k&&y<hp.y+4;};
     const stand=(q,n,a,b,W,o)=>{const k=_art["f_"+n]?"f_"+n:"",i=k?_art[k]:_art[artFor(n)];if(!i||!k&&/^(lot|spring|mgd)$/.test(n)||!ok(a,b,W))return;const H_=W*i.height/i.width,base=W*ST_S/2,tp=H_-base,al=soft(o.key||q,cover(a,b,W,tp*.8,o.tree)?(W>1.6?.28:o.tree?.25:.13):1),s=o.s||1,p=st.proj(a,b);
       if(p&&!o.tree){const x=W*p.k*.36,f=q.lotOnly?.1:tp*.92;shown.push({q:q,b:b,al:al,x0:p.x-x,x1:p.x+x,y0:p.y-f*p.k,y1:p.y+base*.8*p.k});}
       Q.push([b,()=>{const r={al:al*(o.al||1),gray:o.gray?.8:0,lift:-base*s};st.up(im(k||artFor(n)),a,b,W*s,H_*s,r);if(t!=="d"&&!o.gray&&_art[k+"L"])st.up(im(k+"L"),a,b,W*s,H_*s,{al:al*(t==="n"?1:.5),add:1,lift:-base*s});}]);q.tp=tp;};
