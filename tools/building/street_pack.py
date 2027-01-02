@@ -25,9 +25,9 @@ for f in sorted(glob.glob(S+'/*.png')):
         continue
     w=1000 if k=='m8' else 840 if k in SIZE else 560; y,x=np.mgrid[0:H,0:W]; g=H-K*W # 地面のひし形の上の端
     edge=sm(0,.1*W,x)*sm(0,.1*W,W-1-x)*sm(g,g+.14*W*K,y)*sm(0,.07*W*K,H-1-y)
-    if k[:2] in('yd','fi','mt'):
-        w=(420 if k[0]=='f' else 300) if ISO else 640 if k[0]=='f' else 480
-        if L and k not in('yd2','yd8','fi3'): continue # 光るのは石灯り、灯りの飾り紐、色硝子の仕上げだけ
+    if k[:2] in('yd','fi','mt','kb'):
+        w=(480 if k[0]=='k' else 420 if k[0]=='f' else 300) if ISO else 800 if k[0]=='k' else 640 if k[0]=='f' else 480
+        if L and k not in('yd2','yd8','fi3','kb2','kb3'): continue # 光るのは石灯り、灯りの飾り紐、色硝子の仕上げ、工事の灯りだけ
         if ISO: edge=sm(1,.72,abs(x-W/2)/(W/2)+abs(y-(H-W*.3215))/(W*.3215))
     if L:
         a=np.asarray(i.convert('RGB')).astype(float); D=Image.open(f'{S}/{k}.png').convert('RGBA'); d=np.asarray(D).astype(float); body=sm(.5,.95,d[...,3]/255)*(d[...,:3].max(2)>8); a*=np.maximum(body,edge)[...,None]*(.5 if k=='fi3' else 1) # 色硝子は、色が白く飛ばない明るさにする

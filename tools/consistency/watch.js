@@ -32,7 +32,7 @@ let ng = 0; const eq = (what, a, b) => { const x = JSON.stringify(a), y = JSON.s
   const fresh = async () => {
     const p = await open("2030-01-01"); eq("最初の理由", /泉の底で光るものを/.test((await home(p))[1]), true); await build(p, D(1, [1])); await shown(p); await p.keyboard.press("Escape"); await p.waitForSelector("#find .fin .q"); await p.click("#find .fin .q"); await p.waitForFunction(() => /泉の底で、何か/.test(document.querySelector("#find .cap")?.textContent || "")); await shot(p, "w1a");
     eq("途中では会っていない", await p.evaluate(() => wqMet(1)), 0); await p.reload(); const h = await home(p); eq("会いに行ける", [/噴水/.test(h[0]), /泉の底/.test(h[1])], [true, true]); const L = await visit(p); eq("噴水のせりふ", [/懐中時計だね/.test(L.join()), /直せる人をさがす/.test(L[L.length - 1]), /時計塔|時計師/.test(L[L.length - 1])], [true, true, false]); await shot(p, "w1z"); await back(p);
-    eq("次は時計塔", [(await home(p))[0], /時計の話の続きは、霧の中（あと2日で達成）/.test((await home(p))[1]), /時計塔|時計師/.test((await home(p)).join())], [null, true, false]); await shot(p, "home1"); eq("同期先へ渡る印", await p.evaluate(() => Object.values((coinByU[currentUser] || {p: {}}).p).filter((x) => x.a === "wr1").map((x) => [x.c, x.w])), [[0, 0]]); await p.context().close();
+    eq("次は時計塔", [(await home(p))[0], /時計の話の続きは、まだ建っていない所（あと2日で達成）/.test((await home(p))[1]), /時計塔|時計師/.test((await home(p)).join())], [null, true, false]); await shot(p, "home1"); eq("同期先へ渡る印", await p.evaluate(() => Object.values((coinByU[currentUser] || {p: {}}).p).filter((x) => x.a === "wr1").map((x) => [x.c, x.w])), [[0, 0]]); await p.context().close();
   };
   /* 前から使っている人: 噴水から順に9か所。会うたびに次の理由が出て、最後は持ち主を待つ */
   const old = async () => {
