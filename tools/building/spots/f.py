@@ -24,16 +24,16 @@ def scene():
     ground(grassm('gd','6f7f3a','3f5222','8a5e86',.5),-200,200,-56,47,f,60,40); lath(pav,[(0,.02),(24,.02),(24.3,-.3)],0,0,0,128); box(pav,-3.4,3.4,-60,-20,-.3,.03,.03)
     for a,b in((10.2,9.7),(17.5,17.1)): lath(carved('ring','8b8678',.2),[(b,.0),(b,.06),(a,.06),(a,.0)])
     for k in range(9): t=pi*.08+pi*.84*k/8; x,y=20.5*cos(t),20.5*sin(t); spst(x,y,4.6 if k%2 else 5.6,t-pi/2)
-    # 奥の堤と水門。その向こうは海（入口の箱庭 hd.py の fountain と同じ景色）
-    y0=44; ir=mat('iron','2a2c34',.5,1); wd=mat('gatew','7a4f2c',.7); gx=12.4
-    for x0,x1 in((-170,gx-3.4),(gx+3.4,170)): box(st,x0,x1,y0,y0+5,-1,4.1,.05); box(cs,x0,x1,y0-.4,y0+1.2,4.1,4.7,.05)
-    for s in(-1,1): box(st,gx+s*4.6-1.5,gx+s*4.6+1.5,y0-1.5,y0+4,-1,11.5,.08); box(cs,gx+s*4.6-1.9,gx+s*4.6+1.9,y0-1.9,y0+4.4,11.5,12.3,.08)
-    box(wd,gx-3.1,gx+3.1,y0+1,y0+1.6,-.5,6.2,.03); [box(ir,gx-3.1,gx+3.1,y0+.8,y0+1,z,z+.45,.02) for z in(1.2,4.6)]; box(cs,gx-3.1,gx+3.1,y0-.5,y0+2,10.2,11.3,.05); tube(ir,[(gx,y0+.9,6),(gx,y0+.9,10.4)],.2)
-    tube(ir,[(gx+2.6*cos(2*pi*i/40),y0-2.2,11.6+2.6*sin(2*pi*i/40)) for i in range(41)],.26); [tube(ir,[(gx,y0-2.2,11.6),(gx+2.6*cos(i*pi/3),y0-2.2,11.6+2.6*sin(i*pi/3))],.15) for i in range(6)]; lath(mat('hubg','c79a45',.42,1),[(0,-.5),(.6,-.3),(.6,.3),(0,.5)],gx,y0-2.3,11.6)
-    sea=mat('sea','2f7f9c',.25); obj('sea',[(-1600,y0+5,2.9),(1600,y0+5,2.9),(1600,2600,2.9),(-1600,2600,2.9)],[(0,1,2,3)],sea)
+    # 街を囲む、大昔の巨大な水門と壁。手前は内側の海（入口の箱庭 hd.py の fountain と同じ景色。形は ../diorama/daimon.py）
+    y0=44; box(st,-170,170,y0,y0+3,-1,.9,.05); box(cs,-170,170,y0-.3,y0+3.3,.9,1.3,.05)
+    import sys as S_,os as O_; B_=O_.environ['BUILD_DIR']; S_.path[:0]=[B_+'/guild']; A_=S_.argv; S_.argv=['x','x','1']; import bg as G_; S_.argv=A_; D_={**vars(G_)}; exec("T=lambda a,n,sc=1.5,r=.9:tmat(a,n,sc,rough=r)\n"+open(B_+'/diorama/daimon.py',encoding='utf8').read(),D_); from mathutils import Matrix as M_
+    DM=D_['Dai'](.6,light=3,moss=14); R0=260; F_=lambda a:(Vector((R0*sin(a),R0*cos(a)-110,0)),Vector((sin(a),cos(a),0))); ga=.172; gw=.066
+    def at_(a,k): p,e=F_(a); return M_.Translation(p)@M_(((e.y,e.x,0,0),(-e.x,e.y,0,0),(0,0,1,0),(0,0,0,1)))@M_.Scale(k,4)
+    DM.wall(F_,-.95,ga-gw,90,21,4,1.7,7,2); DM.wall(F_,ga+gw,.95,70,21,4,1.7,7,2); DM.gate(at_(ga,2.2),0)
+    for a in(-.62,-.45,-.28,-.11,.36,.52,.68): M=at_(a,1.32); DM.bx(M,DM.st,(0,0,-2),(4.5,5,19.5),(.84,.84)); DM.bx(M,DM.tp,(0,0,17.5),(4.4,5,.7)); DM.bx(M,DM.br,(0,0,18.2),(3.2,3.2,2),(.25,.25)); DM.rg(M,DM.go,(0,0,21.2),.9,.16,28)
+    sea=mat('sea','2f9ab4',.25); obj('sea',[(-900,y0+3,-.4),(900,y0+3,-.4),(900,400,-.4),(-900,400,-.4)],[(0,1,2,3)],sea)
     RR=random.Random(9); wv=mat('wave','cfeaea',.6)
-    for k in range(260): y=y0+8+900*RR.random()**2.2; q=(y+58)/100; x=RR.uniform(-95,95)*q; w_=RR.uniform(.8,3.4)*q; box(wv,x,x+w_,y,y+.5*q*q,2.9,2.96+.06*q,0)
-    rk=mat('searock','6a7478',.95); [prism(rk,[(x-.5*h,0),(x+.45*h,0),(x+.34*h,.42*h),(x+.12*h,.8*h),(x-.1*h,.74*h),(x-.3*h,.45*h)],[],y,y+.5*h,.04*h) for x,y,h in((-105,230,24),(-122,250,15),(-90,260,11))]
+    for k in range(200): y=y0+6+90*RR.random()**1.3; q=(y+58)/100; x=RR.uniform(-95,95)*q; w_=RR.uniform(.8,3.4)*q; box(wv,x,x+w_,y,y+.5*q*q,-.4,-.3,0)
     for i,(x,y,a) in enumerate(((-47,34,.5),(-62,30,.3),(50,35,-.5),(66,31,-.3),(-82,35,.6),(84,35,-.6))): house(x,y,-.1,8,11,4.6,a,.0,i,thatch if i%2 else None)
     for i,(x,y,h) in enumerate(((-36,33,9),(38,31,10),(-72,37,9),(74,38,10),(-94,30,10),(96,31,10))): tree(x,y,-.1,h,i,('5a6a28','6f7f3a','47561f'),420)
     hea=[mat('hea'+c_,c_,.9) for c_ in('8a5e86','7a4f7c','6f7f3a')]

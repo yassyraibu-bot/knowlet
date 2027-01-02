@@ -6,7 +6,7 @@ python play.py 組 名前 [大きさ] [回数]   組: fo wh lt bs cs ck lb   出
 import sys,os,ast,builtins,re,math,random
 import numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); G_,K_=sys.argv[1],sys.argv[2]; Q_=float(sys.argv[3]) if len(sys.argv)>3 else 1; N_=sys.argv[4] if len(sys.argv)>4 else '40'
-OUT_=os.path.abspath(os.environ.get('PLAY_OUT','play_out')); os.makedirs(OUT_,exist_ok=True)
+os.environ['BUILD_DIR']=B; OUT_=os.path.abspath(os.environ.get('PLAY_OUT','play_out')); os.makedirs(OUT_,exist_ok=True)
 import bpy; from mathutils import Vector
 rng=np.random.default_rng(7)
 # ---- ギルドの bg.py から、模様を作る関数だけを借りる
