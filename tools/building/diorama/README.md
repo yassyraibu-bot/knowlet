@@ -4,7 +4,7 @@ pip の `bpy`、numpy、scipy、pillow だけで描く。写真や外の素材�
 
 - `hd.py`=名所7か所とお店の箱庭。ドットの模様を貼った立体を描く。`../guild/` の `bg.py`、`spr.py` と同じ場所に置き、`python3 hd.py fountain 1 40` のように動かす（1枚30〜60秒）
 - `hdpost.py`=光のにじみ、色、ふちの暗さ、切り抜き。できるファイルは `town/hd_*.webp`（900×1050）。立つ位置などは `index.html` の `HD_POS`
-- 泉は2枚（v153 から）。`hd.py spring`=街ができる前の泉（`hd_spring.webp`、序章と1日目）、`hd.py fountain`=噴水が建ったあと（`hd_fountain2.webp`）。同じ場所に見えるよう、堤、水門の輪、灯り、海、見る角度をそろえてある。遊ぶ最中の背景（`../spots/f.py`）も同じ景色。絵を描き直したらファイル名を変え、`index.html` の `HD_IMG` を直す（端末に残った前の絵が出るため）。`hd_fountain.webp`、`p_fo_far.webp`、`p_fo_nea.webp` は v152 までの版のために残してある
+- 泉は2枚（v153 から）。`hd.py spring`=街ができる前の泉（`hd_spring.webp`、序章と1日目）、`hd.py fountain`=噴水が建ったあと（`hd_fountain3.webp`。v161 で、吹き上がる水を1本の柱から弧の束に替えた。前の絵は `hd_fountain2.webp`）。同じ場所に見えるよう、堤、水門の輪、灯り、海、見る角度をそろえてある。遊ぶ最中の背景（`../spots/f.py`）も同じ景色。絵を描き直したらファイル名を変え、`index.html` の `HD_IMG` を直す（端末に残った前の絵が出るため）。`hd_fountain.webp`、`p_fo_far.webp`、`p_fo_nea.webp` は v152 までの版のために残してある
 - v154 から、灯りのない泉 `hd.py spring0`（`hd_spring0.webp`）と、舟と足あとの砂浜 `hd.py shore`（`hd_shore.webp`）を追加。`spring` の足あとの向きも変えたが、`hd_spring.webp` は前の絵のまま使っている
 - `res.py`=住人7人（表情は n ふつう、b まばたき、h 正解、s 残念）。`SM=1` を付けると小さい全身になる
 - `sheets.py`=1枚にまとめる。`town/rs_all.webp`（全身）、`rs_face.webp`（顔）、`rs_hero.webp`（主人公）、`rs_owl.webp`（お店の梟）

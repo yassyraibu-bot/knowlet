@@ -243,16 +243,35 @@ def storm_(y0,y1,nx,ny,w,s):
     C=noisy(['1b2f58','223a68','182a50','2a4878'],ny//3,ny//3); F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]; P=hx('0f1b38','172848','22385f','3a5683','7f98bd','d5e0ee'); mm=[mat('%02x%02x%02x'%tuple(int(q*255) for q in c),.02 if k<4 else .12,.16 if k<4 else .6) for k,c in enumerate(P)]
     o=add(V,F,mm[0]); [o.data.materials.append(q) for q in mm[1:]]
     for p in o.data.polygons:
-        h=sum(H[q] for q in p.vertices)/4+rng.normal()*.16+.12*noise.noise(Vector(p.center)*2)-(.62 if K=='a1' else 0); p.material_index=0 if h<-.6 else 1 if h<-.1 else 2 if h<.4 else 3 if h<.8 else 4 if h<1.05 or K=='a1' else 5
+        h=sum(H[q] for q in p.vertices)/4+rng.normal()*(0 if K=='a1' else .16)+(.05 if K=='a1' else .12)*noise.noise(Vector(p.center)*2)-(.62 if K=='a1' else 0); p.material_index=0 if h<-.6 else 1 if h<-.1 else 2 if h<.4 else 3 if h<.8 else 4 if h<1.05 or K=='a1' else 5
 if K in('a0','a1'):
     if K=='a0':
         storm_(-14,70,230,330,90,1); sky(('3a4a72','2c3a60','1c2848','111a36','0a1028'),('5a6a94','303e68','1a2446'),y=80,cy=.55,em=.55); w0=rng
         for i in range(0): pass
-    else: storm_(-15,-8.6,260,90,34,.9)
+    else: storm_(-15,-8.6,620,210,34,.9)
     world((.12,.18,.36),.9); sun((.35,.7,-.5),2.6,(.62,.76,1),.05); area((-5,-2,9),700,5,(.4,.8,-.8),(.6,.74,1)); area((0,24,10),1600,10,(0,-.9,-.5),(.5,.66,1))
     shot((0,-17,5.0) if K=='a0' else (0,-19,3.2),(0,3,1.6) if K=='a0' else (0,-9,1.1),40 if K=='a0' else 34,(0,-2,1),.3,900 if K=='a0' else 1350,1050,K=='a1',exp=.35)
-if K=='fn':
-    boat(WD(),Matrix.Rotation(.18,4,'Z')); tube(WD(),[(-1.2,-.9,.8),(.4,-1.25,.35),(1.0,-1.35,.15)],.045,6); world((.5,.6,.8),.7); sun((-.45,.6,-.75),4,(1,.92,.8),.04); PT['in']=(0,0,.55); PT['lo']=(0,-.3,.05); shot((0,-13,6.5),(0,0,.5),80,(0,0,.4),4,640,380,True)
+# 小舟は4枚。fn=砂の上の舟 fo=浮いている舟（水から下は描かない） fg,ff=それぞれの手前の側だけ。人の絵を、奥の舟と手前の側の間にはさむ
+if K in('fn','fo','ff','fg'):
+    near=K in('ff','fg'); wet=K in('fo','ff'); M=Matrix.Rotation(.18,4,'Z'); WL=.2; n=24; R_=[]
+    for i in range(n+1):
+        u=-1+2*i/n; w=.95*(1-abs(u)**2.4)**.7+.02; z=.42*u*u; a=[(w,.75+z),(w*.82,.3+z*.8),(w*.3,z*.6),(-w*.3,z*.6),(-w*.82,.3+z*.8),(-w,.75+z)]
+        if wet: # 水面 WL で切る
+            g=lambda p,q:(p[0]+(q[0]-p[0])*(WL-p[1])/(q[1]-p[1]+1e-9),WL)
+            if a[2][1]<WL: a[2]=g(a[1],a[2]) if a[1][1]>WL else a[1]
+            if a[3][1]<WL: a[3]=g(a[4],a[3]) if a[4][1]>WL else a[4]
+        R_.append([(2.3*u,y,zz) for y,zz in a])
+    V=[M@Vector(p) for r in R_ for p in r]; J=range(3,5) if near else (range(5) if not wet else (0,1,3,4)); wd=WD()
+    o=add(V,[(i*6+j,i*6+j+1,i*6+j+7,i*6+j+6) for i in range(n) for j in J],wd,False); k=o.modifiers.new('s','SOLIDIFY'); k.thickness=.08
+    tr=mat('5a3a22')
+    for s_ in((5,) if near else (0,5)): tube(tr,[tuple(M@Vector(r[s_])) for r in R_],.075,8)
+    for q in((4,) if near else (1,4)): tube(tr,[tuple(M@(Vector(r[q])*1.02)) for r in R_],.035,6)
+    if not near:
+        box(WD(),tuple(M@Vector((0,0,.26))),(2.3,.7,.06),M.to_3x3()); [box(wd,tuple(M@Vector((2.3*u,0,.55))),(.38,1.55 if abs(u)<.3 else 1.25,.09),M.to_3x3()) for u in(-.52,0,.52)]
+        tube(tr,[tuple(M@Vector(p)) for p in((-1.75,.42,.62),(1.55,.5,.72))],.04,6); box(tr,tuple(M@Vector((-1.9,.42,.62))),(.5,.05,.2),M.to_3x3())
+    if wet: # 水ぎわの白い線
+        fo=mat('d8eef2',.5); tube(fo,[tuple(M@Vector((r[3][0]*1.02,r[3][1]*1.05-.13*(1-abs(r[3][0]/2.3)**3),WL))) for r in R_],.03,5)
+    world((.5,.6,.8),.7); sun((-.45,.6,-.75),4,(1,.92,.8),.04); PT['in']=tuple(M@Vector((0,0,.6))); PT['lo']=tuple(M@Vector((0,-.95,.75))); PT['w']=tuple(M@Vector((0,-.6,WL))); shot((0,-13,5.2),(0,0,.5),80,(0,0,.4),4,640,380,True)
 if K=='fl':
     P=[(-5+10*i/60,0,-1.15*sin(pi*i/60)) for i in range(61)]; rope_=mat('6a4a2c',0,.9); tube(rope_,P,.035,6)
     for i in range(14):

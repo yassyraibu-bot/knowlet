@@ -4,7 +4,7 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 K=sys.argv[1]; Q=float(sys.argv[2]) if len(sys.argv)>2 else 1; N=int(sys.argv[3]) if len(sys.argv)>3 else 40
 import bg; from bg import *
 from PIL import ImageDraw
-import json; O='/home/user/bt/hd/'; os.makedirs(O,exist_ok=True)
+import json; O='/tmp/w/bt/hd/'; os.makedirs(O,exist_ok=True)
 T=lambda a,n,sc=1.5,r=.9:tmat(a,n,sc,rough=r)
 def disc(m,c,r,h,n=32): return tube(m,[(c[0],c[1],c[2]),(c[0],c[1],c[2]+h)],[r,r] if not hasattr(r,'__len__') else r,n)
 def ring(m,c,r,t,ax='y',n=48,a0=0,a1=2*pi):
@@ -86,7 +86,13 @@ if K in('fountain','spring','spring0','shore'): # 海を閉め切った低い土
         for i in range(16):
             a=i*2*pi/16+.1
             for r0,z0,z1 in((.86,4.02,2.75),(1.6,2.72,.98)): tube(wt,[(c[0]+(r0+.28*s**.5)*cos(a),c[1]+(r0+.28*s**.5)*sin(a),z0+(z1-z0)*s*s) for s in(0,.3,.6,.85,1)],[.03,.026,.022,.02,.04],5)
-        tube(mat('e4f8fc',1.3,.2),[(*c,4.5),(*c,5.6),(*c,6.4)],[.09,.13,.03],8)
+        # 吹き上がる水。口から何本もの弧に分かれて、上の皿へ落ちる（1本の太い柱にすると、ろうそくに見える）
+        R2=np.random.default_rng(4); w2=mat('cdeef5',.5,.15)
+        for i in range(26):
+            a=i*2*pi/26+R2.uniform(-.1,.1); r0=R2.uniform(.34,.78); h=R2.uniform(1.05,1.75); P=[]
+            for q in range(13): u=q/12; P.append((c[0]+r0*u*cos(a),c[1]+r0*u*sin(a),4.5+h*4*u*(1-u)*(1 if u<.5 else 1)-.42*u))
+            tube(w2,P,[.034-.012*abs(q/12-.35)*2 for q in range(13)],5)
+            for q in range(3): u=R2.uniform(.3,.95); k=R2.uniform(.9,1.25); ell(w2,(c[0]+r0*u*k*cos(a+.1),c[1]+r0*u*k*sin(a+.1),4.5+h*4*u*(1-u)-.42*u+R2.uniform(-.05,.18)),R2.uniform(.02,.042),None,8)
     elif B0:
         def hull(x0,y0,a,t):
             M=Matrix.Translation((x0,y0,.12))@Matrix.Rotation(a,4,'Z')@Matrix.Rotation(t,4,'X'); n=14; rows=[]
